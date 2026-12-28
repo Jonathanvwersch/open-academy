@@ -1,0 +1,4861 @@
+- id: tagalog-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  prompt: Kumusta
+  answer: how are you
+  acceptedAnswers:
+    - how is
+    - hello
+  lemma: kumusta
+  target: Kumusta
+  sentence: Kumusta po kayo, Aling Rosa?
+  sentenceTranslation: How are you, Aling Rosa?
+  explanation: Comes from Spanish cómo está and also works as a casual hello.
+  grammarTags:
+    - phrase
+- id: tagalog-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: food-dining
+  cardType: cloze
+  prompt: Pahingi po ng ___.
+  answer: tubig
+  hint: (water)
+  lemma: tubig
+  target: tubig
+  sentence: Pahingi po ng tubig.
+  sentenceTranslation: May I have some water, please.
+  explanation: Pahingi po ng is a polite way to ask to be given something.
+  grammarTags:
+    - noun
+- id: tagalog-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: health-help
+  cardType: recognition
+  prompt: Paumanhin
+  answer: sorry
+  acceptedAnswers:
+    - I apologize
+    - apologies
+  lemma: paumanhin
+  target: Paumanhin
+  sentence: Paumanhin po, nahuli ako.
+  sentenceTranslation: I apologize, I am late.
+  explanation: More formal than sorry, which Filipinos also use every day.
+  grammarTags:
+    - phrase
+- id: tagalog-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: greetings
+  cardType: production
+  prompt: "yes"
+  answer: oo
+  hint: (informal)
+  lemma: oo
+  target: Oo
+  sentence: Oo, Pilipino ang tatay ko.
+  sentenceTranslation: Yes, my father is Filipino.
+  explanation: Use opo instead with elders and strangers.
+  grammarTags:
+    - particle
+- id: tagalog-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: shopping
+  cardType: recognition
+  prompt: magkano
+  answer: how much (price)
+  acceptedAnswers:
+    - how much
+  lemma: Magkano
+  target: Magkano
+  sentence: Magkano po ang isang kilo?
+  sentenceTranslation: How much is one kilo?
+  explanation: Asks for a price. Use gaano for degree or extent.
+  grammarTags:
+    - question-word
+- id: tagalog-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: health-help
+  cardType: cloze
+  prompt: Hindi ko po ___ ang tanong.
+  answer: maintindihan
+  acceptedAnswers:
+    - naiintindihan
+    - maunawaan
+    - nauunawaan
+  hint: (understand)
+  lemma: maintindihan
+  target: maintindihan
+  sentence: Hindi ko po maintindihan ang tanong.
+  sentenceTranslation: I cannot understand the question.
+  explanation: Pairs with ko because the thing understood is in focus.
+  grammarTags:
+    - verb
+    - object-focus
+    - abilitative
+- id: tagalog-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: greetings
+  cardType: recognition
+  prompt: Salamat
+  answer: thank you
+  acceptedAnswers:
+    - thanks
+  lemma: salamat
+  target: Salamat
+  sentence: Salamat sa tulong mo.
+  sentenceTranslation: Thanks for your help.
+  explanation: Add po to be polite. Use sa before the thing you are thankful for.
+  grammarTags:
+    - phrase
+- id: tagalog-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: travel
+  cardType: production
+  prompt: Where is the bathroom?
+  answer: nasaan po ang banyo?
+  acceptedAnswers:
+    - Nasaan po ang banyo
+    - Nasaan po ang CR?
+    - Saan po ang banyo?
+  hint: (polite, use po)
+  lemma: Nasaan ang banyo?
+  target: nasaan po ang banyo?
+  sentence: Pasensiya na po, nasaan po ang banyo?
+  sentenceTranslation: Excuse me, where is the bathroom?
+  explanation: Nasaan asks for the location of a person or thing.
+  grammarTags:
+    - phrase
+    - polite
+- id: tagalog-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: health-help
+  cardType: recognition
+  prompt: Hindi ko alam
+  answer: I don't know
+  acceptedAnswers:
+    - I do not know
+  lemma: Hindi ko alam
+  target: Hindi ko alam
+  sentence: Hindi ko alam ang sagot.
+  sentenceTranslation: I do not know the answer.
+  explanation: Alam takes a ko type pronoun, not ako.
+  grammarTags:
+    - phrase
+    - negation
+- id: tagalog-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: greetings
+  cardType: cloze
+  prompt: Magandang ___ po sa inyo.
+  answer: umaga
+  hint: (morning)
+  lemma: umaga
+  target: umaga
+  sentence: Magandang umaga po sa inyo.
+  sentenceTranslation: Good morning to you.
+  explanation: Magandang plus a time of day makes a greeting.
+  grammarTags:
+    - noun
+- id: tagalog-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: travel
+  cardType: recognition
+  prompt: Para
+  answer: stop here (jeepney)
+  acceptedAnswers:
+    - stop
+    - stop here
+  lemma: para
+  target: Para
+  sentence: Para po sa kanto, manong.
+  sentenceTranslation: Stop at the corner, sir.
+  explanation: Call this out to get off a jeepney. It comes from Spanish parar.
+  grammarTags:
+    - phrase
+- id: tagalog-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: health-help
+  cardType: cloze
+  prompt: Pakiulit po, hindi ko ___.
+  answer: narinig
+  hint: (heard)
+  lemma: marinig
+  target: narinig
+  sentence: Pakiulit po, hindi ko narinig.
+  sentenceTranslation: Please repeat, I did not hear.
+  explanation: From dinig, hear. Here the hearing is accidental, so it uses na.
+  grammarTags:
+    - verb
+    - object-focus
+    - completed
+- id: tagalog-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: greetings
+  cardType: recognition
+  prompt: opo
+  answer: yes (polite)
+  acceptedAnswers:
+    - "yes"
+  lemma: opo
+  target: Opo
+  sentence: Opo, estudyante po ako.
+  sentenceTranslation: Yes, I am a student.
+  explanation: The respectful yes. Say it to elders, customers and strangers.
+  grammarTags:
+    - particle
+    - polite
+- id: tagalog-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: food-dining
+  cardType: production
+  prompt: I'm full now
+  answer: busog na ako
+  acceptedAnswers:
+    - Busog na po ako
+    - Busog ako
+  hint: (after eating)
+  lemma: Busog na ako
+  target: busog na ako
+  sentence: Salamat, pero busog na ako.
+  sentenceTranslation: Thanks, but I am full now.
+  explanation: A polite way to turn down more food.
+  grammarTags:
+    - phrase
+- id: tagalog-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: daily-routine
+  cardType: recognition
+  prompt: ano
+  answer: what
+  lemma: ano
+  target: Ano
+  sentence: Ano ang ginagawa mo?
+  sentenceTranslation: What are you doing?
+  explanation: Put it first and follow it with ang.
+  grammarTags:
+    - question-word
+- id: tagalog-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: greetings
+  cardType: cloze
+  prompt: ___ po ako taga-rito.
+  answer: Hindi
+  acceptedAnswers:
+    - hindi
+  hint: (not)
+  lemma: hindi
+  target: Hindi
+  sentence: Hindi po ako taga-rito.
+  sentenceTranslation: I am not from here.
+  explanation: Hindi negates descriptions and actions and also means no.
+  grammarTags:
+    - particle
+    - negation
+- id: tagalog-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: health-help
+  cardType: recognition
+  prompt: teka
+  answer: wait
+  acceptedAnswers:
+    - hold on
+  lemma: Teka
+  target: Teka
+  sentence: Teka lang, nasaan ang susi?
+  sentenceTranslation: Wait, where is the key?
+  explanation: Short for hintay ka. Often heard as teka lang.
+  grammarTags:
+    - particle
+- id: tagalog-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: greetings
+  cardType: production
+  prompt: You're welcome
+  answer: Walang anuman
+  acceptedAnswers:
+    - Walang anuman.
+    - Wala pong anuman
+    - Wala iyon
+    - Walang problema
+  lemma: Walang anuman
+  target: Walang anuman
+  sentence: Walang anuman, kaibigan kita.
+  sentenceTranslation: You're welcome, you are my friend.
+  explanation: Literally it is nothing. This is the standard reply to salamat.
+  grammarTags:
+    - phrase
+- id: tagalog-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: food-dining
+  cardType: recognition
+  prompt: gutom
+  answer: hungry
+  acceptedAnswers:
+    - hunger
+  lemma: gutom
+  target: Gutom
+  sentence: Gutom na ako, kain tayo.
+  sentenceTranslation: I am hungry now, let's eat.
+  explanation: Stressed on the last syllable it means hungry.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: travel
+  cardType: cloze
+  prompt: ___ po ang istasyon ng tren?
+  answer: Nasaan
+  acceptedAnswers:
+    - nasaan
+    - Saan
+  hint: (where, for location)
+  lemma: nasaan
+  target: Nasaan
+  sentence: Nasaan po ang istasyon ng tren?
+  sentenceTranslation: Where is the train station?
+  explanation: Use nasaan for where something is, saan for where an action happens.
+  grammarTags:
+    - question-word
+- id: tagalog-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: greetings
+  cardType: recognition
+  prompt: po
+  answer: politeness particle
+  acceptedAnswers:
+    - polite marker
+    - sir or ma'am
+  lemma: po
+  target: po
+  sentence: Ano po ang pangalan ninyo?
+  sentenceTranslation: What is your name?
+  explanation: Shows respect and has no direct English equivalent. It usually comes second.
+  grammarTags:
+    - particle
+    - polite
+- id: tagalog-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: shopping
+  cardType: cloze
+  prompt: Ang ___ naman po nito!
+  answer: mahal
+  hint: (expensive)
+  lemma: mahal
+  target: mahal
+  sentence: Ang mahal naman po nito!
+  sentenceTranslation: This is so expensive!
+  explanation: Mahal also means dear or love.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: health-help
+  cardType: recognition
+  prompt: masakit
+  answer: painful
+  acceptedAnswers:
+    - it hurts
+    - sore
+  lemma: masakit
+  target: Masakit
+  sentence: Masakit po ang ulo ko.
+  sentenceTranslation: My head hurts.
+  explanation: Start with masakit ang, then name the body part.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: greetings
+  cardType: production
+  prompt: I am ... (name)
+  answer: Ako si
+  acceptedAnswers:
+    - Ako po si
+  hint: (before a personal name)
+  lemma: Ako si
+  target: Ako si
+  sentence: Ako si Liza, taga-Cebu.
+  sentenceTranslation: I am Liza, from Cebu.
+  explanation: Si marks the name of one person.
+  grammarTags:
+    - phrase
+- id: tagalog-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: shopping
+  cardType: recognition
+  prompt: tawad
+  answer: discount
+  acceptedAnswers:
+    - bargain
+    - forgiveness
+  lemma: tawad
+  target: tawad
+  sentence: May tawad pa po ba?
+  sentenceTranslation: Is there still a discount?
+  explanation: Used when haggling in markets. It also means forgiveness.
+  grammarTags:
+    - noun
+- id: tagalog-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: health-help
+  cardType: cloze
+  prompt: Kailangan ko po ng ___.
+  answer: doktor
+  acceptedAnswers:
+    - duktor
+    - manggagamot
+  hint: (doctor)
+  lemma: doktor
+  target: doktor
+  sentence: Kailangan ko po ng doktor.
+  sentenceTranslation: I need a doctor.
+  explanation: Kailangan ko ng is how to say you need something.
+  grammarTags:
+    - noun
+    - loanword
+- id: tagalog-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: greetings
+  cardType: recognition
+  prompt: Ingat ka
+  answer: take care
+  lemma: Ingat ka
+  target: Ingat ka
+  sentence: Ingat ka sa daan, Ben.
+  sentenceTranslation: Take care on the road, Ben.
+  explanation: A common goodbye. Say ingat po kayo to show respect.
+  grammarTags:
+    - phrase
+- id: tagalog-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: health-help
+  cardType: production
+  prompt: Help me
+  answer: Tulungan mo ako
+  acceptedAnswers:
+    - Tulungan mo ako.
+    - Tulungan mo nga ako
+  hint: (informal, to one person)
+  lemma: Tulungan mo ako
+  target: Tulungan mo ako
+  sentence: Tulungan mo ako sa bag na ito.
+  sentenceTranslation: Help me with this bag.
+  explanation: Tulungan is the command form of help. Shout Saklolo in an emergency.
+  grammarTags:
+    - phrase
+    - imperative
+- id: tagalog-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: food-dining
+  cardType: recognition
+  prompt: masarap
+  answer: delicious
+  acceptedAnswers:
+    - tasty
+  lemma: masarap
+  target: Masarap
+  sentence: Masarap ang luto mo, Nanay.
+  sentenceTranslation: Your cooking is delicious, Mom.
+  explanation: Use it for food and also for pleasant feelings.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: greetings
+  cardType: cloze
+  prompt: Ang ___ ko ay Maria.
+  answer: pangalan
+  hint: (name)
+  lemma: pangalan
+  target: pangalan
+  sentence: Ang pangalan ko ay Maria.
+  sentenceTranslation: My name is Maria.
+  explanation: Ang pangalan ko ay is the standard way to introduce yourself.
+  grammarTags:
+    - noun
+- id: tagalog-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: health-help
+  cardType: recognition
+  prompt: kailangan
+  answer: need
+  acceptedAnswers:
+    - necessary
+  lemma: kailangan
+  target: Kailangan
+  sentence: Kailangan ko ng tulong mo.
+  sentenceTranslation: I need your help.
+  explanation: Takes ko, mo and niya rather than ako, ka and siya.
+  grammarTags:
+    - pseudo-verb
+- id: tagalog-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: greetings
+  cardType: cloze
+  prompt: Magandang ___ po, Mang Tomas.
+  answer: gabi
+  hint: (evening)
+  lemma: gabi
+  target: gabi
+  sentence: Magandang gabi po, Mang Tomas.
+  sentenceTranslation: Good evening, Mang Tomas.
+  explanation: Gabi covers both evening and night.
+  grammarTags:
+    - noun
+- id: tagalog-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: work-study
+  cardType: recognition
+  prompt: ako
+  answer: I
+  acceptedAnswers:
+    - me
+  lemma: ako
+  target: ako
+  sentence: Pilipino ako at guro siya.
+  sentenceTranslation: I am Filipino and he is a teacher.
+  explanation: The ang form of I. It usually follows the first word.
+  grammarTags:
+    - pronoun
+- id: tagalog-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: greetings
+  cardType: production
+  prompt: friend
+  answer: kaibigan
+  lemma: kaibigan
+  target: kaibigan
+  sentence: Siya ang kaibigan ko.
+  sentenceTranslation: He is my friend.
+  explanation: Add mga in front for the plural.
+  grammarTags:
+    - noun
+- id: tagalog-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: daily-routine
+  cardType: recognition
+  prompt: nanay
+  answer: mother
+  acceptedAnswers:
+    - mom
+  lemma: nanay
+  target: nanay
+  sentence: Nasa bahay ang nanay ko.
+  sentenceTranslation: My mother is at home.
+  explanation: Also used as a name for one's own mother.
+  grammarTags:
+    - noun
+- id: tagalog-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: greetings
+  cardType: recognition
+  prompt: sige
+  answer: okay
+  acceptedAnswers:
+    - all right
+    - go ahead
+  lemma: Sige
+  target: Sige
+  sentence: Sige, kita tayo bukas.
+  sentenceTranslation: Okay, see you tomorrow.
+  explanation: Agrees to something or closes a conversation.
+  grammarTags:
+    - particle
+- id: tagalog-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: greetings
+  cardType: recognition
+  prompt: Paalam
+  answer: goodbye
+  acceptedAnswers:
+    - farewell
+  lemma: Paalam
+  target: Paalam
+  sentence: Paalam na sa inyong lahat.
+  sentenceTranslation: Goodbye to you all.
+  explanation: Sounds formal or final. Friends usually say babay or sige.
+  grammarTags:
+    - phrase
+- id: tagalog-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: greetings
+  cardType: production
+  prompt: you
+  answer: ikaw
+  hint: (informal, first in the sentence)
+  lemma: ikaw
+  target: Ikaw
+  sentence: Ikaw ang pinsan ni Ana.
+  sentenceTranslation: You are Ana's cousin.
+  explanation: Changes to ka when it is not first.
+  grammarTags:
+    - pronoun
+- id: tagalog-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: connectors
+  cardType: recognition
+  prompt: pero
+  answer: but
+  lemma: pero
+  target: pero
+  sentence: Gusto ko ito, pero mahal.
+  sentenceTranslation: I like this, but it is expensive.
+  explanation: From Spanish. The more formal word is ngunit.
+  grammarTags:
+    - conjunction
+- id: tagalog-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: daily-routine
+  cardType: cloze
+  prompt: Malaki ang ___ nila.
+  answer: bahay
+  hint: (house)
+  lemma: bahay
+  target: bahay
+  sentence: Malaki ang bahay nila.
+  sentenceTranslation: Their house is big.
+  explanation: The everyday word for both house and home.
+  grammarTags:
+    - noun
+- id: tagalog-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: greetings
+  cardType: recognition
+  prompt: siya
+  answer: he or she
+  acceptedAnswers:
+    - he
+    - she
+    - him
+    - her
+  lemma: siya
+  target: siya
+  sentence: Mabait siya sa mga bata.
+  sentenceTranslation: He is kind to children.
+  explanation: Tagalog pronouns do not show gender.
+  grammarTags:
+    - pronoun
+- id: tagalog-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: connectors
+  cardType: cloze
+  prompt: Kumain ako ng isda ___ kanin.
+  answer: at
+  hint: (and)
+  lemma: at
+  target: at
+  sentence: Kumain ako ng isda at kanin.
+  sentenceTranslation: I ate fish and rice.
+  explanation: Shortens to 't after a vowel, as in iba't iba.
+  grammarTags:
+    - conjunction
+- id: tagalog-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: opinions
+  cardType: recognition
+  prompt: gusto
+  answer: want
+  acceptedAnswers:
+    - like
+  lemma: gusto
+  target: Gusto
+  sentence: Gusto ko ng mainit na kape.
+  sentenceTranslation: I want hot coffee.
+  explanation: Takes ko, mo and niya. It does not change for tense.
+  grammarTags:
+    - pseudo-verb
+- id: tagalog-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: daily-routine
+  cardType: production
+  prompt: dad
+  answer: tatay
+  acceptedAnswers:
+    - itay
+    - papa
+    - ama
+    - daddy
+  lemma: tatay
+  target: tatay
+  sentence: Nasa trabaho ang tatay ko.
+  sentenceTranslation: My father is at work.
+  explanation: Ama is the formal word for father.
+  grammarTags:
+    - noun
+- id: tagalog-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: connectors
+  cardType: recognition
+  prompt: may
+  answer: there is
+  acceptedAnswers:
+    - have
+    - has
+  lemma: may
+  target: May
+  sentence: May aso sila sa bahay.
+  sentenceTranslation: They have a dog at home.
+  explanation: Shows that something exists or is owned. The noun follows directly.
+  grammarTags:
+    - existential
+- id: tagalog-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: opinions
+  cardType: cloze
+  prompt: ___ ko ng maanghang na pagkain.
+  answer: Ayaw
+  acceptedAnswers:
+    - ayaw
+  hint: (don't like, don't want)
+  lemma: ayaw
+  target: Ayaw
+  sentence: Ayaw ko ng maanghang na pagkain.
+  sentenceTranslation: I do not like spicy food.
+  explanation: The opposite of gusto. Ayoko is the short form of ayaw ko.
+  grammarTags:
+    - pseudo-verb
+    - negation
+- id: tagalog-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: time-numbers
+  cardType: recognition
+  prompt: kailan
+  answer: when
+  lemma: kailan
+  target: Kailan
+  sentence: Kailan ang kaarawan mo?
+  sentenceTranslation: When is your birthday?
+  explanation: Asks about a date or time. Noong and kapag are for statements.
+  grammarTags:
+    - question-word
+- id: tagalog-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: connectors
+  cardType: production
+  prompt: none, don't have
+  answer: wala
+  acceptedAnswers:
+    - walang
+  hint: (opposite of mayroon)
+  lemma: wala
+  target: Wala
+  sentence: Wala akong pera ngayon.
+  sentenceTranslation: I have no money now.
+  explanation: Takes the linker, as in walang pera.
+  grammarTags:
+    - existential
+    - negation
+- id: tagalog-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: food-dining
+  cardType: recognition
+  prompt: kanin
+  answer: cooked rice
+  acceptedAnswers:
+    - rice
+  lemma: kanin
+  target: kanin
+  sentence: Gusto mo pa ba ng kanin?
+  sentenceTranslation: Do you want more rice?
+  explanation: Uncooked rice is bigas and the plant is palay.
+  grammarTags:
+    - noun
+- id: tagalog-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ilan ang ___ mo, Leo?
+  answer: kapatid
+  hint: (sibling)
+  lemma: kapatid
+  target: kapatid
+  sentence: Ilan ang kapatid mo, Leo?
+  sentenceTranslation: How many siblings do you have, Leo?
+  explanation: Covers brother and sister. Add na lalaki or na babae to be exact.
+  grammarTags:
+    - noun
+- id: tagalog-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: connectors
+  cardType: recognition
+  prompt: mayroon
+  answer: there is
+  acceptedAnswers:
+    - have
+    - has
+  lemma: mayroon
+  target: Mayroon
+  sentence: Mayroon akong dalawang kapatid.
+  sentenceTranslation: I have two siblings.
+  explanation: Like may, but pronouns can follow it directly. Often said meron.
+  grammarTags:
+    - existential
+- id: tagalog-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: time-numbers
+  cardType: cloze
+  prompt: Umulan nang malakas ___.
+  answer: kahapon
+  hint: (yesterday)
+  lemma: kahapon
+  target: kahapon
+  sentence: Umulan nang malakas kahapon.
+  sentenceTranslation: It rained hard yesterday.
+  explanation: Goes with completed verbs such as umulan.
+  grammarTags:
+    - adverb
+- id: tagalog-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: daily-routine
+  cardType: recognition
+  prompt: uminom
+  answer: drink
+  acceptedAnswers:
+    - drank
+    - to drink
+  lemma: uminom
+  target: Uminom
+  sentence: Uminom ka ng maraming tubig.
+  sentenceTranslation: Drink a lot of water.
+  explanation: The same form is the infinitive, command and past.
+  grammarTags:
+    - verb
+    - actor-focus
+    - imperative
+- id: tagalog-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: greetings
+  cardType: production
+  prompt: who
+  answer: sino
+  lemma: sino
+  target: Sino
+  sentence: Sino ang kasama mo kahapon?
+  sentenceTranslation: Who was with you yesterday?
+  explanation: Use kanino for whose or to whom.
+  grammarTags:
+    - question-word
+- id: tagalog-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: connectors
+  cardType: recognition
+  prompt: ito
+  answer: this
+  acceptedAnswers:
+    - this one
+  lemma: ito
+  target: ito
+  sentence: Ano ang tawag dito, at magkano ito?
+  sentenceTranslation: What is this called, and how much is it?
+  explanation: For things close to the speaker.
+  grammarTags:
+    - pronoun
+- id: tagalog-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ na ako sa bahay.
+  answer: Kumain
+  acceptedAnswers:
+    - kumain
+  hint: (ate)
+  lemma: kumain
+  target: Kumain
+  sentence: Kumain na ako sa bahay.
+  sentenceTranslation: I already ate at home.
+  explanation: The um verb puts the focus on the eater.
+  grammarTags:
+    - verb
+    - actor-focus
+    - completed
+- id: tagalog-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: time-numbers
+  cardType: recognition
+  prompt: bukas
+  answer: tomorrow
+  lemma: bukas
+  target: bukas
+  sentence: Pupunta kami roon bukas.
+  sentenceTranslation: We will go there tomorrow.
+  explanation: With the stress on the last syllable, bukas means open.
+  grammarTags:
+    - adverb
+  acceptedAnswers:
+    - open
+- id: tagalog-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: daily-routine
+  cardType: production
+  prompt: child
+  answer: anak
+  hint: (one's own son or daughter)
+  lemma: anak
+  target: anak
+  sentence: Ang anak ko ay nars.
+  sentenceTranslation: My child is a nurse.
+  explanation: Bata is any child. This word is for one's own.
+  grammarTags:
+    - noun
+- id: tagalog-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: connectors
+  cardType: recognition
+  prompt: iyon
+  answer: that (far)
+  acceptedAnswers:
+    - that
+    - that over there
+  lemma: iyon
+  target: Iyon
+  sentence: Iyon ang bahay namin sa malayo.
+  sentenceTranslation: That is our house in the distance.
+  explanation: For things far from both speaker and listener.
+  grammarTags:
+    - pronoun
+- id: tagalog-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ po kami sa mesa.
+  answer: Tatlo
+  acceptedAnswers:
+    - tatlo
+  hint: (three)
+  lemma: tatlo
+  target: Tatlo
+  sentence: Tatlo po kami sa mesa.
+  sentenceTranslation: There are three of us at the table.
+  explanation: Put the number first to say how many of you there are.
+  grammarTags:
+    - number
+- id: tagalog-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: daily-routine
+  cardType: recognition
+  prompt: bata
+  answer: child
+  acceptedAnswers:
+    - kid
+    - young
+  lemma: bata
+  target: bata
+  sentence: Naglalaro ang bata sa labas.
+  sentenceTranslation: The child is playing outside.
+  explanation: Also an adjective meaning young.
+  grammarTags:
+    - noun
+- id: tagalog-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: connectors
+  cardType: cloze
+  prompt: Pakiabot nga ___ sa tabi mo.
+  answer: iyan
+  acceptedAnswers:
+    - yan
+  hint: (that, near you)
+  lemma: iyan
+  target: iyan
+  sentence: Pakiabot nga iyan sa tabi mo.
+  sentenceTranslation: Please hand me that thing beside you.
+  explanation: For things close to the listener. Often shortened to yan.
+  grammarTags:
+    - pronoun
+- id: tagalog-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: time-numbers
+  cardType: recognition
+  prompt: dalawa
+  answer: two
+  lemma: dalawa
+  target: Dalawa
+  sentence: Dalawa ang kotse ng kuya ko.
+  sentenceTranslation: My older brother has two cars.
+  explanation: Becomes dalawang before a noun.
+  grammarTags:
+    - number
+- id: tagalog-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: shopping
+  cardType: production
+  prompt: money
+  answer: pera
+  acceptedAnswers:
+    - salapi
+    - kuwarta
+    - kwarta
+  lemma: pera
+  target: pera
+  sentence: Nasa bag ang pera ko.
+  sentenceTranslation: My money is in the bag.
+  explanation: From Spanish perra, an old coin. Salapi is formal.
+  grammarTags:
+    - noun
+- id: tagalog-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: connectors
+  cardType: recognition
+  prompt: paano
+  answer: how
+  lemma: paano
+  target: Paano
+  sentence: Paano pumunta sa palengke?
+  sentenceTranslation: How do I get to the market?
+  explanation: Asks about the way something is done.
+  grammarTags:
+    - question-word
+- id: tagalog-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: opinions
+  cardType: cloze
+  prompt: ___ ang tanawin dito.
+  answer: Maganda
+  acceptedAnswers:
+    - maganda
+  hint: (beautiful)
+  lemma: maganda
+  target: Maganda
+  sentence: Maganda ang tanawin dito.
+  sentenceTranslation: The view here is beautiful.
+  explanation: Used for people, places and things. Ma turns roots into adjectives.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: daily-routine
+  cardType: recognition
+  prompt: tao
+  answer: person
+  acceptedAnswers:
+    - people
+    - human
+  lemma: tao
+  target: tao
+  sentence: Maraming tao sa simbahan.
+  sentenceTranslation: There are many people in church.
+  explanation: Mga tao is the clear plural.
+  grammarTags:
+    - noun
+- id: tagalog-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: time-numbers
+  cardType: production
+  prompt: now
+  answer: ngayon
+  acceptedAnswers:
+    - sa ngayon
+  lemma: ngayon
+  target: ngayon
+  sentence: Nasa opisina ako ngayon.
+  sentenceTranslation: I am at the office now.
+  explanation: Also means today when joined with araw.
+  grammarTags:
+    - adverb
+- id: tagalog-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: opinions
+  cardType: recognition
+  prompt: mabuti
+  answer: good
+  acceptedAnswers:
+    - fine
+    - well
+  lemma: mabuti
+  target: Mabuti
+  sentence: Mabuti naman ako, salamat.
+  sentenceTranslation: I am fine, thank you.
+  explanation: The usual answer to kumusta.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: connectors
+  cardType: cloze
+  prompt: ___ ka umiiyak, anak?
+  answer: Bakit
+  acceptedAnswers:
+    - bakit
+  hint: (why)
+  lemma: bakit
+  target: Bakit
+  sentence: Bakit ka umiiyak, anak?
+  sentenceTranslation: Why are you crying, child?
+  explanation: Answer with kasi or dahil.
+  grammarTags:
+    - question-word
+- id: tagalog-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: shopping
+  cardType: recognition
+  prompt: maliit
+  answer: small
+  acceptedAnswers:
+    - little
+  lemma: maliit
+  target: Maliit
+  sentence: Maliit ang kuwarto ko.
+  sentenceTranslation: My room is small.
+  explanation: Use it for size. For height say pandak or mababa.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: travel
+  cardType: cloze
+  prompt: ___ ka nakatira ngayon?
+  answer: Saan
+  acceptedAnswers:
+    - saan
+  hint: (where, for an action)
+  lemma: saan
+  target: Saan
+  sentence: Saan ka nakatira ngayon?
+  sentenceTranslation: Where do you live now?
+  explanation: Use saan with actions and nasaan with things.
+  grammarTags:
+    - question-word
+- id: tagalog-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: daily-routine
+  cardType: recognition
+  prompt: lola
+  answer: grandmother
+  acceptedAnswers:
+    - grandma
+  lemma: lola
+  target: lola
+  sentence: Nagluluto ang lola ko ng adobo.
+  sentenceTranslation: My grandmother is cooking adobo.
+  explanation: Also a respectful name for any elderly woman.
+  grammarTags:
+    - noun
+- id: tagalog-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: time-numbers
+  cardType: production
+  prompt: one
+  answer: isa
+  lemma: isa
+  target: Isa
+  sentence: Isa lang ang anak nila.
+  sentenceTranslation: They have only one child.
+  explanation: Takes ng before a noun, as in isang tao.
+  grammarTags:
+    - number
+- id: tagalog-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: travel
+  cardType: recognition
+  prompt: pumunta
+  answer: went
+  acceptedAnswers:
+    - go
+    - to go
+  lemma: pumunta
+  target: Pumunta
+  sentence: Pumunta kami sa Baguio.
+  sentenceTranslation: We went to Baguio.
+  explanation: Place names and destinations follow sa.
+  grammarTags:
+    - verb
+    - actor-focus
+    - completed
+- id: tagalog-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: shopping
+  cardType: cloze
+  prompt: Masyadong ___ ang sapatos na ito.
+  answer: malaki
+  hint: (big)
+  lemma: malaki
+  target: malaki
+  sentence: Masyadong malaki ang sapatos na ito.
+  sentenceTranslation: These shoes are too big.
+  explanation: The opposite is maliit.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: connectors
+  cardType: recognition
+  prompt: sa
+  answer: in, at, to, on
+  acceptedAnswers:
+    - in
+    - at
+    - to
+    - "on"
+  lemma: sa
+  target: sa
+  sentence: Nakatira ako sa Quezon City.
+  sentenceTranslation: I live in Quezon City.
+  explanation: One marker covers many English prepositions of place.
+  grammarTags:
+    - marker
+- id: tagalog-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: travel
+  cardType: production
+  prompt: over there
+  answer: doon
+  acceptedAnswers:
+    - roon
+  hint: (far from both of us)
+  lemma: doon
+  target: Doon
+  sentence: Doon nakatira ang lola ko.
+  sentenceTranslation: My grandmother lives over there.
+  explanation: Diyan is there near the listener.
+  grammarTags:
+    - adverb
+- id: tagalog-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: time-numbers
+  cardType: recognition
+  prompt: araw
+  answer: sun
+  acceptedAnswers:
+    - day
+  lemma: araw
+  target: araw
+  sentence: Mainit ang araw sa tanghali.
+  sentenceTranslation: The sun is hot at noon.
+  explanation: Means both sun and day.
+  grammarTags:
+    - noun
+- id: tagalog-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: daily-routine
+  cardType: cloze
+  prompt: Nagbabasa ng diyaryo ang ___ ko.
+  answer: lolo
+  hint: (grandfather)
+  lemma: lolo
+  target: lolo
+  sentence: Nagbabasa ng diyaryo ang lolo ko.
+  sentenceTranslation: My grandfather is reading a newspaper.
+  explanation: Also a respectful name for any elderly man.
+  grammarTags:
+    - noun
+- id: tagalog-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: travel
+  cardType: recognition
+  prompt: dito
+  answer: here
+  lemma: dito
+  target: Dito
+  sentence: Dito kami bumaba kanina.
+  sentenceTranslation: We got off here earlier.
+  explanation: Close to the speaker. After a vowel it often becomes rito.
+  grammarTags:
+    - adverb
+- id: tagalog-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: connectors
+  cardType: cloze
+  prompt: Mababait ang ___ tao rito.
+  answer: mga
+  hint: (plural marker)
+  lemma: mga
+  target: mga
+  sentence: Mababait ang mga tao rito.
+  sentenceTranslation: The people here are kind.
+  explanation: Pronounced manga. It goes before the noun.
+  grammarTags:
+    - marker
+    - plural
+- id: tagalog-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: work-study
+  cardType: recognition
+  prompt: trabaho
+  answer: work
+  acceptedAnswers:
+    - job
+  lemma: trabaho
+  target: trabaho
+  sentence: May bagong trabaho si Kuya.
+  sentenceTranslation: Older brother has a new job.
+  explanation: From Spanish trabajo. Magtrabaho is to work.
+  grammarTags:
+    - noun
+- id: tagalog-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: shopping
+  cardType: production
+  prompt: store
+  answer: tindahan
+  hint: (small shop)
+  lemma: tindahan
+  target: tindahan
+  sentence: May tindahan sa kanto.
+  sentenceTranslation: There is a store on the corner.
+  explanation: From tinda, goods for sale. The corner shop is a sari-sari store.
+  grammarTags:
+    - noun
+- id: tagalog-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: connectors
+  cardType: recognition
+  prompt: kasi
+  answer: because
+  lemma: kasi
+  target: kasi
+  sentence: Hindi ako kumain kasi busog ako.
+  sentenceTranslation: I did not eat because I was full.
+  explanation: The usual spoken word for because.
+  grammarTags:
+    - conjunction
+- id: tagalog-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: time-numbers
+  cardType: cloze
+  prompt: Anong ___ na po ba?
+  answer: oras
+  hint: (time, hour)
+  lemma: oras
+  target: oras
+  sentence: Anong oras na po ba?
+  sentenceTranslation: What time is it already?
+  explanation: From Spanish hora. Panahon is time as a period or season.
+  grammarTags:
+    - noun
+- id: tagalog-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: work-study
+  cardType: recognition
+  prompt: paaralan
+  answer: school
+  lemma: paaralan
+  target: paaralan
+  sentence: Malapit ang paaralan sa simbahan.
+  sentenceTranslation: The school is near the church.
+  explanation: From aral, study. In speech many people say eskuwelahan.
+  grammarTags:
+    - noun
+- id: tagalog-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: connectors
+  cardType: production
+  prompt: also, too
+  answer: rin
+  acceptedAnswers:
+    - din
+  hint: (form used after a vowel)
+  lemma: din
+  target: rin
+  sentence: Pagod na ako. Gusto ko rin matulog.
+  sentenceTranslation: I am tired. I also want to sleep.
+  explanation: After a vowel use rin. After a consonant use din.
+  grammarTags:
+    - particle
+- id: tagalog-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: travel
+  cardType: recognition
+  prompt: malayo
+  answer: far
+  acceptedAnswers:
+    - distant
+  lemma: malayo
+  target: Malayo
+  sentence: Malayo ba ang airport dito?
+  sentenceTranslation: Is the airport far from here?
+  explanation: The opposite is malapit.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: work-study
+  cardType: cloze
+  prompt: Nagbabasa siya ng ___ sa kama.
+  answer: libro
+  acceptedAnswers:
+    - aklat
+  hint: (book)
+  lemma: libro
+  target: libro
+  sentence: Nagbabasa siya ng libro sa kama.
+  sentenceTranslation: She is reading a book in bed.
+  explanation: From Spanish. The native word is aklat.
+  grammarTags:
+    - noun
+- id: tagalog-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: shopping
+  cardType: recognition
+  prompt: bumili
+  answer: bought
+  acceptedAnswers:
+    - buy
+    - to buy
+  lemma: bumili
+  target: Bumili
+  sentence: Bumili ako ng tinapay kanina.
+  sentenceTranslation: I bought bread earlier.
+  explanation: The um verb focuses on the buyer.
+  grammarTags:
+    - verb
+    - actor-focus
+    - completed
+- id: tagalog-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: travel
+  cardType: cloze
+  prompt: ___ lang ang bahay ko.
+  answer: Malapit
+  acceptedAnswers:
+    - malapit
+  hint: (near)
+  lemma: malapit
+  target: Malapit
+  sentence: Malapit lang ang bahay ko.
+  sentenceTranslation: My house is just nearby.
+  explanation: Lang after it adds the sense of just.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: food-dining
+  cardType: recognition
+  prompt: isda
+  answer: fish
+  lemma: isda
+  target: isda
+  sentence: Sariwa ang isda sa palengke.
+  sentenceTranslation: The fish at the market is fresh.
+  explanation: Mangisda is to go fishing.
+  grammarTags:
+    - noun
+- id: tagalog-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: work-study
+  cardType: production
+  prompt: teacher
+  answer: guro
+  acceptedAnswers:
+    - titser
+    - maestra
+    - maestro
+  lemma: guro
+  target: guro
+  sentence: Mabait ang guro namin sa Ingles.
+  sentenceTranslation: Our English teacher is kind.
+  explanation: Pupils also say titser, or maestra for a woman.
+  grammarTags:
+    - noun
+- id: tagalog-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: daily-routine
+  cardType: recognition
+  prompt: matulog
+  answer: to sleep
+  acceptedAnswers:
+    - sleep
+  lemma: matulog
+  target: matulog
+  sentence: Gusto ko nang matulog.
+  sentenceTranslation: I want to sleep now.
+  explanation: Ma verbs like this focus on the person who acts.
+  grammarTags:
+    - verb
+    - actor-focus
+    - infinitive
+- id: tagalog-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: food-dining
+  cardType: cloze
+  prompt: Pritong ___ ang paborito ko.
+  answer: manok
+  hint: (chicken)
+  lemma: manok
+  target: manok
+  sentence: Pritong manok ang paborito ko.
+  sentenceTranslation: Fried chicken is my favorite.
+  explanation: Names both the live bird and the meat.
+  grammarTags:
+    - noun
+- id: tagalog-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: time-numbers
+  cardType: recognition
+  prompt: gising
+  answer: awake
+  lemma: gising
+  target: Gising
+  sentence: Gising pa ako sa hatinggabi.
+  sentenceTranslation: I am still awake at midnight.
+  explanation: Stressed on the last syllable. Tulog is asleep.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: greetings
+  cardType: production
+  prompt: Happy birthday
+  answer: Maligayang kaarawan
+  acceptedAnswers:
+    - Maligayang kaarawan!
+    - Maligayang bati
+  lemma: Maligayang kaarawan
+  target: Maligayang kaarawan
+  sentence: Maligayang kaarawan sa iyo, Tita!
+  sentenceTranslation: Happy birthday to you, Auntie!
+  explanation: People also simply say happy birthday.
+  grammarTags:
+    - phrase
+- id: tagalog-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: food-dining
+  cardType: recognition
+  prompt: kape
+  answer: coffee
+  lemma: kape
+  target: kape
+  sentence: Isang tasang kape po sana.
+  sentenceTranslation: One cup of coffee, please.
+  explanation: Magkape is to have coffee.
+  grammarTags:
+    - noun
+- id: tagalog-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: daily-routine
+  cardType: cloze
+  prompt: Maaga akong ___ kanina.
+  answer: gumising
+  acceptedAnswers:
+    - nagising
+  hint: (woke up)
+  lemma: gumising
+  target: gumising
+  sentence: Maaga akong gumising kanina.
+  sentenceTranslation: I woke up early today.
+  explanation: Gising is awake. The um form is the act of waking.
+  grammarTags:
+    - verb
+    - actor-focus
+    - completed
+- id: tagalog-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: greetings
+  cardType: recognition
+  prompt: Maligayang pagdating
+  answer: welcome
+  lemma: Maligayang pagdating
+  target: Maligayang pagdating
+  sentence: Maligayang pagdating sa aming tahanan!
+  sentenceTranslation: Welcome to our home!
+  explanation: Literally happy arrival. Seen on signs and said to guests.
+  grammarTags:
+    - phrase
+- id: tagalog-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: time-numbers
+  cardType: cloze
+  prompt: Naglalakad ako sa parke ___.
+  answer: araw-araw
+  hint: (every day)
+  lemma: araw-araw
+  target: araw-araw
+  sentence: Naglalakad ako sa parke araw-araw.
+  sentenceTranslation: I walk in the park every day.
+  explanation: Repeating a time word means every.
+  grammarTags:
+    - adverb
+- id: tagalog-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: health-help
+  cardType: recognition
+  prompt: tulong
+  answer: help
+  acceptedAnswers:
+    - assistance
+  lemma: tulong
+  target: tulong
+  sentence: Salamat sa tulong ninyo.
+  sentenceTranslation: Thank you for your help.
+  explanation: Tumulong is to help.
+  grammarTags:
+    - noun
+- id: tagalog-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: food-dining
+  cardType: production
+  prompt: salt
+  answer: asin
+  lemma: asin
+  target: asin
+  sentence: Kulang sa asin ang sabaw.
+  sentenceTranslation: The soup lacks salt.
+  explanation: Maasin or maalat describes salty food.
+  grammarTags:
+    - noun
+- id: tagalog-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: opinions
+  cardType: recognition
+  prompt: mainit
+  answer: hot
+  acceptedAnswers:
+    - warm
+  lemma: mainit
+  target: Mainit
+  sentence: Mainit ang panahon tuwing Abril.
+  sentenceTranslation: The weather is hot every April.
+  explanation: Used for weather and food. Spicy is maanghang.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: health-help
+  cardType: cloze
+  prompt: Uminom ka na ba ng ___?
+  answer: gamot
+  hint: (medicine)
+  lemma: gamot
+  target: gamot
+  sentence: Uminom ka na ba ng gamot?
+  sentenceTranslation: Have you taken your medicine yet?
+  explanation: In Tagalog you drink medicine, even tablets.
+  grammarTags:
+    - noun
+- id: tagalog-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: greetings
+  cardType: recognition
+  prompt: kami
+  answer: we (not you)
+  acceptedAnswers:
+    - we
+    - us
+  lemma: kami
+  target: kami
+  sentence: Aalis na kami, salamat po.
+  sentenceTranslation: We are leaving now, thank you.
+  explanation: Leaves out the person you are talking to.
+  grammarTags:
+    - pronoun
+    - plural
+- id: tagalog-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: connectors
+  cardType: production
+  prompt: only, just
+  answer: lang
+  acceptedAnswers:
+    - lamang
+  hint: (short everyday form)
+  lemma: lang
+  target: lang
+  sentence: Tubig lang po ang akin.
+  sentenceTranslation: Just water for me.
+  explanation: The full form is lamang.
+  grammarTags:
+    - particle
+- id: tagalog-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: health-help
+  cardType: recognition
+  prompt: May sakit
+  answer: sick
+  acceptedAnswers:
+    - ill
+  lemma: may sakit
+  target: May sakit
+  sentence: May sakit si Lolo ngayon.
+  sentenceTranslation: Grandpa is sick now.
+  explanation: Literally has an illness.
+  grammarTags:
+    - phrase
+- id: tagalog-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: opinions
+  cardType: cloze
+  prompt: ___ ang tubig sa ilog.
+  answer: Malamig
+  acceptedAnswers:
+    - malamig
+  hint: (cold)
+  lemma: malamig
+  target: Malamig
+  sentence: Malamig ang tubig sa ilog.
+  sentenceTranslation: The water in the river is cold.
+  explanation: Used for things and weather. Giniginaw is to feel cold.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: greetings
+  cardType: recognition
+  prompt: sila
+  answer: they
+  acceptedAnswers:
+    - them
+  lemma: sila
+  target: sila
+  sentence: Pumasok na sila sa klase.
+  sentenceTranslation: They have gone into class.
+  explanation: The plural of siya.
+  grammarTags:
+    - pronoun
+    - plural
+- id: tagalog-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: health-help
+  cardType: cloze
+  prompt: Dalhin natin siya sa ___.
+  answer: ospital
+  acceptedAnswers:
+    - pagamutan
+  hint: (building where doctors and nurses work)
+  lemma: ospital
+  target: ospital
+  sentence: Dalhin natin siya sa ospital.
+  sentenceTranslation: Let's take him to the hospital.
+  explanation: From Spanish and spelled without h.
+  grammarTags:
+    - noun
+- id: tagalog-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: connectors
+  cardType: recognition
+  prompt: ang
+  answer: topic marker (the)
+  acceptedAnswers:
+    - the
+    - topic marker
+  lemma: ang
+  target: ang
+  sentence: Mabait ang aso nila.
+  sentenceTranslation: Their dog is friendly.
+  explanation: Marks the focus of the sentence. Use si for names.
+  grammarTags:
+    - marker
+- id: tagalog-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: greetings
+  cardType: production
+  prompt: we
+  answer: tayo
+  hint: (including you)
+  lemma: tayo
+  target: tayo
+  sentence: Kumain na tayo, anak.
+  sentenceTranslation: Let's eat now, child.
+  explanation: Includes the listener, so it also makes let's.
+  grammarTags:
+    - pronoun
+    - plural
+- id: tagalog-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: travel
+  cardType: recognition
+  prompt: dyip
+  answer: jeepney
+  lemma: dyip
+  target: dyip
+  sentence: Sumakay kami ng dyip papuntang Cubao.
+  sentenceTranslation: We rode a jeepney to Cubao.
+  explanation: The iconic shared public vehicle. Also spelled jeep.
+  grammarTags:
+    - noun
+- id: tagalog-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: connectors
+  cardType: cloze
+  prompt: Ito ang bahay ___ Carlo.
+  answer: ni
+  hint: (of, before a name)
+  lemma: ni
+  target: ni
+  sentence: Ito ang bahay ni Carlo.
+  sentenceTranslation: This is Carlo's house.
+  explanation: Marks an owner who is a named person. Use ng for other nouns.
+  grammarTags:
+    - marker
+- id: tagalog-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: time-numbers
+  cardType: recognition
+  prompt: Lunes
+  answer: Monday
+  lemma: Lunes
+  target: Lunes
+  sentence: May pasok kami sa Lunes.
+  sentenceTranslation: We have class on Monday.
+  explanation: Days of the week come from Spanish and take sa for the future.
+  grammarTags:
+    - noun
+- id: tagalog-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: travel
+  cardType: production
+  prompt: left
+  answer: kaliwa
+  hint: (direction)
+  lemma: kaliwa
+  target: kaliwa
+  sentence: Nasa kaliwa ang bangko.
+  sentenceTranslation: The bank is on the left.
+  explanation: Kaliwa't kanan means left and right.
+  grammarTags:
+    - noun
+- id: tagalog-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: connectors
+  cardType: recognition
+  prompt: ba
+  answer: yes or no question marker
+  acceptedAnswers:
+    - question marker
+  lemma: ba
+  target: ba
+  sentence: Mainit ba ang sopas?
+  sentenceTranslation: Is the soup hot?
+  explanation: Turns a statement into a question. It comes after the first word.
+  grammarTags:
+    - particle
+- id: tagalog-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: greetings
+  cardType: cloze
+  prompt: Taga-saan po ___, Ginoo?
+  answer: kayo
+  acceptedAnswers:
+    - sila
+  hint: (you, polite or plural)
+  lemma: kayo
+  target: kayo
+  sentence: Taga-saan po kayo, Ginoo?
+  sentenceTranslation: Where are you from, Sir?
+  explanation: Plural you, used with po for one person to show respect.
+  grammarTags:
+    - pronoun
+    - plural
+- id: tagalog-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: travel
+  cardType: recognition
+  prompt: kanan
+  answer: right (direction)
+  acceptedAnswers:
+    - right
+  lemma: kanan
+  target: kanan
+  sentence: Lumiko ka sa kanan mamaya.
+  sentenceTranslation: Turn right later.
+  explanation: Kanang kamay is the right hand.
+  grammarTags:
+    - noun
+- id: tagalog-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: connectors
+  cardType: cloze
+  prompt: Tulog ___ si Bunso.
+  answer: pa
+  hint: (still)
+  lemma: pa
+  target: pa
+  sentence: Tulog pa si Bunso.
+  sentenceTranslation: The youngest is still asleep.
+  explanation: Shows that something continues. With hindi it means not yet.
+  grammarTags:
+    - particle
+- id: tagalog-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: time-numbers
+  cardType: recognition
+  prompt: Linggo
+  answer: Sunday
+  acceptedAnswers:
+    - week
+  lemma: Linggo
+  target: Linggo
+  sentence: Nagsisimba kami tuwing Linggo.
+  sentenceTranslation: We go to church every Sunday.
+  explanation: With a small l, linggo means week.
+  grammarTags:
+    - noun
+- id: tagalog-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: shopping
+  cardType: production
+  prompt: cheap
+  answer: mura
+  lemma: mura
+  target: Mura
+  sentence: Mura ang gulay sa palengke.
+  sentenceTranslation: Vegetables are cheap at the market.
+  explanation: The opposite is mahal.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: connectors
+  cardType: recognition
+  prompt: na
+  answer: already
+  acceptedAnswers:
+    - now
+  lemma: na
+  target: na
+  sentence: Tapos na ang klase.
+  sentenceTranslation: The class is already over.
+  explanation: Shows that something has changed. The opposite is pa.
+  grammarTags:
+    - particle
+- id: tagalog-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: travel
+  cardType: cloze
+  prompt: ___ ako ng bus papunta rito.
+  answer: Sumakay
+  acceptedAnswers:
+    - sumakay
+  hint: (rode)
+  lemma: sumakay
+  target: Sumakay
+  sentence: Sumakay ako ng bus papunta rito.
+  sentenceTranslation: I rode a bus to come here.
+  explanation: From sakay. Use it for any vehicle.
+  grammarTags:
+    - verb
+    - actor-focus
+    - completed
+- id: tagalog-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: time-numbers
+  cardType: recognition
+  prompt: taon
+  answer: year
+  lemma: taon
+  target: taon
+  sentence: Bagong taon, bagong pag-asa.
+  sentenceTranslation: New year, new hope.
+  explanation: Ilang taon ka na asks someone's age.
+  grammarTags:
+    - noun
+- id: tagalog-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: shopping
+  cardType: production
+  prompt: blue
+  answer: asul
+  acceptedAnswers:
+    - bughaw
+  lemma: asul
+  target: asul
+  sentence: Kulay asul ang dagat ngayon.
+  sentenceTranslation: The sea is blue today.
+  explanation: From Spanish azul. Bughaw is the literary word.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: travel
+  cardType: recognition
+  prompt: diretso
+  answer: straight ahead
+  acceptedAnswers:
+    - straight
+  lemma: diretso
+  target: Diretso
+  sentence: Diretso lang po hanggang dulo.
+  sentenceTranslation: Just straight ahead to the end.
+  explanation: From Spanish derecho. Useful with taxi and tricycle drivers.
+  grammarTags:
+    - adverb
+- id: tagalog-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: time-numbers
+  cardType: cloze
+  prompt: Dalawang ___ na siya rito.
+  answer: buwan
+  hint: (month)
+  lemma: buwan
+  target: buwan
+  sentence: Dalawang buwan na siya rito.
+  sentenceTranslation: She has been here two months.
+  explanation: Also means moon.
+  grammarTags:
+    - noun
+- id: tagalog-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: shopping
+  cardType: recognition
+  prompt: piso
+  answer: peso
+  lemma: piso
+  target: piso
+  sentence: Limang piso na lang ang natira.
+  sentenceTranslation: Only five pesos are left.
+  explanation: The Philippine currency.
+  grammarTags:
+    - noun
+- id: tagalog-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: travel
+  cardType: cloze
+  prompt: Mag-ingat ka sa ___, ha?
+  answer: kalsada
+  acceptedAnswers:
+    - daan
+    - kalye
+  hint: (road)
+  lemma: kalsada
+  target: kalsada
+  sentence: Mag-ingat ka sa kalsada, ha?
+  sentenceTranslation: Be careful on the road, okay?
+  explanation: Daan is also road or way. Kalsada is a paved street.
+  grammarTags:
+    - noun
+- id: tagalog-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: time-numbers
+  cardType: recognition
+  prompt: sampu
+  answer: ten
+  lemma: sampu
+  target: Sampu
+  sentence: Sampu silang magpipinsan sa probinsya.
+  sentenceTranslation: There are ten cousins in the province.
+  explanation: Add ng for a noun, as in sampung piso.
+  grammarTags:
+    - number
+- id: tagalog-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: daily-routine
+  cardType: production
+  prompt: family
+  answer: pamilya
+  acceptedAnswers:
+    - mag-anak
+  lemma: pamilya
+  target: pamilya
+  sentence: Malaki ang pamilya namin.
+  sentenceTranslation: Our family is big.
+  explanation: From Spanish. Mag-anak is the native word.
+  grammarTags:
+    - noun
+- id: tagalog-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: shopping
+  cardType: recognition
+  prompt: damit
+  answer: clothes
+  acceptedAnswers:
+    - dress
+    - clothing
+  lemma: damit
+  target: damit
+  sentence: Bago ang damit ni Ate.
+  sentenceTranslation: Older sister's dress is new.
+  explanation: Covers clothing in general and also a dress.
+  grammarTags:
+    - noun
+- id: tagalog-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ ang gusto mong itlog?
+  answer: Ilan
+  acceptedAnswers:
+    - ilan
+  hint: (how many)
+  lemma: ilan
+  target: Ilan
+  sentence: Ilan ang gusto mong itlog?
+  sentenceTranslation: How many eggs do you want?
+  explanation: For things you can count. Magkano is for prices.
+  grammarTags:
+    - question-word
+- id: tagalog-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: daily-routine
+  cardType: recognition
+  prompt: kuya
+  answer: older brother
+  lemma: kuya
+  target: kuya
+  sentence: Matangkad ang kuya ko.
+  sentenceTranslation: My older brother is tall.
+  explanation: Also a polite way to address a slightly older man.
+  grammarTags:
+    - noun
+- id: tagalog-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: food-dining
+  cardType: production
+  prompt: egg
+  answer: itlog
+  lemma: itlog
+  target: itlog
+  sentence: Bumili ka ng isang dosenang itlog.
+  sentenceTranslation: Buy a dozen eggs.
+  explanation: Itlog na maalat is salted egg, a popular side dish.
+  grammarTags:
+    - noun
+- id: tagalog-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: time-numbers
+  cardType: recognition
+  prompt: apat
+  answer: four
+  lemma: apat
+  target: Apat
+  sentence: Apat ang upuan sa kusina.
+  sentenceTranslation: There are four chairs in the kitchen.
+  explanation: Needs na before a noun, as in apat na araw.
+  grammarTags:
+    - number
+- id: tagalog-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: shopping
+  cardType: cloze
+  prompt: Ang ganda ng ___ mo!
+  answer: sapatos
+  hint: (shoes)
+  lemma: sapatos
+  target: sapatos
+  sentence: Ang ganda ng sapatos mo!
+  sentenceTranslation: Your shoes are so nice!
+  explanation: From Spanish zapatos. The same form is singular and plural.
+  grammarTags:
+    - noun
+- id: tagalog-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: daily-routine
+  cardType: recognition
+  prompt: asawa
+  answer: spouse
+  acceptedAnswers:
+    - husband
+    - wife
+  lemma: asawa
+  target: asawa
+  sentence: Doktor ang asawa niya.
+  sentenceTranslation: Her husband is a doctor.
+  explanation: The same word is used for husband and wife.
+  grammarTags:
+    - noun
+- id: tagalog-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ ang paa ng gagamba.
+  answer: Walo
+  acceptedAnswers:
+    - walo
+  hint: (eight)
+  lemma: walo
+  target: Walo
+  sentence: Walo ang paa ng gagamba.
+  sentenceTranslation: A spider has eight legs.
+  explanation: Becomes walong before a noun.
+  grammarTags:
+    - number
+- id: tagalog-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: shopping
+  cardType: recognition
+  prompt: pula
+  answer: red
+  lemma: pula
+  target: pula
+  sentence: Kulay pula ang payong ko.
+  sentenceTranslation: My umbrella is red.
+  explanation: Mapula describes something reddish.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: food-dining
+  cardType: production
+  prompt: milk
+  answer: gatas
+  lemma: gatas
+  target: gatas
+  sentence: Bigyan mo ng gatas ang pusa.
+  sentenceTranslation: Give the cat milk.
+  explanation: Magatas means milky.
+  grammarTags:
+    - noun
+- id: tagalog-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: daily-routine
+  cardType: recognition
+  prompt: babae
+  answer: woman
+  acceptedAnswers:
+    - female
+    - girl
+  lemma: babae
+  target: babae
+  sentence: Sino ang babae sa litrato?
+  sentenceTranslation: Who is the woman in the photo?
+  explanation: Batang babae means girl.
+  grammarTags:
+    - noun
+- id: tagalog-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: shopping
+  cardType: cloze
+  prompt: Kulay ___ ang uniporme nila.
+  answer: puti
+  hint: (white)
+  lemma: puti
+  target: puti
+  sentence: Kulay puti ang uniporme nila.
+  sentenceTranslation: Their uniform is white.
+  explanation: Maputi describes fair skin or a whitish thing.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: food-dining
+  cardType: recognition
+  prompt: almusal
+  answer: breakfast
+  lemma: almusal
+  target: almusal
+  sentence: Itlog at tinapay ang almusal ko.
+  sentenceTranslation: My breakfast is egg and bread.
+  explanation: From Spanish almorzar. Mag-almusal is to have breakfast.
+  grammarTags:
+    - noun
+- id: tagalog-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: time-numbers
+  cardType: production
+  prompt: Friday
+  answer: Biyernes
+  acceptedAnswers:
+    - Byernes
+  lemma: Biyernes
+  target: Biyernes
+  sentence: Uuwi ako sa Biyernes.
+  sentenceTranslation: I am going home on Friday.
+  explanation: From Spanish viernes.
+  grammarTags:
+    - noun
+- id: tagalog-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: shopping
+  cardType: recognition
+  prompt: itim
+  answer: black
+  lemma: itim
+  target: itim
+  sentence: Mahilig siya sa kulay itim.
+  sentenceTranslation: She is fond of the color black.
+  explanation: Maitim describes something dark.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: daily-routine
+  cardType: cloze
+  prompt: Tinuruan ako ng ___ kong magluto.
+  answer: ate
+  hint: (older sister)
+  lemma: ate
+  target: ate
+  sentence: Tinuruan ako ng ate kong magluto.
+  sentenceTranslation: My older sister taught me to cook.
+  explanation: Also a polite way to address a slightly older woman.
+  grammarTags:
+    - noun
+- id: tagalog-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: food-dining
+  cardType: recognition
+  prompt: hapunan
+  answer: dinner
+  acceptedAnswers:
+    - supper
+  lemma: hapunan
+  target: hapunan
+  sentence: Handa na ang hapunan natin.
+  sentenceTranslation: Our dinner is ready.
+  explanation: From hapon, afternoon.
+  grammarTags:
+    - noun
+- id: tagalog-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: health-help
+  cardType: cloze
+  prompt: Masakit ang ___ ng bata.
+  answer: tiyan
+  hint: (stomach)
+  lemma: tiyan
+  target: tiyan
+  sentence: Masakit ang tiyan ng bata.
+  sentenceTranslation: The child's stomach hurts.
+  explanation: Sikmura is the inner stomach.
+  grammarTags:
+    - noun
+- id: tagalog-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: daily-routine
+  cardType: recognition
+  prompt: pusa
+  answer: cat
+  lemma: pusa
+  target: pusa
+  sentence: Natutulog ang pusa sa sofa.
+  sentenceTranslation: The cat is sleeping on the sofa.
+  explanation: Kuting is a kitten.
+  grammarTags:
+    - noun
+- id: tagalog-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: time-numbers
+  cardType: production
+  prompt: five
+  answer: lima
+  lemma: lima
+  target: Lima
+  sentence: Lima po ang bibilhin ko.
+  sentenceTranslation: I will buy five.
+  explanation: In older Tagalog it was also a word for hand.
+  grammarTags:
+    - number
+- id: tagalog-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: food-dining
+  cardType: recognition
+  prompt: gulay
+  answer: vegetable
+  acceptedAnswers:
+    - vegetables
+  lemma: gulay
+  target: gulay
+  sentence: Kumain ka ng gulay araw-araw.
+  sentenceTranslation: Eat vegetables every day.
+  explanation: Maggulay is to eat or cook vegetables.
+  grammarTags:
+    - noun
+- id: tagalog-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: daily-routine
+  cardType: cloze
+  prompt: Dalawang ___ ang naghihintay sa labas.
+  answer: lalaki
+  hint: (man)
+  lemma: lalaki
+  target: lalaki
+  sentence: Dalawang lalaki ang naghihintay sa labas.
+  sentenceTranslation: Two men are waiting outside.
+  explanation: Batang lalaki means boy.
+  grammarTags:
+    - noun
+- id: tagalog-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: health-help
+  cardType: recognition
+  prompt: ulo
+  answer: head
+  lemma: ulo
+  target: ulo
+  sentence: Hawakan mo ang ulo mo.
+  sentenceTranslation: Touch your head.
+  explanation: Sakit ng ulo is a headache.
+  grammarTags:
+    - noun
+- id: tagalog-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: opinions
+  cardType: production
+  prompt: easy
+  answer: madali
+  lemma: madali
+  target: Madali
+  sentence: Madali lang ang leksiyon.
+  sentenceTranslation: The lesson is just easy.
+  explanation: Stressed on the last syllable. Magmadali is to hurry.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: food-dining
+  cardType: recognition
+  prompt: baboy
+  answer: pork
+  acceptedAnswers:
+    - pig
+  lemma: baboy
+  target: baboy
+  sentence: Hindi sila kumakain ng baboy.
+  sentenceTranslation: They do not eat pork.
+  explanation: Names both the animal and the meat.
+  grammarTags:
+    - noun
+- id: tagalog-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: daily-routine
+  cardType: cloze
+  prompt: Tumatahol ang ___ ng kapitbahay.
+  answer: aso
+  hint: (dog)
+  lemma: aso
+  target: aso
+  sentence: Tumatahol ang aso ng kapitbahay.
+  sentenceTranslation: The neighbor's dog is barking.
+  explanation: Tuta is a puppy.
+  grammarTags:
+    - noun
+- id: tagalog-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: health-help
+  cardType: recognition
+  prompt: kamay
+  answer: hand
+  acceptedAnswers:
+    - hands
+  lemma: kamay
+  target: kamay
+  sentence: Maghugas ka ng kamay, anak.
+  sentenceTranslation: Wash your hands, child.
+  explanation: Magkamay means to eat with your hands.
+  grammarTags:
+    - noun
+- id: tagalog-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: food-dining
+  cardType: cloze
+  prompt: Adobo ang ___ namin kanina.
+  answer: tanghalian
+  hint: (lunch)
+  lemma: tanghalian
+  target: tanghalian
+  sentence: Adobo ang tanghalian namin kanina.
+  sentenceTranslation: Our lunch earlier was adobo.
+  explanation: From tanghali, noon.
+  grammarTags:
+    - noun
+- id: tagalog-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: opinions
+  cardType: recognition
+  prompt: masaya
+  answer: happy
+  acceptedAnswers:
+    - fun
+  lemma: masaya
+  target: Masaya
+  sentence: Masaya ako para sa iyo.
+  sentenceTranslation: I am happy for you.
+  explanation: Describes happy people and fun events.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: health-help
+  cardType: production
+  prompt: eye
+  answer: mata
+  lemma: mata
+  target: mata
+  sentence: Kulay-kape ang mata niya.
+  sentenceTranslation: His eyes are brown.
+  explanation: Mga mata is used for both eyes.
+  grammarTags:
+    - noun
+- id: tagalog-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: work-study
+  cardType: recognition
+  prompt: mag-aral
+  answer: to study
+  acceptedAnswers:
+    - study
+  lemma: mag-aral
+  target: mag-aral
+  sentence: Gusto kong mag-aral ng Tagalog.
+  sentenceTranslation: I want to study Tagalog.
+  explanation: From aral. Use the hyphen between mag and a vowel.
+  grammarTags:
+    - verb
+    - actor-focus
+    - infinitive
+- id: tagalog-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: food-dining
+  cardType: cloze
+  prompt: Matamis ang ___ na ito.
+  answer: prutas
+  hint: (fruit)
+  lemma: prutas
+  target: prutas
+  sentence: Matamis ang prutas na ito.
+  sentenceTranslation: This fruit is sweet.
+  explanation: From Spanish frutas. One fruit is still prutas.
+  grammarTags:
+    - noun
+- id: tagalog-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: health-help
+  cardType: recognition
+  prompt: paa
+  answer: foot
+  acceptedAnswers:
+    - feet
+  lemma: paa
+  target: paa
+  sentence: Marumi ang paa mo.
+  sentenceTranslation: Your feet are dirty.
+  explanation: Binti is the lower leg.
+  grammarTags:
+    - noun
+- id: tagalog-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: opinions
+  cardType: production
+  prompt: I love you
+  answer: mahal kita
+  acceptedAnswers:
+    - Iniibig kita
+    - Mahal na mahal kita
+  lemma: mahal kita
+  target: mahal kita
+  sentence: Tandaan mo, mahal kita.
+  sentenceTranslation: Remember, I love you.
+  explanation: Kita combines I and you in one word.
+  grammarTags:
+    - phrase
+- id: tagalog-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: work-study
+  cardType: recognition
+  prompt: opisina
+  answer: office
+  lemma: opisina
+  target: opisina
+  sentence: Sarado ang opisina tuwing Sabado.
+  sentenceTranslation: The office is closed every Saturday.
+  explanation: From Spanish oficina. Tanggapan is formal.
+  grammarTags:
+    - noun
+- id: tagalog-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: health-help
+  cardType: cloze
+  prompt: Nagsisipilyo ako ng ___ gabi-gabi.
+  answer: ngipin
+  hint: (tooth, teeth)
+  lemma: ngipin
+  target: ngipin
+  sentence: Nagsisipilyo ako ng ngipin gabi-gabi.
+  sentenceTranslation: I brush my teeth every night.
+  explanation: Starts with the ng sound, as in the end of sing.
+  grammarTags:
+    - noun
+- id: tagalog-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: opinions
+  cardType: recognition
+  prompt: mahirap
+  answer: difficult
+  acceptedAnswers:
+    - hard
+    - poor
+  lemma: mahirap
+  target: Mahirap
+  sentence: Mahirap ang eksamen kanina.
+  sentenceTranslation: The exam earlier was difficult.
+  explanation: Also means poor when describing people.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: work-study
+  cardType: cloze
+  prompt: Ako ay ___ sa kolehiyo.
+  answer: estudyante
+  acceptedAnswers:
+    - mag-aaral
+  hint: (student)
+  lemma: estudyante
+  target: estudyante
+  sentence: Ako ay estudyante sa kolehiyo.
+  sentenceTranslation: I am a student in college.
+  explanation: From Spanish. Mag-aaral is the formal word.
+  grammarTags:
+    - noun
+- id: tagalog-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: health-help
+  cardType: recognition
+  prompt: pagod
+  answer: tired
+  lemma: pagod
+  target: Pagod
+  sentence: Pagod na si Tatay sa trabaho.
+  sentenceTranslation: Dad is tired from work.
+  explanation: Stressed on the last syllable. Napagod is got tired.
+  grammarTags:
+    - adjective
+  acceptedAnswers:
+    - fatigue
+    - tiredness
+- id: tagalog-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: daily-routine
+  cardType: production
+  prompt: bed
+  answer: kama
+  acceptedAnswers:
+    - higaan
+  lemma: kama
+  target: kama
+  sentence: Malambot ang kama sa hotel.
+  sentenceTranslation: The bed at the hotel is soft.
+  explanation: From Spanish cama.
+  grammarTags:
+    - noun
+- id: tagalog-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: opinions
+  cardType: recognition
+  prompt: mabait
+  answer: kind
+  acceptedAnswers:
+    - nice
+  lemma: mabait
+  target: Mabait
+  sentence: Mabait ang boss ko.
+  sentenceTranslation: My boss is kind.
+  explanation: For people and animals, about character.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: health-help
+  cardType: cloze
+  prompt: ___ ka sa aso.
+  answer: Mag-ingat
+  acceptedAnswers:
+    - mag-ingat
+  hint: (be careful)
+  lemma: mag-ingat
+  target: Mag-ingat
+  sentence: Mag-ingat ka sa aso.
+  sentenceTranslation: Be careful of the dog.
+  explanation: From ingat, care. Use the hyphen before a vowel.
+  grammarTags:
+    - verb
+    - actor-focus
+    - imperative
+- id: tagalog-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: work-study
+  cardType: recognition
+  prompt: sumulat
+  answer: wrote
+  acceptedAnswers:
+    - write
+    - to write
+  lemma: sumulat
+  target: Sumulat
+  sentence: Sumulat ako ng liham kay Lola.
+  sentenceTranslation: I wrote a letter to Grandma.
+  explanation: Magsulat is another common form.
+  grammarTags:
+    - verb
+    - actor-focus
+    - completed
+- id: tagalog-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: daily-routine
+  cardType: production
+  prompt: kitchen
+  answer: kusina
+  lemma: kusina
+  target: kusina
+  sentence: Nasa kusina si Nanay.
+  sentenceTranslation: Mom is in the kitchen.
+  explanation: From Spanish cocina.
+  grammarTags:
+    - noun
+- id: tagalog-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: health-help
+  cardType: recognition
+  prompt: pulis
+  answer: police
+  acceptedAnswers:
+    - police officer
+  lemma: pulis
+  target: pulis
+  sentence: Tumawag ka ng pulis, bilis!
+  sentenceTranslation: Call the police, quick!
+  explanation: Used for one officer or the force.
+  grammarTags:
+    - noun
+- id: tagalog-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: opinions
+  cardType: cloze
+  prompt: Bakit ___ ang mukha mo?
+  answer: malungkot
+  hint: (sad)
+  lemma: malungkot
+  target: malungkot
+  sentence: Bakit malungkot ang mukha mo?
+  sentenceTranslation: Why is your face sad?
+  explanation: From lungkot, sadness.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: work-study
+  cardType: recognition
+  prompt: tanong
+  answer: question
+  lemma: tanong
+  target: tanong
+  sentence: May tanong po ako, Ma'am.
+  sentenceTranslation: I have a question, Ma'am.
+  explanation: Magtanong is to ask.
+  grammarTags:
+    - noun
+- id: tagalog-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ ka muna bago kumain.
+  answer: Maligo
+  acceptedAnswers:
+    - maligo
+  hint: (bathe)
+  lemma: maligo
+  target: Maligo
+  sentence: Maligo ka muna bago kumain.
+  sentenceTranslation: Take a bath first before eating.
+  explanation: From ligo. Used for a shower or a swim.
+  grammarTags:
+    - verb
+    - actor-focus
+    - imperative
+- id: tagalog-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: opinions
+  cardType: recognition
+  prompt: kaunti
+  answer: a little
+  acceptedAnswers:
+    - few
+    - a few
+  lemma: kaunti
+  target: Kaunti
+  sentence: Kaunti lang ang alam ko.
+  sentenceTranslation: I know only a little.
+  explanation: In speech it is often konti.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: health-help
+  cardType: production
+  prompt: pharmacy
+  answer: botika
+  acceptedAnswers:
+    - parmasya
+    - drugstore
+    - butika
+  lemma: botika
+  target: botika
+  sentence: Bukas pa ba ang botika?
+  sentenceTranslation: Is the pharmacy still open?
+  explanation: From Spanish botica. Parmasya is also used.
+  grammarTags:
+    - noun
+- id: tagalog-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: work-study
+  cardType: recognition
+  prompt: Ingles
+  answer: English
+  lemma: Ingles
+  target: Ingles
+  sentence: Marunong ka ba ng Ingles?
+  sentenceTranslation: Do you know English?
+  explanation: Mag-Ingles is to speak English.
+  grammarTags:
+    - noun
+- id: tagalog-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: opinions
+  cardType: cloze
+  prompt: ___ ang tao sa mall.
+  answer: Marami
+  acceptedAnswers:
+    - marami
+  hint: (many)
+  lemma: marami
+  target: Marami
+  sentence: Marami ang tao sa mall.
+  sentenceTranslation: There are many people at the mall.
+  explanation: Becomes maraming before a noun.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: daily-routine
+  cardType: recognition
+  prompt: umuwi
+  answer: went home
+  acceptedAnswers:
+    - go home
+    - to go home
+  lemma: umuwi
+  target: Umuwi
+  sentence: Umuwi na si Paolo kanina.
+  sentenceTranslation: Paolo went home earlier.
+  explanation: From uwi. It already includes the idea of home.
+  grammarTags:
+    - verb
+    - actor-focus
+    - completed
+- id: tagalog-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: work-study
+  cardType: production
+  prompt: paper
+  answer: papel
+  lemma: papel
+  target: papel
+  sentence: Kailangan ko ng papel at lapis.
+  sentenceTranslation: I need paper and a pencil.
+  explanation: From Spanish. It also means role.
+  grammarTags:
+    - noun
+- id: tagalog-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: opinions
+  cardType: recognition
+  prompt: talaga
+  answer: really
+  acceptedAnswers:
+    - truly
+  lemma: talaga
+  target: talaga
+  sentence: Ang galing mo talaga, Mia!
+  sentenceTranslation: You are really great, Mia!
+  explanation: Said alone as a question it means really.
+  grammarTags:
+    - adverb
+- id: tagalog-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: daily-routine
+  cardType: cloze
+  prompt: Buksan mo ang ___, mainit dito.
+  answer: bintana
+  hint: (window)
+  lemma: bintana
+  target: bintana
+  sentence: Buksan mo ang bintana, mainit dito.
+  sentenceTranslation: Open the window, it is hot here.
+  explanation: From Spanish ventana.
+  grammarTags:
+    - noun
+- id: tagalog-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: connectors
+  cardType: recognition
+  prompt: o
+  answer: or
+  lemma: o
+  target: o
+  sentence: Kape o tsaa ang gusto mo?
+  sentenceTranslation: Do you want coffee or tea?
+  explanation: Used just like English or.
+  grammarTags:
+    - conjunction
+- id: tagalog-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: opinions
+  cardType: cloze
+  prompt: Uulan ___ mamayang gabi.
+  answer: siguro
+  acceptedAnswers:
+    - marahil
+    - yata
+  hint: (probably, maybe)
+  lemma: siguro
+  target: siguro
+  sentence: Uulan siguro mamayang gabi.
+  sentenceTranslation: It will probably rain tonight.
+  explanation: From Spanish seguro but it does not mean sure.
+  grammarTags:
+    - adverb
+- id: tagalog-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: daily-routine
+  cardType: recognition
+  prompt: magluto
+  answer: to cook
+  acceptedAnswers:
+    - cook
+  lemma: magluto
+  target: magluto
+  sentence: Gusto kong magluto ng sinigang.
+  sentenceTranslation: I want to cook sinigang.
+  explanation: Lutuin is used when the dish is in focus.
+  grammarTags:
+    - verb
+    - actor-focus
+    - infinitive
+- id: tagalog-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: work-study
+  cardType: production
+  prompt: answer
+  answer: sagot
+  acceptedAnswers:
+    - kasagutan
+  hint: (noun)
+  lemma: sagot
+  target: sagot
+  sentence: Tama ang sagot mo.
+  sentenceTranslation: Your answer is correct.
+  explanation: Sumagot is to answer.
+  grammarTags:
+    - noun
+- id: tagalog-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: connectors
+  cardType: recognition
+  prompt: kung
+  answer: if
+  lemma: kung
+  target: kung
+  sentence: Tawagan mo ako kung may problema.
+  sentenceTranslation: Call me if there is a problem.
+  explanation: Also introduces indirect questions, like whether.
+  grammarTags:
+    - conjunction
+- id: tagalog-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: daily-routine
+  cardType: cloze
+  prompt: Tumutunog ang ___ sa sala.
+  answer: telepono
+  hint: (phone)
+  lemma: telepono
+  target: telepono
+  sentence: Tumutunog ang telepono sa sala.
+  sentenceTranslation: The phone in the living room is ringing.
+  explanation: Cellphone or cp is the usual word for a mobile.
+  grammarTags:
+    - noun
+- id: tagalog-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: travel
+  cardType: recognition
+  prompt: eroplano
+  answer: airplane
+  acceptedAnswers:
+    - plane
+  lemma: eroplano
+  target: eroplano
+  sentence: Alas-otso ang alis ng eroplano.
+  sentenceTranslation: The plane leaves at eight.
+  explanation: From Spanish aeroplano.
+  grammarTags:
+    - noun
+- id: tagalog-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: connectors
+  cardType: production
+  prompt: for
+  answer: para sa
+  hint: (before the person who receives something)
+  lemma: para sa
+  target: para sa
+  sentence: Ang regalo ay para sa iyo.
+  sentenceTranslation: The gift is for you.
+  explanation: Before a name use para kay.
+  grammarTags:
+    - preposition
+- id: tagalog-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: daily-routine
+  cardType: recognition
+  prompt: pinto
+  answer: door
+  lemma: pinto
+  target: pinto
+  sentence: Isara mo naman ang pinto.
+  sentenceTranslation: Please close the door.
+  explanation: Also pintuan, strictly the doorway.
+  grammarTags:
+    - noun
+- id: tagalog-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: work-study
+  cardType: cloze
+  prompt: ___ siya ng kuwento sa klase.
+  answer: Bumasa
+  acceptedAnswers:
+    - bumasa
+    - Nagbasa
+    - nagbasa
+  hint: (read, completed)
+  lemma: bumasa
+  target: Bumasa
+  sentence: Bumasa siya ng kuwento sa klase.
+  sentenceTranslation: She read a story in class.
+  explanation: From basa. Magbasa is more common in casual speech.
+  grammarTags:
+    - verb
+    - actor-focus
+    - completed
+- id: tagalog-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: connectors
+  cardType: recognition
+  prompt: kasama
+  answer: with
+  acceptedAnswers:
+    - companion
+    - together with
+  lemma: kasama
+  target: Kasama
+  sentence: Kasama ko ang pinsan ko.
+  sentenceTranslation: My cousin is with me.
+  explanation: Literally companion. It takes ko, mo and niya.
+  grammarTags:
+    - preposition
+- id: tagalog-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: travel
+  cardType: cloze
+  prompt: Lumangoy kami sa ___ kahapon.
+  answer: dagat
+  hint: (sea)
+  lemma: dagat
+  target: dagat
+  sentence: Lumangoy kami sa dagat kahapon.
+  sentenceTranslation: We swam in the sea yesterday.
+  explanation: Tabing-dagat is the beach or seaside.
+  grammarTags:
+    - noun
+- id: tagalog-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: daily-routine
+  cardType: recognition
+  prompt: susi
+  answer: key
+  lemma: susi
+  target: susi
+  sentence: Nawala ang susi ng kotse.
+  sentenceTranslation: The car key got lost.
+  explanation: From Hokkien Chinese. Isusi is to lock with a key.
+  grammarTags:
+    - noun
+- id: tagalog-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: connectors
+  cardType: production
+  prompt: can, may
+  answer: puwede
+  acceptedAnswers:
+    - pwede
+    - maaari
+  hint: (everyday word from Spanish)
+  lemma: pwede
+  target: Puwede
+  sentence: Puwede ba akong pumasok?
+  sentenceTranslation: May I come in?
+  explanation: From Spanish puede. Maaari is the formal word.
+  grammarTags:
+    - pseudo-verb
+- id: tagalog-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: travel
+  cardType: recognition
+  prompt: bayan
+  answer: town
+  acceptedAnswers:
+    - country
+    - nation
+  lemma: bayan
+  target: bayan
+  sentence: Maliit lang ang bayan namin.
+  sentenceTranslation: Our town is just small.
+  explanation: Can mean a town or the whole nation.
+  grammarTags:
+    - noun
+- id: tagalog-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: work-study
+  cardType: cloze
+  prompt: ___ akong magluto ng pansit.
+  answer: Marunong
+  acceptedAnswers:
+    - marunong
+  hint: (know how to)
+  lemma: marunong
+  target: Marunong
+  sentence: Marunong akong magluto ng pansit.
+  sentenceTranslation: I know how to cook noodles.
+  explanation: For skills. Use alam for facts.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: daily-routine
+  cardType: recognition
+  prompt: manood
+  answer: watch
+  acceptedAnswers:
+    - to watch
+  lemma: manood
+  target: Manood
+  sentence: Manood tayo ng sine bukas.
+  sentenceTranslation: Let's watch a movie tomorrow.
+  explanation: From nood. Use it for shows, films and games.
+  grammarTags:
+    - verb
+    - actor-focus
+    - infinitive
+- id: tagalog-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: travel
+  cardType: production
+  prompt: country
+  answer: bansa
+  hint: (nation)
+  lemma: bansa
+  target: bansa
+  sentence: Aling bansa ang gusto mong puntahan?
+  sentenceTranslation: Which country do you want to visit?
+  explanation: Bansang Hapon is the country of Japan.
+  grammarTags:
+    - noun
+- id: tagalog-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: connectors
+  cardType: recognition
+  prompt: huwag
+  answer: don't
+  acceptedAnswers:
+    - do not
+  lemma: huwag
+  target: Huwag
+  sentence: Huwag kang tumakbo sa loob.
+  sentenceTranslation: Do not run inside.
+  explanation: Used for negative commands and followed by a linker.
+  grammarTags:
+    - particle
+    - negation
+- id: tagalog-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: time-numbers
+  cardType: cloze
+  prompt: Nakita ko siya ___ sa kanto.
+  answer: kanina
+  hint: (earlier today)
+  lemma: kanina
+  target: kanina
+  sentence: Nakita ko siya kanina sa kanto.
+  sentenceTranslation: I saw him earlier at the corner.
+  explanation: Only for earlier on the same day.
+  grammarTags:
+    - adverb
+- id: tagalog-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: travel
+  cardType: recognition
+  prompt: Pilipinas
+  answer: Philippines
+  acceptedAnswers:
+    - the Philippines
+  lemma: Pilipinas
+  target: Pilipinas
+  sentence: Mainit at maulan sa Pilipinas.
+  sentenceTranslation: It is hot and rainy in the Philippines.
+  explanation: People from there are Pilipino, or Pinoy informally.
+  grammarTags:
+    - noun
+    - proper-noun
+- id: tagalog-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: connectors
+  cardType: cloze
+  prompt: Hindi siya pumasok ___ may lagnat siya.
+  answer: dahil
+  acceptedAnswers:
+    - kasi
+    - sapagkat
+  hint: (because)
+  lemma: dahil
+  target: dahil
+  sentence: Hindi siya pumasok dahil may lagnat siya.
+  sentenceTranslation: He did not go in because he has a fever.
+  explanation: A little more formal than kasi. Before a noun use dahil sa.
+  grammarTags:
+    - conjunction
+- id: tagalog-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: time-numbers
+  cardType: recognition
+  prompt: mamaya
+  answer: later
+  acceptedAnswers:
+    - later today
+  lemma: mamaya
+  target: mamaya
+  sentence: Tatawagan kita mamaya, ha?
+  sentenceTranslation: I will call you later, okay?
+  explanation: Only for later on the same day.
+  grammarTags:
+    - adverb
+- id: tagalog-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: travel
+  cardType: production
+  prompt: market
+  answer: palengke
+  acceptedAnswers:
+    - pamilihan
+    - merkado
+  hint: (public, fresh food)
+  lemma: palengke
+  target: palengke
+  sentence: Maaga siyang pumunta sa palengke.
+  sentenceTranslation: She went to the market early.
+  explanation: From Spanish palenque. Mamalengke is to shop there.
+  grammarTags:
+    - noun
+- id: tagalog-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: connectors
+  cardType: recognition
+  prompt: alam
+  answer: know
+  acceptedAnswers:
+    - knows
+  lemma: alam
+  target: Alam
+  sentence: Alam mo ba ang address?
+  sentenceTranslation: Do you know the address?
+  explanation: For facts. Takes ko, mo and niya.
+  grammarTags:
+    - pseudo-verb
+- id: tagalog-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___, naglalakad ako papunta sa trabaho.
+  answer: Minsan
+  acceptedAnswers:
+    - minsan
+    - paminsan-minsan
+    - Kung minsan
+  hint: (sometimes)
+  lemma: minsan
+  target: Minsan
+  sentence: Minsan, naglalakad ako papunta sa trabaho.
+  sentenceTranslation: Sometimes, I walk to work.
+  explanation: Can also mean once.
+  grammarTags:
+    - adverb
+- id: tagalog-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: travel
+  cardType: recognition
+  prompt: simbahan
+  answer: church
+  lemma: simbahan
+  target: simbahan
+  sentence: Luma na ang simbahan sa bayan.
+  sentenceTranslation: The church in town is old.
+  explanation: From simba, worship.
+  grammarTags:
+    - noun
+- id: tagalog-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: shopping
+  cardType: production
+  prompt: payment
+  answer: bayad
+  acceptedAnswers:
+    - kabayaran
+  hint: (also said when passing a jeepney fare)
+  lemma: bayad
+  target: Bayad
+  sentence: Bayad po, isa lang.
+  sentenceTranslation: Here is my fare, just one.
+  explanation: Passengers say bayad po as they hand over the fare.
+  grammarTags:
+    - noun
+- id: tagalog-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: time-numbers
+  cardType: recognition
+  prompt: hapon
+  answer: afternoon
+  lemma: hapon
+  target: hapon
+  sentence: Mahangin tuwing hapon dito.
+  sentenceTranslation: It is windy here every afternoon.
+  explanation: With a capital letter, Hapon means Japan or Japanese.
+  grammarTags:
+    - noun
+- id: tagalog-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: travel
+  cardType: cloze
+  prompt: Dalawang ___ po papuntang Batangas.
+  answer: tiket
+  hint: (ticket)
+  lemma: tiket
+  target: tiket
+  sentence: Dalawang tiket po papuntang Batangas.
+  sentenceTranslation: Two tickets to Batangas, please.
+  explanation: From English. Papunta plus ng shows the destination.
+  grammarTags:
+    - noun
+    - loanword
+- id: tagalog-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: shopping
+  cardType: recognition
+  prompt: bago
+  answer: new
+  acceptedAnswers:
+    - before
+  lemma: bago
+  target: Bago
+  sentence: Bago ang cellphone ni Kuya.
+  sentenceTranslation: Older brother's cellphone is new.
+  explanation: Another use of the same word means before.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: time-numbers
+  cardType: cloze
+  prompt: Magkita tayo nang ___-tres.
+  answer: alas
+  hint: (o'clock)
+  lemma: alas
+  target: alas
+  sentence: Magkita tayo nang alas-tres.
+  sentenceTranslation: Let's meet at three o'clock.
+  explanation: Comes before Spanish numbers. One o'clock is ala-una.
+  grammarTags:
+    - noun
+- id: tagalog-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: travel
+  cardType: recognition
+  prompt: umalis
+  answer: left
+  acceptedAnswers:
+    - leave
+    - to leave
+  lemma: umalis
+  target: Umalis
+  sentence: Umalis ang bus nang alas-sais.
+  sentenceTranslation: The bus left at six.
+  explanation: From alis. The opposite is dumating.
+  grammarTags:
+    - verb
+    - actor-focus
+    - completed
+- id: tagalog-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: food-dining
+  cardType: production
+  prompt: fork
+  answer: tinidor
+  lemma: tinidor
+  target: tinidor
+  sentence: Malinis ba ang tinidor na ito?
+  sentenceTranslation: Is this fork clean?
+  explanation: From Spanish tenedor.
+  grammarTags:
+    - noun
+- id: tagalog-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: time-numbers
+  cardType: recognition
+  prompt: lagi
+  answer: always
+  lemma: lagi
+  target: Lagi
+  sentence: Lagi siyang huli sa klase.
+  sentenceTranslation: She is always late for class.
+  explanation: Palagi means the same.
+  grammarTags:
+    - adverb
+- id: tagalog-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: travel
+  cardType: cloze
+  prompt: ___ na ang bisita natin.
+  answer: Dumating
+  acceptedAnswers:
+    - dumating
+  hint: (arrived)
+  lemma: dumating
+  target: Dumating
+  sentence: Dumating na ang bisita natin.
+  sentenceTranslation: Our visitor has arrived.
+  explanation: From dating. The opposite is umalis.
+  grammarTags:
+    - verb
+    - actor-focus
+    - completed
+- id: tagalog-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: shopping
+  cardType: recognition
+  prompt: sukli
+  answer: change (money)
+  acceptedAnswers:
+    - change
+  lemma: sukli
+  target: sukli
+  sentence: Heto po ang sukli ninyo.
+  sentenceTranslation: Here is your change.
+  explanation: Barya is loose coins.
+  grammarTags:
+    - noun
+- id: tagalog-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: time-numbers
+  cardType: production
+  prompt: midday
+  answer: tanghali
+  acceptedAnswers:
+    - katanghalian
+  lemma: tanghali
+  target: tanghali
+  sentence: Kumakain kami tuwing tanghali.
+  sentenceTranslation: We eat every noon.
+  explanation: Magandang tanghali po is the midday greeting.
+  grammarTags:
+    - noun
+- id: tagalog-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: food-dining
+  cardType: recognition
+  prompt: kutsara
+  answer: spoon
+  lemma: kutsara
+  target: kutsara
+  sentence: Nahulog ang kutsara sa sahig.
+  sentenceTranslation: The spoon fell on the floor.
+  explanation: Filipinos usually eat with a spoon and fork.
+  grammarTags:
+    - noun
+- id: tagalog-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: shopping
+  cardType: cloze
+  prompt: ___ na ang bag ko.
+  answer: Luma
+  acceptedAnswers:
+    - luma
+  hint: (old, for things)
+  lemma: luma
+  target: Luma
+  sentence: Luma na ang bag ko.
+  sentenceTranslation: My bag is old now.
+  explanation: Only for things. For people use matanda.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: time-numbers
+  cardType: recognition
+  prompt: una
+  answer: first
+  lemma: una
+  target: una
+  sentence: Ito ang una kong trabaho.
+  sentenceTranslation: This is my first job.
+  explanation: Muna, first of all, comes from this word.
+  grammarTags:
+    - number
+- id: tagalog-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: food-dining
+  cardType: cloze
+  prompt: Hugasan mo ang ___ mo.
+  answer: plato
+  acceptedAnswers:
+    - pinggan
+  hint: (plate)
+  lemma: plato
+  target: plato
+  sentence: Hugasan mo ang plato mo.
+  sentenceTranslation: Wash your plate.
+  explanation: Pinggan is the native word.
+  grammarTags:
+    - noun
+- id: tagalog-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: shopping
+  cardType: recognition
+  prompt: magbayad
+  answer: to pay
+  acceptedAnswers:
+    - pay
+  lemma: magbayad
+  target: magbayad
+  sentence: Puwede bang magbayad gamit ang card?
+  sentenceTranslation: Can I pay by card?
+  explanation: From bayad. The person paid takes sa.
+  grammarTags:
+    - verb
+    - actor-focus
+    - infinitive
+- id: tagalog-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: time-numbers
+  cardType: production
+  prompt: hundred
+  answer: daan
+  hint: (counting unit)
+  lemma: daan
+  target: daan
+  sentence: Isang daan ang tao sa kasal.
+  sentenceTranslation: There were one hundred people at the wedding.
+  explanation: The same spelling also means road.
+  grammarTags:
+    - number
+- id: tagalog-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: food-dining
+  cardType: recognition
+  prompt: baso
+  answer: glass
+  acceptedAnswers:
+    - drinking glass
+  lemma: baso
+  target: baso
+  sentence: Basag ang baso sa mesa.
+  sentenceTranslation: The glass on the table is broken.
+  explanation: Tasa is a cup for hot drinks.
+  grammarTags:
+    - noun
+- id: tagalog-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: shopping
+  cardType: cloze
+  prompt: May ___ ka ba para sa limang daan?
+  answer: barya
+  hint: (small change, coins)
+  lemma: barya
+  target: barya
+  sentence: May barya ka ba para sa limang daan?
+  sentenceTranslation: Do you have change for five hundred?
+  explanation: Drivers ask for barya lang po sa umaga, only small change in the morning.
+  grammarTags:
+    - noun
+- id: tagalog-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: time-numbers
+  cardType: recognition
+  prompt: libo
+  answer: thousand
+  lemma: libo
+  target: libo
+  sentence: Isang libo ang sukli ko.
+  sentenceTranslation: My change is one thousand.
+  explanation: Isanlibo is one thousand as a single word.
+  grammarTags:
+    - number
+- id: tagalog-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: food-dining
+  cardType: production
+  prompt: bread
+  answer: tinapay
+  lemma: tinapay
+  target: tinapay
+  sentence: Mainit pa ang tinapay sa panaderya.
+  sentenceTranslation: The bread at the bakery is still hot.
+  explanation: Pandesal is the classic breakfast roll.
+  grammarTags:
+    - noun
+- id: tagalog-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: greetings
+  cardType: recognition
+  prompt: Mano po
+  answer: request for an elder's blessing
+  acceptedAnswers:
+    - bless me
+    - your hand please
+  lemma: Mano po
+  target: Mano po
+  sentence: Mano po, Lolo at Lola.
+  sentenceTranslation: Your blessing please, Grandpa and Grandma.
+  explanation: Said while touching an elder's hand to your forehead.
+  grammarTags:
+    - phrase
+    - polite
+- id: tagalog-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: daily-routine
+  cardType: cloze
+  prompt: Linisin mo ang ___ mo.
+  answer: kuwarto
+  acceptedAnswers:
+    - kwarto
+    - silid
+  hint: (room)
+  lemma: kuwarto
+  target: kuwarto
+  sentence: Linisin mo ang kuwarto mo.
+  sentenceTranslation: Clean your room.
+  explanation: From Spanish cuarto. Silid is the native word.
+  grammarTags:
+    - noun
+- id: tagalog-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: food-dining
+  cardType: recognition
+  prompt: mangga
+  answer: mango
+  lemma: mangga
+  target: mangga
+  sentence: Hinog na ang mangga sa puno.
+  sentenceTranslation: The mango on the tree is ripe.
+  explanation: Green mango with bagoong is a favorite snack.
+  grammarTags:
+    - noun
+- id: tagalog-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: greetings
+  cardType: cloze
+  prompt: ___ magkita ulit tayo.
+  answer: Sana
+  acceptedAnswers:
+    - sana
+  hint: (I hope)
+  lemma: sana
+  target: Sana
+  sentence: Sana magkita ulit tayo.
+  sentenceTranslation: I hope we meet again.
+  explanation: Put it at the start or after the first word to express a wish.
+  grammarTags:
+    - particle
+- id: tagalog-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: daily-routine
+  cardType: recognition
+  prompt: kapitbahay
+  answer: neighbor
+  lemma: kapitbahay
+  target: kapitbahay
+  sentence: Tahimik ang kapitbahay namin.
+  sentenceTranslation: Our neighbor is quiet.
+  explanation: From kapit, attached, and bahay, house.
+  grammarTags:
+    - noun
+- id: tagalog-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: opinions
+  cardType: production
+  prompt: noisy
+  answer: maingay
+  lemma: maingay
+  target: Maingay
+  sentence: Maingay ang mga bata sa klase.
+  sentenceTranslation: The children in class are noisy.
+  explanation: From ingay, noise. The opposite is tahimik.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: food-dining
+  cardType: recognition
+  prompt: asukal
+  answer: sugar
+  lemma: asukal
+  target: asukal
+  sentence: Lagyan mo ng asukal ang kape.
+  sentenceTranslation: Put sugar in the coffee.
+  explanation: From Spanish azúcar.
+  grammarTags:
+    - noun
+- id: tagalog-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ ko ang susi mo.
+  answer: Nakita
+  acceptedAnswers:
+    - nakita
+  hint: (saw)
+  lemma: makita
+  target: Nakita
+  sentence: Nakita ko ang susi mo.
+  sentenceTranslation: I saw your key.
+  explanation: Seeing is not planned, so it uses na. The doer is ko.
+  grammarTags:
+    - verb
+    - object-focus
+    - completed
+- id: tagalog-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: opinions
+  cardType: recognition
+  prompt: tama
+  answer: correct
+  acceptedAnswers:
+    - right
+  lemma: tama
+  target: Tama
+  sentence: Tama ang sinabi mo.
+  sentenceTranslation: What you said is right.
+  explanation: The opposite is mali.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: greetings
+  cardType: production
+  prompt: Take care
+  answer: Ingat po kayo
+  acceptedAnswers:
+    - Mag-ingat po kayo
+    - Ingat po
+  hint: (polite, use po)
+  lemma: Ingat po kayo
+  target: Ingat po kayo
+  sentence: Ingat po kayo sa biyahe.
+  sentenceTranslation: Take care on your trip.
+  explanation: Kayo and po together show respect.
+  grammarTags:
+    - phrase
+    - polite
+- id: tagalog-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: food-dining
+  cardType: recognition
+  prompt: uhaw
+  answer: thirsty
+  acceptedAnswers:
+    - thirst
+  lemma: uhaw
+  target: Uhaw
+  sentence: Uhaw na uhaw ako.
+  sentenceTranslation: I am very thirsty.
+  explanation: Repeating with na makes an adjective stronger.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ ang lahat para sa awit.
+  answer: Tumayo
+  acceptedAnswers:
+    - tumayo
+  hint: (stood up)
+  lemma: tumayo
+  target: Tumayo
+  sentence: Tumayo ang lahat para sa awit.
+  sentenceTranslation: Everyone stood up for the song.
+  explanation: From tayo, stand. It is not related to tayo meaning we.
+  grammarTags:
+    - verb
+    - actor-focus
+    - completed
+- id: tagalog-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: opinions
+  cardType: recognition
+  prompt: pangit
+  answer: ugly
+  acceptedAnswers:
+    - bad
+  lemma: pangit
+  target: Pangit
+  sentence: Pangit ang panahon ngayon.
+  sentenceTranslation: The weather is bad today.
+  explanation: Used for looks and also for bad quality.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: food-dining
+  cardType: cloze
+  prompt: Kumain ang unggoy ng ___.
+  answer: saging
+  hint: (banana)
+  lemma: saging
+  target: saging
+  sentence: Kumain ang unggoy ng saging.
+  sentenceTranslation: The monkey ate a banana.
+  explanation: Banana cue is a fried and sugared street snack.
+  grammarTags:
+    - noun
+- id: tagalog-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: daily-routine
+  cardType: recognition
+  prompt: maglinis
+  answer: to clean
+  acceptedAnswers:
+    - clean
+  lemma: maglinis
+  target: Maglinis
+  sentence: Maglinis tayo ng bahay bukas.
+  sentenceTranslation: Let's clean the house tomorrow.
+  explanation: From linis. Malinis is clean as an adjective.
+  grammarTags:
+    - verb
+    - actor-focus
+    - infinitive
+- id: tagalog-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: health-help
+  cardType: production
+  prompt: to call
+  answer: tumawag
+  acceptedAnswers:
+    - tawagan
+  hint: (by phone or voice, actor focus)
+  lemma: tumawag
+  target: Tumawag
+  sentence: Tumawag ka sa akin mamaya.
+  sentenceTranslation: Call me later.
+  explanation: The person called takes sa.
+  grammarTags:
+    - verb
+    - actor-focus
+    - imperative
+- id: tagalog-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: opinions
+  cardType: recognition
+  prompt: mabilis
+  answer: fast
+  acceptedAnswers:
+    - quick
+  lemma: mabilis
+  target: Mabilis
+  sentence: Mabilis magsalita si Tita.
+  sentenceTranslation: Auntie speaks fast.
+  explanation: From bilis, speed. The opposite is mabagal.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: food-dining
+  cardType: cloze
+  prompt: Masyadong ___ ang kape mo.
+  answer: matamis
+  hint: (sweet)
+  lemma: matamis
+  target: matamis
+  sentence: Masyadong matamis ang kape mo.
+  sentenceTranslation: Your coffee is too sweet.
+  explanation: From tamis. The opposite in coffee is mapait.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: daily-routine
+  cardType: recognition
+  prompt: gawin
+  answer: do
+  acceptedAnswers:
+    - to do
+    - make
+  lemma: gawin
+  target: gawin
+  sentence: Ano ang dapat nating gawin ngayon?
+  sentenceTranslation: What should we do now?
+  explanation: The object focus form. Gumawa focuses on the doer.
+  grammarTags:
+    - verb
+    - object-focus
+    - infinitive
+- id: tagalog-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: work-study
+  cardType: production
+  prompt: learned
+  answer: natuto
+  lemma: matuto
+  target: Natuto
+  sentence: Natuto akong lumangoy noong bata ako.
+  sentenceTranslation: I learned to swim when I was young.
+  explanation: From tuto. Matuto is the infinitive.
+  grammarTags:
+    - verb
+    - actor-focus
+    - completed
+  acceptedAnswers:
+    - natutunan
+    - natutuhan
+- id: tagalog-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: health-help
+  cardType: recognition
+  prompt: lagnat
+  answer: fever
+  lemma: lagnat
+  target: lagnat
+  sentence: May lagnat ang sanggol.
+  sentenceTranslation: The baby has a fever.
+  explanation: Nilalagnat means having a fever.
+  grammarTags:
+    - noun
+- id: tagalog-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: opinions
+  cardType: cloze
+  prompt: ___ ang numero sa papel.
+  answer: Mali
+  acceptedAnswers:
+    - mali
+  hint: (wrong)
+  lemma: mali
+  target: Mali
+  sentence: Mali ang numero sa papel.
+  sentenceTranslation: The number on the paper is wrong.
+  explanation: Pagkakamali is a mistake.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: daily-routine
+  cardType: recognition
+  prompt: umupo
+  answer: sit down
+  acceptedAnswers:
+    - sit
+    - sat
+  lemma: umupo
+  target: Umupo
+  sentence: Umupo po muna kayo rito.
+  sentenceTranslation: Please sit here for now.
+  explanation: From upo. Maupo po kayo is also polite.
+  grammarTags:
+    - verb
+    - actor-focus
+    - imperative
+- id: tagalog-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: health-help
+  cardType: cloze
+  prompt: Matagal na ang ___ ko.
+  answer: ubo
+  hint: (cough)
+  lemma: ubo
+  target: ubo
+  sentence: Matagal na ang ubo ko.
+  sentenceTranslation: I have had this cough a long time.
+  explanation: Inuubo means having a cough.
+  grammarTags:
+    - noun
+- id: tagalog-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: work-study
+  cardType: recognition
+  prompt: salita
+  answer: word
+  acceptedAnswers:
+    - language
+  lemma: salita
+  target: salita
+  sentence: Ano ang ibig sabihin ng salita?
+  sentenceTranslation: What does the word mean?
+  explanation: Wika is the usual word for a language.
+  grammarTags:
+    - noun
+- id: tagalog-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: daily-routine
+  cardType: production
+  prompt: to play
+  answer: maglaro
+  hint: (games)
+  lemma: maglaro
+  target: maglaro
+  sentence: Gusto ng mga batang maglaro.
+  sentenceTranslation: The children want to play.
+  explanation: For instruments use tumugtog.
+  grammarTags:
+    - verb
+    - actor-focus
+    - infinitive
+- id: tagalog-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: health-help
+  cardType: recognition
+  prompt: nawawala
+  answer: missing
+  acceptedAnswers:
+    - lost
+  lemma: mawala
+  target: Nawawala
+  sentence: Nawawala po ang pasaporte ko.
+  sentenceTranslation: My passport is missing.
+  explanation: Said of things and people. Naliligaw is to lose one's way.
+  grammarTags:
+    - verb
+    - actor-focus
+    - incompleted
+- id: tagalog-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: opinions
+  cardType: cloze
+  prompt: ___ ang internet sa probinsya.
+  answer: Mabagal
+  acceptedAnswers:
+    - mabagal
+  hint: (slow)
+  lemma: mabagal
+  target: Mabagal
+  sentence: Mabagal ang internet sa probinsya.
+  sentenceTranslation: The internet in the province is slow.
+  explanation: For slow actions people also say dahan-dahan.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: daily-routine
+  cardType: recognition
+  prompt: tumakbo
+  answer: ran
+  acceptedAnswers:
+    - run
+    - to run
+  lemma: tumakbo
+  target: Tumakbo
+  sentence: Tumakbo ang bata sa parke.
+  sentenceTranslation: The child ran in the park.
+  explanation: From takbo. Also used for running in an election.
+  grammarTags:
+    - verb
+    - actor-focus
+    - completed
+- id: tagalog-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: connectors
+  cardType: production
+  prompt: my
+  answer: ko
+  hint: (after the noun)
+  lemma: ko
+  target: ko
+  sentence: Bago ang bahay ko.
+  sentenceTranslation: My house is new.
+  explanation: Comes after the noun. Before the noun use aking.
+  grammarTags:
+    - pronoun
+- id: tagalog-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: health-help
+  cardType: recognition
+  prompt: dahan-dahan
+  answer: slowly
+  acceptedAnswers:
+    - gently
+    - carefully
+  lemma: dahan-dahan
+  target: dahan-dahan
+  sentence: Magsalita po kayo nang dahan-dahan.
+  sentenceTranslation: Please speak slowly.
+  explanation: Repeated from dahan. Good for asking people to slow down.
+  grammarTags:
+    - adverb
+- id: tagalog-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: work-study
+  cardType: cloze
+  prompt: Ilang ___ ang alam mo?
+  answer: wika
+  hint: (language)
+  lemma: wika
+  target: wika
+  sentence: Ilang wika ang alam mo?
+  sentenceTranslation: How many languages do you know?
+  explanation: Wikang Filipino is the national language.
+  grammarTags:
+    - noun
+  acceptedAnswers:
+    - lengguwahe
+    - salita
+- id: tagalog-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: connectors
+  cardType: recognition
+  prompt: akin
+  answer: mine
+  acceptedAnswers:
+    - me
+    - my
+  lemma: akin
+  target: akin
+  sentence: Sa akin ang bag na iyan.
+  sentenceTranslation: That bag is mine.
+  explanation: The sa form of I. Before a noun it means my.
+  grammarTags:
+    - pronoun
+- id: tagalog-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: health-help
+  cardType: cloze
+  prompt: ___ ka nang malakas.
+  answer: Magsalita
+  acceptedAnswers:
+    - magsalita
+  hint: (speak)
+  lemma: magsalita
+  target: Magsalita
+  sentence: Magsalita ka nang malakas.
+  sentenceTranslation: Speak loudly.
+  explanation: From salita, word.
+  grammarTags:
+    - verb
+    - actor-focus
+    - imperative
+- id: tagalog-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: work-study
+  cardType: recognition
+  prompt: klase
+  answer: class
+  lemma: klase
+  target: klase
+  sentence: Nagsisimula ang klase nang alas-siyete.
+  sentenceTranslation: Class starts at seven.
+  explanation: Also means kind or type.
+  grammarTags:
+    - noun
+  acceptedAnswers:
+    - kind
+    - type
+- id: tagalog-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: daily-routine
+  cardType: production
+  prompt: to walk
+  answer: maglakad
+  acceptedAnswers:
+    - lumakad
+  lemma: maglakad
+  target: Maglakad
+  sentence: Maglakad na lang tayo.
+  sentenceTranslation: Let's just walk.
+  explanation: From lakad. Lumakad is also used.
+  grammarTags:
+    - verb
+    - actor-focus
+    - infinitive
+- id: tagalog-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: connectors
+  cardType: recognition
+  prompt: niya
+  answer: his or her
+  acceptedAnswers:
+    - his
+    - her
+    - he
+    - she
+  lemma: niya
+  target: niya
+  sentence: Nawala ang pitaka niya.
+  sentenceTranslation: His wallet got lost.
+  explanation: Marks an owner, or the doer in object focus sentences.
+  grammarTags:
+    - pronoun
+- id: tagalog-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: travel
+  cardType: cloze
+  prompt: Umakyat kami ng ___ noong Mayo.
+  answer: bundok
+  hint: (mountain)
+  lemma: bundok
+  target: bundok
+  sentence: Umakyat kami ng bundok noong Mayo.
+  sentenceTranslation: We climbed a mountain in May.
+  explanation: The source of the English word boondocks.
+  grammarTags:
+    - noun
+- id: tagalog-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: daily-routine
+  cardType: recognition
+  prompt: nandito
+  answer: is here
+  acceptedAnswers:
+    - here
+  lemma: nandito
+  target: Nandito
+  sentence: Nandito na ang nanay mo.
+  sentenceTranslation: Your mother is here now.
+  explanation: Tells where someone or something is. Also narito.
+  grammarTags:
+    - pseudo-verb
+- id: tagalog-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: connectors
+  cardType: production
+  prompt: again
+  answer: ulit
+  acceptedAnswers:
+    - muli
+    - uli
+  lemma: ulit
+  target: ulit
+  sentence: Subukan mo ulit bukas.
+  sentenceTranslation: Try again tomorrow.
+  explanation: Shortened to uli in speech. Ulitin is to repeat something.
+  grammarTags:
+    - adverb
+- id: tagalog-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: travel
+  cardType: recognition
+  prompt: bagyo
+  answer: typhoon
+  acceptedAnswers:
+    - storm
+  lemma: bagyo
+  target: bagyo
+  sentence: May bagyo sa Bicol ngayon.
+  sentenceTranslation: There is a typhoon in Bicol now.
+  explanation: The rainy season brings about twenty each year.
+  grammarTags:
+    - noun
+- id: tagalog-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: shopping
+  cardType: cloze
+  prompt: ___ mo ang bag ko.
+  answer: Kunin
+  acceptedAnswers:
+    - kunin
+  hint: (get, take)
+  lemma: kunin
+  target: Kunin
+  sentence: Kunin mo ang bag ko.
+  sentenceTranslation: Get my bag.
+  explanation: From kuha. The ha drops out before the in suffix.
+  grammarTags:
+    - verb
+    - object-focus
+    - imperative
+- id: tagalog-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: connectors
+  cardType: recognition
+  prompt: natin
+  answer: our (including you)
+  acceptedAnswers:
+    - our
+    - we
+  lemma: natin
+  target: natin
+  sentence: Uuwi na ang bisita natin.
+  sentenceTranslation: Our visitor is going home now.
+  explanation: Includes the listener. Namin leaves the listener out.
+  grammarTags:
+    - pronoun
+    - plural
+- id: tagalog-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: shopping
+  cardType: cloze
+  prompt: Pahingi po ng ___ para dito.
+  answer: resibo
+  hint: (receipt)
+  lemma: resibo
+  target: resibo
+  sentence: Pahingi po ng resibo para dito.
+  sentenceTranslation: May I have a receipt for this, please.
+  explanation: From Spanish recibo.
+  grammarTags:
+    - noun
+- id: tagalog-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: travel
+  cardType: recognition
+  prompt: ilog
+  answer: river
+  lemma: ilog
+  target: ilog
+  sentence: Malalim ang ilog na iyon.
+  sentenceTranslation: That river is deep.
+  explanation: The name Tagalog is often linked to taga-ilog.
+  grammarTags:
+    - noun
+- id: tagalog-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: daily-routine
+  cardType: production
+  prompt: rain
+  answer: ulan
+  lemma: ulan
+  target: ulan
+  sentence: Malakas ang ulan kagabi.
+  sentenceTranslation: The rain was heavy last night.
+  explanation: Umulan is to rain and maulan is rainy.
+  grammarTags:
+    - noun
+- id: tagalog-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: connectors
+  cardType: recognition
+  prompt: kilala
+  answer: know (a person)
+  acceptedAnswers:
+    - know
+    - known
+  lemma: kilala
+  target: Kilala
+  sentence: Kilala ko ang tiyo mo.
+  sentenceTranslation: I know your uncle.
+  explanation: For people. Use alam for facts.
+  grammarTags:
+    - pseudo-verb
+- id: tagalog-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: shopping
+  cardType: cloze
+  prompt: Ano po ang ___ ninyo?
+  answer: hanap
+  hint: (looking for)
+  lemma: hanap
+  target: hanap
+  sentence: Ano po ang hanap ninyo?
+  sentenceTranslation: What are you looking for?
+  explanation: Market sellers call this out to customers.
+  grammarTags:
+    - noun
+  acceptedAnswers:
+    - hinahanap
+- id: tagalog-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: food-dining
+  cardType: recognition
+  prompt: ulam
+  answer: main dish with rice
+  acceptedAnswers:
+    - dish
+    - viand
+  lemma: ulam
+  target: ulam
+  sentence: Adobo ang ulam natin mamaya.
+  sentenceTranslation: Our main dish later is adobo.
+  explanation: Any dish eaten with rice. English has no exact word.
+  grammarTags:
+    - noun
+- id: tagalog-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: daily-routine
+  cardType: production
+  prompt: light
+  answer: ilaw
+  hint: (lamp)
+  lemma: ilaw
+  target: ilaw
+  sentence: Patayin mo ang ilaw bago matulog.
+  sentenceTranslation: Turn off the light before sleeping.
+  explanation: Patayin means turn off here. Buksan is to turn on.
+  grammarTags:
+    - noun
+- id: tagalog-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: connectors
+  cardType: recognition
+  prompt: muna
+  answer: first
+  acceptedAnswers:
+    - for now
+  lemma: muna
+  target: muna
+  sentence: Magpahinga ka muna rito.
+  sentenceTranslation: Rest here first.
+  explanation: From una. Used for something done before anything else.
+  grammarTags:
+    - particle
+- id: tagalog-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ ang Bicol Express.
+  answer: Maanghang
+  acceptedAnswers:
+    - maanghang
+  hint: (spicy)
+  lemma: maanghang
+  target: Maanghang
+  sentence: Maanghang ang Bicol Express.
+  sentenceTranslation: Bicol Express is spicy.
+  explanation: From anghang. Most Tagalog food is mild.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: shopping
+  cardType: recognition
+  prompt: ibigay
+  answer: give
+  acceptedAnswers:
+    - to give
+  lemma: ibigay
+  target: Ibigay
+  sentence: Ibigay mo ito kay Rosa.
+  sentenceTranslation: Give this to Rosa.
+  explanation: The i form focuses on the thing given.
+  grammarTags:
+    - verb
+    - object-focus
+    - imperative
+- id: tagalog-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: connectors
+  cardType: cloze
+  prompt: Para sa ___ ang sulat.
+  answer: iyo
+  hint: (you, after sa)
+  lemma: iyo
+  target: iyo
+  sentence: Para sa iyo ang sulat.
+  sentenceTranslation: The letter is for you.
+  explanation: Often shortened to yo in sa yo.
+  grammarTags:
+    - pronoun
+- id: tagalog-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: food-dining
+  cardType: recognition
+  prompt: sabaw
+  answer: broth
+  acceptedAnswers:
+    - soup
+  lemma: sabaw
+  target: sabaw
+  sentence: Humigop siya ng mainit na sabaw.
+  sentenceTranslation: She sipped hot broth.
+  explanation: The liquid part of a dish such as sinigang.
+  grammarTags:
+    - noun
+- id: tagalog-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: shopping
+  cardType: production
+  prompt: rice
+  answer: bigas
+  hint: (uncooked)
+  lemma: bigas
+  target: bigas
+  sentence: Tumaas ang presyo ng bigas.
+  sentenceTranslation: The price of rice went up.
+  explanation: Cooked rice is kanin.
+  grammarTags:
+    - noun
+- id: tagalog-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: connectors
+  cardType: recognition
+  prompt: iba
+  answer: different
+  acceptedAnswers:
+    - other
+  lemma: iba
+  target: Iba
+  sentence: Iba ang kulay ng bahay nila.
+  sentenceTranslation: The color of their house is different.
+  explanation: Add ng for other, as in ibang araw.
+  grammarTags:
+    - adjective
+- id: tagalog-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: connectors
+  cardType: cloze
+  prompt: Hindi mo pa kilala ang guro ___.
+  answer: namin
+  hint: (our, not yours)
+  lemma: namin
+  target: namin
+  sentence: Hindi mo pa kilala ang guro namin.
+  sentenceTranslation: You do not know our teacher yet.
+  explanation: Leaves out the listener.
+  grammarTags:
+    - pronoun
+    - plural
+- id: tagalog-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: shopping
+  cardType: recognition
+  prompt: gamitin
+  answer: use
+  acceptedAnswers:
+    - to use
+  lemma: gamitin
+  target: Gamitin
+  sentence: Gamitin mo muna ang payong ko.
+  sentenceTranslation: Use my umbrella for now.
+  explanation: From gamit. The thing used is in focus.
+  grammarTags:
+    - verb
+    - object-focus
+    - imperative
+- id: tagalog-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: food-dining
+  cardType: production
+  prompt: to pay for
+  answer: bayaran
+  acceptedAnswers:
+    - magbayad
+  hint: (focus on the bill)
+  lemma: bayaran
+  target: Bayaran
+  sentence: Bayaran mo ang kinain natin.
+  sentenceTranslation: Pay for what we ate.
+  explanation: The bill or person paid is in focus.
+  grammarTags:
+    - verb
+    - locative-focus
+    - imperative
+- id: tagalog-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: connectors
+  cardType: cloze
+  prompt: Nandito na ang ___ ng bisita.
+  answer: lahat
+  hint: (all, everyone)
+  lemma: lahat
+  target: lahat
+  sentence: Nandito na ang lahat ng bisita.
+  sentenceTranslation: All the guests are here now.
+  explanation: Lahat ng comes before the noun.
+  grammarTags:
+    - noun
+- id: tagalog-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: connectors
+  cardType: cloze
+  prompt: ___ ang edad naming dalawa.
+  answer: Pareho
+  acceptedAnswers:
+    - pareho
+  hint: (same)
+  lemma: pareho
+  target: Pareho
+  sentence: Pareho ang edad naming dalawa.
+  sentenceTranslation: The two of us are the same age.
+  explanation: From Spanish parejo. Also means both.
+  grammarTags:
+    - adjective

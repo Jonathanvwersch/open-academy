@@ -1,0 +1,4981 @@
+- id: thai-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  prompt: สวัสดี
+  answer: hello
+  explanation: Works for both hello and goodbye at any time of day. Men add ครับ and women add ค่ะ to be polite.
+  lemma: สวัสดี
+  target: สวัสดี
+  sentence: สวัสดีครับ ผมชื่อทอม
+  sentenceTranslation: Hello, my name is Tom.
+  acceptedAnswers:
+    - hi
+    - goodbye
+  reading: sà-wàt-dii · sà-wàt-dii kráp, pǒm chʉ̂ʉ tɔm
+  grammarTags:
+    - phrase
+- id: thai-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: shopping
+  cardType: recognition
+  prompt: ไม่เอา
+  answer: I don't want it
+  explanation: Handy with vendors. Add ครับ or ค่ะ and a smile to keep it friendly.
+  lemma: ไม่เอา
+  target: ไม่เอา
+  sentence: ฉันไม่เอาถุงค่ะ
+  sentenceTranslation: I don't want a bag.
+  acceptedAnswers:
+    - no thanks
+  reading: mâi ao · chǎn mâi ao tǔng kâ
+  grammarTags:
+    - phrase
+- id: thai-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: greetings
+  cardType: recognition
+  prompt: ขอบคุณ
+  answer: thank you
+  explanation: Add ครับ or ค่ะ to be polite. Add มาก for thank you very much.
+  lemma: ขอบคุณ
+  target: ขอบคุณ
+  sentence: ขอบคุณมากที่ช่วยฉัน
+  sentenceTranslation: Thank you very much for helping me.
+  acceptedAnswers:
+    - thanks
+  reading: kɔ̀ɔp-kun · kɔ̀ɔp-kun mâak tîi chûai chǎn
+  grammarTags:
+    - phrase
+- id: thai-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: shopping
+  cardType: cloze
+  prompt: เสื้อตัวนี้ ___ ครับ
+  answer: เท่าไหร่
+  explanation: Put it at the end of the sentence. It is also spelled เท่าไร in formal writing.
+  lemma: เท่าไหร่
+  target: เท่าไหร่
+  sentence: เสื้อตัวนี้เท่าไหร่ครับ
+  sentenceTranslation: How much is this shirt?
+  acceptedAnswers:
+    - เท่าไร
+  hint: (how much, asking a price)
+  reading: tâo-rài · sʉ̂ʉa dtuua níi tâo-rài kráp
+  grammarTags:
+    - question-word
+- id: thai-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: greetings
+  cardType: recognition
+  prompt: ขอโทษ
+  answer: sorry
+  explanation: Use it both to apologize and to get someone's attention.
+  lemma: ขอโทษ
+  target: ขอโทษ
+  sentence: ขอโทษครับ ผมมาสาย
+  sentenceTranslation: Sorry, I am late.
+  acceptedAnswers:
+    - excuse me
+  reading: kɔ̌ɔ-tôot · kɔ̌ɔ-tôot kráp, pǒm maa sǎai
+  grammarTags:
+    - phrase
+- id: thai-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: travel
+  cardType: recognition
+  prompt: ห้องน้ำอยู่ที่ไหน
+  answer: Where is the bathroom?
+  explanation: Swap ห้องน้ำ for any other place and the pattern still works.
+  lemma: ห้องน้ำอยู่ที่ไหน
+  target: ห้องน้ำอยู่ที่ไหน
+  sentence: ขอโทษค่ะ ห้องน้ำอยู่ที่ไหน
+  sentenceTranslation: Excuse me, where is the bathroom?
+  acceptedAnswers:
+    - where is the toilet
+    - where is the restroom
+  reading: hɔ̂ng-náam yùu tîi-nǎi · kɔ̌ɔ-tôot kâ, hɔ̂ng-náam yùu tîi-nǎi
+  grammarTags:
+    - phrase
+- id: thai-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: greetings
+  cardType: recognition
+  prompt: สบายดีไหม
+  answer: How are you?
+  explanation: Literally asks if you are well. Answer with สบายดี. The particle ไหม turns a statement into a yes or no question.
+  lemma: สบายดีไหม
+  target: สบายดีไหม
+  sentence: วันนี้คุณสบายดีไหมครับ
+  sentenceTranslation: How are you today?
+  acceptedAnswers:
+    - are you well
+  reading: sà-baai-dii mái · wan-níi kun sà-baai-dii mái kráp
+  grammarTags:
+    - phrase
+- id: thai-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: health-help
+  cardType: production
+  prompt: Help!
+  answer: ช่วยด้วย
+  explanation: Shout this only in an emergency. For a small favor use ช่วยหน่อย.
+  lemma: ช่วยด้วย
+  target: ช่วยด้วย
+  sentence: ช่วยด้วย มีคนตกน้ำ
+  sentenceTranslation: Help! Someone fell in the water!
+  acceptedAnswers:
+    - ช่วยด้วยครับ
+    - ช่วยด้วยค่ะ
+  hint: (emergency shout)
+  reading: chûai dûai · chûai dûai, mii kon dtòk náam
+  grammarTags:
+    - phrase
+- id: thai-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: greetings
+  cardType: recognition
+  prompt: สบายดี
+  answer: I'm fine
+  explanation: The usual reply to สบายดีไหม. The pronoun is normally dropped.
+  lemma: สบายดี
+  target: สบายดี
+  sentence: ผมสบายดีครับ ขอบคุณมาก
+  sentenceTranslation: I'm fine, thank you very much.
+  acceptedAnswers:
+    - fine
+    - I am well
+  reading: sà-baai-dii · pǒm sà-baai-dii kráp, kɔ̀ɔp-kun mâak
+  grammarTags:
+    - phrase
+- id: thai-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: work-study
+  cardType: production
+  prompt: I don't understand
+  answer: ไม่เข้าใจ
+  explanation: ไม่ goes directly before the verb to make it negative.
+  lemma: ไม่เข้าใจ
+  target: ไม่เข้าใจ
+  sentence: ขอโทษค่ะ ฉันไม่เข้าใจ
+  sentenceTranslation: Sorry, I don't understand.
+  acceptedAnswers:
+    - ไม่เข้าใจครับ
+    - ไม่เข้าใจค่ะ
+  hint: (the pronoun can be dropped)
+  reading: mâi kâo-jai · kɔ̌ɔ-tôot kâ, chǎn mâi kâo-jai
+  grammarTags:
+    - phrase
+- id: thai-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: greetings
+  cardType: recognition
+  prompt: ไม่เป็นไร
+  answer: You're welcome
+  explanation: One phrase covers you're welcome, no problem and never mind.
+  lemma: ไม่เป็นไร
+  target: ไม่เป็นไร
+  sentence: ไม่เป็นไรครับ ผมไม่รีบ
+  sentenceTranslation: It's okay, I'm not in a hurry.
+  acceptedAnswers:
+    - no problem
+    - never mind
+    - it's okay
+  reading: mâi-bpen-rai · mâi-bpen-rai kráp, pǒm mâi rîip
+  grammarTags:
+    - phrase
+- id: thai-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: work-study
+  cardType: production
+  prompt: Please speak slowly
+  answer: พูดช้าๆ หน่อย
+  explanation: หน่อย softens the request. The mark ๆ means you say the word before it twice.
+  lemma: พูดช้าๆ หน่อย
+  target: พูดช้าๆ หน่อย
+  sentence: คุณช่วยพูดช้าๆ หน่อยได้ไหม
+  sentenceTranslation: Could you speak a little slowly?
+  acceptedAnswers:
+    - ช่วยพูดช้าๆ หน่อย
+    - พูดช้าๆ หน่อยครับ
+    - พูดช้าๆ หน่อยค่ะ
+    - พูดช้าๆหน่อย
+    - ช่วยพูดช้าๆหน่อย
+    - พูดช้าๆหน่อยครับ
+    - พูดช้าๆหน่อยค่ะ
+  hint: (softened request)
+  reading: pûut cháa cháa nɔ̀i · kun chûai pûut cháa cháa nɔ̀i dâai mái
+  grammarTags:
+    - phrase
+- id: thai-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: greetings
+  cardType: recognition
+  prompt: ใช่
+  answer: "yes"
+  explanation: Confirms that something is correct. For verb questions with ไหม, Thais repeat the verb instead.
+  lemma: ใช่
+  target: ใช่
+  sentence: ใช่ครับ ผมเป็นคนไทย
+  sentenceTranslation: Yes, I am Thai.
+  acceptedAnswers:
+    - that's right
+    - correct
+  reading: châi · châi kráp, pǒm bpen kon tai
+  grammarTags:
+    - phrase
+- id: thai-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: work-study
+  cardType: production
+  prompt: Say it again
+  answer: พูดอีกที
+  explanation: อีกที means one more time and works with any action.
+  lemma: พูดอีกที
+  target: พูดอีกที
+  sentence: คุณพูดอีกทีได้ไหม
+  sentenceTranslation: Can you say it again?
+  acceptedAnswers:
+    - พูดอีกครั้ง
+    - พูดอีกทีครับ
+    - พูดอีกทีค่ะ
+  hint: (one more time)
+  reading: pûut ìik tii · kun pûut ìik tii dâai mái
+  grammarTags:
+    - phrase
+- id: thai-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: greetings
+  cardType: recognition
+  prompt: ไม่ใช่
+  answer: "no"
+  explanation: The opposite of ใช่. It also negates nouns, as in this is not mine.
+  lemma: ไม่ใช่
+  target: ไม่ใช่
+  sentence: ไม่ใช่ครับ นี่คือกาแฟ
+  sentenceTranslation: No, this is coffee.
+  acceptedAnswers:
+    - that's not right
+    - not so
+  reading: mâi-châi · mâi-châi kráp, nîi kʉʉ gaa-fɛɛ
+  grammarTags:
+    - phrase
+- id: thai-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: travel
+  cardType: recognition
+  prompt: คุณพูดภาษาอังกฤษได้ไหม
+  answer: Can you speak English?
+  explanation: ได้ goes after the verb and its object to mean can.
+  lemma: คุณพูดภาษาอังกฤษได้ไหม
+  target: คุณพูดภาษาอังกฤษได้ไหม
+  sentence: คุณพูดภาษาอังกฤษได้ไหมครับ
+  sentenceTranslation: Can you speak English?
+  reading: kun pûut paa-sǎa ang-grìt dâai mái · kun pûut paa-sǎa ang-grìt dâai mái kráp
+  grammarTags:
+    - phrase
+- id: thai-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: greetings
+  cardType: production
+  prompt: What is your name?
+  answer: คุณชื่ออะไร
+  explanation: ชื่อ acts like a verb meaning to be named, so no word for is appears.
+  lemma: คุณชื่ออะไร
+  target: คุณชื่ออะไร
+  sentence: ขอโทษครับ คุณชื่ออะไร
+  sentenceTranslation: Excuse me, what is your name?
+  acceptedAnswers:
+    - ชื่ออะไร
+    - คุณชื่ออะไรครับ
+    - คุณชื่ออะไรคะ
+  hint: (polite, to a stranger)
+  reading: kun chʉ̂ʉ à-rai · kɔ̌ɔ-tôot kráp, kun chʉ̂ʉ à-rai
+  grammarTags:
+    - phrase
+- id: thai-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: food-dining
+  cardType: production
+  prompt: The menu, please
+  answer: ขอเมนูหน่อย
+  explanation: ขอ plus a noun asks for something. หน่อย keeps it polite.
+  lemma: ขอเมนูหน่อย
+  target: ขอเมนูหน่อย
+  sentence: พี่ครับ ขอเมนูหน่อยครับ
+  sentenceTranslation: Excuse me, may I have the menu?
+  acceptedAnswers:
+    - ขอเมนู
+    - ขอเมนูหน่อยครับ
+    - ขอเมนูหน่อยค่ะ
+  hint: (asking politely for it)
+  reading: kɔ̌ɔ mee-nuu nɔ̀i · pîi kráp, kɔ̌ɔ mee-nuu nɔ̀i kráp
+  grammarTags:
+    - phrase
+- id: thai-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: greetings
+  cardType: recognition
+  prompt: ยินดีที่ได้รู้จัก
+  answer: Nice to meet you
+  explanation: Said when meeting someone for the first time. The reply is เช่นกัน, meaning likewise.
+  lemma: ยินดีที่ได้รู้จัก
+  target: ยินดีที่ได้รู้จัก
+  sentence: ผมยินดีที่ได้รู้จักคุณ
+  sentenceTranslation: I am pleased to meet you.
+  acceptedAnswers:
+    - pleased to meet you
+  reading: yin-dii tîi dâai rúu-jàk · pǒm yin-dii tîi dâai rúu-jàk kun
+  grammarTags:
+    - phrase
+- id: thai-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: food-dining
+  cardType: recognition
+  prompt: คิดเงินด้วย
+  answer: The bill, please
+  explanation: เช็คบิล is a common alternative borrowed from English.
+  lemma: คิดเงินด้วย
+  target: คิดเงินด้วย
+  sentence: น้องครับ คิดเงินด้วยครับ
+  sentenceTranslation: Excuse me, the bill please.
+  acceptedAnswers:
+    - check please
+  reading: kít ngən dûai · nɔ́ɔng kráp, kít ngən dûai kráp
+  grammarTags:
+    - phrase
+- id: thai-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: greetings
+  cardType: recognition
+  prompt: แล้วเจอกัน
+  answer: See you later
+  explanation: A friendly everyday goodbye. Add a time word after it to say when.
+  lemma: แล้วเจอกัน
+  target: แล้วเจอกัน
+  sentence: แล้วเจอกันพรุ่งนี้นะครับ
+  sentenceTranslation: See you tomorrow.
+  acceptedAnswers:
+    - see you
+  reading: lɛ́ɛo jəə gan · lɛ́ɛo jəə gan prûng-níi ná kráp
+  grammarTags:
+    - phrase
+- id: thai-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: food-dining
+  cardType: production
+  prompt: not spicy
+  answer: ไม่เผ็ด
+  explanation: Say it right after the dish name. For slightly spicy use เผ็ดนิดหน่อย.
+  lemma: ไม่เผ็ด
+  target: ไม่เผ็ด
+  sentence: ฉันขอผัดไทยไม่เผ็ดค่ะ
+  sentenceTranslation: I'd like pad thai, not spicy.
+  acceptedAnswers:
+    - ไม่เผ็ดครับ
+    - ไม่เผ็ดค่ะ
+  reading: mâi pèt · chǎn kɔ̌ɔ pàt-tai mâi pèt kâ
+  grammarTags:
+    - phrase
+- id: thai-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: greetings
+  cardType: recognition
+  prompt: ลาก่อน
+  answer: goodbye
+  explanation: Sounds final, like farewell. Everyday goodbyes are สวัสดี or แล้วเจอกัน.
+  lemma: ลาก่อน
+  target: ลาก่อน
+  sentence: ลาก่อนนะ เพื่อนรักของฉัน
+  sentenceTranslation: Goodbye, my dear friend.
+  acceptedAnswers:
+    - farewell
+  reading: laa-gɔ̀ɔn · laa-gɔ̀ɔn ná, pʉ̂ʉan rák kɔ̌ɔng chǎn
+  grammarTags:
+    - phrase
+- id: thai-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: shopping
+  cardType: cloze
+  prompt: ฉันเอา ___ ค่ะ
+  answer: อันนี้
+  explanation: อัน is the general classifier for things. Point and use this when you do not know the noun.
+  lemma: อันนี้
+  target: อันนี้
+  sentence: ฉันเอาอันนี้ค่ะ
+  sentenceTranslation: I'll take this one.
+  hint: (this one, general classifier)
+  reading: an níi · chǎn ao an níi kâ
+  grammarTags:
+    - phrase
+- id: thai-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: greetings
+  cardType: recognition
+  prompt: ไปไหน
+  answer: Where are you going?
+  explanation: Often just a friendly greeting. A vague answer such as ไปเที่ยว is fine.
+  lemma: ไปไหน
+  target: ไปไหน
+  sentence: ตอนนี้คุณจะไปไหนครับ
+  sentenceTranslation: Where are you going now?
+  reading: bpai nǎi · dtɔɔn-níi kun jà bpai nǎi kráp
+  grammarTags:
+    - phrase
+- id: thai-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: shopping
+  cardType: recognition
+  prompt: แพงไป
+  answer: too expensive
+  explanation: ไป after an adjective means too much.
+  lemma: แพงไป
+  target: แพงไป
+  sentence: เสื้อตัวนี้แพงไปค่ะ
+  sentenceTranslation: This shirt is too expensive.
+  reading: pɛɛng bpai · sʉ̂ʉa dtuua níi pɛɛng bpai kâ
+  grammarTags:
+    - phrase
+- id: thai-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: greetings
+  cardType: recognition
+  prompt: กินข้าวหรือยัง
+  answer: Have you eaten yet?
+  explanation: A warm greeting as well as a real question. Answer กินแล้ว if you have eaten or ยัง if not.
+  lemma: กินข้าวหรือยัง
+  target: กินข้าวหรือยัง
+  sentence: วันนี้คุณกินข้าวหรือยัง
+  sentenceTranslation: Have you eaten yet today?
+  reading: gin kâao rʉ̌ʉ yang · wan-níi kun gin kâao rʉ̌ʉ yang
+  grammarTags:
+    - phrase
+- id: thai-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: daily-routine
+  cardType: cloze
+  prompt: ผมว่ายน้ำ ___ ครับ
+  answer: ได้
+  explanation: After a verb it means can. Alone it means yes, that is possible.
+  lemma: ได้
+  target: ได้
+  sentence: ผมว่ายน้ำได้ครับ
+  sentenceTranslation: I can swim.
+  hint: (can, ability, comes after the verb)
+  reading: dâai · pǒm wâai-náam dâai kráp
+  grammarTags:
+    - auxiliary
+- id: thai-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: shopping
+  cardType: recognition
+  prompt: ลดได้ไหม
+  answer: Can you lower the price?
+  explanation: Fine at markets but not in malls or chain stores.
+  lemma: ลดได้ไหม
+  target: ลดได้ไหม
+  sentence: พี่ครับ ลดได้ไหมครับ
+  sentenceTranslation: Can you lower the price?
+  acceptedAnswers:
+    - can you give a discount
+  reading: lót dâai mái · pîi kráp, lót dâai mái kráp
+  grammarTags:
+    - phrase
+- id: thai-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: greetings
+  cardType: recognition
+  prompt: มาจากไหน
+  answer: Where are you from?
+  explanation: Answer with มาจาก plus your country.
+  lemma: มาจากไหน
+  target: มาจากไหน
+  sentence: เพื่อนของคุณมาจากไหน
+  sentenceTranslation: Where is your friend from?
+  acceptedAnswers:
+    - where do you come from
+  reading: maa jàak nǎi · pʉ̂ʉan kɔ̌ɔng kun maa jàak nǎi
+  grammarTags:
+    - phrase
+- id: thai-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: daily-routine
+  cardType: cloze
+  prompt: วันนี้ฉันไป ___ ค่ะ
+  answer: ไม่ได้
+  explanation: Goes after the verb. Before a verb the same words mean did not.
+  lemma: ไม่ได้
+  target: ไม่ได้
+  sentence: วันนี้ฉันไปไม่ได้ค่ะ
+  sentenceTranslation: I can't go today.
+  hint: (cannot, after the verb)
+  reading: mâi dâai · wan-níi chǎn bpai mâi dâai kâ
+  grammarTags:
+    - phrase
+- id: thai-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: greetings
+  cardType: cloze
+  prompt: ผมชอบอาหารไทย ___
+  answer: ครับ
+  explanation: Men end sentences with it to be polite. It also means yes as a reply.
+  lemma: ครับ
+  target: ครับ
+  sentence: ผมชอบอาหารไทยครับ
+  sentenceTranslation: I like Thai food.
+  hint: (polite particle, polite ending, male speaker)
+  reading: kráp · pǒm chɔ̂ɔp aa-hǎan tai kráp
+  grammarTags:
+    - particle
+- id: thai-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: work-study
+  cardType: production
+  prompt: I don't know
+  answer: ไม่รู้
+  explanation: The more formal version is ไม่ทราบ.
+  lemma: ไม่รู้
+  target: ไม่รู้
+  sentence: ฉันไม่รู้ค่ะ ขอโทษ
+  sentenceTranslation: I don't know, sorry.
+  acceptedAnswers:
+    - ไม่ทราบ
+    - ไม่รู้ครับ
+    - ไม่รู้ค่ะ
+  hint: (everyday, not formal)
+  reading: mâi rúu · chǎn mâi rúu kâ, kɔ̌ɔ-tôot
+  grammarTags:
+    - phrase
+- id: thai-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: greetings
+  cardType: cloze
+  prompt: ฉันชอบอาหารไทย ___
+  answer: ค่ะ
+  explanation: Women use falling tone ค่ะ in statements and high tone คะ in questions.
+  lemma: ค่ะ
+  target: ค่ะ
+  sentence: ฉันชอบอาหารไทยค่ะ
+  sentenceTranslation: I like Thai food.
+  hint: (polite particle, polite ending, female speaker)
+  reading: kâ · chǎn chɔ̂ɔp aa-hǎan tai kâ
+  grammarTags:
+    - particle
+- id: thai-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: health-help
+  cardType: recognition
+  prompt: เรียกหมอให้หน่อย
+  answer: Please call a doctor
+  explanation: ให้ after the action shows it is done for someone.
+  lemma: เรียกหมอให้หน่อย
+  target: เรียกหมอให้หน่อย
+  sentence: ช่วยเรียกหมอให้หน่อยครับ
+  sentenceTranslation: Please call a doctor for me.
+  acceptedAnswers:
+    - call a doctor
+    - call a doctor please
+    - please call a doctor for me
+  reading: rîiak mɔ̌ɔ hâi nɔ̀i · chûai rîiak mɔ̌ɔ hâi nɔ̀i kráp
+  grammarTags:
+    - phrase
+- id: thai-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: greetings
+  cardType: recognition
+  prompt: โชคดี
+  answer: good luck
+  explanation: Also a warm way to say goodbye to someone starting a trip.
+  lemma: โชคดี
+  target: โชคดี
+  sentence: โชคดีนะ แล้วเจอกัน
+  sentenceTranslation: Good luck, see you later.
+  reading: chôok-dii · chôok-dii ná, lɛ́ɛo jəə gan
+  grammarTags:
+    - phrase
+- id: thai-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: greetings
+  cardType: recognition
+  prompt: ผม
+  answer: I (male speaker)
+  explanation: Polite word for I used by men. The same word also means hair.
+  lemma: ผม
+  target: ผม
+  sentence: ผมอยู่กรุงเทพกับเพื่อน
+  sentenceTranslation: I live in Bangkok with a friend.
+  acceptedAnswers:
+    - I
+    - me
+  reading: pǒm · pǒm yùu grung-têep gàp pʉ̂ʉan
+  grammarTags:
+    - pronoun
+- id: thai-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: daily-routine
+  cardType: recognition
+  prompt: เขา
+  answer: he
+  explanation: One word covers he and she. In speech it usually has a high tone.
+  lemma: เขา
+  target: เขา
+  sentence: เขาเป็นครูที่โรงเรียนนี้
+  sentenceTranslation: He is a teacher at this school.
+  acceptedAnswers:
+    - she
+    - he or she
+    - him
+    - her
+  reading: káo · káo bpen kruu tîi roong-riian níi
+  grammarTags:
+    - pronoun
+- id: thai-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: shopping
+  cardType: cloze
+  prompt: ___ คือบ้านของผม
+  answer: นี่
+  explanation: Stands alone as this. After a noun and classifier use นี้ with a high tone.
+  lemma: นี่
+  target: นี่
+  sentence: นี่คือบ้านของผม
+  sentenceTranslation: This is my house.
+  acceptedAnswers:
+    - อันนี้
+  hint: (this, stands alone, not after a noun)
+  reading: nîi · nîi kʉʉ bâan kɔ̌ɔng pǒm
+  grammarTags:
+    - pronoun
+- id: thai-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: connectors
+  cardType: recognition
+  prompt: ไม่
+  answer: not
+  explanation: Always comes right before the verb or adjective it negates.
+  lemma: ไม่
+  target: ไม่
+  sentence: เขาไม่กินเนื้อครับ
+  sentenceTranslation: He doesn't eat meat.
+  acceptedAnswers:
+    - "no"
+  reading: mâi · káo mâi gin nʉ́ʉa kráp
+  grammarTags:
+    - adverb
+- id: thai-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: travel
+  cardType: recognition
+  prompt: ไป
+  answer: to go
+  explanation: No preposition is needed before the place.
+  lemma: ไป
+  target: ไป
+  sentence: พรุ่งนี้เราไปทะเลกัน
+  sentenceTranslation: Let's go to the sea tomorrow.
+  acceptedAnswers:
+    - go
+  reading: bpai · prûng-níi rao bpai tá-lee gan
+  grammarTags:
+    - verb
+- id: thai-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: food-dining
+  cardType: recognition
+  prompt: กิน
+  answer: to eat
+  explanation: Normal everyday word. ทาน is more polite. กินข้าว means to have a meal.
+  lemma: กิน
+  target: กิน
+  sentence: เรากินข้าวที่บ้าน
+  sentenceTranslation: We eat at home.
+  acceptedAnswers:
+    - eat
+  reading: gin · rao gin kâao tîi bâan
+  grammarTags:
+    - verb
+- id: thai-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: time-numbers
+  cardType: cloze
+  prompt: เรามีลูก ___ คน
+  answer: หนึ่ง
+  explanation: The number comes after the noun and before the classifier.
+  lemma: หนึ่ง
+  target: หนึ่ง
+  sentence: เรามีลูกหนึ่งคน
+  sentenceTranslation: We have one child.
+  hint: (one)
+  reading: nʉ̀ng · rao mii lûuk nʉ̀ng kon
+  grammarTags:
+    - number
+- id: thai-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: shopping
+  cardType: recognition
+  prompt: มี
+  answer: to have
+  explanation: Means both to have and there is.
+  lemma: มี
+  target: มี
+  sentence: ที่นี่มีกาแฟไหม
+  sentenceTranslation: Is there coffee here?
+  acceptedAnswers:
+    - there is
+    - there are
+    - have
+  reading: mii · tîi nîi mii gaa-fɛɛ mái
+  grammarTags:
+    - verb
+- id: thai-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: travel
+  cardType: recognition
+  prompt: มา
+  answer: to come
+  explanation: Movement toward the speaker. The opposite is ไป.
+  lemma: มา
+  target: มา
+  sentence: เพื่อนผมมาจากญี่ปุ่น
+  sentenceTranslation: My friend comes from Japan.
+  acceptedAnswers:
+    - come
+  reading: maa · pʉ̂ʉan pǒm maa jàak yîi-bpùn
+  grammarTags:
+    - verb
+- id: thai-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: greetings
+  cardType: recognition
+  prompt: ฉัน
+  answer: I (female speaker)
+  explanation: Common for women. ดิฉัน is the formal version. The written tone is rising but many people say it with a high tone.
+  lemma: ฉัน
+  target: ฉัน
+  sentence: ฉันมีพี่สองคน
+  sentenceTranslation: I have two older siblings.
+  acceptedAnswers:
+    - I
+    - me
+  reading: chǎn · chǎn mii pîi sɔ̌ɔng kon
+  grammarTags:
+    - pronoun
+- id: thai-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: time-numbers
+  cardType: cloze
+  prompt: ขอกาแฟ ___ แก้วครับ
+  answer: สอง
+  explanation: In twenty it changes to ยี่ as in ยี่สิบ.
+  lemma: สอง
+  target: สอง
+  sentence: ขอกาแฟสองแก้วครับ
+  sentenceTranslation: Two cups of coffee, please.
+  hint: (two)
+  reading: sɔ̌ɔng · kɔ̌ɔ gaa-fɛɛ sɔ̌ɔng gɛ̂ɛo kráp
+  grammarTags:
+    - number
+- id: thai-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: daily-routine
+  cardType: recognition
+  prompt: อะไร
+  answer: what
+  explanation: Stays in the position of the answer, usually at the end.
+  lemma: อะไร
+  target: อะไร
+  sentence: วันนี้คุณอยากกินอะไร
+  sentenceTranslation: What do you want to eat today?
+  reading: à-rai · wan-níi kun yàak gin à-rai
+  grammarTags:
+    - question-word
+- id: thai-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: opinions
+  cardType: recognition
+  prompt: ชอบ
+  answer: to like
+  explanation: Put it before a noun or directly before another verb.
+  lemma: ชอบ
+  target: ชอบ
+  sentence: ฉันชอบเพลงนี้มาก
+  sentenceTranslation: I like this song a lot.
+  acceptedAnswers:
+    - like
+  reading: chɔ̂ɔp · chǎn chɔ̂ɔp pleeng níi mâak
+  grammarTags:
+    - verb
+- id: thai-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: food-dining
+  cardType: recognition
+  prompt: น้ำ
+  answer: water
+  explanation: Count glasses with แก้ว and bottles with ขวด.
+  lemma: น้ำ
+  target: น้ำ
+  sentence: ผมขอน้ำหนึ่งแก้วครับ
+  sentenceTranslation: I'd like one glass of water.
+  reading: náam · pǒm kɔ̌ɔ náam nʉ̀ng gɛ̂ɛo kráp
+  grammarTags:
+    - noun
+    - classifier-แก้ว
+- id: thai-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: time-numbers
+  cardType: cloze
+  prompt: บ้านเขามีแมว ___ ตัว
+  answer: สาม
+  explanation: Rising tone. Animals are counted with ตัว.
+  lemma: สาม
+  target: สาม
+  sentence: บ้านเขามีแมวสามตัว
+  sentenceTranslation: There are three cats at his house.
+  hint: (three)
+  reading: sǎam · bâan káo mii mɛɛo sǎam dtuua
+  grammarTags:
+    - number
+- id: thai-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ เป็นครูที่โรงเรียนนี้
+  answer: เขา
+  explanation: One word covers he and she. In speech it usually has a high tone.
+  lemma: เขา
+  target: เขา
+  sentence: เขาเป็นครูที่โรงเรียนนี้
+  sentenceTranslation: He is a teacher at this school.
+  hint: (he, third person)
+  reading: káo · káo bpen kruu tîi roong-riian níi
+  grammarTags:
+    - pronoun
+- id: thai-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: greetings
+  cardType: recognition
+  prompt: คุณ
+  answer: you
+  explanation: Polite and neutral. Before a first name it works like Mr or Ms.
+  lemma: คุณ
+  target: คุณ
+  sentence: คุณชอบอาหารไทยไหม
+  sentenceTranslation: Do you like Thai food?
+  reading: kun · kun chɔ̂ɔp aa-hǎan tai mái
+  grammarTags:
+    - pronoun
+- id: thai-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: shopping
+  cardType: production
+  prompt: this
+  answer: นี่
+  explanation: Stands alone as this. After a noun and classifier use นี้ with a high tone.
+  lemma: นี่
+  target: นี่
+  sentence: นี่คือบ้านของผม
+  sentenceTranslation: This is my house.
+  acceptedAnswers:
+    - อันนี้
+  hint: (stands alone, not after a noun)
+  reading: nîi · nîi kʉʉ bâan kɔ̌ɔng pǒm
+  grammarTags:
+    - pronoun
+- id: thai-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: travel
+  cardType: recognition
+  prompt: อยู่
+  answer: to be located
+  explanation: Use it for location, not เป็น.
+  lemma: อยู่
+  target: อยู่
+  sentence: โรงแรมอยู่ใกล้ทะเลมาก
+  sentenceTranslation: The hotel is very close to the sea.
+  acceptedAnswers:
+    - to live
+    - to stay
+    - be located
+    - live
+    - stay
+  reading: yùu · roong-rɛɛm yùu glâi tá-lee mâak
+  grammarTags:
+    - verb
+- id: thai-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: shopping
+  cardType: recognition
+  prompt: นี้
+  answer: this (after a noun)
+  explanation: High tone, and always after the noun or classifier.
+  lemma: นี้
+  target: นี้
+  sentence: ร้านนี้อร่อยมากค่ะ
+  sentenceTranslation: This restaurant is very tasty.
+  acceptedAnswers:
+    - this
+  reading: níi · ráan níi à-rɔ̀i mâak kâ
+  grammarTags:
+    - determiner
+- id: thai-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: travel
+  cardType: production
+  prompt: to go
+  answer: ไป
+  explanation: No preposition is needed before the place.
+  lemma: ไป
+  target: ไป
+  sentence: พรุ่งนี้เราไปทะเลกัน
+  sentenceTranslation: Let's go to the sea tomorrow.
+  reading: bpai · prûng-níi rao bpai tá-lee gan
+  grammarTags:
+    - verb
+- id: thai-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: food-dining
+  cardType: cloze
+  prompt: ลูกฉันชอบ ___ ไข่เจียว
+  answer: ข้าว
+  explanation: Also means a meal in general, since rice is the center of Thai eating.
+  lemma: ข้าว
+  target: ข้าว
+  sentence: ลูกฉันชอบข้าวไข่เจียว
+  sentenceTranslation: My child likes rice with omelette.
+  hint: (rice)
+  reading: kâao · lûuk chǎn chɔ̂ɔp kâao kài jiao
+  grammarTags:
+    - noun
+    - classifier-จาน
+- id: thai-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: time-numbers
+  cardType: recognition
+  prompt: วันนี้
+  answer: today
+  explanation: Time words usually start or end the sentence.
+  lemma: วันนี้
+  target: วันนี้
+  sentence: วันนี้ผมไม่ไปทำงาน
+  sentenceTranslation: I'm not going to work today.
+  reading: wan-níi · wan-níi pǒm mâi bpai tam-ngaan
+  grammarTags:
+    - adverb
+- id: thai-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: food-dining
+  cardType: cloze
+  prompt: เรา ___ ข้าวที่บ้าน
+  answer: กิน
+  explanation: Normal everyday word. ทาน is more polite. กินข้าว means to have a meal.
+  lemma: กิน
+  target: กิน
+  sentence: เรากินข้าวที่บ้าน
+  sentenceTranslation: We eat at home.
+  acceptedAnswers:
+    - ทาน
+  hint: (to eat, everyday word)
+  reading: gin · rao gin kâao tîi bâan
+  grammarTags:
+    - verb
+- id: thai-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: connectors
+  cardType: recognition
+  prompt: และ
+  answer: and
+  explanation: Joins nouns or clauses. In speech กับ is common between nouns.
+  lemma: และ
+  target: และ
+  sentence: ฉันมีพ่อแม่และพี่
+  sentenceTranslation: I have a father, a mother and an older sibling.
+  reading: lɛ́ · chǎn mii pɔ̂ɔ mɛ̂ɛ lɛ́ pîi
+  grammarTags:
+    - conjunction
+- id: thai-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: shopping
+  cardType: production
+  prompt: to have
+  answer: มี
+  explanation: Means both to have and there is.
+  lemma: มี
+  target: มี
+  sentence: ที่นี่มีกาแฟไหม
+  sentenceTranslation: Is there coffee here?
+  reading: mii · tîi nîi mii gaa-fɛɛ mái
+  grammarTags:
+    - verb
+- id: thai-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: travel
+  cardType: recognition
+  prompt: ที่ไหน
+  answer: where
+  explanation: Goes at the end of the question.
+  lemma: ที่ไหน
+  target: ที่ไหน
+  sentence: เพื่อนคุณทำงานที่ไหนครับ
+  sentenceTranslation: Where does your friend work?
+  reading: tîi-nǎi · pʉ̂ʉan kun tam-ngaan tîi-nǎi kráp
+  grammarTags:
+    - question-word
+- id: thai-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: daily-routine
+  cardType: recognition
+  prompt: ทำ
+  answer: to do
+  explanation: Covers both do and make.
+  lemma: ทำ
+  target: ทำ
+  sentence: เย็นนี้คุณจะทำอะไร
+  sentenceTranslation: What will you do this evening?
+  acceptedAnswers:
+    - to make
+    - do
+    - make
+  reading: tam · yen níi kun jà tam à-rai
+  grammarTags:
+    - verb
+- id: thai-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: greetings
+  cardType: cloze
+  prompt: แม่ของฉัน ___ หมอ
+  answer: เป็น
+  explanation: Links two nouns. Do not use it before adjectives.
+  lemma: เป็น
+  target: เป็น
+  sentence: แม่ของฉันเป็นหมอ
+  sentenceTranslation: My mother is a doctor.
+  hint: (to be, before a noun)
+  reading: bpen · mɛ̂ɛ kɔ̌ɔng chǎn bpen mɔ̌ɔ
+  grammarTags:
+    - verb
+- id: thai-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: time-numbers
+  cardType: production
+  prompt: two
+  answer: สอง
+  explanation: In twenty it changes to ยี่ as in ยี่สิบ.
+  lemma: สอง
+  target: สอง
+  sentence: ขอกาแฟสองแก้วครับ
+  sentenceTranslation: Two cups of coffee, please.
+  reading: sɔ̌ɔng · kɔ̌ɔ gaa-fɛɛ sɔ̌ɔng gɛ̂ɛo kráp
+  grammarTags:
+    - number
+- id: thai-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: daily-routine
+  cardType: cloze
+  prompt: วันนี้คุณอยากกิน ___
+  answer: อะไร
+  explanation: Stays in the position of the answer, usually at the end.
+  lemma: อะไร
+  target: อะไร
+  sentence: วันนี้คุณอยากกินอะไร
+  sentenceTranslation: What do you want to eat today?
+  hint: (what)
+  reading: à-rai · wan-níi kun yàak gin à-rai
+  grammarTags:
+    - question-word
+- id: thai-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: time-numbers
+  cardType: recognition
+  prompt: จะ
+  answer: will
+  explanation: Goes before the verb to mark the future. The verb never changes form.
+  lemma: จะ
+  target: จะ
+  sentence: พรุ่งนี้ฉันจะโทรหาคุณ
+  sentenceTranslation: I will call you tomorrow.
+  acceptedAnswers:
+    - going to
+  reading: jà · prûng-níi chǎn jà too hǎa kun
+  grammarTags:
+    - auxiliary
+- id: thai-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: opinions
+  cardType: recognition
+  prompt: อยาก
+  answer: to want to
+  explanation: Goes before a verb. To want a thing, say อยากได้ or เอา.
+  lemma: อยาก
+  target: อยาก
+  sentence: ผมอยากนอนแล้วครับ
+  sentenceTranslation: I want to sleep now.
+  acceptedAnswers:
+    - want to
+  reading: yàak · pǒm yàak nɔɔn lɛ́ɛo kráp
+  grammarTags:
+    - verb
+- id: thai-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: work-study
+  cardType: recognition
+  prompt: พูด
+  answer: to speak
+  explanation: Followed directly by the language name.
+  lemma: พูด
+  target: พูด
+  sentence: เขาพูดภาษาไทยเก่งมาก
+  sentenceTranslation: He speaks Thai very well.
+  acceptedAnswers:
+    - to say
+    - to talk
+    - speak
+    - say
+    - talk
+  reading: pûut · káo pûut paa-sǎa tai gèng mâak
+  grammarTags:
+    - verb
+- id: thai-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: food-dining
+  cardType: production
+  prompt: water
+  answer: น้ำ
+  explanation: Count glasses with แก้ว and bottles with ขวด.
+  lemma: น้ำ
+  target: น้ำ
+  sentence: ผมขอน้ำหนึ่งแก้วครับ
+  sentenceTranslation: I'd like one glass of water.
+  reading: náam · pǒm kɔ̌ɔ náam nʉ̀ng gɛ̂ɛo kráp
+  grammarTags:
+    - noun
+    - classifier-แก้ว
+- id: thai-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: daily-routine
+  cardType: cloze
+  prompt: เขาอยู่ ___ คนเดียว
+  answer: บ้าน
+  explanation: Means both house and home. Counted with หลัง.
+  lemma: บ้าน
+  target: บ้าน
+  sentence: เขาอยู่บ้านคนเดียว
+  sentenceTranslation: He is at home alone.
+  hint: (house)
+  reading: bâan · káo yùu bâan kon diao
+  grammarTags:
+    - noun
+    - classifier-หลัง
+- id: thai-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: shopping
+  cardType: recognition
+  prompt: เงิน
+  answer: money
+  explanation: ตังค์ is the casual spoken word. เงิน also means silver.
+  lemma: เงิน
+  target: เงิน
+  sentence: ผมไม่มีเงินแล้วครับ
+  sentenceTranslation: I don't have any money left.
+  reading: ngən · pǒm mâi mii ngən lɛ́ɛo kráp
+  grammarTags:
+    - noun
+- id: thai-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: greetings
+  cardType: cloze
+  prompt: ___ ชอบอาหารไทยไหม
+  answer: คุณ
+  explanation: Polite and neutral. Before a first name it works like Mr or Ms.
+  lemma: คุณ
+  target: คุณ
+  sentence: คุณชอบอาหารไทยไหม
+  sentenceTranslation: Do you like Thai food?
+  hint: (you, polite, neutral)
+  reading: kun · kun chɔ̂ɔp aa-hǎan tai mái
+  grammarTags:
+    - pronoun
+- id: thai-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: time-numbers
+  cardType: recognition
+  prompt: แล้ว
+  answer: already
+  explanation: Placed at the end it shows the action is done.
+  lemma: แล้ว
+  target: แล้ว
+  sentence: ผมกินข้าวแล้วครับ
+  sentenceTranslation: I have already eaten.
+  reading: lɛ́ɛo · pǒm gin kâao lɛ́ɛo kráp
+  grammarTags:
+    - adverb
+- id: thai-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: food-dining
+  cardType: recognition
+  prompt: อร่อย
+  answer: delicious
+  explanation: The most welcome compliment to a cook.
+  lemma: อร่อย
+  target: อร่อย
+  sentence: ผัดไทยร้านนี้อร่อยมาก
+  sentenceTranslation: The pad thai at this place is delicious.
+  acceptedAnswers:
+    - tasty
+  reading: à-rɔ̀i · pàt-tai ráan níi à-rɔ̀i mâak
+  grammarTags:
+    - adjective
+- id: thai-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: shopping
+  cardType: cloze
+  prompt: ร้าน ___ อร่อยมากค่ะ
+  answer: นี้
+  explanation: High tone, and always after the noun or classifier.
+  lemma: นี้
+  target: นี้
+  sentence: ร้านนี้อร่อยมากค่ะ
+  sentenceTranslation: This restaurant is very tasty.
+  hint: (this, after a noun)
+  reading: níi · ráan níi à-rɔ̀i mâak kâ
+  grammarTags:
+    - determiner
+- id: thai-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ ของเขาขับแท็กซี่
+  answer: พ่อ
+  explanation: Politely คุณพ่อ, especially about other people's fathers.
+  lemma: พ่อ
+  target: พ่อ
+  sentence: พ่อของเขาขับแท็กซี่
+  sentenceTranslation: His father drives a taxi.
+  hint: (father)
+  reading: pɔ̂ɔ · pɔ̂ɔ kɔ̌ɔng káo kàp tɛ́k-sîi
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: food-dining
+  cardType: production
+  prompt: rice
+  answer: ข้าว
+  explanation: Also means a meal in general, since rice is the center of Thai eating.
+  lemma: ข้าว
+  target: ข้าว
+  sentence: ลูกฉันชอบข้าวไข่เจียว
+  sentenceTranslation: My child likes rice with omelette.
+  reading: kâao · lûuk chǎn chɔ̂ɔp kâao kài jiao
+  grammarTags:
+    - noun
+    - classifier-จาน
+- id: thai-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: work-study
+  cardType: recognition
+  prompt: รู้
+  answer: to know (a fact)
+  explanation: For facts. For people and places use รู้จัก. The formal version is ทราบ.
+  lemma: รู้
+  target: รู้
+  sentence: คุณรู้ไหมว่าร้านปิด
+  sentenceTranslation: Do you know that the shop is closed?
+  acceptedAnswers:
+    - to know
+    - know
+  reading: rúu · kun rúu mái wâa ráan bpìt
+  grammarTags:
+    - verb
+- id: thai-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: time-numbers
+  cardType: recognition
+  prompt: สี่
+  answer: four
+  explanation: Low tone. Compare with สี, color, which has a rising tone.
+  lemma: สี่
+  target: สี่
+  sentence: ห้องนี้มีคนสี่คน
+  sentenceTranslation: There are four people in this room.
+  reading: sìi · hɔ̂ng níi mii kon sìi kon
+  grammarTags:
+    - number
+- id: thai-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: connectors
+  cardType: cloze
+  prompt: ฉันมีพ่อแม่ ___ พี่
+  answer: และ
+  explanation: Joins nouns or clauses. In speech กับ is common between nouns.
+  lemma: และ
+  target: และ
+  sentence: ฉันมีพ่อแม่และพี่
+  sentenceTranslation: I have a father, a mother and an older sibling.
+  hint: (and, slightly formal, joins words and clauses)
+  reading: lɛ́ · chǎn mii pɔ̂ɔ mɛ̂ɛ lɛ́ pîi
+  grammarTags:
+    - conjunction
+- id: thai-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: food-dining
+  cardType: recognition
+  prompt: เผ็ด
+  answer: spicy
+  explanation: For heat of temperature use ร้อน.
+  lemma: เผ็ด
+  target: เผ็ด
+  sentence: ฉันกินอาหารเผ็ดไม่ได้
+  sentenceTranslation: I can't eat spicy food.
+  acceptedAnswers:
+    - hot (spicy)
+    - hot
+  reading: pèt · chǎn gin aa-hǎan pèt mâi dâai
+  grammarTags:
+    - adjective
+- id: thai-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: travel
+  cardType: cloze
+  prompt: เพื่อนคุณทำงาน ___ ครับ
+  answer: ที่ไหน
+  explanation: Goes at the end of the question.
+  lemma: ที่ไหน
+  target: ที่ไหน
+  sentence: เพื่อนคุณทำงานที่ไหนครับ
+  sentenceTranslation: Where does your friend work?
+  acceptedAnswers:
+    - ไหน
+  hint: (where)
+  reading: tîi-nǎi · pʉ̂ʉan kun tam-ngaan tîi-nǎi kráp
+  grammarTags:
+    - question-word
+- id: thai-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: connectors
+  cardType: cloze
+  prompt: รถคันนี้เป็น ___ แม่
+  answer: ของ
+  explanation: Thing first, owner second. It is often dropped in speech.
+  lemma: ของ
+  target: ของ
+  sentence: รถคันนี้เป็นของแม่
+  sentenceTranslation: This car belongs to my mother.
+  hint: (of, shows possession)
+  reading: kɔ̌ɔng · rót kan níi bpen kɔ̌ɔng mɛ̂ɛ
+  grammarTags:
+    - preposition
+- id: thai-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: daily-routine
+  cardType: production
+  prompt: to do
+  answer: ทำ
+  explanation: Covers both do and make.
+  lemma: ทำ
+  target: ทำ
+  sentence: เย็นนี้คุณจะทำอะไร
+  sentenceTranslation: What will you do this evening?
+  reading: tam · yen níi kun jà tam à-rai
+  grammarTags:
+    - verb
+- id: thai-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: time-numbers
+  cardType: recognition
+  prompt: ห้า
+  answer: five
+  explanation: Falling tone. Thais type 555 online for laughter because it sounds like haha.
+  lemma: ห้า
+  target: ห้า
+  sentence: ผมมีเวลาห้านาที
+  sentenceTranslation: I have five minutes.
+  reading: hâa · pǒm mii wee-laa hâa naa-tii
+  grammarTags:
+    - number
+- id: thai-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: daily-routine
+  cardType: recognition
+  prompt: แม่
+  answer: mother
+  explanation: Politely คุณแม่, especially about other people's mothers.
+  lemma: แม่
+  target: แม่
+  sentence: แม่ทำอาหารอร่อยมาก
+  sentenceTranslation: Mom cooks very well.
+  acceptedAnswers:
+    - mom
+  reading: mɛ̂ɛ · mɛ̂ɛ tam aa-hǎan à-rɔ̀i mâak
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: time-numbers
+  cardType: cloze
+  prompt: พรุ่งนี้ฉัน ___ โทรหาคุณ
+  answer: จะ
+  explanation: Goes before the verb to mark the future. The verb never changes form.
+  lemma: จะ
+  target: จะ
+  sentence: พรุ่งนี้ฉันจะโทรหาคุณ
+  sentenceTranslation: I will call you tomorrow.
+  hint: (will, future marker)
+  reading: jà · prûng-níi chǎn jà too hǎa kun
+  grammarTags:
+    - auxiliary
+- id: thai-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: greetings
+  cardType: recognition
+  prompt: เพื่อน
+  answer: friend
+  explanation: For a boyfriend or girlfriend use แฟน instead.
+  lemma: เพื่อน
+  target: เพื่อน
+  sentence: นี่คือเพื่อนของฉันค่ะ
+  sentenceTranslation: This is my friend.
+  reading: pʉ̂ʉan · nîi kʉʉ pʉ̂ʉan kɔ̌ɔng chǎn kâ
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: opinions
+  cardType: production
+  prompt: to want to
+  answer: อยาก
+  explanation: Goes before a verb. To want a thing, say อยากได้ or เอา.
+  lemma: อยาก
+  target: อยาก
+  sentence: ผมอยากนอนแล้วครับ
+  sentenceTranslation: I want to sleep now.
+  hint: (before a verb)
+  reading: yàak · pǒm yàak nɔɔn lɛ́ɛo kráp
+  grammarTags:
+    - verb
+- id: thai-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: work-study
+  cardType: cloze
+  prompt: เขา ___ ภาษาไทยเก่งมาก
+  answer: พูด
+  explanation: Followed directly by the language name.
+  lemma: พูด
+  target: พูด
+  sentence: เขาพูดภาษาไทยเก่งมาก
+  sentenceTranslation: He speaks Thai very well.
+  hint: (to speak)
+  reading: pûut · káo pûut paa-sǎa tai gèng mâak
+  grammarTags:
+    - verb
+- id: thai-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: opinions
+  cardType: cloze
+  prompt: หนังเรื่องนี้ ___ มาก
+  answer: ดี
+  explanation: Adjectives follow the noun and need no word for is.
+  lemma: ดี
+  target: ดี
+  sentence: หนังเรื่องนี้ดีมาก
+  sentenceTranslation: This movie is very good.
+  hint: (good)
+  reading: dii · nǎng rʉ̂ʉang níi dii mâak
+  grammarTags:
+    - adjective
+- id: thai-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: time-numbers
+  cardType: recognition
+  prompt: หก
+  answer: six
+  explanation: Low tone with a short vowel.
+  lemma: หก
+  target: หก
+  sentence: เราเรียนหกชั่วโมงทุกวัน
+  sentenceTranslation: We study six hours every day.
+  reading: hòk · rao riian hòk chûua-moong túk wan
+  grammarTags:
+    - number
+- id: thai-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: travel
+  cardType: recognition
+  prompt: ยังไง
+  answer: how
+  explanation: The spoken form of อย่างไร.
+  lemma: ยังไง
+  target: ยังไง
+  sentence: เราจะไปสนามบินยังไง
+  sentenceTranslation: How will we go to the airport?
+  reading: yang-ngai · rao jà bpai sà-nǎam-bin yang-ngai
+  grammarTags:
+    - question-word
+- id: thai-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: time-numbers
+  cardType: recognition
+  prompt: เจ็ด
+  answer: seven
+  explanation: The final ด is an unreleased stop.
+  lemma: เจ็ด
+  target: เจ็ด
+  sentence: หนึ่งอาทิตย์มีเจ็ดวัน
+  sentenceTranslation: One week has seven days.
+  reading: jèt · nʉ̀ng aa-tít mii jèt wan
+  grammarTags:
+    - number
+- id: thai-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: connectors
+  cardType: cloze
+  prompt: ฉันไปตลาด ___ แม่
+  answer: กับ
+  explanation: Also means and between two nouns.
+  lemma: กับ
+  target: กับ
+  sentence: ฉันไปตลาดกับแม่
+  sentenceTranslation: I go to the market with my mother.
+  hint: (with, together)
+  reading: gàp · chǎn bpai dtà-làat gàp mɛ̂ɛ
+  grammarTags:
+    - preposition
+- id: thai-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: time-numbers
+  cardType: production
+  prompt: already
+  answer: แล้ว
+  explanation: Placed at the end it shows the action is done.
+  lemma: แล้ว
+  target: แล้ว
+  sentence: ผมกินข้าวแล้วครับ
+  sentenceTranslation: I have already eaten.
+  hint: (end of the sentence)
+  reading: lɛ́ɛo · pǒm gin kâao lɛ́ɛo kráp
+  grammarTags:
+    - adverb
+- id: thai-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: shopping
+  cardType: recognition
+  prompt: ซื้อ
+  answer: to buy
+  explanation: High tone. The opposite is ขาย.
+  lemma: ซื้อ
+  target: ซื้อ
+  sentence: ฉันซื้อผลไม้ที่ตลาด
+  sentenceTranslation: I buy fruit at the market.
+  acceptedAnswers:
+    - buy
+  reading: sʉ́ʉ · chǎn sʉ́ʉ pǒn-lá-máai tîi dtà-làat
+  grammarTags:
+    - verb
+- id: thai-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: daily-routine
+  cardType: production
+  prompt: father
+  answer: พ่อ
+  explanation: Politely คุณพ่อ, especially about other people's fathers.
+  lemma: พ่อ
+  target: พ่อ
+  sentence: พ่อของเขาขับแท็กซี่
+  sentenceTranslation: His father drives a taxi.
+  acceptedAnswers:
+    - คุณพ่อ
+  reading: pɔ̂ɔ · pɔ̂ɔ kɔ̌ɔng káo kàp tɛ́k-sîi
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: time-numbers
+  cardType: recognition
+  prompt: แปด
+  answer: eight
+  explanation: Low tone with a long vowel. Children's ages use ขวบ.
+  lemma: แปด
+  target: แปด
+  sentence: น้องฉันอายุแปดขวบ
+  sentenceTranslation: My younger sibling is eight years old.
+  reading: bpɛ̀ɛt · nɔ́ɔng chǎn aa-yú bpɛ̀ɛt kùuap
+  grammarTags:
+    - number
+- id: thai-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: work-study
+  cardType: cloze
+  prompt: คุณ ___ ไหมว่าร้านปิด
+  answer: รู้
+  explanation: For facts. For people and places use รู้จัก. The formal version is ทราบ.
+  lemma: รู้
+  target: รู้
+  sentence: คุณรู้ไหมว่าร้านปิด
+  sentenceTranslation: Do you know that the shop is closed?
+  hint: (to know, facts, everyday word)
+  reading: rúu · kun rúu mái wâa ráan bpìt
+  grammarTags:
+    - verb
+- id: thai-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: shopping
+  cardType: recognition
+  prompt: ขาย
+  answer: to sell
+  explanation: Rising tone. The opposite is ซื้อ.
+  lemma: ขาย
+  target: ขาย
+  sentence: ร้านนี้ขายเสื้อถูก
+  sentenceTranslation: This shop sells cheap shirts.
+  acceptedAnswers:
+    - sell
+  reading: kǎai · ráan níi kǎai sʉ̂ʉa tùuk
+  grammarTags:
+    - verb
+- id: thai-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: time-numbers
+  cardType: recognition
+  prompt: เก้า
+  answer: nine
+  explanation: A lucky number because it sounds like the word for step forward.
+  lemma: เก้า
+  target: เก้า
+  sentence: ร้านเปิดเก้าโมงเช้า
+  sentenceTranslation: The shop opens at nine in the morning.
+  reading: gâao · ráan bpə̀ət gâao moong cháao
+  grammarTags:
+    - number
+- id: thai-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: food-dining
+  cardType: production
+  prompt: spicy
+  answer: เผ็ด
+  explanation: For heat of temperature use ร้อน.
+  lemma: เผ็ด
+  target: เผ็ด
+  sentence: ฉันกินอาหารเผ็ดไม่ได้
+  sentenceTranslation: I can't eat spicy food.
+  reading: pèt · chǎn gin aa-hǎan pèt mâi dâai
+  grammarTags:
+    - adjective
+- id: thai-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: health-help
+  cardType: recognition
+  prompt: หมอ
+  answer: doctor
+  explanation: แพทย์ is the formal written word.
+  lemma: หมอ
+  target: หมอ
+  sentence: หมอบอกให้กินยานี้
+  sentenceTranslation: The doctor told me to take this medicine.
+  reading: mɔ̌ɔ · mɔ̌ɔ bɔ̀ɔk hâi gin yaa níi
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: food-dining
+  cardType: cloze
+  prompt: แม่ ___ ชาทุกเช้า
+  answer: ดื่ม
+  explanation: In casual speech many people simply use กิน for drinks too.
+  lemma: ดื่ม
+  target: ดื่ม
+  sentence: แม่ดื่มชาทุกเช้า
+  sentenceTranslation: Mom drinks tea every morning.
+  acceptedAnswers:
+    - กิน
+  hint: (to drink)
+  reading: dʉ̀ʉm · mɛ̂ɛ dʉ̀ʉm chaa túk cháao
+  grammarTags:
+    - verb
+- id: thai-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: time-numbers
+  cardType: cloze
+  prompt: ผมมีเวลา ___ นาที
+  answer: ห้า
+  explanation: Falling tone. Thais type 555 online for laughter because it sounds like haha.
+  lemma: ห้า
+  target: ห้า
+  sentence: ผมมีเวลาห้านาที
+  sentenceTranslation: I have five minutes.
+  hint: (five)
+  reading: hâa · pǒm mii wee-laa hâa naa-tii
+  grammarTags:
+    - number
+- id: thai-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: opinions
+  cardType: recognition
+  prompt: มาก
+  answer: very
+  explanation: Comes after the adjective, the reverse of English.
+  lemma: มาก
+  target: มาก
+  sentence: วันนี้อากาศร้อนมากค่ะ
+  sentenceTranslation: It is very hot today.
+  acceptedAnswers:
+    - a lot
+    - much
+  reading: mâak · wan-níi aa-gàat rɔ́ɔn mâak kâ
+  grammarTags:
+    - adverb
+- id: thai-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: shopping
+  cardType: recognition
+  prompt: ถูก
+  answer: cheap
+  explanation: Also means correct and forms the passive.
+  lemma: ถูก
+  target: ถูก
+  sentence: อาหารที่นี่ถูกและอร่อย
+  sentenceTranslation: The food here is cheap and tasty.
+  acceptedAnswers:
+    - inexpensive
+  reading: tùuk · aa-hǎan tîi nîi tùuk lɛ́ à-rɔ̀i
+  grammarTags:
+    - adjective
+- id: thai-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: greetings
+  cardType: production
+  prompt: friend
+  answer: เพื่อน
+  explanation: For a boyfriend or girlfriend use แฟน instead.
+  lemma: เพื่อน
+  target: เพื่อน
+  sentence: นี่คือเพื่อนของฉันค่ะ
+  sentenceTranslation: This is my friend.
+  reading: pʉ̂ʉan · nîi kʉʉ pʉ̂ʉan kɔ̌ɔng chǎn kâ
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: time-numbers
+  cardType: cloze
+  prompt: กล้วย ___ ลูกราคาเท่าไหร่
+  answer: สิบ
+  explanation: Eleven is สิบเอ็ด, using เอ็ด instead of หนึ่ง.
+  lemma: สิบ
+  target: สิบ
+  sentence: กล้วยสิบลูกราคาเท่าไหร่
+  sentenceTranslation: How much are ten bananas?
+  hint: (ten)
+  reading: sìp · glûai sìp lûuk raa-kaa tâo-rài
+  grammarTags:
+    - number
+- id: thai-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: travel
+  cardType: recognition
+  prompt: รถ
+  answer: car
+  explanation: A general word for vehicles. Counted with คัน.
+  lemma: รถ
+  target: รถ
+  sentence: รถคันนี้เป็นของใคร
+  sentenceTranslation: Whose car is this?
+  acceptedAnswers:
+    - vehicle
+  reading: rót · rót kan níi bpen kɔ̌ɔng krai
+  grammarTags:
+    - noun
+    - classifier-คัน
+- id: thai-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: time-numbers
+  cardType: cloze
+  prompt: เราเรียน ___ ชั่วโมงทุกวัน
+  answer: หก
+  explanation: Low tone with a short vowel.
+  lemma: หก
+  target: หก
+  sentence: เราเรียนหกชั่วโมงทุกวัน
+  sentenceTranslation: We study six hours every day.
+  hint: (six)
+  reading: hòk · rao riian hòk chûua-moong túk wan
+  grammarTags:
+    - number
+- id: thai-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: greetings
+  cardType: recognition
+  prompt: ใคร
+  answer: who
+  explanation: Works as subject or object without changing.
+  lemma: ใคร
+  target: ใคร
+  sentence: คนนั้นคือใครครับ
+  sentenceTranslation: Who is that person?
+  acceptedAnswers:
+    - whom
+  reading: krai · kon nán kʉʉ krai kráp
+  grammarTags:
+    - question-word
+- id: thai-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: travel
+  cardType: production
+  prompt: how
+  answer: ยังไง
+  explanation: The spoken form of อย่างไร.
+  lemma: ยังไง
+  target: ยังไง
+  sentence: เราจะไปสนามบินยังไง
+  sentenceTranslation: How will we go to the airport?
+  acceptedAnswers:
+    - อย่างไร
+  hint: (spoken form)
+  reading: yang-ngai · rao jà bpai sà-nǎam-bin yang-ngai
+  grammarTags:
+    - question-word
+- id: thai-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: daily-routine
+  cardType: recognition
+  prompt: ร้อน
+  answer: hot
+  explanation: For weather and temperature. For chili heat use เผ็ด.
+  lemma: ร้อน
+  target: ร้อน
+  sentence: กาแฟแก้วนี้ร้อนมาก
+  sentenceTranslation: This cup of coffee is very hot.
+  reading: rɔ́ɔn · gaa-fɛɛ gɛ̂ɛo níi rɔ́ɔn mâak
+  grammarTags:
+    - adjective
+- id: thai-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: shopping
+  cardType: cloze
+  prompt: โรงแรมนี้ ___ มากค่ะ
+  answer: แพง
+  explanation: The opposite is ถูก.
+  lemma: แพง
+  target: แพง
+  sentence: โรงแรมนี้แพงมากค่ะ
+  sentenceTranslation: This hotel is very expensive.
+  hint: (expensive)
+  reading: pɛɛng · roong-rɛɛm níi pɛɛng mâak kâ
+  grammarTags:
+    - adjective
+- id: thai-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: food-dining
+  cardType: recognition
+  prompt: กาแฟ
+  answer: coffee
+  explanation: Order กาแฟร้อน for hot or กาแฟเย็น for iced.
+  lemma: กาแฟ
+  target: กาแฟ
+  sentence: ผมไม่ชอบกาแฟหวาน
+  sentenceTranslation: I don't like sweet coffee.
+  reading: gaa-fɛɛ · pǒm mâi chɔ̂ɔp gaa-fɛɛ wǎan
+  grammarTags:
+    - noun
+    - classifier-แก้ว
+- id: thai-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: shopping
+  cardType: production
+  prompt: to buy
+  answer: ซื้อ
+  explanation: High tone. The opposite is ขาย.
+  lemma: ซื้อ
+  target: ซื้อ
+  sentence: ฉันซื้อผลไม้ที่ตลาด
+  sentenceTranslation: I buy fruit at the market.
+  reading: sʉ́ʉ · chǎn sʉ́ʉ pǒn-lá-máai tîi dtà-làat
+  grammarTags:
+    - verb
+- id: thai-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: time-numbers
+  cardType: recognition
+  prompt: พรุ่งนี้
+  answer: tomorrow
+  explanation: Often said quickly as พุ่งนี้.
+  lemma: พรุ่งนี้
+  target: พรุ่งนี้
+  sentence: พรุ่งนี้เราไม่มีเรียน
+  sentenceTranslation: We have no class tomorrow.
+  reading: prûng-níi · prûng-níi rao mâi mii riian
+  grammarTags:
+    - adverb
+- id: thai-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: travel
+  cardType: recognition
+  prompt: รถไฟ
+  answer: train
+  explanation: Literally fire vehicle. The Bangkok Skytrain is รถไฟฟ้า.
+  lemma: รถไฟ
+  target: รถไฟ
+  sentence: เราไปเชียงใหม่โดยรถไฟ
+  sentenceTranslation: We go to Chiang Mai by train.
+  reading: rót-fai · rao bpai chiiang-mài dooi rót-fai
+  grammarTags:
+    - noun
+    - classifier-ขบวน
+- id: thai-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: time-numbers
+  cardType: cloze
+  prompt: น้องฉันอายุ ___ ขวบ
+  answer: แปด
+  explanation: Low tone with a long vowel. Children's ages use ขวบ.
+  lemma: แปด
+  target: แปด
+  sentence: น้องฉันอายุแปดขวบ
+  sentenceTranslation: My younger sibling is eight years old.
+  hint: (eight)
+  reading: bpɛ̀ɛt · nɔ́ɔng chǎn aa-yú bpɛ̀ɛt kùuap
+  grammarTags:
+    - number
+- id: thai-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: daily-routine
+  cardType: cloze
+  prompt: ในห้องนี้ ___ มาก
+  answer: หนาว
+  explanation: For people and weather. Cold drinks and objects are เย็น.
+  lemma: หนาว
+  target: หนาว
+  sentence: ในห้องนี้หนาวมาก
+  sentenceTranslation: It is very cold in this room.
+  hint: (cold, weather or how you feel)
+  reading: nǎao · nai hɔ̂ng níi nǎao mâak
+  grammarTags:
+    - adjective
+- id: thai-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: time-numbers
+  cardType: production
+  prompt: nine
+  answer: เก้า
+  explanation: A lucky number because it sounds like the word for step forward.
+  lemma: เก้า
+  target: เก้า
+  sentence: ร้านเปิดเก้าโมงเช้า
+  sentenceTranslation: The shop opens at nine in the morning.
+  reading: gâao · ráan bpə̀ət gâao moong cháao
+  grammarTags:
+    - number
+- id: thai-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: shopping
+  cardType: recognition
+  prompt: บาท
+  answer: baht
+  explanation: The Thai currency. One baht has a hundred สตางค์.
+  lemma: บาท
+  target: บาท
+  sentence: ข้าวจานนี้ห้าสิบบาท
+  sentenceTranslation: This plate of rice is fifty baht.
+  reading: bàat · kâao jaan níi hâa-sìp bàat
+  grammarTags:
+    - noun
+- id: thai-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: time-numbers
+  cardType: recognition
+  prompt: เมื่อวาน
+  answer: yesterday
+  explanation: The time word alone shows the past, so the verb does not change.
+  lemma: เมื่อวาน
+  target: เมื่อวาน
+  sentence: เมื่อวานฉันไปหาหมอ
+  sentenceTranslation: I went to see a doctor yesterday.
+  reading: mʉ̂ʉa-waan · mʉ̂ʉa-waan chǎn bpai hǎa mɔ̌ɔ
+  grammarTags:
+    - adverb
+- id: thai-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: health-help
+  cardType: cloze
+  prompt: ___ บอกให้กินยานี้
+  answer: หมอ
+  explanation: แพทย์ is the formal written word.
+  lemma: หมอ
+  target: หมอ
+  sentence: หมอบอกให้กินยานี้
+  sentenceTranslation: The doctor told me to take this medicine.
+  acceptedAnswers:
+    - แพทย์
+  hint: (doctor, everyday word)
+  reading: mɔ̌ɔ · mɔ̌ɔ bɔ̀ɔk hâi gin yaa níi
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: work-study
+  cardType: recognition
+  prompt: อ่าน
+  answer: to read
+  explanation: อ่านหนังสือ also means to study for an exam.
+  lemma: อ่าน
+  target: อ่าน
+  sentence: ลูกอ่านหนังสือก่อนนอน
+  sentenceTranslation: The child reads a book before bed.
+  acceptedAnswers:
+    - read
+  reading: àan · lûuk àan nǎng-sʉ̌ʉ gɔ̀ɔn nɔɔn
+  grammarTags:
+    - verb
+- id: thai-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: opinions
+  cardType: production
+  prompt: very
+  answer: มาก
+  explanation: Comes after the adjective, the reverse of English.
+  lemma: มาก
+  target: มาก
+  sentence: วันนี้อากาศร้อนมากค่ะ
+  sentenceTranslation: It is very hot today.
+  reading: mâak · wan-níi aa-gàat rɔ́ɔn mâak kâ
+  grammarTags:
+    - adverb
+- id: thai-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: greetings
+  cardType: recognition
+  prompt: รู้จัก
+  answer: to know (a person or place)
+  explanation: For people and places rather than facts.
+  lemma: รู้จัก
+  target: รู้จัก
+  sentence: คุณรู้จักครูคนนี้ไหม
+  sentenceTranslation: Do you know this teacher?
+  acceptedAnswers:
+    - to be acquainted with
+    - to know
+    - know
+    - be acquainted with
+  reading: rúu-jàk · kun rúu-jàk kruu kon níi mái
+  grammarTags:
+    - verb
+- id: thai-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: travel
+  cardType: cloze
+  prompt: ฉันนั่ง ___ ไปสนามบิน
+  answer: แท็กซี่
+  explanation: To ride in a vehicle, use นั่ง, meaning to sit.
+  lemma: แท็กซี่
+  target: แท็กซี่
+  sentence: ฉันนั่งแท็กซี่ไปสนามบิน
+  sentenceTranslation: I take a taxi to the airport.
+  hint: (taxi)
+  reading: tɛ́k-sîi · chǎn nâng tɛ́k-sîi bpai sà-nǎam-bin
+  grammarTags:
+    - noun
+    - classifier-คัน
+- id: thai-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: health-help
+  cardType: recognition
+  prompt: ยา
+  answer: medicine
+  explanation: Thais say กินยา, eat medicine. Pills are counted with เม็ด.
+  lemma: ยา
+  target: ยา
+  sentence: กินยาหลังอาหารนะคะ
+  sentenceTranslation: Take the medicine after meals.
+  acceptedAnswers:
+    - drug
+  reading: yaa · gin yaa lǎng aa-hǎan ná ká
+  grammarTags:
+    - noun
+    - classifier-เม็ด
+- id: thai-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: travel
+  cardType: cloze
+  prompt: ___ คันนี้เป็นของใคร
+  answer: รถ
+  explanation: A general word for vehicles. Counted with คัน.
+  lemma: รถ
+  target: รถ
+  sentence: รถคันนี้เป็นของใคร
+  sentenceTranslation: Whose car is this?
+  hint: (car, general word for a vehicle)
+  reading: rót · rót kan níi bpen kɔ̌ɔng krai
+  grammarTags:
+    - noun
+    - classifier-คัน
+- id: thai-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: shopping
+  cardType: recognition
+  prompt: ตลาด
+  answer: market
+  explanation: A night market is ตลาดนัดกลางคืน.
+  lemma: ตลาด
+  target: ตลาด
+  sentence: แม่ไปตลาดทุกเช้า
+  sentenceTranslation: Mom goes to the market every morning.
+  reading: dtà-làat · mɛ̂ɛ bpai dtà-làat túk cháao
+  grammarTags:
+    - noun
+    - classifier-แห่ง
+- id: thai-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: greetings
+  cardType: production
+  prompt: who
+  answer: ใคร
+  explanation: Works as subject or object without changing.
+  lemma: ใคร
+  target: ใคร
+  sentence: คนนั้นคือใครครับ
+  sentenceTranslation: Who is that person?
+  reading: krai · kon nán kʉʉ krai kráp
+  grammarTags:
+    - question-word
+- id: thai-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: connectors
+  cardType: recognition
+  prompt: แต่
+  answer: but
+  explanation: Works just like English but.
+  lemma: แต่
+  target: แต่
+  sentence: ฉันอยากไปแต่ไม่มีเวลา
+  sentenceTranslation: I want to go but I don't have time.
+  reading: dtɛ̀ɛ · chǎn yàak bpai dtɛ̀ɛ mâi mii wee-laa
+  grammarTags:
+    - conjunction
+- id: thai-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: travel
+  cardType: cloze
+  prompt: ___ ของเราอยู่ที่ไหน
+  answer: โรงแรม
+  explanation: โรง is a prefix for large buildings.
+  lemma: โรงแรม
+  target: โรงแรม
+  sentence: โรงแรมของเราอยู่ที่ไหน
+  sentenceTranslation: Where is our hotel?
+  hint: (hotel)
+  reading: roong-rɛɛm · roong-rɛɛm kɔ̌ɔng rao yùu tîi-nǎi
+  grammarTags:
+    - noun
+    - classifier-แห่ง
+- id: thai-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: shopping
+  cardType: production
+  prompt: expensive
+  answer: แพง
+  explanation: The opposite is ถูก.
+  lemma: แพง
+  target: แพง
+  sentence: โรงแรมนี้แพงมากค่ะ
+  sentenceTranslation: This hotel is very expensive.
+  reading: pɛɛng · roong-rɛɛm níi pɛɛng mâak kâ
+  grammarTags:
+    - adjective
+- id: thai-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: time-numbers
+  cardType: recognition
+  prompt: เมื่อไหร่
+  answer: when
+  explanation: Used only for questions. It usually goes at the end.
+  lemma: เมื่อไหร่
+  target: เมื่อไหร่
+  sentence: คุณจะกลับบ้านเมื่อไหร่
+  sentenceTranslation: When will you go home?
+  reading: mʉ̂ʉa-rài · kun jà glàp bâan mʉ̂ʉa-rài
+  grammarTags:
+    - question-word
+- id: thai-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: food-dining
+  cardType: cloze
+  prompt: ผมไม่ชอบ ___ หวาน
+  answer: กาแฟ
+  explanation: Order กาแฟร้อน for hot or กาแฟเย็น for iced.
+  lemma: กาแฟ
+  target: กาแฟ
+  sentence: ผมไม่ชอบกาแฟหวาน
+  sentenceTranslation: I don't like sweet coffee.
+  hint: (coffee)
+  reading: gaa-fɛɛ · pǒm mâi chɔ̂ɔp gaa-fɛɛ wǎan
+  grammarTags:
+    - noun
+    - classifier-แก้ว
+- id: thai-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: shopping
+  cardType: recognition
+  prompt: ร้าน
+  answer: shop
+  explanation: Combine it with what is sold, as in ร้านกาแฟ for a café.
+  lemma: ร้าน
+  target: ร้าน
+  sentence: ร้านหนังสืออยู่ใกล้บ้านผม
+  sentenceTranslation: The bookshop is near my house.
+  acceptedAnswers:
+    - store
+  reading: ráan · ráan nǎng-sʉ̌ʉ yùu glâi bâan pǒm
+  grammarTags:
+    - noun
+    - classifier-ร้าน
+- id: thai-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: work-study
+  cardType: recognition
+  prompt: เขียน
+  answer: to write
+  explanation: Rising tone.
+  lemma: เขียน
+  target: เขียน
+  sentence: คุณเขียนภาษาไทยได้ไหม
+  sentenceTranslation: Can you write Thai?
+  acceptedAnswers:
+    - write
+  reading: kǐian · kun kǐian paa-sǎa tai dâai mái
+  grammarTags:
+    - verb
+- id: thai-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: travel
+  cardType: production
+  prompt: train
+  answer: รถไฟ
+  explanation: Literally fire vehicle. The Bangkok Skytrain is รถไฟฟ้า.
+  lemma: รถไฟ
+  target: รถไฟ
+  sentence: เราไปเชียงใหม่โดยรถไฟ
+  sentenceTranslation: We go to Chiang Mai by train.
+  reading: rót-fai · rao bpai chiiang-mài dooi rót-fai
+  grammarTags:
+    - noun
+    - classifier-ขบวน
+- id: thai-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: time-numbers
+  cardType: recognition
+  prompt: กี่
+  answer: how many
+  explanation: Always followed by a classifier.
+  lemma: กี่
+  target: กี่
+  sentence: คุณมีลูกกี่คน
+  sentenceTranslation: How many children do you have?
+  reading: gìi · kun mii lûuk gìi kon
+  grammarTags:
+    - question-word
+- id: thai-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: travel
+  cardType: cloze
+  prompt: ___ อยู่ไกลจากที่นี่
+  answer: สนามบิน
+  explanation: Literally flying field.
+  lemma: สนามบิน
+  target: สนามบิน
+  sentence: สนามบินอยู่ไกลจากที่นี่
+  sentenceTranslation: The airport is far from here.
+  hint: (airport)
+  reading: sà-nǎam-bin · sà-nǎam-bin yùu glai jàak tîi nîi
+  grammarTags:
+    - noun
+    - classifier-แห่ง
+- id: thai-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: shopping
+  cardType: recognition
+  prompt: ใหญ่
+  answer: big
+  explanation: Comes after the noun or classifier.
+  lemma: ใหญ่
+  target: ใหญ่
+  sentence: บ้านของเขาใหญ่มาก
+  sentenceTranslation: His house is very big.
+  acceptedAnswers:
+    - large
+  reading: yài · bâan kɔ̌ɔng káo yài mâak
+  grammarTags:
+    - adjective
+- id: thai-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ ฉันไปหาหมอ
+  answer: เมื่อวาน
+  explanation: The time word alone shows the past, so the verb does not change.
+  lemma: เมื่อวาน
+  target: เมื่อวาน
+  sentence: เมื่อวานฉันไปหาหมอ
+  sentenceTranslation: I went to see a doctor yesterday.
+  acceptedAnswers:
+    - เมื่อวานนี้
+  hint: (yesterday)
+  reading: mʉ̂ʉa-waan · mʉ̂ʉa-waan chǎn bpai hǎa mɔ̌ɔ
+  grammarTags:
+    - adverb
+- id: thai-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: greetings
+  cardType: recognition
+  prompt: คน
+  answer: person
+  explanation: Also the classifier for people. คนไทย is a Thai person.
+  lemma: คน
+  target: คน
+  sentence: วันนี้มีคนเยอะมาก
+  sentenceTranslation: There are a lot of people today.
+  acceptedAnswers:
+    - people
+  reading: kon · wan-níi mii kon yə́ mâak
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: work-study
+  cardType: production
+  prompt: to read
+  answer: อ่าน
+  explanation: อ่านหนังสือ also means to study for an exam.
+  lemma: อ่าน
+  target: อ่าน
+  sentence: ลูกอ่านหนังสือก่อนนอน
+  sentenceTranslation: The child reads a book before bed.
+  reading: àan · lûuk àan nǎng-sʉ̌ʉ gɔ̀ɔn nɔɔn
+  grammarTags:
+    - verb
+- id: thai-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: health-help
+  cardType: cloze
+  prompt: วันนี้ฉัน ___ มาก
+  answer: ปวดหัว
+  explanation: ปวด means to ache. Swap หัว for another body part.
+  lemma: ปวดหัว
+  target: ปวดหัว
+  sentence: วันนี้ฉันปวดหัวมาก
+  sentenceTranslation: I have a bad headache today.
+  hint: (to have a headache)
+  reading: bpùuat hǔua · wan-níi chǎn bpùuat hǔua mâak
+  grammarTags:
+    - verb
+- id: thai-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: travel
+  cardType: recognition
+  prompt: ห้องน้ำ
+  answer: bathroom
+  explanation: ห้อง means room and น้ำ means water.
+  lemma: ห้องน้ำ
+  target: ห้องน้ำ
+  sentence: ขอใช้ห้องน้ำหน่อยครับ
+  sentenceTranslation: May I use the bathroom?
+  acceptedAnswers:
+    - toilet
+    - restroom
+  reading: hɔ̂ng-náam · kɔ̌ɔ chái hɔ̂ng-náam nɔ̀i kráp
+  grammarTags:
+    - noun
+    - classifier-ห้อง
+- id: thai-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: connectors
+  cardType: recognition
+  prompt: หรือ
+  answer: or
+  explanation: Also appears in the question ending หรือเปล่า, meaning or not.
+  lemma: หรือ
+  target: หรือ
+  sentence: คุณจะกินชาหรือกาแฟ
+  sentenceTranslation: Will you have tea or coffee?
+  reading: rʉ̌ʉ · kun jà gin chaa rʉ̌ʉ gaa-fɛɛ
+  grammarTags:
+    - conjunction
+- id: thai-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: travel
+  cardType: production
+  prompt: taxi
+  answer: แท็กซี่
+  explanation: To ride in a vehicle, use นั่ง, meaning to sit.
+  lemma: แท็กซี่
+  target: แท็กซี่
+  sentence: ฉันนั่งแท็กซี่ไปสนามบิน
+  sentenceTranslation: I take a taxi to the airport.
+  reading: tɛ́k-sîi · chǎn nâng tɛ́k-sîi bpai sà-nǎam-bin
+  grammarTags:
+    - noun
+    - classifier-คัน
+- id: thai-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: health-help
+  cardType: cloze
+  prompt: กิน ___ หลังอาหารนะคะ
+  answer: ยา
+  explanation: Thais say กินยา, eat medicine. Pills are counted with เม็ด.
+  lemma: ยา
+  target: ยา
+  sentence: กินยาหลังอาหารนะคะ
+  sentenceTranslation: Take the medicine after meals.
+  hint: (medicine)
+  reading: yaa · gin yaa lǎng aa-hǎan ná ká
+  grammarTags:
+    - noun
+    - classifier-เม็ด
+- id: thai-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: shopping
+  cardType: recognition
+  prompt: เล็ก
+  answer: small
+  explanation: High tone. The opposite is ใหญ่.
+  lemma: เล็ก
+  target: เล็ก
+  sentence: ห้องนี้เล็กแต่สวย
+  sentenceTranslation: This room is small but beautiful.
+  acceptedAnswers:
+    - little
+  reading: lék · hɔ̂ng níi lék dtɛ̀ɛ sǔai
+  grammarTags:
+    - adjective
+- id: thai-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: daily-routine
+  cardType: cloze
+  prompt: เมื่อคืนผม ___ แปดชั่วโมง
+  answer: นอน
+  explanation: Also means to lie down. To fall asleep is หลับ.
+  lemma: นอน
+  target: นอน
+  sentence: เมื่อคืนผมนอนแปดชั่วโมง
+  sentenceTranslation: I slept eight hours last night.
+  hint: (to sleep)
+  reading: nɔɔn · mʉ̂ʉa-kʉʉn pǒm nɔɔn bpɛ̀ɛt chûua-moong
+  grammarTags:
+    - verb
+- id: thai-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: connectors
+  cardType: cloze
+  prompt: ฉันอยากไป ___ ไม่มีเวลา
+  answer: แต่
+  explanation: Works just like English but.
+  lemma: แต่
+  target: แต่
+  sentence: ฉันอยากไปแต่ไม่มีเวลา
+  sentenceTranslation: I want to go but I don't have time.
+  hint: (but)
+  reading: dtɛ̀ɛ · chǎn yàak bpai dtɛ̀ɛ mâi mii wee-laa
+  grammarTags:
+    - conjunction
+- id: thai-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: work-study
+  cardType: recognition
+  prompt: เรียน
+  answer: to study
+  explanation: Used for taking classes and learning a subject.
+  lemma: เรียน
+  target: เรียน
+  sentence: ผมเรียนภาษาไทยทุกวัน
+  sentenceTranslation: I study Thai every day.
+  acceptedAnswers:
+    - to learn
+    - study
+    - learn
+  reading: riian · pǒm riian paa-sǎa tai túk wan
+  grammarTags:
+    - verb
+- id: thai-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: travel
+  cardType: production
+  prompt: hotel
+  answer: โรงแรม
+  explanation: โรง is a prefix for large buildings.
+  lemma: โรงแรม
+  target: โรงแรม
+  sentence: โรงแรมของเราอยู่ที่ไหน
+  sentenceTranslation: Where is our hotel?
+  reading: roong-rɛɛm · roong-rɛɛm kɔ̌ɔng rao yùu tîi-nǎi
+  grammarTags:
+    - noun
+    - classifier-แห่ง
+- id: thai-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: daily-routine
+  cardType: recognition
+  prompt: ตื่น
+  answer: to wake up
+  explanation: ตื่นนอน is the fuller form.
+  lemma: ตื่น
+  target: ตื่น
+  sentence: ฉันตื่นหกโมงทุกวัน
+  sentenceTranslation: I wake up at six every day.
+  acceptedAnswers:
+    - wake up
+  reading: dtʉ̀ʉn · chǎn dtʉ̀ʉn hòk moong túk wan
+  grammarTags:
+    - verb
+- id: thai-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: travel
+  cardType: recognition
+  prompt: ซ้าย
+  answer: left
+  explanation: Turn left is เลี้ยวซ้าย.
+  lemma: ซ้าย
+  target: ซ้าย
+  sentence: ร้านอาหารอยู่ทางซ้ายครับ
+  sentenceTranslation: The restaurant is on the left.
+  reading: sáai · ráan-aa-hǎan yùu taang sáai kráp
+  grammarTags:
+    - noun
+- id: thai-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: shopping
+  cardType: cloze
+  prompt: ___ หนังสืออยู่ใกล้บ้านผม
+  answer: ร้าน
+  explanation: Combine it with what is sold, as in ร้านกาแฟ for a café.
+  lemma: ร้าน
+  target: ร้าน
+  sentence: ร้านหนังสืออยู่ใกล้บ้านผม
+  sentenceTranslation: The bookshop is near my house.
+  hint: (shop)
+  reading: ráan · ráan nǎng-sʉ̌ʉ yùu glâi bâan pǒm
+  grammarTags:
+    - noun
+    - classifier-ร้าน
+- id: thai-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: food-dining
+  cardType: recognition
+  prompt: หิว
+  answer: hungry
+  explanation: Say หิวน้ำ, hungry for water, when you are thirsty.
+  lemma: หิว
+  target: หิว
+  sentence: ผมหิวแล้ว ไปกินข้าวกัน
+  sentenceTranslation: I'm hungry, let's go eat.
+  reading: hǐu · pǒm hǐu lɛ́ɛo, bpai gin kâao gan
+  grammarTags:
+    - adjective
+- id: thai-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: travel
+  cardType: cloze
+  prompt: ห้องของคุณอยู่ทาง ___
+  answer: ขวา
+  explanation: Turn right is เลี้ยวขวา.
+  lemma: ขวา
+  target: ขวา
+  sentence: ห้องของคุณอยู่ทางขวา
+  sentenceTranslation: Your room is on the right.
+  hint: (right, direction)
+  reading: kwǎa · hɔ̂ng kɔ̌ɔng kun yùu taang kwǎa
+  grammarTags:
+    - noun
+- id: thai-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: health-help
+  cardType: recognition
+  prompt: ไม่สบาย
+  answer: to be sick
+  explanation: The everyday way to say sick. ป่วย is a bit stronger.
+  lemma: ไม่สบาย
+  target: ไม่สบาย
+  sentence: ลูกไม่สบายตั้งแต่เมื่อวานค่ะ
+  sentenceTranslation: My child has been sick since yesterday.
+  acceptedAnswers:
+    - to be unwell
+    - sick
+    - unwell
+    - ill
+  reading: mâi-sà-baai · lûuk mâi-sà-baai dtâng-dtɛ̀ɛ mʉ̂ʉa-waan kâ
+  grammarTags:
+    - adjective
+- id: thai-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: travel
+  cardType: production
+  prompt: airport
+  answer: สนามบิน
+  explanation: Literally flying field.
+  lemma: สนามบิน
+  target: สนามบิน
+  sentence: สนามบินอยู่ไกลจากที่นี่
+  sentenceTranslation: The airport is far from here.
+  reading: sà-nǎam-bin · sà-nǎam-bin yùu glai jàak tîi nîi
+  grammarTags:
+    - noun
+    - classifier-แห่ง
+- id: thai-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: daily-routine
+  cardType: recognition
+  prompt: ดู
+  answer: to watch
+  explanation: Used for films, TV and looking at things in a shop.
+  lemma: ดู
+  target: ดู
+  sentence: คืนนี้เราดูหนังกัน
+  sentenceTranslation: Let's watch a movie tonight.
+  acceptedAnswers:
+    - to look at
+    - to look
+    - watch
+    - look at
+    - look
+  reading: duu · kʉʉn níi rao duu nǎng gan
+  grammarTags:
+    - verb
+- id: thai-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: shopping
+  cardType: cloze
+  prompt: บ้านของเขา ___ มาก
+  answer: ใหญ่
+  explanation: Comes after the noun or classifier.
+  lemma: ใหญ่
+  target: ใหญ่
+  sentence: บ้านของเขาใหญ่มาก
+  sentenceTranslation: His house is very big.
+  hint: (big)
+  reading: yài · bâan kɔ̌ɔng káo yài mâak
+  grammarTags:
+    - adjective
+- id: thai-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: connectors
+  cardType: recognition
+  prompt: เพราะ
+  answer: because
+  explanation: เพราะว่า is a slightly longer version with the same meaning.
+  lemma: เพราะ
+  target: เพราะ
+  sentence: ผมไม่ไปเพราะฝนตก
+  sentenceTranslation: I'm not going because it is raining.
+  reading: prɔ́ · pǒm mâi bpai prɔ́ fǒn dtòk
+  grammarTags:
+    - conjunction
+- id: thai-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: greetings
+  cardType: production
+  prompt: person
+  answer: คน
+  explanation: Also the classifier for people. คนไทย is a Thai person.
+  lemma: คน
+  target: คน
+  sentence: วันนี้มีคนเยอะมาก
+  sentenceTranslation: There are a lot of people today.
+  reading: kon · wan-níi mii kon yə́ mâak
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: work-study
+  cardType: cloze
+  prompt: พี่ฉัน ___ ที่ธนาคาร
+  answer: ทำงาน
+  explanation: Built from ทำ, to do, and งาน, work.
+  lemma: ทำงาน
+  target: ทำงาน
+  sentence: พี่ฉันทำงานที่ธนาคาร
+  sentenceTranslation: My older sibling works at a bank.
+  hint: (to work)
+  reading: tam-ngaan · pîi chǎn tam-ngaan tîi tá-naa-kaan
+  grammarTags:
+    - verb
+- id: thai-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: food-dining
+  cardType: recognition
+  prompt: หิวน้ำ
+  answer: thirsty
+  explanation: Literally hungry for water.
+  lemma: หิวน้ำ
+  target: หิวน้ำ
+  sentence: เด็กหิวน้ำเพราะอากาศร้อน
+  sentenceTranslation: The child is thirsty because it is hot.
+  reading: hǐu-náam · dèk hǐu-náam prɔ́ aa-gàat rɔ́ɔn
+  grammarTags:
+    - adjective
+- id: thai-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: travel
+  cardType: production
+  prompt: bathroom
+  answer: ห้องน้ำ
+  explanation: ห้อง means room and น้ำ means water.
+  lemma: ห้องน้ำ
+  target: ห้องน้ำ
+  sentence: ขอใช้ห้องน้ำหน่อยครับ
+  sentenceTranslation: May I use the bathroom?
+  reading: hɔ̂ng-náam · kɔ̌ɔ chái hɔ̂ng-náam nɔ̀i kráp
+  grammarTags:
+    - noun
+    - classifier-ห้อง
+- id: thai-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: connectors
+  cardType: cloze
+  prompt: คุณจะกินชา ___ กาแฟ
+  answer: หรือ
+  explanation: Also appears in the question ending หรือเปล่า, meaning or not.
+  lemma: หรือ
+  target: หรือ
+  sentence: คุณจะกินชาหรือกาแฟ
+  sentenceTranslation: Will you have tea or coffee?
+  hint: (or)
+  reading: rʉ̌ʉ · kun jà gin chaa rʉ̌ʉ gaa-fɛɛ
+  grammarTags:
+    - conjunction
+- id: thai-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: travel
+  cardType: recognition
+  prompt: ตรงไป
+  answer: go straight
+  explanation: Essential for taxi rides, along with เลี้ยวซ้าย and เลี้ยวขวา.
+  lemma: ตรงไป
+  target: ตรงไป
+  sentence: ตรงไปอีกร้อยเมตรครับ
+  sentenceTranslation: Go straight another hundred meters.
+  reading: dtrong bpai · dtrong bpai ìik rɔ́ɔi méet kráp
+  grammarTags:
+    - phrase
+- id: thai-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: daily-routine
+  cardType: recognition
+  prompt: ฟัง
+  answer: to listen
+  explanation: No word for to is needed.
+  lemma: ฟัง
+  target: ฟัง
+  sentence: เขาฟังเพลงในรถ
+  sentenceTranslation: He listens to music in the car.
+  acceptedAnswers:
+    - to listen to
+    - listen
+    - listen to
+  reading: fang · káo fang pleeng nai rót
+  grammarTags:
+    - verb
+- id: thai-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: food-dining
+  cardType: cloze
+  prompt: ฉันขอข้าวผัด ___ ค่ะ
+  answer: ไก่
+  explanation: Used for both the animal and the meat.
+  lemma: ไก่
+  target: ไก่
+  sentence: ฉันขอข้าวผัดไก่ค่ะ
+  sentenceTranslation: I'd like chicken fried rice.
+  hint: (chicken)
+  reading: gài · chǎn kɔ̌ɔ kâao pàt gài kâ
+  grammarTags:
+    - noun
+    - classifier-ตัว
+- id: thai-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: travel
+  cardType: recognition
+  prompt: ใกล้
+  answer: near
+  explanation: Falling tone. Its opposite ไกล has a mid tone, so listen closely.
+  lemma: ใกล้
+  target: ใกล้
+  sentence: โรงเรียนอยู่ใกล้บ้านฉัน
+  sentenceTranslation: The school is near my house.
+  acceptedAnswers:
+    - close
+  reading: glâi · roong-riian yùu glâi bâan chǎn
+  grammarTags:
+    - adjective
+- id: thai-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: work-study
+  cardType: cloze
+  prompt: ผม ___ ภาษาไทยทุกวัน
+  answer: เรียน
+  explanation: Used for taking classes and learning a subject.
+  lemma: เรียน
+  target: เรียน
+  sentence: ผมเรียนภาษาไทยทุกวัน
+  sentenceTranslation: I study Thai every day.
+  hint: (to study)
+  reading: riian · pǒm riian paa-sǎa tai túk wan
+  grammarTags:
+    - verb
+- id: thai-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: travel
+  cardType: production
+  prompt: left
+  answer: ซ้าย
+  explanation: Turn left is เลี้ยวซ้าย.
+  lemma: ซ้าย
+  target: ซ้าย
+  sentence: ร้านอาหารอยู่ทางซ้ายครับ
+  sentenceTranslation: The restaurant is on the left.
+  hint: (direction)
+  reading: sáai · ráan-aa-hǎan yùu taang sáai kráp
+  grammarTags:
+    - noun
+- id: thai-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: work-study
+  cardType: recognition
+  prompt: ครู
+  answer: teacher
+  explanation: Students also use it as a word for you when talking to a teacher.
+  lemma: ครู
+  target: ครู
+  sentence: ครูของเราใจดีมาก
+  sentenceTranslation: Our teacher is very kind.
+  reading: kruu · kruu kɔ̌ɔng rao jai-dii mâak
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: connectors
+  cardType: recognition
+  prompt: ทำไม
+  answer: why
+  explanation: Usually starts the sentence. Answer with เพราะ.
+  lemma: ทำไม
+  target: ทำไม
+  sentence: ทำไมเขาไม่มาโรงเรียน
+  sentenceTranslation: Why didn't he come to school?
+  reading: tam-mai · tam-mai káo mâi maa roong-riian
+  grammarTags:
+    - question-word
+- id: thai-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: travel
+  cardType: cloze
+  prompt: ทะเลอยู่ ___ ไหมครับ
+  answer: ไกล
+  explanation: Mid tone. Do not confuse it with falling tone ใกล้, near.
+  lemma: ไกล
+  target: ไกล
+  sentence: ทะเลอยู่ไกลไหมครับ
+  sentenceTranslation: Is the sea far?
+  hint: (far)
+  reading: glai · tá-lee yùu glai mái kráp
+  grammarTags:
+    - adjective
+- id: thai-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: food-dining
+  cardType: cloze
+  prompt: ผม ___ แล้ว ไปกินข้าวกัน
+  answer: หิว
+  explanation: Say หิวน้ำ, hungry for water, when you are thirsty.
+  lemma: หิว
+  target: หิว
+  sentence: ผมหิวแล้ว ไปกินข้าวกัน
+  sentenceTranslation: I'm hungry, let's go eat.
+  acceptedAnswers:
+    - หิวข้าว
+  hint: (hungry)
+  reading: hǐu · pǒm hǐu lɛ́ɛo, bpai gin kâao gan
+  grammarTags:
+    - adjective
+- id: thai-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: health-help
+  cardType: recognition
+  prompt: โรงพยาบาล
+  answer: hospital
+  explanation: In casual speech people sometimes shorten it to โรงบาล.
+  lemma: โรงพยาบาล
+  target: โรงพยาบาล
+  sentence: โรงพยาบาลอยู่ใกล้ที่นี่ไหม
+  sentenceTranslation: Is there a hospital near here?
+  reading: roong-pá-yaa-baan · roong-pá-yaa-baan yùu glâi tîi nîi mái
+  grammarTags:
+    - noun
+    - classifier-แห่ง
+- id: thai-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: travel
+  cardType: production
+  prompt: right
+  answer: ขวา
+  explanation: Turn right is เลี้ยวขวา.
+  lemma: ขวา
+  target: ขวา
+  sentence: ห้องของคุณอยู่ทางขวา
+  sentenceTranslation: Your room is on the right.
+  hint: (direction)
+  reading: kwǎa · hɔ̂ng kɔ̌ɔng kun yùu taang kwǎa
+  grammarTags:
+    - noun
+- id: thai-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: food-dining
+  cardType: recognition
+  prompt: หมู
+  answer: pork
+  explanation: Used for both the animal and the meat.
+  lemma: หมู
+  target: หมู
+  sentence: เขาไม่กินหมูครับ
+  sentenceTranslation: He doesn't eat pork.
+  acceptedAnswers:
+    - pig
+  reading: mǔu · káo mâi gin mǔu kráp
+  grammarTags:
+    - noun
+    - classifier-ตัว
+- id: thai-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: travel
+  cardType: recognition
+  prompt: ทะเล
+  answer: sea
+  explanation: ไปทะเล is also how Thais say go to the beach.
+  lemma: ทะเล
+  target: ทะเล
+  sentence: ครอบครัวผมชอบไปทะเล
+  sentenceTranslation: My family likes going to the sea.
+  reading: tá-lee · krɔ̂ɔp-kruua pǒm chɔ̂ɔp bpai tá-lee
+  grammarTags:
+    - noun
+    - classifier-แห่ง
+- id: thai-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ ตัวนี้ใหญ่มาก
+  answer: ปลา
+  explanation: Fish sauce is น้ำปลา.
+  lemma: ปลา
+  target: ปลา
+  sentence: ปลาตัวนี้ใหญ่มาก
+  sentenceTranslation: This fish is very big.
+  hint: (fish, animal or food)
+  reading: bplaa · bplaa dtuua níi yài mâak
+  grammarTags:
+    - noun
+    - classifier-ตัว
+- id: thai-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: connectors
+  cardType: cloze
+  prompt: ผมไม่ไป ___ ฝนตก
+  answer: เพราะ
+  explanation: เพราะว่า is a slightly longer version with the same meaning.
+  lemma: เพราะ
+  target: เพราะ
+  sentence: ผมไม่ไปเพราะฝนตก
+  sentenceTranslation: I'm not going because it is raining.
+  acceptedAnswers:
+    - เพราะว่า
+  hint: (because)
+  reading: prɔ́ · pǒm mâi bpai prɔ́ fǒn dtòk
+  grammarTags:
+    - conjunction
+- id: thai-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: work-study
+  cardType: recognition
+  prompt: โรงเรียน
+  answer: school
+  explanation: University is มหาวิทยาลัย.
+  lemma: โรงเรียน
+  target: โรงเรียน
+  sentence: เด็กเดินไปโรงเรียนทุกวัน
+  sentenceTranslation: The children walk to school every day.
+  reading: roong-riian · dèk dəən bpai roong-riian túk wan
+  grammarTags:
+    - noun
+    - classifier-แห่ง
+- id: thai-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: shopping
+  cardType: recognition
+  prompt: เอา
+  answer: to take
+  explanation: The usual verb when choosing or ordering. Neutral with friends and vendors, while ขอ is softer.
+  lemma: เอา
+  target: เอา
+  sentence: คุณจะเอาสีอะไรครับ
+  sentenceTranslation: What color do you want?
+  acceptedAnswers:
+    - to want (when ordering)
+    - to want
+    - take
+    - want
+  reading: ao · kun jà ao sǐi à-rai kráp
+  grammarTags:
+    - verb
+- id: thai-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: work-study
+  cardType: production
+  prompt: to work
+  answer: ทำงาน
+  explanation: Built from ทำ, to do, and งาน, work.
+  lemma: ทำงาน
+  target: ทำงาน
+  sentence: พี่ฉันทำงานที่ธนาคาร
+  sentenceTranslation: My older sibling works at a bank.
+  reading: tam-ngaan · pîi chǎn tam-ngaan tîi tá-naa-kaan
+  grammarTags:
+    - verb
+- id: thai-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: food-dining
+  cardType: cloze
+  prompt: เด็ก ___ เพราะอากาศร้อน
+  answer: หิวน้ำ
+  explanation: Literally hungry for water.
+  lemma: หิวน้ำ
+  target: หิวน้ำ
+  sentence: เด็กหิวน้ำเพราะอากาศร้อน
+  sentenceTranslation: The child is thirsty because it is hot.
+  hint: (thirsty)
+  reading: hǐu-náam · dèk hǐu-náam prɔ́ aa-gàat rɔ́ɔn
+  grammarTags:
+    - adjective
+- id: thai-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: health-help
+  cardType: recognition
+  prompt: ช่วย
+  answer: to help
+  explanation: Before another verb it also makes a polite request.
+  lemma: ช่วย
+  target: ช่วย
+  sentence: คุณช่วยผมได้ไหม
+  sentenceTranslation: Can you help me?
+  acceptedAnswers:
+    - help
+  reading: chûai · kun chûai pǒm dâai mái
+  grammarTags:
+    - verb
+- id: thai-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: food-dining
+  cardType: recognition
+  prompt: ไข่
+  answer: egg
+  explanation: Eggs are counted with ฟอง in standard Thai and often ใบ or ลูก in speech.
+  lemma: ไข่
+  target: ไข่
+  sentence: ฉันซื้อไข่สิบฟอง
+  sentenceTranslation: I bought ten eggs.
+  reading: kài · chǎn sʉ́ʉ kài sìp fɔɔng
+  grammarTags:
+    - noun
+    - classifier-ฟอง
+- id: thai-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: daily-routine
+  cardType: production
+  prompt: to listen
+  answer: ฟัง
+  explanation: No word for to is needed.
+  lemma: ฟัง
+  target: ฟัง
+  sentence: เขาฟังเพลงในรถ
+  sentenceTranslation: He listens to music in the car.
+  reading: fang · káo fang pleeng nai rót
+  grammarTags:
+    - verb
+- id: thai-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: shopping
+  cardType: cloze
+  prompt: ฉันอยากซื้อโทรศัพท์ ___
+  answer: ใหม่
+  explanation: Low tone. After a verb it means again.
+  lemma: ใหม่
+  target: ใหม่
+  sentence: ฉันอยากซื้อโทรศัพท์ใหม่
+  sentenceTranslation: I want to buy a new phone.
+  hint: (new)
+  reading: mài · chǎn yàak sʉ́ʉ too-rá-sàp mài
+  grammarTags:
+    - adjective
+- id: thai-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: work-study
+  cardType: recognition
+  prompt: หนังสือ
+  answer: book
+  explanation: Counted with เล่ม.
+  lemma: หนังสือ
+  target: หนังสือ
+  sentence: หนังสือเล่มนี้สนุกมาก
+  sentenceTranslation: This book is a lot of fun.
+  reading: nǎng-sʉ̌ʉ · nǎng-sʉ̌ʉ lêm níi sà-nùk mâak
+  grammarTags:
+    - noun
+    - classifier-เล่ม
+- id: thai-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: travel
+  cardType: production
+  prompt: near
+  answer: ใกล้
+  explanation: Falling tone. Its opposite ไกล has a mid tone, so listen closely.
+  lemma: ใกล้
+  target: ใกล้
+  sentence: โรงเรียนอยู่ใกล้บ้านฉัน
+  sentenceTranslation: The school is near my house.
+  reading: glâi · roong-riian yùu glâi bâan chǎn
+  grammarTags:
+    - adjective
+- id: thai-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: daily-routine
+  cardType: recognition
+  prompt: ให้
+  answer: to give
+  explanation: Thing first, then person. It has many other uses as a helper word.
+  lemma: ให้
+  target: ให้
+  sentence: แม่ให้เงินลูกทุกวัน
+  sentenceTranslation: Mom gives her child money every day.
+  acceptedAnswers:
+    - give
+  reading: hâi · mɛ̂ɛ hâi ngən lûuk túk wan
+  grammarTags:
+    - verb
+- id: thai-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: work-study
+  cardType: cloze
+  prompt: ___ ของเราใจดีมาก
+  answer: ครู
+  explanation: Students also use it as a word for you when talking to a teacher.
+  lemma: ครู
+  target: ครู
+  sentence: ครูของเราใจดีมาก
+  sentenceTranslation: Our teacher is very kind.
+  hint: (teacher)
+  reading: kruu · kruu kɔ̌ɔng rao jai-dii mâak
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: food-dining
+  cardType: recognition
+  prompt: ผัก
+  answer: vegetable
+  explanation: Low tone. Note that ผัด, stir-fry, differs only in the final sound.
+  lemma: ผัก
+  target: ผัก
+  sentence: ลูกของฉันไม่ชอบผัก
+  sentenceTranslation: My child doesn't like vegetables.
+  acceptedAnswers:
+    - vegetables
+  reading: pàk · lûuk kɔ̌ɔng chǎn mâi chɔ̂ɔp pàk
+  grammarTags:
+    - noun
+- id: thai-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: opinions
+  cardType: cloze
+  prompt: แม่ ___ ลูกทุกคน
+  answer: รัก
+  explanation: Strong word for people. For things and food use ชอบ.
+  lemma: รัก
+  target: รัก
+  sentence: แม่รักลูกทุกคน
+  sentenceTranslation: A mother loves all of her children.
+  hint: (to love)
+  reading: rák · mɛ̂ɛ rák lûuk túk kon
+  grammarTags:
+    - verb
+- id: thai-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: shopping
+  cardType: recognition
+  prompt: เสื้อ
+  answer: shirt
+  explanation: Clothes are counted with ตัว.
+  lemma: เสื้อ
+  target: เสื้อ
+  sentence: เสื้อสีขาวตัวนี้สวย
+  sentenceTranslation: This white shirt is pretty.
+  acceptedAnswers:
+    - top
+  reading: sʉ̂ʉa · sʉ̂ʉa sǐi kǎao dtuua níi sǔai
+  grammarTags:
+    - noun
+    - classifier-ตัว
+- id: thai-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: health-help
+  cardType: production
+  prompt: hospital
+  answer: โรงพยาบาล
+  explanation: In casual speech people sometimes shorten it to โรงบาล.
+  lemma: โรงพยาบาล
+  target: โรงพยาบาล
+  sentence: โรงพยาบาลอยู่ใกล้ที่นี่ไหม
+  sentenceTranslation: Is there a hospital near here?
+  reading: roong-pá-yaa-baan · roong-pá-yaa-baan yùu glâi tîi nîi mái
+  grammarTags:
+    - noun
+    - classifier-แห่ง
+- id: thai-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: daily-routine
+  cardType: recognition
+  prompt: ต้อง
+  answer: must
+  explanation: Goes before the verb. The negative ไม่ต้อง means don't have to.
+  lemma: ต้อง
+  target: ต้อง
+  sentence: ผมต้องกลับบ้านแล้ว
+  sentenceTranslation: I have to go home now.
+  acceptedAnswers:
+    - to have to
+    - have to
+  reading: dtɔ̂ng · pǒm dtɔ̂ng glàp bâan lɛ́ɛo
+  grammarTags:
+    - auxiliary
+- id: thai-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: food-dining
+  cardType: cloze
+  prompt: เขาไม่กิน ___ ครับ
+  answer: หมู
+  explanation: Used for both the animal and the meat.
+  lemma: หมู
+  target: หมู
+  sentence: เขาไม่กินหมูครับ
+  sentenceTranslation: He doesn't eat pork.
+  hint: (pork, meat or animal)
+  reading: mǔu · káo mâi gin mǔu kráp
+  grammarTags:
+    - noun
+    - classifier-ตัว
+- id: thai-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: greetings
+  cardType: cloze
+  prompt: เขา ___ อะไรครับ
+  answer: ชื่อ
+  explanation: Works as both noun and verb.
+  lemma: ชื่อ
+  target: ชื่อ
+  sentence: เขาชื่ออะไรครับ
+  sentenceTranslation: What is his name?
+  hint: (name)
+  reading: chʉ̂ʉ · káo chʉ̂ʉ à-rai kráp
+  grammarTags:
+    - noun
+- id: thai-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: food-dining
+  cardType: recognition
+  prompt: ผลไม้
+  answer: fruit
+  explanation: Most fruit is counted with ลูก.
+  lemma: ผลไม้
+  target: ผลไม้
+  sentence: ผลไม้ไทยหวานและอร่อย
+  sentenceTranslation: Thai fruit is sweet and delicious.
+  reading: pǒn-lá-máai · pǒn-lá-máai tai wǎan lɛ́ à-rɔ̀i
+  grammarTags:
+    - noun
+    - classifier-ลูก
+- id: thai-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: time-numbers
+  cardType: recognition
+  prompt: ตอนนี้
+  answer: now
+  explanation: ตอน means a period of time.
+  lemma: ตอนนี้
+  target: ตอนนี้
+  sentence: ตอนนี้เขาอยู่ที่โรงแรม
+  sentenceTranslation: He is at the hotel now.
+  acceptedAnswers:
+    - right now
+  reading: dtɔɔn-níi · dtɔɔn-níi káo yùu tîi roong-rɛɛm
+  grammarTags:
+    - adverb
+- id: thai-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: food-dining
+  cardType: production
+  prompt: fish
+  answer: ปลา
+  explanation: Fish sauce is น้ำปลา.
+  lemma: ปลา
+  target: ปลา
+  sentence: ปลาตัวนี้ใหญ่มาก
+  sentenceTranslation: This fish is very big.
+  hint: (animal or food)
+  reading: bplaa · bplaa dtuua níi yài mâak
+  grammarTags:
+    - noun
+    - classifier-ตัว
+- id: thai-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: shopping
+  cardType: recognition
+  prompt: รองเท้า
+  answer: shoes
+  explanation: A pair is คู่. Always remove shoes at homes and temples.
+  lemma: รองเท้า
+  target: รองเท้า
+  sentence: ถอดรองเท้าก่อนเข้าบ้าน
+  sentenceTranslation: Take off your shoes before entering the house.
+  acceptedAnswers:
+    - shoe
+  reading: rɔɔng-táao · tɔ̀ɔt rɔɔng-táao gɔ̀ɔn kâo bâan
+  grammarTags:
+    - noun
+    - classifier-คู่
+- id: thai-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: health-help
+  cardType: recognition
+  prompt: ตำรวจ
+  answer: police
+  explanation: The tourist police number in Thailand is 1155.
+  lemma: ตำรวจ
+  target: ตำรวจ
+  sentence: ช่วยเรียกตำรวจให้หน่อย
+  sentenceTranslation: Please call the police.
+  acceptedAnswers:
+    - police officer
+  reading: dtam-rùuat · chûai rîiak dtam-rùuat hâi nɔ̀i
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: shopping
+  cardType: cloze
+  prompt: คุณจะ ___ สีอะไรครับ
+  answer: เอา
+  explanation: The usual verb when choosing or ordering. Neutral with friends and vendors, while ขอ is softer.
+  lemma: เอา
+  target: เอา
+  sentence: คุณจะเอาสีอะไรครับ
+  sentenceTranslation: What color do you want?
+  hint: (to take, choosing or ordering)
+  reading: ao · kun jà ao sǐi à-rai kráp
+  grammarTags:
+    - verb
+- id: thai-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: food-dining
+  cardType: production
+  prompt: egg
+  answer: ไข่
+  explanation: Eggs are counted with ฟอง in standard Thai and often ใบ or ลูก in speech.
+  lemma: ไข่
+  target: ไข่
+  sentence: ฉันซื้อไข่สิบฟอง
+  sentenceTranslation: I bought ten eggs.
+  reading: kài · chǎn sʉ́ʉ kài sìp fɔɔng
+  grammarTags:
+    - noun
+    - classifier-ฟอง
+- id: thai-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: work-study
+  cardType: cloze
+  prompt: ครูสอน ___ ที่บ้าน
+  answer: ภาษาไทย
+  explanation: ภาษา means language. Put any nationality after it.
+  lemma: ภาษาไทย
+  target: ภาษาไทย
+  sentence: ครูสอนภาษาไทยที่บ้าน
+  sentenceTranslation: The teacher teaches Thai at home.
+  hint: (Thai language, the language)
+  reading: paa-sǎa tai · kruu sɔ̌ɔn paa-sǎa tai tîi bâan
+  grammarTags:
+    - noun
+- id: thai-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: time-numbers
+  cardType: recognition
+  prompt: ชั่วโมง
+  answer: hour
+  explanation: For length of time. Clock time uses โมง or other words.
+  lemma: ชั่วโมง
+  target: ชั่วโมง
+  sentence: เรารอรถไฟสองชั่วโมง
+  sentenceTranslation: We waited two hours for the train.
+  reading: chûua-moong · rao rɔɔ rót-fai sɔ̌ɔng chûua-moong
+  grammarTags:
+    - noun
+- id: thai-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: daily-routine
+  cardType: recognition
+  prompt: กลับบ้าน
+  answer: to go home
+  explanation: กลับ means to return.
+  lemma: กลับบ้าน
+  target: กลับบ้าน
+  sentence: คุณพ่อกลับบ้านหกโมง
+  sentenceTranslation: Dad comes home at six o'clock.
+  acceptedAnswers:
+    - to return home
+    - go home
+    - return home
+  reading: glàp bâan · kun pɔ̂ɔ glàp bâan hòk moong
+  grammarTags:
+    - verb
+- id: thai-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: work-study
+  cardType: cloze
+  prompt: ___ เล่มนี้สนุกมาก
+  answer: หนังสือ
+  explanation: Counted with เล่ม.
+  lemma: หนังสือ
+  target: หนังสือ
+  sentence: หนังสือเล่มนี้สนุกมาก
+  sentenceTranslation: This book is a lot of fun.
+  hint: (book)
+  reading: nǎng-sʉ̌ʉ · nǎng-sʉ̌ʉ lêm níi sà-nùk mâak
+  grammarTags:
+    - noun
+    - classifier-เล่ม
+- id: thai-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: food-dining
+  cardType: recognition
+  prompt: อาหาร
+  answer: food
+  explanation: Slightly more formal than ข้าว or ของกิน.
+  lemma: อาหาร
+  target: อาหาร
+  sentence: ฉันชอบทำอาหารไทย
+  sentenceTranslation: I like cooking Thai food.
+  reading: aa-hǎan · chǎn chɔ̂ɔp tam aa-hǎan tai
+  grammarTags:
+    - noun
+- id: thai-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: daily-routine
+  cardType: production
+  prompt: to give
+  answer: ให้
+  explanation: Thing first, then person. It has many other uses as a helper word.
+  lemma: ให้
+  target: ให้
+  sentence: แม่ให้เงินลูกทุกวัน
+  sentenceTranslation: Mom gives her child money every day.
+  reading: hâi · mɛ̂ɛ hâi ngən lûuk túk wan
+  grammarTags:
+    - verb
+- id: thai-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: shopping
+  cardType: cloze
+  prompt: คุณชอบ ___ อะไรที่สุด
+  answer: สี
+  explanation: Put it before each color name, as in สีแดง.
+  lemma: สี
+  target: สี
+  sentence: คุณชอบสีอะไรที่สุด
+  sentenceTranslation: What color do you like most?
+  hint: (color)
+  reading: sǐi · kun chɔ̂ɔp sǐi à-rai tîi-sùt
+  grammarTags:
+    - noun
+    - classifier-สี
+- id: thai-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: time-numbers
+  cardType: recognition
+  prompt: นาที
+  answer: minute
+  explanation: Comes right after the number.
+  lemma: นาที
+  target: นาที
+  sentence: รอผมสิบนาทีครับ
+  sentenceTranslation: Wait ten minutes for me.
+  reading: naa-tii · rɔɔ pǒm sìp naa-tii kráp
+  grammarTags:
+    - noun
+- id: thai-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: opinions
+  cardType: production
+  prompt: to love
+  answer: รัก
+  explanation: Strong word for people. For things and food use ชอบ.
+  lemma: รัก
+  target: รัก
+  sentence: แม่รักลูกทุกคน
+  sentenceTranslation: A mother loves all of her children.
+  reading: rák · mɛ̂ɛ rák lûuk túk kon
+  grammarTags:
+    - verb
+- id: thai-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: greetings
+  cardType: recognition
+  prompt: ผู้ชาย
+  answer: man
+  explanation: ผู้ is a prefix for person.
+  lemma: ผู้ชาย
+  target: ผู้ชาย
+  sentence: ผู้ชายคนนั้นเป็นครู
+  sentenceTranslation: That man is a teacher.
+  acceptedAnswers:
+    - male
+  reading: pûu-chaai · pûu-chaai kon nán bpen kruu
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: food-dining
+  cardType: recognition
+  prompt: ร้านอาหาร
+  answer: restaurant
+  explanation: ร้าน is shop and อาหาร is food.
+  lemma: ร้านอาหาร
+  target: ร้านอาหาร
+  sentence: คืนนี้เราไปร้านอาหารไทย
+  sentenceTranslation: Tonight we're going to a Thai restaurant.
+  reading: ráan-aa-hǎan · kʉʉn níi rao bpai ráan-aa-hǎan tai
+  grammarTags:
+    - noun
+    - classifier-ร้าน
+- id: thai-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: daily-routine
+  cardType: cloze
+  prompt: ผม ___ กลับบ้านแล้ว
+  answer: ต้อง
+  explanation: Goes before the verb. The negative ไม่ต้อง means don't have to.
+  lemma: ต้อง
+  target: ต้อง
+  sentence: ผมต้องกลับบ้านแล้ว
+  sentenceTranslation: I have to go home now.
+  hint: (must)
+  reading: dtɔ̂ng · pǒm dtɔ̂ng glàp bâan lɛ́ɛo
+  grammarTags:
+    - auxiliary
+- id: thai-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: shopping
+  cardType: recognition
+  prompt: สีแดง
+  answer: red
+  explanation: Colors usually keep the word สี in front.
+  lemma: สีแดง
+  target: สีแดง
+  sentence: เขามีรถสีแดงใหม่
+  sentenceTranslation: He has a new red car.
+  reading: sǐi dɛɛng · káo mii rót sǐi dɛɛng mài
+  grammarTags:
+    - adjective
+- id: thai-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ ไทยหวานและอร่อย
+  answer: ผลไม้
+  explanation: Most fruit is counted with ลูก.
+  lemma: ผลไม้
+  target: ผลไม้
+  sentence: ผลไม้ไทยหวานและอร่อย
+  sentenceTranslation: Thai fruit is sweet and delicious.
+  hint: (fruit)
+  reading: pǒn-lá-máai · pǒn-lá-máai tai wǎan lɛ́ à-rɔ̀i
+  grammarTags:
+    - noun
+    - classifier-ลูก
+- id: thai-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: opinions
+  cardType: cloze
+  prompt: ทะเลที่นี่ ___ มาก
+  answer: สวย
+  explanation: Rising tone. For men use หล่อ, handsome.
+  lemma: สวย
+  target: สวย
+  sentence: ทะเลที่นี่สวยมาก
+  sentenceTranslation: The sea here is very beautiful.
+  hint: (beautiful)
+  reading: sǔai · tá-lee tîi nîi sǔai mâak
+  grammarTags:
+    - adjective
+- id: thai-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: greetings
+  cardType: production
+  prompt: name
+  answer: ชื่อ
+  explanation: Works as both noun and verb.
+  lemma: ชื่อ
+  target: ชื่อ
+  sentence: เขาชื่ออะไรครับ
+  sentenceTranslation: What is his name?
+  reading: chʉ̂ʉ · káo chʉ̂ʉ à-rai kráp
+  grammarTags:
+    - noun
+- id: thai-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: time-numbers
+  cardType: recognition
+  prompt: วัน
+  answer: day
+  explanation: Day names also start with วัน.
+  lemma: วัน
+  target: วัน
+  sentence: ฉันอยู่ที่นี่สามวัน
+  sentenceTranslation: I'm staying here three days.
+  reading: wan · chǎn yùu tîi nîi sǎam wan
+  grammarTags:
+    - noun
+- id: thai-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: work-study
+  cardType: recognition
+  prompt: ภาษาอังกฤษ
+  answer: English language
+  explanation: ภาษา means language and อังกฤษ means English or England.
+  lemma: ภาษาอังกฤษ
+  target: ภาษาอังกฤษ
+  sentence: น้องผมเรียนภาษาอังกฤษทุกวัน
+  sentenceTranslation: My younger sibling studies English every day.
+  acceptedAnswers:
+    - English
+  reading: paa-sǎa ang-grìt · nɔ́ɔng pǒm riian paa-sǎa ang-grìt túk wan
+  grammarTags:
+    - noun
+- id: thai-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: shopping
+  cardType: recognition
+  prompt: สีขาว
+  answer: white
+  explanation: Rising tone. Compare ข้าว, rice, with a falling tone.
+  lemma: สีขาว
+  target: สีขาว
+  sentence: แมวสีขาวอยู่ในบ้าน
+  sentenceTranslation: The white cat is in the house.
+  reading: sǐi kǎao · mɛɛo sǐi kǎao yùu nai bâan
+  grammarTags:
+    - adjective
+- id: thai-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: health-help
+  cardType: cloze
+  prompt: ช่วยเรียก ___ ให้หน่อย
+  answer: ตำรวจ
+  explanation: The tourist police number in Thailand is 1155.
+  lemma: ตำรวจ
+  target: ตำรวจ
+  sentence: ช่วยเรียกตำรวจให้หน่อย
+  sentenceTranslation: Please call the police.
+  hint: (police)
+  reading: dtam-rùuat · chûai rîiak dtam-rùuat hâi nɔ̀i
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: work-study
+  cardType: production
+  prompt: Thai language
+  answer: ภาษาไทย
+  explanation: ภาษา means language. Put any nationality after it.
+  lemma: ภาษาไทย
+  target: ภาษาไทย
+  sentence: ครูสอนภาษาไทยที่บ้าน
+  sentenceTranslation: The teacher teaches Thai at home.
+  hint: (the language)
+  reading: paa-sǎa tai · kruu sɔ̌ɔn paa-sǎa tai tîi bâan
+  grammarTags:
+    - noun
+- id: thai-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: health-help
+  cardType: cloze
+  prompt: วันนี้ทำงาน ___ มากครับ
+  answer: เหนื่อย
+  explanation: Physical tiredness. Sleepy is ง่วง.
+  lemma: เหนื่อย
+  target: เหนื่อย
+  sentence: วันนี้ทำงานเหนื่อยมากครับ
+  sentenceTranslation: Work was very tiring today.
+  hint: (tired, physically worn out)
+  reading: nʉ̀ʉai · wan-níi tam-ngaan nʉ̀ʉai mâak kráp
+  grammarTags:
+    - adjective
+- id: thai-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: time-numbers
+  cardType: recognition
+  prompt: เดือน
+  answer: month
+  explanation: This month is เดือนนี้.
+  lemma: เดือน
+  target: เดือน
+  sentence: เขาเรียนภาษาไทยสองเดือน
+  sentenceTranslation: He studied Thai for two months.
+  reading: dʉʉan · káo riian paa-sǎa tai sɔ̌ɔng dʉʉan
+  grammarTags:
+    - noun
+- id: thai-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: food-dining
+  cardType: recognition
+  prompt: หวาน
+  answer: sweet
+  explanation: Ask for หวานน้อย to get less sugar in a drink.
+  lemma: หวาน
+  target: หวาน
+  sentence: ชาไทยแก้วนี้หวานมาก
+  sentenceTranslation: This Thai tea is very sweet.
+  reading: wǎan · chaa tai gɛ̂ɛo níi wǎan mâak
+  grammarTags:
+    - adjective
+- id: thai-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: daily-routine
+  cardType: production
+  prompt: to go home
+  answer: กลับบ้าน
+  explanation: กลับ means to return.
+  lemma: กลับบ้าน
+  target: กลับบ้าน
+  sentence: คุณพ่อกลับบ้านหกโมง
+  sentenceTranslation: Dad comes home at six o'clock.
+  reading: glàp bâan · kun pɔ̂ɔ glàp bâan hòk moong
+  grammarTags:
+    - verb
+- id: thai-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: food-dining
+  cardType: cloze
+  prompt: ฉันชอบทำ ___ ไทย
+  answer: อาหาร
+  explanation: Slightly more formal than ข้าว or ของกิน.
+  lemma: อาหาร
+  target: อาหาร
+  sentence: ฉันชอบทำอาหารไทย
+  sentenceTranslation: I like cooking Thai food.
+  hint: (food, general word)
+  reading: aa-hǎan · chǎn chɔ̂ɔp tam aa-hǎan tai
+  grammarTags:
+    - noun
+- id: thai-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: daily-routine
+  cardType: recognition
+  prompt: โทรศัพท์
+  answer: telephone
+  explanation: A mobile phone is มือถือ. The final ท์ is silent.
+  lemma: โทรศัพท์
+  target: โทรศัพท์
+  sentence: โทรศัพท์ของผมอยู่ที่ไหน
+  sentenceTranslation: Where is my phone?
+  acceptedAnswers:
+    - phone
+  reading: too-rá-sàp · too-rá-sàp kɔ̌ɔng pǒm yùu tîi-nǎi
+  grammarTags:
+    - noun
+    - classifier-เครื่อง
+- id: thai-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: greetings
+  cardType: cloze
+  prompt: ___ คนนี้ชื่อมะลิ
+  answer: ผู้หญิง
+  explanation: ผู้ is a prefix for person.
+  lemma: ผู้หญิง
+  target: ผู้หญิง
+  sentence: ผู้หญิงคนนี้ชื่อมะลิ
+  sentenceTranslation: This woman is named Mali.
+  hint: (woman)
+  reading: pûu-yǐng · pûu-yǐng kon níi chʉ̂ʉ má-lí
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: time-numbers
+  cardType: recognition
+  prompt: ปี
+  answer: year
+  explanation: Thai calendars use the Buddhist year, 543 years ahead.
+  lemma: ปี
+  target: ปี
+  sentence: ผมอยู่เมืองไทยหนึ่งปี
+  sentenceTranslation: I lived in Thailand for one year.
+  reading: bpii · pǒm yùu mʉʉang tai nʉ̀ng bpii
+  grammarTags:
+    - noun
+- id: thai-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: shopping
+  cardType: recognition
+  prompt: สีดำ
+  answer: black
+  explanation: สี is often dropped in fixed phrases such as กาแฟดำ, black coffee.
+  lemma: สีดำ
+  target: สีดำ
+  sentence: รองเท้าสีดำราคาเท่าไหร่
+  sentenceTranslation: How much are the black shoes?
+  reading: sǐi dam · rɔɔng-táao sǐi dam raa-kaa tâo-rài
+  grammarTags:
+    - adjective
+- id: thai-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: greetings
+  cardType: production
+  prompt: man
+  answer: ผู้ชาย
+  explanation: ผู้ is a prefix for person.
+  lemma: ผู้ชาย
+  target: ผู้ชาย
+  sentence: ผู้ชายคนนั้นเป็นครู
+  sentenceTranslation: That man is a teacher.
+  reading: pûu-chaai · pûu-chaai kon nán bpen kruu
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: food-dining
+  cardType: recognition
+  prompt: เย็น
+  answer: cool
+  explanation: For drinks and objects. As a noun it means early evening.
+  lemma: เย็น
+  target: เย็น
+  sentence: ผมอยากดื่มน้ำเย็นครับ
+  sentenceTranslation: I want to drink cold water.
+  acceptedAnswers:
+    - cold (things)
+    - cold
+  reading: yen · pǒm yàak dʉ̀ʉm náam yen kráp
+  grammarTags:
+    - adjective
+- id: thai-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ ของฉันเรียนที่เชียงใหม่
+  answer: พี่
+  explanation: Also a friendly way to address anyone a little older than you.
+  lemma: พี่
+  target: พี่
+  sentence: พี่ของฉันเรียนที่เชียงใหม่
+  sentenceTranslation: My older sibling studies in Chiang Mai.
+  hint: (older sibling)
+  reading: pîi · pîi kɔ̌ɔng chǎn riian tîi chiiang-mài
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: food-dining
+  cardType: cloze
+  prompt: คืนนี้เราไป ___ ไทย
+  answer: ร้านอาหาร
+  explanation: ร้าน is shop and อาหาร is food.
+  lemma: ร้านอาหาร
+  target: ร้านอาหาร
+  sentence: คืนนี้เราไปร้านอาหารไทย
+  sentenceTranslation: Tonight we're going to a Thai restaurant.
+  hint: (restaurant)
+  reading: ráan-aa-hǎan · kʉʉn níi rao bpai ráan-aa-hǎan tai
+  grammarTags:
+    - noun
+    - classifier-ร้าน
+- id: thai-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: time-numbers
+  cardType: recognition
+  prompt: อาทิตย์
+  answer: week
+  explanation: The spoken word for week. It also means sun, so Sunday is วันอาทิตย์.
+  lemma: อาทิตย์
+  target: อาทิตย์
+  sentence: อาทิตย์นี้ฉันทำงานทุกวัน
+  sentenceTranslation: I'm working every day this week.
+  reading: aa-tít · aa-tít níi chǎn tam-ngaan túk wan
+  grammarTags:
+    - noun
+- id: thai-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: opinions
+  cardType: production
+  prompt: beautiful
+  answer: สวย
+  explanation: Rising tone. For men use หล่อ, handsome.
+  lemma: สวย
+  target: สวย
+  sentence: ทะเลที่นี่สวยมาก
+  sentenceTranslation: The sea here is very beautiful.
+  reading: sǔai · tá-lee tîi nîi sǔai mâak
+  grammarTags:
+    - adjective
+- id: thai-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: greetings
+  cardType: recognition
+  prompt: แฟน
+  answer: boyfriend or girlfriend
+  explanation: Covers boyfriend, girlfriend and even spouse in casual talk.
+  lemma: แฟน
+  target: แฟน
+  sentence: แฟนของฉันเป็นคนไทย
+  sentenceTranslation: My boyfriend is Thai.
+  acceptedAnswers:
+    - partner
+    - boyfriend
+    - girlfriend
+  reading: fɛɛn · fɛɛn kɔ̌ɔng chǎn bpen kon tai
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: opinions
+  cardType: recognition
+  prompt: สนุก
+  answer: fun
+  explanation: A key idea in Thai culture. It describes activities, not people.
+  lemma: สนุก
+  target: สนุก
+  sentence: เรียนภาษาไทยสนุกไหม
+  sentenceTranslation: Is learning Thai fun?
+  acceptedAnswers:
+    - enjoyable
+  reading: sà-nùk · riian paa-sǎa tai sà-nùk mái
+  grammarTags:
+    - adjective
+- id: thai-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: work-study
+  cardType: production
+  prompt: English language
+  answer: ภาษาอังกฤษ
+  explanation: ภาษา means language and อังกฤษ means English or England.
+  lemma: ภาษาอังกฤษ
+  target: ภาษาอังกฤษ
+  sentence: น้องผมเรียนภาษาอังกฤษทุกวัน
+  sentenceTranslation: My younger sibling studies English every day.
+  hint: (the language)
+  reading: paa-sǎa ang-grìt · nɔ́ɔng pǒm riian paa-sǎa ang-grìt túk wan
+  grammarTags:
+    - noun
+- id: thai-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ ผมดื่มกาแฟดำ
+  answer: ตอนเช้า
+  explanation: ตอน plus a part of the day means during it.
+  lemma: ตอนเช้า
+  target: ตอนเช้า
+  sentence: ตอนเช้าผมดื่มกาแฟดำ
+  sentenceTranslation: In the morning I drink black coffee.
+  acceptedAnswers:
+    - เช้า
+  hint: (in the morning)
+  reading: dtɔɔn-cháao · dtɔɔn-cháao pǒm dʉ̀ʉm gaa-fɛɛ dam
+  grammarTags:
+    - noun
+- id: thai-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: shopping
+  cardType: cloze
+  prompt: แมว ___ อยู่ในบ้าน
+  answer: สีขาว
+  explanation: Rising tone. Compare ข้าว, rice, with a falling tone.
+  lemma: สีขาว
+  target: สีขาว
+  sentence: แมวสีขาวอยู่ในบ้าน
+  sentenceTranslation: The white cat is in the house.
+  hint: (white)
+  reading: sǐi kǎao · mɛɛo sǐi kǎao yùu nai bâan
+  grammarTags:
+    - adjective
+- id: thai-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: food-dining
+  cardType: recognition
+  prompt: ขอ
+  answer: may I have
+  explanation: Polite way to request a thing. Put it first, then the item.
+  lemma: ขอ
+  target: ขอ
+  sentence: ฉันขอชาเย็นหนึ่งแก้ว
+  sentenceTranslation: May I have one iced tea?
+  acceptedAnswers:
+    - to ask for
+    - ask for
+  reading: kɔ̌ɔ · chǎn kɔ̌ɔ chaa yen nʉ̀ng gɛ̂ɛo
+  grammarTags:
+    - verb
+- id: thai-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: daily-routine
+  cardType: recognition
+  prompt: น้อง
+  answer: younger sibling
+  explanation: Also used to address younger people and waiting staff.
+  lemma: น้อง
+  target: น้อง
+  sentence: น้องผมอายุสิบขวบ
+  sentenceTranslation: My younger sibling is ten years old.
+  acceptedAnswers:
+    - younger brother or sister
+  reading: nɔ́ɔng · nɔ́ɔng pǒm aa-yú sìp kùuap
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: travel
+  cardType: recognition
+  prompt: ใน
+  answer: in
+  explanation: Goes before the place, as in English.
+  lemma: ใน
+  target: ใน
+  sentence: มีคนเยอะในตลาด
+  sentenceTranslation: There are many people in the market.
+  acceptedAnswers:
+    - inside
+  reading: nai · mii kon yə́ nai dtà-làat
+  grammarTags:
+    - preposition
+- id: thai-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: food-dining
+  cardType: production
+  prompt: sweet
+  answer: หวาน
+  explanation: Ask for หวานน้อย to get less sugar in a drink.
+  lemma: หวาน
+  target: หวาน
+  sentence: ชาไทยแก้วนี้หวานมาก
+  sentenceTranslation: This Thai tea is very sweet.
+  hint: (taste)
+  reading: wǎan · chaa tai gɛ̂ɛo níi wǎan mâak
+  grammarTags:
+    - adjective
+- id: thai-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: time-numbers
+  cardType: recognition
+  prompt: ทุกวัน
+  answer: every day
+  explanation: ทุก means every and goes before the time word.
+  lemma: ทุกวัน
+  target: ทุกวัน
+  sentence: แม่โทรหาฉันทุกวัน
+  sentenceTranslation: Mom calls me every day.
+  reading: túk wan · mɛ̂ɛ too hǎa chǎn túk wan
+  grammarTags:
+    - adverb
+- id: thai-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ ของผมอยู่ที่ไหน
+  answer: โทรศัพท์
+  explanation: A mobile phone is มือถือ. The final ท์ is silent.
+  lemma: โทรศัพท์
+  target: โทรศัพท์
+  sentence: โทรศัพท์ของผมอยู่ที่ไหน
+  sentenceTranslation: Where is my phone?
+  hint: (telephone)
+  reading: too-rá-sàp · too-rá-sàp kɔ̌ɔng pǒm yùu tîi-nǎi
+  grammarTags:
+    - noun
+    - classifier-เครื่อง
+- id: thai-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: travel
+  cardType: recognition
+  prompt: นั่ง
+  answer: to sit
+  explanation: Also used for riding in a vehicle.
+  lemma: นั่ง
+  target: นั่ง
+  sentence: ผมนั่งที่นี่ได้ไหม
+  sentenceTranslation: Can I sit here?
+  acceptedAnswers:
+    - sit
+  reading: nâng · pǒm nâng tîi nîi dâai mái
+  grammarTags:
+    - verb
+- id: thai-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: daily-routine
+  cardType: cloze
+  prompt: เขามี ___ สองคน
+  answer: ลูก
+  explanation: Your own child. Children in general are เด็ก.
+  lemma: ลูก
+  target: ลูก
+  sentence: เขามีลูกสองคน
+  sentenceTranslation: He has two children.
+  hint: (son or daughter, your own child)
+  reading: lûuk · káo mii lûuk sɔ̌ɔng kon
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: time-numbers
+  cardType: production
+  prompt: year
+  answer: ปี
+  explanation: Thai calendars use the Buddhist year, 543 years ahead.
+  lemma: ปี
+  target: ปี
+  sentence: ผมอยู่เมืองไทยหนึ่งปี
+  sentenceTranslation: I lived in Thailand for one year.
+  reading: bpii · pǒm yùu mʉʉang tai nʉ̀ng bpii
+  grammarTags:
+    - noun
+- id: thai-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: food-dining
+  cardType: cloze
+  prompt: ผมอยากดื่มน้ำ ___ ครับ
+  answer: เย็น
+  explanation: For drinks and objects. As a noun it means early evening.
+  lemma: เย็น
+  target: เย็น
+  sentence: ผมอยากดื่มน้ำเย็นครับ
+  sentenceTranslation: I want to drink cold water.
+  hint: (cool, drinks and objects)
+  reading: yen · pǒm yàak dʉ̀ʉm náam yen kráp
+  grammarTags:
+    - adjective
+- id: thai-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: time-numbers
+  cardType: recognition
+  prompt: วันจันทร์
+  answer: Monday
+  explanation: Named after the moon, as in English.
+  lemma: วันจันทร์
+  target: วันจันทร์
+  sentence: วันจันทร์นี้ร้านปิดครับ
+  sentenceTranslation: The shop is closed this Monday.
+  reading: wan-jan · wan-jan níi ráan bpìt kráp
+  grammarTags:
+    - noun
+- id: thai-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ คนนี้น่ารักมาก
+  answer: เด็ก
+  explanation: A young person in general, not your own child.
+  lemma: เด็ก
+  target: เด็ก
+  sentence: เด็กคนนี้น่ารักมาก
+  sentenceTranslation: This child is very cute.
+  hint: (child, young person in general)
+  reading: dèk · dèk kon níi nâa-rák mâak
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: time-numbers
+  cardType: recognition
+  prompt: วันเสาร์
+  answer: Saturday
+  explanation: เสาร์อาทิตย์ means weekend.
+  lemma: วันเสาร์
+  target: วันเสาร์
+  sentence: วันเสาร์เราไปดูหนัง
+  sentenceTranslation: On Saturday we go see a movie.
+  reading: wan-sǎo · wan-sǎo rao bpai duu nǎng
+  grammarTags:
+    - noun
+- id: thai-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: daily-routine
+  cardType: production
+  prompt: older sibling
+  answer: พี่
+  explanation: Also a friendly way to address anyone a little older than you.
+  lemma: พี่
+  target: พี่
+  sentence: พี่ของฉันเรียนที่เชียงใหม่
+  sentenceTranslation: My older sibling studies in Chiang Mai.
+  reading: pîi · pîi kɔ̌ɔng chǎn riian tîi chiiang-mài
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: travel
+  cardType: recognition
+  prompt: รอ
+  answer: to wait
+  explanation: No word for for is needed.
+  lemma: รอ
+  target: รอ
+  sentence: เรารอเพื่อนที่โรงแรม
+  sentenceTranslation: We are waiting for a friend at the hotel.
+  acceptedAnswers:
+    - to wait for
+    - wait
+    - wait for
+  reading: rɔɔ · rao rɔɔ pʉ̂ʉan tîi roong-rɛɛm
+  grammarTags:
+    - verb
+- id: thai-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: shopping
+  cardType: recognition
+  prompt: เปิด
+  answer: to open
+  explanation: Also means to turn on a light or machine.
+  lemma: เปิด
+  target: เปิด
+  sentence: ร้านนี้เปิดกี่โมง
+  sentenceTranslation: What time does this shop open?
+  acceptedAnswers:
+    - open
+    - to turn on
+    - turn on
+  reading: bpə̀ət · ráan níi bpə̀ət gìi moong
+  grammarTags:
+    - verb
+- id: thai-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: greetings
+  cardType: recognition
+  prompt: เรา
+  answer: we
+  explanation: Friends and couples also use it to mean I in casual speech.
+  lemma: เรา
+  target: เรา
+  sentence: เราเป็นเพื่อนกันครับ
+  sentenceTranslation: We are friends.
+  acceptedAnswers:
+    - us
+  reading: rao · rao bpen pʉ̂ʉan gan kráp
+  grammarTags:
+    - pronoun
+- id: thai-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: opinions
+  cardType: production
+  prompt: fun
+  answer: สนุก
+  explanation: A key idea in Thai culture. It describes activities, not people.
+  lemma: สนุก
+  target: สนุก
+  sentence: เรียนภาษาไทยสนุกไหม
+  sentenceTranslation: Is learning Thai fun?
+  reading: sà-nùk · riian paa-sǎa tai sà-nùk mái
+  grammarTags:
+    - adjective
+- id: thai-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: time-numbers
+  cardType: cloze
+  prompt: เสื้อตัวนี้สอง ___ บาท
+  answer: ร้อย
+  explanation: One hundred is หนึ่งร้อย or just ร้อย.
+  lemma: ร้อย
+  target: ร้อย
+  sentence: เสื้อตัวนี้สองร้อยบาท
+  sentenceTranslation: This shirt is two hundred baht.
+  hint: (hundred)
+  reading: rɔ́ɔi · sʉ̂ʉa dtuua níi sɔ̌ɔng rɔ́ɔi bàat
+  grammarTags:
+    - number
+- id: thai-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: shopping
+  cardType: recognition
+  prompt: ปิด
+  answer: to close
+  explanation: Also means to turn off a light or machine.
+  lemma: ปิด
+  target: ปิด
+  sentence: ธนาคารปิดวันเสาร์ครับ
+  sentenceTranslation: The bank is closed on Saturday.
+  acceptedAnswers:
+    - closed
+    - to turn off
+    - close
+    - turn off
+  reading: bpìt · tá-naa-kaan bpìt wan-sǎo kráp
+  grammarTags:
+    - verb
+- id: thai-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: food-dining
+  cardType: cloze
+  prompt: ฉัน ___ ชาเย็นหนึ่งแก้ว
+  answer: ขอ
+  explanation: Polite way to request a thing. Put it first, then the item.
+  lemma: ขอ
+  target: ขอ
+  sentence: ฉันขอชาเย็นหนึ่งแก้ว
+  sentenceTranslation: May I have one iced tea?
+  hint: (may I have, polite request for a thing)
+  reading: kɔ̌ɔ · chǎn kɔ̌ɔ chaa yen nʉ̀ng gɛ̂ɛo
+  grammarTags:
+    - verb
+- id: thai-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: travel
+  cardType: recognition
+  prompt: ห้อง
+  answer: room
+  explanation: It serves as its own classifier.
+  lemma: ห้อง
+  target: ห้อง
+  sentence: โรงแรมนี้มีร้อยห้อง
+  sentenceTranslation: This hotel has one hundred rooms.
+  reading: hɔ̂ng · roong-rɛɛm níi mii rɔ́ɔi hɔ̂ng
+  grammarTags:
+    - noun
+    - classifier-ห้อง
+- id: thai-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: daily-routine
+  cardType: production
+  prompt: younger sibling
+  answer: น้อง
+  explanation: Also used to address younger people and waiting staff.
+  lemma: น้อง
+  target: น้อง
+  sentence: น้องผมอายุสิบขวบ
+  sentenceTranslation: My younger sibling is ten years old.
+  reading: nɔ́ɔng · nɔ́ɔng pǒm aa-yú sìp kùuap
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: time-numbers
+  cardType: recognition
+  prompt: พัน
+  answer: thousand
+  explanation: Thai also has หมื่น for ten thousand.
+  lemma: พัน
+  target: พัน
+  sentence: รองเท้าคู่นี้หนึ่งพันบาท
+  sentenceTranslation: These shoes are one thousand baht.
+  acceptedAnswers:
+    - one thousand
+  reading: pan · rɔɔng-táao kûu níi nʉ̀ng pan bàat
+  grammarTags:
+    - number
+- id: thai-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: greetings
+  cardType: cloze
+  prompt: คุณพ่อ ___ เท่าไหร่คะ
+  answer: อายุ
+  explanation: Used like a verb, so no word for is appears.
+  lemma: อายุ
+  target: อายุ
+  sentence: คุณพ่ออายุเท่าไหร่คะ
+  sentenceTranslation: How old is your father?
+  hint: (age)
+  reading: aa-yú · kun pɔ̂ɔ aa-yú tâo-rài ká
+  grammarTags:
+    - noun
+- id: thai-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: time-numbers
+  cardType: cloze
+  prompt: แม่โทรหาฉัน ___
+  answer: ทุกวัน
+  explanation: ทุก means every and goes before the time word.
+  lemma: ทุกวัน
+  target: ทุกวัน
+  sentence: แม่โทรหาฉันทุกวัน
+  sentenceTranslation: Mom calls me every day.
+  hint: (every day)
+  reading: túk wan · mɛ̂ɛ too hǎa chǎn túk wan
+  grammarTags:
+    - adverb
+- id: thai-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: daily-routine
+  cardType: production
+  prompt: son or daughter
+  answer: ลูก
+  explanation: Your own child. Children in general are เด็ก.
+  lemma: ลูก
+  target: ลูก
+  sentence: เขามีลูกสองคน
+  sentenceTranslation: He has two children.
+  hint: (your own child)
+  reading: lûuk · káo mii lûuk sɔ̌ɔng kon
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: time-numbers
+  cardType: recognition
+  prompt: ยี่สิบ
+  answer: twenty
+  explanation: Irregular form. Two is สอง, but twenty uses ยี่.
+  lemma: ยี่สิบ
+  target: ยี่สิบ
+  sentence: น้ำขวดนี้ยี่สิบบาท
+  sentenceTranslation: This bottle of water is twenty baht.
+  reading: yîi-sìp · náam kùuat níi yîi-sìp bàat
+  grammarTags:
+    - number
+- id: thai-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: shopping
+  cardType: recognition
+  prompt: นั่น
+  answer: that (as a pronoun)
+  explanation: Stands alone as that. After a noun use นั้น with a high tone.
+  lemma: นั่น
+  target: นั่น
+  sentence: นั่นรถของคุณใช่ไหม
+  sentenceTranslation: Is that your car?
+  acceptedAnswers:
+    - that
+  reading: nân · nân rót kɔ̌ɔng kun châi mái
+  grammarTags:
+    - pronoun
+- id: thai-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: travel
+  cardType: recognition
+  prompt: ตั๋ว
+  answer: ticket
+  explanation: Rising tone. Counted with ใบ.
+  lemma: ตั๋ว
+  target: ตั๋ว
+  sentence: ฉันซื้อตั๋วสองใบค่ะ
+  sentenceTranslation: I bought two tickets.
+  reading: dtǔua · chǎn sʉ́ʉ dtǔua sɔ̌ɔng bai kâ
+  grammarTags:
+    - noun
+    - classifier-ใบ
+- id: thai-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: connectors
+  cardType: cloze
+  prompt: ___ ฝนตก ผมไม่ไป
+  answer: ถ้า
+  explanation: Starts the condition. The result can begin with ก็.
+  lemma: ถ้า
+  target: ถ้า
+  sentence: ถ้าฝนตก ผมไม่ไป
+  sentenceTranslation: If it rains, I won't go.
+  hint: (if)
+  reading: tâa · tâa fǒn dtòk, pǒm mâi bpai
+  grammarTags:
+    - conjunction
+- id: thai-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ เราไปดูหนัง
+  answer: วันเสาร์
+  explanation: เสาร์อาทิตย์ means weekend.
+  lemma: วันเสาร์
+  target: วันเสาร์
+  sentence: วันเสาร์เราไปดูหนัง
+  sentenceTranslation: On Saturday we go see a movie.
+  hint: (Saturday)
+  reading: wan-sǎo · wan-sǎo rao bpai duu nǎng
+  grammarTags:
+    - noun
+- id: thai-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: travel
+  cardType: recognition
+  prompt: เที่ยว
+  answer: to go out for fun
+  explanation: Covers trips, sightseeing and nights out. Usually follows ไป.
+  lemma: เที่ยว
+  target: เที่ยว
+  sentence: ปีนี้เราไปเที่ยวภูเก็ต
+  sentenceTranslation: This year we're going on a trip to Phuket.
+  acceptedAnswers:
+    - to travel for pleasure
+    - to travel
+    - go out for fun
+    - travel for pleasure
+    - travel
+  reading: tîao · bpii níi rao bpai tîao puu-gèt
+  grammarTags:
+    - verb
+- id: thai-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: daily-routine
+  cardType: production
+  prompt: child
+  answer: เด็ก
+  explanation: A young person in general, not your own child.
+  lemma: เด็ก
+  target: เด็ก
+  sentence: เด็กคนนี้น่ารักมาก
+  sentenceTranslation: This child is very cute.
+  hint: (young person in general)
+  reading: dèk · dèk kon níi nâa-rák mâak
+  grammarTags:
+    - noun
+    - classifier-คน
+- id: thai-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: shopping
+  cardType: recognition
+  prompt: เยอะ
+  answer: a lot
+  explanation: Informal word for quantity. It comes after the noun or verb.
+  lemma: เยอะ
+  target: เยอะ
+  sentence: ที่ตลาดมีผลไม้เยอะ
+  sentenceTranslation: There is a lot of fruit at the market.
+  acceptedAnswers:
+    - many
+    - lots
+  reading: yə́ · tîi dtà-làat mii pǒn-lá-máai yə́
+  grammarTags:
+    - adverb
+- id: thai-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: greetings
+  cardType: cloze
+  prompt: ___ เป็นเพื่อนกันครับ
+  answer: เรา
+  explanation: Friends and couples also use it to mean I in casual speech.
+  lemma: เรา
+  target: เรา
+  sentence: เราเป็นเพื่อนกันครับ
+  sentenceTranslation: We are friends.
+  hint: (we)
+  reading: rao · rao bpen pʉ̂ʉan gan kráp
+  grammarTags:
+    - pronoun
+- id: thai-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: shopping
+  cardType: production
+  prompt: to open
+  answer: เปิด
+  explanation: Also means to turn on a light or machine.
+  lemma: เปิด
+  target: เปิด
+  sentence: ร้านนี้เปิดกี่โมง
+  sentenceTranslation: What time does this shop open?
+  reading: bpə̀ət · ráan níi bpə̀ət gìi moong
+  grammarTags:
+    - verb
+- id: thai-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: travel
+  cardType: production
+  prompt: room
+  answer: ห้อง
+  explanation: It serves as its own classifier.
+  lemma: ห้อง
+  target: ห้อง
+  sentence: โรงแรมนี้มีร้อยห้อง
+  sentenceTranslation: This hotel has one hundred rooms.
+  reading: hɔ̂ng · roong-rɛɛm níi mii rɔ́ɔi hɔ̂ng
+  grammarTags:
+    - noun
+    - classifier-ห้อง
+- id: thai-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: greetings
+  cardType: production
+  prompt: age
+  answer: อายุ
+  explanation: Used like a verb, so no word for is appears.
+  lemma: อายุ
+  target: อายุ
+  sentence: คุณพ่ออายุเท่าไหร่คะ
+  sentenceTranslation: How old is your father?
+  reading: aa-yú · kun pɔ̂ɔ aa-yú tâo-rài ká
+  grammarTags:
+    - noun
+- id: thai-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: time-numbers
+  cardType: cloze
+  prompt: น้ำขวดนี้ ___ บาท
+  answer: ยี่สิบ
+  explanation: Irregular form. Two is สอง, but twenty uses ยี่.
+  lemma: ยี่สิบ
+  target: ยี่สิบ
+  sentence: น้ำขวดนี้ยี่สิบบาท
+  sentenceTranslation: This bottle of water is twenty baht.
+  hint: (twenty)
+  reading: yîi-sìp · náam kùuat níi yîi-sìp bàat
+  grammarTags:
+    - number
+- id: thai-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: travel
+  cardType: production
+  prompt: ticket
+  answer: ตั๋ว
+  explanation: Rising tone. Counted with ใบ.
+  lemma: ตั๋ว
+  target: ตั๋ว
+  sentence: ฉันซื้อตั๋วสองใบค่ะ
+  sentenceTranslation: I bought two tickets.
+  reading: dtǔua · chǎn sʉ́ʉ dtǔua sɔ̌ɔng bai kâ
+  grammarTags:
+    - noun
+    - classifier-ใบ
+- id: thai-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: travel
+  cardType: cloze
+  prompt: ปีนี้เราไป ___ ภูเก็ต
+  answer: เที่ยว
+  explanation: Covers trips, sightseeing and nights out. Usually follows ไป.
+  lemma: เที่ยว
+  target: เที่ยว
+  sentence: ปีนี้เราไปเที่ยวภูเก็ต
+  sentenceTranslation: This year we're going on a trip to Phuket.
+  hint: (to go out for fun, trips and outings)
+  reading: tîao · bpii níi rao bpai tîao puu-gèt
+  grammarTags:
+    - verb

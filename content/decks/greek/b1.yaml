@@ -1,0 +1,7290 @@
+- id: greek-b1-001
+  level: B1
+  frequencyRank: 1
+  situation: connectors
+  cardType: recognition
+  prompt: ωστόσο
+  answer: however
+  explanation: More formal than όμως.
+  lemma: ωστόσο
+  target: ωστόσο
+  sentence: Είναι ακριβό· ωστόσο αξίζει τα λεφτά του.
+  sentenceTranslation: It's expensive; however, it's worth the money.
+  acceptedAnswers:
+    - nevertheless
+    - yet
+  reading: ostóso
+  grammarTags:
+    - conjunction
+- id: greek-b1-002
+  level: B1
+  frequencyRank: 2
+  situation: opinions
+  cardType: cloze
+  prompt: Κατά τη ___, πρέπει να περιμένουμε.
+  answer: γνώμη μου
+  explanation: Κατά plus accusative means according to.
+  lemma: γνώμη μου
+  target: γνώμη μου
+  sentence: Κατά τη γνώμη μου, πρέπει να περιμένουμε.
+  sentenceTranslation: In my opinion, we should wait.
+  acceptedAnswers:
+    - άποψή μου
+    - άποψη μου
+  hint: (in my opinion, two words after κατά τη)
+  reading: Katá ti ghnómi mu, prépi na periménume.
+  grammarTags:
+    - phrase
+- id: greek-b1-003
+  level: B1
+  frequencyRank: 3
+  situation: daily-routine
+  cardType: production
+  prompt: I get used to
+  answer: συνηθίζω
+  explanation: Also means to be in the habit of.
+  lemma: συνηθίζω
+  target: συνηθίζω
+  sentence: Σιγά σιγά συνηθίζω τη ζωή στο χωριό.
+  sentenceTranslation: Little by little I'm getting used to village life.
+  reading: sinithízo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-004
+  level: B1
+  frequencyRank: 4
+  situation: work-study
+  cardType: recognition
+  prompt: η εμπειρία
+  answer: the experience
+  explanation: The adjective is έμπειρος, experienced.
+  lemma: εμπειρία
+  target: η εμπειρία
+  sentence: Η εμπειρία μετράει περισσότερο από το πτυχίο.
+  sentenceTranslation: Experience counts more than the degree.
+  acceptedAnswers:
+    - experience
+  reading: i embiría
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-005
+  level: B1
+  frequencyRank: 5
+  situation: connectors
+  cardType: cloze
+  prompt: ___ ότι κουράστηκα, πέρασα πολύ ωραία.
+  answer: Παρά το γεγονός
+  explanation: Followed by ότι and a full clause.
+  lemma: παρά το γεγονός
+  target: Παρά το γεγονός
+  sentence: Παρά το γεγονός ότι κουράστηκα, πέρασα πολύ ωραία.
+  sentenceTranslation: Despite the fact that I got tired, I had a very nice time.
+  hint: (despite the fact, three words)
+  reading: Pará to yeghonós óti kurástika, pérasa polí oréa.
+  grammarTags:
+    - phrase
+- id: greek-b1-006
+  level: B1
+  frequencyRank: 6
+  situation: work-study
+  cardType: production
+  prompt: I resign
+  answer: παραιτούμαι
+  explanation: Followed by από. The past is παραιτήθηκα.
+  lemma: παραιτούμαι
+  target: παραιτούμαι
+  sentence: Παραιτούμαι από τη θέση μου.
+  sentenceTranslation: I resign from my position.
+  reading: paretúme
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-007
+  level: B1
+  frequencyRank: 7
+  situation: opinions
+  cardType: recognition
+  prompt: αισιόδοξος
+  answer: optimistic
+  explanation: The opposite is απαισιόδοξος.
+  lemma: αισιόδοξος
+  target: αισιόδοξος
+  sentence: Είμαι αισιόδοξος για το μέλλον.
+  sentenceTranslation: I am optimistic about the future.
+  hint: (masculine)
+  reading: esiódhoxos
+  grammarTags:
+    - adjective
+- id: greek-b1-008
+  level: B1
+  frequencyRank: 8
+  situation: travel
+  cardType: cloze
+  prompt: ___, θα έπαιρνα το τρένο.
+  answer: Αν ήξερα
+  explanation: Αν with a past form plus θα with a past form is an unreal condition.
+  lemma: αν ξέρω
+  target: Αν ήξερα
+  sentence: Αν ήξερα, θα έπαιρνα το τρένο.
+  sentenceTranslation: If I had known, I would have taken the train.
+  hint: (if I had known, two words)
+  reading: An íxera, tha éperna to tréno.
+  grammarTags:
+    - phrase
+- id: greek-b1-009
+  level: B1
+  frequencyRank: 9
+  situation: opinions
+  cardType: production
+  prompt: the point of view
+  answer: η άποψη
+  explanation: Από αυτή την άποψη means in this respect.
+  lemma: άποψη
+  target: η άποψη
+  sentence: Η άποψή σου με ενδιαφέρει.
+  sentenceTranslation: Your point of view interests me.
+  acceptedAnswers:
+    - άποψη
+  reading: i ápopsi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-010
+  level: B1
+  frequencyRank: 10
+  situation: health-help
+  cardType: recognition
+  prompt: το άγχος
+  answer: stress
+  explanation: Έχω άγχος means I am stressed.
+  lemma: άγχος
+  target: το άγχος
+  sentence: Το άγχος επηρεάζει τον ύπνο μου.
+  sentenceTranslation: Stress affects my sleep.
+  acceptedAnswers:
+    - anxiety
+    - the stress
+  reading: to ánhos
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-011
+  level: B1
+  frequencyRank: 11
+  situation: daily-routine
+  cardType: production
+  prompt: the habit
+  answer: η συνήθεια
+  explanation: The adverb is συνήθως, usually.
+  lemma: συνήθεια
+  target: η συνήθεια
+  sentence: Η συνήθεια αυτή κόβεται δύσκολα.
+  sentenceTranslation: This habit is hard to break.
+  acceptedAnswers:
+    - συνήθεια
+  reading: i siníthia
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-012
+  level: B1
+  frequencyRank: 12
+  situation: health-help
+  cardType: cloze
+  prompt: Προσπαθώ να ___ τα λιπαρά.
+  answer: αποφεύγω
+  explanation: Built from από and φεύγω.
+  lemma: αποφεύγω
+  target: αποφεύγω
+  sentence: Προσπαθώ να αποφεύγω τα λιπαρά.
+  sentenceTranslation: I try to avoid fatty foods.
+  hint: (to avoid)
+  reading: Prospathó na apofévgho ta lipará.
+  grammarTags:
+    - verb
+    - subjunctive
+- id: greek-b1-013
+  level: B1
+  frequencyRank: 13
+  situation: daily-routine
+  cardType: recognition
+  prompt: μετακομίζω
+  answer: I move house
+  explanation: The noun is μετακόμιση.
+  lemma: μετακομίζω
+  target: μετακομίζω
+  sentence: Μετακομίζω σε μεγαλύτερο σπίτι τον Μάρτιο.
+  sentenceTranslation: I'm moving to a bigger house in March.
+  acceptedAnswers:
+    - I move
+  reading: metakomízo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-014
+  level: B1
+  frequencyRank: 14
+  situation: work-study
+  cardType: cloze
+  prompt: Ποιος είναι ___ για αυτό το έργο;
+  answer: υπεύθυνος
+  explanation: Followed by για. The opposite is ανεύθυνος.
+  lemma: υπεύθυνος
+  target: υπεύθυνος
+  sentence: Ποιος είναι υπεύθυνος για αυτό το έργο;
+  sentenceTranslation: Who is responsible for this project?
+  hint: (responsible, masculine)
+  reading: Pyos íne ipéfthinos ya aftó to érgho?
+  grammarTags:
+    - adjective
+- id: greek-b1-015
+  level: B1
+  frequencyRank: 15
+  situation: opinions
+  cardType: production
+  prompt: impressive
+  answer: εντυπωσιακός
+  explanation: From εντύπωση, impression.
+  lemma: εντυπωσιακός
+  target: εντυπωσιακός
+  sentence: Ο ναός είναι εντυπωσιακός τη νύχτα.
+  sentenceTranslation: The temple is impressive at night.
+  hint: (masculine)
+  reading: endiposiakós
+  grammarTags:
+    - adjective
+- id: greek-b1-016
+  level: B1
+  frequencyRank: 16
+  situation: connectors
+  cardType: recognition
+  prompt: εφόσον
+  answer: provided that
+  explanation: Gives a condition or an accepted reason.
+  lemma: εφόσον
+  target: εφόσον
+  sentence: Θα έρθω εφόσον τελειώσω νωρίς.
+  sentenceTranslation: I'll come provided that I finish early.
+  acceptedAnswers:
+    - since
+    - as long as
+  reading: efóson
+  grammarTags:
+    - conjunction
+- id: greek-b1-017
+  level: B1
+  frequencyRank: 17
+  situation: time-numbers
+  cardType: cloze
+  prompt: Στρώσε το τραπέζι, στο ___ θα κόψω ψωμί.
+  answer: μεταξύ
+  explanation: Στο μεταξύ is a fixed phrase.
+  lemma: μεταξύ
+  target: μεταξύ
+  sentence: Στρώσε το τραπέζι, στο μεταξύ θα κόψω ψωμί.
+  sentenceTranslation: Set the table, meanwhile I'll cut bread.
+  hint: (meanwhile)
+  reading: Stróse to trapézi, sto metaxí tha kópso psomí.
+  grammarTags:
+    - phrase
+- id: greek-b1-018
+  level: B1
+  frequencyRank: 18
+  situation: shopping
+  cardType: production
+  prompt: the guarantee / warranty
+  answer: η εγγύηση
+  explanation: Also means a deposit for rent.
+  lemma: εγγύηση
+  target: η εγγύηση
+  sentence: Η εγγύηση ισχύει για δύο χρόνια.
+  sentenceTranslation: The warranty is valid for two years.
+  acceptedAnswers:
+    - εγγύηση
+  reading: i engíisi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-019
+  level: B1
+  frequencyRank: 19
+  situation: food-dining
+  cardType: cloze
+  prompt: Μου δίνεις τη ___ για τη μηλόπιτα;
+  answer: συνταγή
+  explanation: The same word means prescription.
+  lemma: συνταγή
+  target: συνταγή
+  sentence: Μου δίνεις τη συνταγή για τη μηλόπιτα;
+  sentenceTranslation: Will you give me the recipe for the apple pie?
+  hint: (recipe, for cooking)
+  reading: Mu dhínis ti sindayí ya ti milópita?
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-020
+  level: B1
+  frequencyRank: 20
+  situation: shopping
+  cardType: recognition
+  prompt: επιστρέφω
+  answer: I return
+  explanation: Used for goods and for going back.
+  lemma: επιστρέφω
+  target: επιστρέφω
+  sentence: Θέλω να επιστρέψω αυτή την μπλούζα.
+  sentenceTranslation: I want to return this blouse.
+  acceptedAnswers:
+    - I give back
+  reading: epistréfo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-021
+  level: B1
+  frequencyRank: 21
+  situation: opinions
+  cardType: recognition
+  prompt: αμφιβάλλω
+  answer: I doubt
+  explanation: Followed by αν or ότι.
+  lemma: αμφιβάλλω
+  target: αμφιβάλλω
+  sentence: Αμφιβάλλω αν θα έρθει στην ώρα του.
+  sentenceTranslation: I doubt whether he will come on time.
+  reading: amfiválo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-022
+  level: B1
+  frequencyRank: 22
+  situation: daily-routine
+  cardType: cloze
+  prompt: Μικρός ___ στον δρόμο με τους φίλους μου.
+  answer: έπαιζα
+  explanation: The past continuous describes repeated past actions.
+  lemma: παίζω
+  target: έπαιζα
+  sentence: Μικρός έπαιζα στον δρόμο με τους φίλους μου.
+  sentenceTranslation: As a child I used to play in the street with my friends.
+  hint: (I used to play)
+  reading: Mikrós épeza ston dhrómo me tus fílus mu.
+  grammarTags:
+    - verb
+    - past-continuous
+- id: greek-b1-023
+  level: B1
+  frequencyRank: 23
+  situation: travel
+  cardType: production
+  prompt: the route
+  answer: η διαδρομή
+  explanation: Also means the ride itself.
+  lemma: διαδρομή
+  target: η διαδρομή
+  sentence: Η διαδρομή περνάει μέσα από το δάσος.
+  sentenceTranslation: The route goes through the forest.
+  acceptedAnswers:
+    - διαδρομή
+  reading: i dhiadhromí
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-024
+  level: B1
+  frequencyRank: 24
+  situation: daily-routine
+  cardType: recognition
+  prompt: μεγαλώνω
+  answer: I grow up
+  explanation: Works with or without an object.
+  lemma: μεγαλώνω
+  target: μεγαλώνω
+  sentence: Μεγαλώνω δύο παιδιά μόνη μου.
+  sentenceTranslation: I am raising two children on my own.
+  acceptedAnswers:
+    - I raise
+    - I grow older
+  reading: meghalóno
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-025
+  level: B1
+  frequencyRank: 25
+  situation: work-study
+  cardType: cloze
+  prompt: Αύριο έχω ___ για μια νέα θέση.
+  answer: συνέντευξη
+  explanation: The journalist's interview is the same word.
+  lemma: συνέντευξη
+  target: συνέντευξη
+  sentence: Αύριο έχω συνέντευξη για μια νέα θέση.
+  sentenceTranslation: Tomorrow I have an interview for a new position.
+  hint: (interview, for a job)
+  reading: Ávrio ého sinéndefxi ya mya néa thési.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-026
+  level: B1
+  frequencyRank: 26
+  situation: connectors
+  cardType: recognition
+  prompt: δηλαδή
+  answer: that is
+  explanation: Very common for clarifying what someone said.
+  lemma: δηλαδή
+  target: δηλαδή
+  sentence: Δηλαδή, δεν θα έρθεις μαζί μας;
+  sentenceTranslation: So you mean you're not coming with us?
+  acceptedAnswers:
+    - in other words
+    - so you mean
+  reading: dhiladhí
+  grammarTags:
+    - adverb
+- id: greek-b1-027
+  level: B1
+  frequencyRank: 27
+  situation: work-study
+  cardType: production
+  prompt: the CV / résumé
+  answer: το βιογραφικό
+  explanation: Short for βιογραφικό σημείωμα.
+  lemma: βιογραφικό
+  target: το βιογραφικό
+  sentence: Το βιογραφικό σου είναι πολύ καλό.
+  sentenceTranslation: Your CV is very good.
+  acceptedAnswers:
+    - βιογραφικό
+  reading: to vioghrafikó
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-028
+  level: B1
+  frequencyRank: 28
+  situation: connectors
+  cardType: cloze
+  prompt: Δεν πάω, ___ έρθεις κι εσύ.
+  answer: εκτός αν
+  explanation: Literally except if.
+  lemma: εκτός αν
+  target: εκτός αν
+  sentence: Δεν πάω, εκτός αν έρθεις κι εσύ.
+  sentenceTranslation: I'm not going unless you come too.
+  acceptedAnswers:
+    - εκτός κι αν
+  hint: (unless)
+  reading: Dhen páo, ektós an érthis ki esí.
+  grammarTags:
+    - conjunction
+- id: greek-b1-029
+  level: B1
+  frequencyRank: 29
+  situation: health-help
+  cardType: recognition
+  prompt: η υγεία
+  answer: health
+  explanation: The toast γεια μας comes from this word.
+  lemma: υγεία
+  target: η υγεία
+  sentence: Η υγεία είναι πάνω από όλα.
+  sentenceTranslation: Health comes before everything.
+  acceptedAnswers:
+    - the health
+  reading: i iyía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-030
+  level: B1
+  frequencyRank: 30
+  situation: connectors
+  cardType: production
+  prompt: therefore
+  answer: επομένως
+  explanation: More formal than οπότε.
+  lemma: επομένως
+  target: επομένως
+  sentence: Έχει απεργία, επομένως δεν έχει μετρό.
+  sentenceTranslation: There's a strike, therefore there's no metro.
+  acceptedAnswers:
+    - άρα
+    - συνεπώς
+    - οπότε
+  reading: epoménos
+  grammarTags:
+    - adverb
+- id: greek-b1-031
+  level: B1
+  frequencyRank: 31
+  situation: health-help
+  cardType: cloze
+  prompt: ___ το πόδι μου στο ποδόσφαιρο.
+  answer: Τραυμάτισα
+  explanation: Past of τραυματίζω. The noun is τραύμα.
+  lemma: τραυματίζω
+  target: Τραυμάτισα
+  sentence: Τραυμάτισα το πόδι μου στο ποδόσφαιρο.
+  sentenceTranslation: I injured my leg playing football.
+  hint: (I injured)
+  reading: Travmátisa to pódhi mu sto podhósfero.
+  grammarTags:
+    - verb
+    - past
+- id: greek-b1-032
+  level: B1
+  frequencyRank: 32
+  situation: travel
+  cardType: recognition
+  prompt: η απεργία
+  answer: the strike
+  explanation: From α-, without, and έργο, work.
+  lemma: απεργία
+  target: η απεργία
+  sentence: Η απεργία των πλοίων τελειώνει αύριο.
+  sentenceTranslation: The ship strike ends tomorrow.
+  acceptedAnswers:
+    - strike
+  reading: i aperyía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-033
+  level: B1
+  frequencyRank: 33
+  situation: health-help
+  cardType: production
+  prompt: the treatment / therapy
+  answer: η θεραπεία
+  explanation: The verb is θεραπεύω.
+  lemma: θεραπεία
+  target: η θεραπεία
+  sentence: Η θεραπεία κρατάει έξι μήνες.
+  sentenceTranslation: The treatment lasts six months.
+  acceptedAnswers:
+    - θεραπεία
+  reading: i therapía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-034
+  level: B1
+  frequencyRank: 34
+  situation: travel
+  cardType: cloze
+  prompt: Η πτήση μας ___ χωρίς προειδοποίηση.
+  answer: ακυρώθηκε
+  explanation: Passive past of ακυρώνω, ending in -θηκε.
+  lemma: ακυρώνω
+  target: ακυρώθηκε
+  sentence: Η πτήση μας ακυρώθηκε χωρίς προειδοποίηση.
+  sentenceTranslation: Our flight was cancelled without warning.
+  hint: (was cancelled)
+  reading: I ptísi mas akiróthike horís proidhopíisi.
+  grammarTags:
+    - verb
+    - past
+    - mediopassive
+- id: greek-b1-035
+  level: B1
+  frequencyRank: 35
+  situation: opinions
+  cardType: recognition
+  prompt: με εκνευρίζει
+  answer: it annoys me
+  explanation: The annoying thing is the subject.
+  lemma: εκνευρίζω
+  target: με εκνευρίζει
+  sentence: Με εκνευρίζει ο θόρυβος από τον δρόμο.
+  sentenceTranslation: The noise from the street annoys me.
+  acceptedAnswers:
+    - it irritates me
+    - he annoys me
+  reading: me eknevrízi
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-036
+  level: B1
+  frequencyRank: 36
+  situation: travel
+  cardType: production
+  prompt: the destination
+  answer: ο προορισμός
+  explanation: From προορίζω, to intend.
+  lemma: προορισμός
+  target: ο προορισμός
+  sentence: Ο προορισμός μας είναι η Μήλος.
+  sentenceTranslation: Our destination is Milos.
+  acceptedAnswers:
+    - προορισμός
+  reading: o proorizmós
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-b1-037
+  level: B1
+  frequencyRank: 37
+  situation: opinions
+  cardType: cloze
+  prompt: Είμαι ___ από την εξυπηρέτηση.
+  answer: απογοητευμένη
+  explanation: Followed by από.
+  lemma: απογοητευμένος
+  target: απογοητευμένη
+  sentence: Είμαι απογοητευμένη από την εξυπηρέτηση.
+  sentenceTranslation: I am disappointed with the service.
+  hint: (disappointed, feminine)
+  reading: Íme apoghoitevméni apó tin exipirétisi.
+  grammarTags:
+    - adjective
+- id: greek-b1-038
+  level: B1
+  frequencyRank: 38
+  situation: time-numbers
+  cardType: recognition
+  prompt: την επόμενη φορά
+  answer: next time
+  explanation: Accusative is used for time expressions.
+  lemma: την επόμενη φορά
+  target: την επόμενη φορά
+  sentence: Την επόμενη φορά θα πληρώσω εγώ.
+  sentenceTranslation: Next time I'll pay.
+  reading: tin epómeni forá
+  grammarTags:
+    - phrase
+- id: greek-b1-039
+  level: B1
+  frequencyRank: 39
+  situation: opinions
+  cardType: production
+  prompt: I admit
+  answer: παραδέχομαι
+  explanation: Followed by ότι.
+  lemma: παραδέχομαι
+  target: παραδέχομαι
+  sentence: Παραδέχομαι ότι έκανα λάθος.
+  sentenceTranslation: I admit that I made a mistake.
+  acceptedAnswers:
+    - ομολογώ
+  reading: paradhéhome
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-040
+  level: B1
+  frequencyRank: 40
+  situation: time-numbers
+  cardType: cloze
+  prompt: Έχεις δει τον Γιώργο ___;
+  answer: τελευταία
+  explanation: Πρόσφατα is a close synonym.
+  lemma: τελευταία
+  target: τελευταία
+  sentence: Έχεις δει τον Γιώργο τελευταία;
+  sentenceTranslation: Have you seen Giorgos lately?
+  acceptedAnswers:
+    - πρόσφατα
+  hint: (recently / lately)
+  reading: Éhis dhi ton Yórgho teleftéa?
+  grammarTags:
+    - adverb
+- id: greek-b1-041
+  level: B1
+  frequencyRank: 41
+  situation: greetings
+  cardType: recognition
+  prompt: Να σου ζήσει!
+  answer: congratulations on the new baby!
+  explanation: Said to new parents and on name days of children.
+  lemma: Να σου ζήσει
+  target: Να σου ζήσει!
+  sentence: Να σου ζήσει το μωρό!
+  sentenceTranslation: May your baby have a long life!
+  acceptedAnswers:
+    - may your child live long!
+  reading: Na su zísi!
+  grammarTags:
+    - phrase
+- id: greek-b1-042
+  level: B1
+  frequencyRank: 42
+  situation: time-numbers
+  cardType: production
+  prompt: the decade
+  answer: η δεκαετία
+  explanation: Joins δέκα, ten, and έτος, year.
+  lemma: δεκαετία
+  target: η δεκαετία
+  sentence: Η δεκαετία του ογδόντα είχε ωραία μουσική.
+  sentenceTranslation: The eighties had nice music.
+  acceptedAnswers:
+    - δεκαετία
+  reading: i dhekaetía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-043
+  level: B1
+  frequencyRank: 43
+  situation: greetings
+  cardType: cloze
+  prompt: ___ που σε γνώρισα, θα τα πούμε.
+  answer: Χάρηκα
+  explanation: Past of χαίρομαι. Used at the end of a first meeting.
+  lemma: χαίρομαι
+  target: Χάρηκα
+  sentence: Χάρηκα που σε γνώρισα, θα τα πούμε.
+  sentenceTranslation: I'm glad I met you, we'll talk.
+  hint: (I'm glad)
+  reading: Hárika pu se ghnórisa, tha ta púme.
+  grammarTags:
+    - verb
+    - past
+    - mediopassive
+- id: greek-b1-044
+  level: B1
+  frequencyRank: 44
+  situation: daily-routine
+  cardType: recognition
+  prompt: το περιβάλλον
+  answer: the environment
+  explanation: Also used for a work or family setting.
+  lemma: περιβάλλον
+  target: το περιβάλλον
+  sentence: Το περιβάλλον χρειάζεται προστασία.
+  sentenceTranslation: The environment needs protection.
+  acceptedAnswers:
+    - environment
+  reading: to periválon
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-045
+  level: B1
+  frequencyRank: 45
+  situation: greetings
+  cardType: production
+  prompt: Do you need help?
+  answer: Χρειάζεσαι βοήθεια;
+  explanation: Add με for what the help is with.
+  lemma: Χρειάζεσαι βοήθεια
+  target: Χρειάζεσαι βοήθεια;
+  sentence: Χρειάζεσαι βοήθεια με τις βαλίτσες;
+  sentenceTranslation: Do you need help with the suitcases?
+  acceptedAnswers:
+    - Θέλεις βοήθεια;
+    - Χρειάζεσαι βοήθεια
+  hint: (informal)
+  reading: Hriázese voíthia?
+  grammarTags:
+    - phrase
+- id: greek-b1-046
+  level: B1
+  frequencyRank: 46
+  situation: daily-routine
+  cardType: cloze
+  prompt: Η ___ δεν είναι δύσκολη υπόθεση.
+  answer: ανακύκλωση
+  explanation: The verb is ανακυκλώνω.
+  lemma: ανακύκλωση
+  target: ανακύκλωση
+  sentence: Η ανακύκλωση δεν είναι δύσκολη υπόθεση.
+  sentenceTranslation: Recycling is not a difficult matter.
+  hint: (recycling)
+  reading: I anakíklosi dhen íne dhískoli ipóthesi.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-047
+  level: B1
+  frequencyRank: 47
+  situation: work-study
+  cardType: recognition
+  prompt: συνεργάζομαι
+  answer: I cooperate
+  explanation: Built from συν, together, and εργάζομαι.
+  lemma: συνεργάζομαι
+  target: συνεργάζομαι
+  sentence: Συνεργάζομαι με ανθρώπους από όλο τον κόσμο.
+  sentenceTranslation: I work with people from all over the world.
+  acceptedAnswers:
+    - I work together
+    - I collaborate
+  reading: sinergházome
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-048
+  level: B1
+  frequencyRank: 48
+  situation: daily-routine
+  cardType: production
+  prompt: the pollution
+  answer: η ρύπανση
+  explanation: The verb is ρυπαίνω.
+  lemma: ρύπανση
+  target: η ρύπανση
+  sentence: Η ρύπανση στην πόλη είναι μεγάλο θέμα.
+  sentenceTranslation: Pollution in the city is a big issue.
+  acceptedAnswers:
+    - ρύπανση
+    - η μόλυνση
+    - μόλυνση
+  reading: i rípansi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-049
+  level: B1
+  frequencyRank: 49
+  situation: work-study
+  cardType: cloze
+  prompt: Η ___ λήγει την Παρασκευή.
+  answer: προθεσμία
+  explanation: Ends with the verb λήγει, expires.
+  lemma: προθεσμία
+  target: προθεσμία
+  sentence: Η προθεσμία λήγει την Παρασκευή.
+  sentenceTranslation: The deadline expires on Friday.
+  hint: (deadline)
+  reading: I prothezmía líyi tin Paraskeví.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-050
+  level: B1
+  frequencyRank: 50
+  situation: food-dining
+  cardType: recognition
+  prompt: υγιεινό
+  answer: healthy
+  explanation: For a healthy person use υγιής.
+  lemma: υγιεινός
+  target: υγιεινό
+  sentence: Προσπαθώ να τρώω υγιεινό φαγητό.
+  sentenceTranslation: I try to eat healthy food.
+  hint: (neuter, of food)
+  reading: iyiinó
+  grammarTags:
+    - adjective
+- id: greek-b1-051
+  level: B1
+  frequencyRank: 51
+  situation: work-study
+  cardType: production
+  prompt: the increase / pay rise
+  answer: η αύξηση
+  explanation: The opposite is μείωση.
+  lemma: αύξηση
+  target: η αύξηση
+  sentence: Η αύξηση ήταν μικρότερη από πέρυσι.
+  sentenceTranslation: The increase was smaller than last year.
+  acceptedAnswers:
+    - αύξηση
+  reading: i áfxisi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-052
+  level: B1
+  frequencyRank: 52
+  situation: food-dining
+  cardType: cloze
+  prompt: Η πίτα είναι ___, όχι από φούρνο.
+  answer: σπιτική
+  explanation: From σπίτι, home.
+  lemma: σπιτικός
+  target: σπιτική
+  sentence: Η πίτα είναι σπιτική, όχι από φούρνο.
+  sentenceTranslation: The pie is homemade, not from a bakery.
+  hint: (homemade, feminine)
+  reading: I píta íne spitikí, óhi apó fúrno.
+  grammarTags:
+    - adjective
+- id: greek-b1-053
+  level: B1
+  frequencyRank: 53
+  situation: daily-routine
+  cardType: recognition
+  prompt: κουράστηκα
+  answer: I got tired
+  explanation: Past of κουράζομαι.
+  lemma: κουράζομαι
+  target: κουράστηκα
+  sentence: Κουράστηκα να περιμένω τόση ώρα.
+  sentenceTranslation: I got tired of waiting so long.
+  acceptedAnswers:
+    - I'm tired
+  reading: kurástika
+  grammarTags:
+    - verb
+    - past
+    - mediopassive
+- id: greek-b1-054
+  level: B1
+  frequencyRank: 54
+  situation: food-dining
+  cardType: production
+  prompt: I fry
+  answer: τηγανίζω
+  explanation: The pan is τηγάνι.
+  lemma: τηγανίζω
+  target: τηγανίζω
+  sentence: Τηγανίζω τις πατάτες σε ελαιόλαδο.
+  sentenceTranslation: I fry the potatoes in olive oil.
+  reading: tighanízo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-055
+  level: B1
+  frequencyRank: 55
+  situation: daily-routine
+  cardType: cloze
+  prompt: Θα βρεθούμε, ___, στις οκτώ;
+  answer: ας πούμε
+  explanation: Ας plus verb means let us.
+  lemma: ας πούμε
+  target: ας πούμε
+  sentence: Θα βρεθούμε, ας πούμε, στις οκτώ;
+  sentenceTranslation: Shall we meet at, let's say, eight?
+  hint: (let's say, fixed spoken phrase)
+  reading: Tha vrethúme, as púme, stis októ?
+  grammarTags:
+    - phrase
+- id: greek-b1-056
+  level: B1
+  frequencyRank: 56
+  situation: opinions
+  cardType: recognition
+  prompt: η αξία
+  answer: the value
+  explanation: The verb is αξίζω.
+  lemma: αξία
+  target: η αξία
+  sentence: Η αξία της φιλίας είναι μεγάλη.
+  sentenceTranslation: The value of friendship is great.
+  acceptedAnswers:
+    - the worth
+    - value
+    - worth
+  reading: i axía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-057
+  level: B1
+  frequencyRank: 57
+  situation: daily-routine
+  cardType: production
+  prompt: I wonder
+  answer: αναρωτιέμαι
+  explanation: Followed by αν or a question word.
+  lemma: αναρωτιέμαι
+  target: αναρωτιέμαι
+  sentence: Αναρωτιέμαι πού είναι τώρα.
+  sentenceTranslation: I wonder where he is now.
+  reading: anarotyéme
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-058
+  level: B1
+  frequencyRank: 58
+  situation: opinions
+  cardType: cloze
+  prompt: Δεν είναι ___ να πληρώνω μόνο εγώ.
+  answer: δίκαιο
+  explanation: The opposite is άδικο.
+  lemma: δίκαιος
+  target: δίκαιο
+  sentence: Δεν είναι δίκαιο να πληρώνω μόνο εγώ.
+  sentenceTranslation: It's not fair that only I pay.
+  hint: (fair / just, neuter)
+  reading: Dhen íne dhíkeo na pliróno móno eghó.
+  grammarTags:
+    - adjective
+- id: greek-b1-059
+  level: B1
+  frequencyRank: 59
+  situation: connectors
+  cardType: recognition
+  prompt: αντί για
+  answer: instead of
+  explanation: Before a verb use αντί να.
+  lemma: αντί για
+  target: αντί για
+  sentence: Πήρα τσάι αντί για καφέ.
+  sentenceTranslation: I had tea instead of coffee.
+  reading: andí ya
+  grammarTags:
+    - preposition
+- id: greek-b1-060
+  level: B1
+  frequencyRank: 60
+  situation: opinions
+  cardType: production
+  prompt: the difference
+  answer: η διαφορά
+  explanation: The adjective is διαφορετικός.
+  lemma: διαφορά
+  target: η διαφορά
+  sentence: Η διαφορά είναι πολύ μικρή.
+  sentenceTranslation: The difference is very small.
+  acceptedAnswers:
+    - διαφορά
+  reading: i dhiaforá
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-061
+  level: B1
+  frequencyRank: 61
+  situation: connectors
+  cardType: cloze
+  prompt: ___ το ταξίδι, δεν αποφασίσαμε ακόμα.
+  answer: Όσον αφορά
+  explanation: Followed by the accusative. A bit formal.
+  lemma: όσον αφορά
+  target: Όσον αφορά
+  sentence: Όσον αφορά το ταξίδι, δεν αποφασίσαμε ακόμα.
+  sentenceTranslation: As for the trip, we haven't decided yet.
+  acceptedAnswers:
+    - Σχετικά με
+  hint: (regarding / as for, two words)
+  reading: Óson aforá to taxídhi, dhen apofasísame akóma.
+  grammarTags:
+    - phrase
+- id: greek-b1-062
+  level: B1
+  frequencyRank: 62
+  situation: travel
+  cardType: recognition
+  prompt: η εκδρομή
+  answer: the excursion
+  explanation: Πάω εκδρομή needs no preposition.
+  lemma: εκδρομή
+  target: η εκδρομή
+  sentence: Η εκδρομή στο φαράγγι κρατάει όλη μέρα.
+  sentenceTranslation: The excursion to the gorge lasts all day.
+  acceptedAnswers:
+    - the day trip
+    - the outing
+    - excursion
+    - day trip
+    - outing
+  reading: i ekdhromí
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-063
+  level: B1
+  frequencyRank: 63
+  situation: connectors
+  cardType: production
+  prompt: because of
+  answer: εξαιτίας
+  explanation: Followed by the genitive.
+  lemma: εξαιτίας
+  target: εξαιτίας
+  sentence: Αργήσαμε εξαιτίας της κίνησης.
+  sentenceTranslation: We were late because of the traffic.
+  acceptedAnswers:
+    - λόγω
+  hint: (bad cause, one word)
+  reading: exetías
+  grammarTags:
+    - preposition
+- id: greek-b1-064
+  level: B1
+  frequencyRank: 64
+  situation: travel
+  cardType: cloze
+  prompt: ___ με μισή ώρα καθυστέρηση.
+  answer: Προσγειωθήκαμε
+  explanation: Contains γη, earth. Take off is απογειώνομαι.
+  lemma: προσγειώνομαι
+  target: Προσγειωθήκαμε
+  sentence: Προσγειωθήκαμε με μισή ώρα καθυστέρηση.
+  sentenceTranslation: We landed half an hour late.
+  hint: (we landed)
+  reading: Prozyothíkame me misí óra kathistérisi.
+  grammarTags:
+    - verb
+    - past
+    - mediopassive
+- id: greek-b1-065
+  level: B1
+  frequencyRank: 65
+  situation: shopping
+  cardType: recognition
+  prompt: η παραγγελία
+  answer: the order
+  explanation: The verb is παραγγέλνω.
+  lemma: παραγγελία
+  target: η παραγγελία
+  sentence: Η παραγγελία θα φτάσει την Τρίτη.
+  sentenceTranslation: The order will arrive on Tuesday.
+  acceptedAnswers:
+    - order
+  hint: (goods or food)
+  reading: i parangelía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-066
+  level: B1
+  frequencyRank: 66
+  situation: travel
+  cardType: production
+  prompt: the driver / guide
+  answer: ο οδηγός
+  explanation: Also the word for a guidebook.
+  lemma: οδηγός
+  target: ο οδηγός
+  sentence: Ο οδηγός σταμάτησε στη γωνία.
+  sentenceTranslation: The driver stopped at the corner.
+  acceptedAnswers:
+    - οδηγός
+  reading: o odhighós
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-b1-067
+  level: B1
+  frequencyRank: 67
+  situation: shopping
+  cardType: cloze
+  prompt: Θέλω να κάνω ένα ___ για το δωμάτιο.
+  answer: παράπονο
+  explanation: Κάνω παράπονα means to complain.
+  lemma: παράπονο
+  target: παράπονο
+  sentence: Θέλω να κάνω ένα παράπονο για το δωμάτιο.
+  sentenceTranslation: I want to make a complaint about the room.
+  hint: (complaint)
+  reading: Thélo na káno éna parápono ya to dhomátio.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+- id: greek-b1-068
+  level: B1
+  frequencyRank: 68
+  situation: health-help
+  cardType: recognition
+  prompt: ζαλίζομαι
+  answer: I feel dizzy
+  explanation: The noun is ζάλη.
+  lemma: ζαλίζομαι
+  target: ζαλίζομαι
+  sentence: Ζαλίζομαι όταν κοιτάω από ψηλά.
+  sentenceTranslation: I feel dizzy when I look down from a height.
+  acceptedAnswers:
+    - I'm dizzy
+  reading: zalízome
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-069
+  level: B1
+  frequencyRank: 69
+  situation: shopping
+  cardType: production
+  prompt: the expenses
+  answer: τα έξοδα
+  explanation: Do not confuse with η έξοδος, exit.
+  lemma: έξοδα
+  target: τα έξοδα
+  sentence: Τα έξοδα του γάμου ήταν τρομερά.
+  sentenceTranslation: The wedding expenses were terrible.
+  acceptedAnswers:
+    - έξοδα
+  reading: ta éxodha
+  grammarTags:
+    - noun
+    - neuter
+    - plural
+- id: greek-b1-070
+  level: B1
+  frequencyRank: 70
+  situation: health-help
+  cardType: cloze
+  prompt: Ο γιατρός μού έβαλε αυστηρή ___.
+  answer: δίαιτα
+  explanation: Διατροφή is the general way you eat.
+  lemma: δίαιτα
+  target: δίαιτα
+  sentence: Ο γιατρός μού έβαλε αυστηρή δίαιτα.
+  sentenceTranslation: The doctor put me on a strict diet.
+  hint: (diet)
+  reading: O yatrós mú évale afstirí dhíeta.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-071
+  level: B1
+  frequencyRank: 71
+  situation: work-study
+  cardType: recognition
+  prompt: οργανώνω
+  answer: I organise
+  explanation: The noun is οργάνωση.
+  lemma: οργανώνω
+  target: οργανώνω
+  sentence: Οργανώνω μια έκπληξη για τα γενέθλιά της.
+  sentenceTranslation: I'm organising a surprise for her birthday.
+  acceptedAnswers:
+    - I organize
+  reading: orghanóno
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-072
+  level: B1
+  frequencyRank: 72
+  situation: health-help
+  cardType: production
+  prompt: the pregnant woman
+  answer: η έγκυος
+  explanation: Feminine despite the -ος ending.
+  lemma: έγκυος
+  target: η έγκυος
+  sentence: Η έγκυος πρέπει να ξεκουράζεται.
+  sentenceTranslation: The pregnant woman must rest.
+  acceptedAnswers:
+    - έγκυος
+  reading: i éngios
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-073
+  level: B1
+  frequencyRank: 73
+  situation: work-study
+  cardType: cloze
+  prompt: Όταν ήρθες, ___ τη δουλειά.
+  answer: είχα τελειώσει
+  explanation: The pluperfect is είχα plus the fixed form in -ει.
+  lemma: τελειώνω
+  target: είχα τελειώσει
+  sentence: Όταν ήρθες, είχα τελειώσει τη δουλειά.
+  sentenceTranslation: When you came, I had finished work.
+  hint: (I had finished, two words)
+  reading: Ótan írthes, íha telyósi ti dhulyá.
+  grammarTags:
+    - verb
+    - perfect
+- id: greek-b1-074
+  level: B1
+  frequencyRank: 74
+  situation: daily-routine
+  cardType: recognition
+  prompt: η σχέση
+  answer: the relationship
+  explanation: Σε σχέση με means compared with.
+  lemma: σχέση
+  target: η σχέση
+  sentence: Η σχέση τους κράτησε δέκα χρόνια.
+  sentenceTranslation: Their relationship lasted ten years.
+  acceptedAnswers:
+    - the relation
+    - relationship
+    - relation
+  reading: i shési
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-075
+  level: B1
+  frequencyRank: 75
+  situation: work-study
+  cardType: production
+  prompt: the (university) degree
+  answer: το πτυχίο
+  explanation: A driving licence is δίπλωμα.
+  lemma: πτυχίο
+  target: το πτυχίο
+  sentence: Το πτυχίο μου είναι στα οικονομικά.
+  sentenceTranslation: My degree is in economics.
+  acceptedAnswers:
+    - πτυχίο
+  reading: to ptihío
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-076
+  level: B1
+  frequencyRank: 76
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ πέρυσι, αλλά είναι ακόμα φίλοι.
+  answer: Χώρισαν
+  explanation: Past of χωρίζω, which also means to divide.
+  lemma: χωρίζω
+  target: Χώρισαν
+  sentence: Χώρισαν πέρυσι, αλλά είναι ακόμα φίλοι.
+  sentenceTranslation: They split up last year, but they are still friends.
+  hint: (they split up)
+  reading: Hórisan périsi, alá íne akóma fíli.
+  grammarTags:
+    - verb
+    - past
+- id: greek-b1-077
+  level: B1
+  frequencyRank: 77
+  situation: opinions
+  cardType: recognition
+  prompt: κατά τη γνώμη μου
+  answer: in my opinion
+  explanation: The most useful phrase for starting an opinion.
+  lemma: κατά τη γνώμη μου
+  target: κατά τη γνώμη μου
+  sentence: Κατά τη γνώμη μου, έχει άδικο.
+  sentenceTranslation: In my opinion, he is wrong.
+  acceptedAnswers:
+    - in my view
+  reading: katá ti ghnómi mu
+  grammarTags:
+    - phrase
+- id: greek-b1-078
+  level: B1
+  frequencyRank: 78
+  situation: daily-routine
+  cardType: production
+  prompt: I trust
+  answer: εμπιστεύομαι
+  explanation: The noun is εμπιστοσύνη.
+  lemma: εμπιστεύομαι
+  target: εμπιστεύομαι
+  sentence: Εμπιστεύομαι τον αδερφό μου απόλυτα.
+  sentenceTranslation: I trust my brother completely.
+  reading: embistévome
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-079
+  level: B1
+  frequencyRank: 79
+  situation: opinions
+  cardType: cloze
+  prompt: Θα ___ ότι είναι νωρίς ακόμα.
+  answer: έλεγα
+  explanation: Θα plus the past continuous means would.
+  lemma: λέω
+  target: έλεγα
+  sentence: Θα έλεγα ότι είναι νωρίς ακόμα.
+  sentenceTranslation: I would say that it's still early.
+  hint: (I would say)
+  reading: Tha élegha óti íne norís akóma.
+  grammarTags:
+    - verb
+    - conditional
+- id: greek-b1-080
+  level: B1
+  frequencyRank: 80
+  situation: time-numbers
+  cardType: recognition
+  prompt: προς το παρόν
+  answer: for the time being
+  explanation: A fixed phrase meaning towards the present.
+  lemma: προς το παρόν
+  target: προς το παρόν
+  sentence: Προς το παρόν μένω με τους γονείς μου.
+  sentenceTranslation: For the time being I live with my parents.
+  acceptedAnswers:
+    - for now
+  reading: pros to parón
+  grammarTags:
+    - phrase
+- id: greek-b1-081
+  level: B1
+  frequencyRank: 81
+  situation: opinions
+  cardType: production
+  prompt: I persuade / convince
+  answer: πείθω
+  explanation: The past is έπεισα.
+  lemma: πείθω
+  target: πείθω
+  sentence: Δεν πείθω κανέναν με αυτά τα λόγια.
+  sentenceTranslation: I don't convince anyone with these words.
+  reading: pítho
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-082
+  level: B1
+  frequencyRank: 82
+  situation: time-numbers
+  cardType: cloze
+  prompt: Πρέπει να κλείσεις ___ τα εισιτήρια.
+  answer: από πριν
+  explanation: Literally from before.
+  lemma: από πριν
+  target: από πριν
+  sentence: Πρέπει να κλείσεις από πριν τα εισιτήρια.
+  sentenceTranslation: You must book the tickets in advance.
+  hint: (in advance, two words)
+  reading: Prépi na klísis apó prin ta isitíria.
+  grammarTags:
+    - phrase
+- id: greek-b1-083
+  level: B1
+  frequencyRank: 83
+  situation: connectors
+  cardType: recognition
+  prompt: είτε … είτε
+  answer: either … or
+  explanation: Repeat είτε before each option.
+  lemma: είτε … είτε
+  target: είτε … είτε
+  sentence: Είτε βρέχει είτε όχι, θα πάμε.
+  sentenceTranslation: Whether it rains or not, we'll go.
+  acceptedAnswers:
+    - whether … or
+  reading: íte ... íte
+  grammarTags:
+    - conjunction
+- id: greek-b1-084
+  level: B1
+  frequencyRank: 84
+  situation: time-numbers
+  cardType: production
+  prompt: forever / eternally
+  answer: αιώνια
+  explanation: Everyday speech prefers για πάντα.
+  lemma: αιώνια
+  target: αιώνια
+  sentence: Αυτή η αγάπη θα ζει αιώνια.
+  sentenceTranslation: This love will live forever.
+  acceptedAnswers:
+    - για πάντα
+  reading: eónia
+  grammarTags:
+    - adverb
+- id: greek-b1-085
+  level: B1
+  frequencyRank: 85
+  situation: connectors
+  cardType: cloze
+  prompt: Δεν ήρθε ___ τηλεφώνησε.
+  answer: ούτε
+  explanation: Ούτε continues a negative sentence.
+  lemma: ούτε
+  target: ούτε
+  sentence: Δεν ήρθε ούτε τηλεφώνησε.
+  sentenceTranslation: He neither came nor called.
+  hint: (nor)
+  reading: Dhen írthe úte tilefónise.
+  grammarTags:
+    - conjunction
+- id: greek-b1-086
+  level: B1
+  frequencyRank: 86
+  situation: daily-routine
+  cardType: recognition
+  prompt: παραπονιέμαι
+  answer: I complain
+  explanation: The noun is παράπονο.
+  lemma: παραπονιέμαι
+  target: παραπονιέμαι
+  sentence: Παραπονιέμαι σπάνια στα εστιατόρια.
+  sentenceTranslation: I rarely complain in restaurants.
+  reading: paraponyéme
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-087
+  level: B1
+  frequencyRank: 87
+  situation: connectors
+  cardType: production
+  prompt: in the end / finally
+  answer: τελικά
+  explanation: Often shows a result different from the plan.
+  lemma: τελικά
+  target: τελικά
+  sentence: Τελικά δεν πήγαμε πουθενά.
+  sentenceTranslation: In the end we didn't go anywhere.
+  acceptedAnswers:
+    - στο τέλος
+  reading: teliká
+  grammarTags:
+    - adverb
+- id: greek-b1-088
+  level: B1
+  frequencyRank: 88
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ να είχα περισσότερο χρόνο!
+  answer: Μακάρι
+  explanation: Followed by να. Of ancient Greek origin, from μακάριος, blessed.
+  lemma: μακάρι
+  target: Μακάρι
+  sentence: Μακάρι να είχα περισσότερο χρόνο!
+  sentenceTranslation: If only I had more time!
+  hint: (if only, wish)
+  reading: Makári na íha perisótero hróno!
+  grammarTags:
+    - particle
+- id: greek-b1-089
+  level: B1
+  frequencyRank: 89
+  situation: work-study
+  cardType: recognition
+  prompt: η ανεργία
+  answer: unemployment
+  explanation: An unemployed man is άνεργος.
+  lemma: ανεργία
+  target: η ανεργία
+  sentence: Η ανεργία έπεσε λίγο φέτος.
+  sentenceTranslation: Unemployment fell a little this year.
+  acceptedAnswers:
+    - the unemployment
+  reading: i aneryía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-090
+  level: B1
+  frequencyRank: 90
+  situation: daily-routine
+  cardType: production
+  prompt: the surprise
+  answer: η έκπληξη
+  explanation: Κάνω έκπληξη means to surprise someone.
+  lemma: έκπληξη
+  target: η έκπληξη
+  sentence: Η έκπληξη ήταν τεράστια.
+  sentenceTranslation: The surprise was huge.
+  acceptedAnswers:
+    - έκπληξη
+  reading: i ékplixi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-091
+  level: B1
+  frequencyRank: 91
+  situation: work-study
+  cardType: cloze
+  prompt: Θέλω να ___ την προφορά μου.
+  answer: βελτιώσω
+  explanation: The noun is βελτίωση.
+  lemma: βελτιώνω
+  target: βελτιώσω
+  sentence: Θέλω να βελτιώσω την προφορά μου.
+  sentenceTranslation: I want to improve my pronunciation.
+  acceptedAnswers:
+    - καλυτερέψω
+  hint: (to improve)
+  reading: Thélo na veltyóso tin proforá mu.
+  grammarTags:
+    - verb
+    - subjunctive
+- id: greek-b1-092
+  level: B1
+  frequencyRank: 92
+  situation: opinions
+  cardType: recognition
+  prompt: διστάζω
+  answer: I hesitate
+  explanation: Followed by να.
+  lemma: διστάζω
+  target: διστάζω
+  sentence: Διστάζω να του πω την αλήθεια.
+  sentenceTranslation: I hesitate to tell him the truth.
+  reading: dhistázo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-093
+  level: B1
+  frequencyRank: 93
+  situation: work-study
+  cardType: production
+  prompt: the pronunciation / accent
+  answer: η προφορά
+  explanation: The verb is προφέρω.
+  lemma: προφορά
+  target: η προφορά
+  sentence: Η προφορά σου είναι εξαιρετική.
+  sentenceTranslation: Your pronunciation is excellent.
+  acceptedAnswers:
+    - προφορά
+  reading: i proforá
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-094
+  level: B1
+  frequencyRank: 94
+  situation: opinions
+  cardType: cloze
+  prompt: ___ από τον καιρό και τα λεφτά.
+  answer: Εξαρτάται
+  explanation: Followed by από.
+  lemma: εξαρτώμαι
+  target: Εξαρτάται
+  sentence: Εξαρτάται από τον καιρό και τα λεφτά.
+  sentenceTranslation: It depends on the weather and the money.
+  hint: (it depends)
+  reading: Exartáte apó ton keró ke ta leftá.
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-095
+  level: B1
+  frequencyRank: 95
+  situation: daily-routine
+  cardType: recognition
+  prompt: η απόφαση
+  answer: the decision
+  explanation: Παίρνω απόφαση means to make a decision.
+  lemma: απόφαση
+  target: η απόφαση
+  sentence: Η απόφαση ήταν δική μου.
+  sentenceTranslation: The decision was mine.
+  acceptedAnswers:
+    - decision
+  reading: i apófasi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-096
+  level: B1
+  frequencyRank: 96
+  situation: opinions
+  cardType: production
+  prompt: I respect
+  answer: σέβομαι
+  explanation: The noun is σεβασμός.
+  lemma: σέβομαι
+  target: σέβομαι
+  sentence: Σέβομαι την απόφασή σου.
+  sentenceTranslation: I respect your decision.
+  reading: sévome
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-097
+  level: B1
+  frequencyRank: 97
+  situation: daily-routine
+  cardType: cloze
+  prompt: Μην αφήνεις τα ___ σου για αργότερα.
+  answer: όνειρά
+  explanation: The singular is όνειρο.
+  lemma: όνειρο
+  target: όνειρά
+  sentence: Μην αφήνεις τα όνειρά σου για αργότερα.
+  sentenceTranslation: Don't leave your dreams for later.
+  hint: (dreams, things hoped for)
+  reading: Min afínis ta ónirá su ya arghótera.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - plural
+  acceptedAnswers:
+    - όνειρα
+- id: greek-b1-098
+  level: B1
+  frequencyRank: 98
+  situation: travel
+  cardType: recognition
+  prompt: η διαμονή
+  answer: the stay
+  explanation: Common on booking sites.
+  lemma: διαμονή
+  target: η διαμονή
+  sentence: Η διαμονή περιλαμβάνει πρωινό.
+  sentenceTranslation: The stay includes breakfast.
+  acceptedAnswers:
+    - the accommodation
+    - stay
+    - accommodation
+  reading: i dhiamoní
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-099
+  level: B1
+  frequencyRank: 99
+  situation: daily-routine
+  cardType: production
+  prompt: I dream
+  answer: ονειρεύομαι
+  explanation: Takes a direct object with no preposition.
+  lemma: ονειρεύομαι
+  target: ονειρεύομαι
+  sentence: Ονειρεύομαι ένα σπίτι δίπλα στη θάλασσα.
+  sentenceTranslation: I dream of a house by the sea.
+  reading: onirévome
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-100
+  level: B1
+  frequencyRank: 100
+  situation: travel
+  cardType: cloze
+  prompt: Η τιμή ___ όλους τους φόρους.
+  answer: περιλαμβάνει
+  explanation: Built from περί, around, and λαμβάνω, take.
+  lemma: περιλαμβάνω
+  target: περιλαμβάνει
+  sentence: Η τιμή περιλαμβάνει όλους τους φόρους.
+  sentenceTranslation: The price includes all taxes.
+  hint: (includes)
+  reading: I timí perilamváni ólus tus fórus.
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-101
+  level: B1
+  frequencyRank: 101
+  situation: health-help
+  cardType: recognition
+  prompt: αναπνέω
+  answer: I breathe
+  explanation: The noun is αναπνοή.
+  lemma: αναπνέω
+  target: αναπνέω
+  sentence: Εδώ πάνω αναπνέω καθαρό αέρα.
+  sentenceTranslation: Up here I breathe clean air.
+  reading: anapnéo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-102
+  level: B1
+  frequencyRank: 102
+  situation: travel
+  cardType: production
+  prompt: the sight / tourist attraction
+  answer: το αξιοθέατο
+  explanation: Joins άξιος, worthy, and θέα, view.
+  lemma: αξιοθέατο
+  target: το αξιοθέατο
+  sentence: Το κάστρο είναι το πιο γνωστό αξιοθέατο.
+  sentenceTranslation: The castle is the best known sight.
+  acceptedAnswers:
+    - αξιοθέατο
+  reading: to axiothéato
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-103
+  level: B1
+  frequencyRank: 103
+  situation: health-help
+  cardType: cloze
+  prompt: Το φάρμακο έχει λίγες ___.
+  answer: παρενέργειες
+  explanation: The singular is παρενέργεια.
+  lemma: παρενέργεια
+  target: παρενέργειες
+  sentence: Το φάρμακο έχει λίγες παρενέργειες.
+  sentenceTranslation: The medicine has few side effects.
+  hint: (side effects)
+  reading: To fármako éhi líyes parenéryes.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - plural
+- id: greek-b1-104
+  level: B1
+  frequencyRank: 104
+  situation: connectors
+  cardType: recognition
+  prompt: επιπλέον
+  answer: moreover
+  explanation: Can also mean extra before a noun.
+  lemma: επιπλέον
+  target: επιπλέον
+  sentence: Είναι μακριά και, επιπλέον, κάνει κρύο.
+  sentenceTranslation: It is far and, moreover, it's cold.
+  acceptedAnswers:
+    - in addition
+    - besides
+    - extra
+  reading: epipléon
+  grammarTags:
+    - adverb
+- id: greek-b1-105
+  level: B1
+  frequencyRank: 105
+  situation: health-help
+  cardType: production
+  prompt: the surgery / operation
+  answer: η χειρουργική επέμβαση
+  explanation: In speech εγχείρηση is also common.
+  lemma: χειρουργική επέμβαση
+  target: η χειρουργική επέμβαση
+  sentence: Η χειρουργική επέμβαση πήγε καλά.
+  sentenceTranslation: The surgery went well.
+  acceptedAnswers:
+    - η εγχείρηση
+    - εγχείρηση
+    - χειρουργική επέμβαση
+  reading: i hiruryikí epémvasi
+  grammarTags:
+    - phrase
+- id: greek-b1-106
+  level: B1
+  frequencyRank: 106
+  situation: connectors
+  cardType: cloze
+  prompt: Μιλάει ___ τα ξέρει όλα.
+  answer: σαν να
+  explanation: Σαν alone means like.
+  lemma: σαν να
+  target: σαν να
+  sentence: Μιλάει σαν να τα ξέρει όλα.
+  sentenceTranslation: He talks as if he knows everything.
+  acceptedAnswers:
+    - λες και
+  hint: (as if, two words)
+  reading: Milái san na ta xéri óla.
+  grammarTags:
+    - conjunction
+- id: greek-b1-107
+  level: B1
+  frequencyRank: 107
+  situation: shopping
+  cardType: recognition
+  prompt: διαπραγματεύομαι
+  answer: I negotiate
+  explanation: From πράγμα, matter.
+  lemma: διαπραγματεύομαι
+  target: διαπραγματεύομαι
+  sentence: Διαπραγματεύομαι την τιμή με τον ιδιοκτήτη.
+  sentenceTranslation: I'm negotiating the price with the owner.
+  reading: dhiapraghmatévome
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-108
+  level: B1
+  frequencyRank: 108
+  situation: connectors
+  cardType: production
+  prompt: despite
+  answer: παρά
+  explanation: Followed by the accusative.
+  lemma: παρά
+  target: παρά
+  sentence: Παρά τη βροχή, βγήκαμε έξω.
+  sentenceTranslation: Despite the rain, we went out.
+  acceptedAnswers:
+    - παρόλη
+  reading: pará
+  grammarTags:
+    - preposition
+- id: greek-b1-109
+  level: B1
+  frequencyRank: 109
+  situation: shopping
+  cardType: cloze
+  prompt: Πρέπει να ___ τις τιμές πρώτα.
+  answer: συγκρίνουμε
+  explanation: The noun is σύγκριση.
+  lemma: συγκρίνω
+  target: συγκρίνουμε
+  sentence: Πρέπει να συγκρίνουμε τις τιμές πρώτα.
+  sentenceTranslation: We must compare the prices first.
+  hint: (to compare)
+  reading: Prépi na singrínume tis timés próta.
+  grammarTags:
+    - verb
+    - subjunctive
+- id: greek-b1-110
+  level: B1
+  frequencyRank: 110
+  situation: greetings
+  cardType: cloze
+  prompt: Ευχαριστώ για τη ___, χαίρομαι.
+  answer: φιλοφρόνηση
+  explanation: Κομπλιμέντο is the casual loanword.
+  lemma: φιλοφρόνηση
+  target: φιλοφρόνηση
+  sentence: Ευχαριστώ για τη φιλοφρόνηση, χαίρομαι.
+  sentenceTranslation: Thank you for the compliment, I'm glad.
+  hint: (compliment)
+  reading: Efharistó ya ti filofrónisi, hérome.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-111
+  level: B1
+  frequencyRank: 111
+  situation: shopping
+  cardType: production
+  prompt: the device / appliance
+  answer: η συσκευή
+  explanation: Household ones are ηλεκτρικές συσκευές.
+  lemma: συσκευή
+  target: η συσκευή
+  sentence: Η συσκευή έχει εγγύηση.
+  sentenceTranslation: The device has a warranty.
+  acceptedAnswers:
+    - συσκευή
+  reading: i siskeví
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-112
+  level: B1
+  frequencyRank: 112
+  situation: greetings
+  cardType: recognition
+  prompt: Συλλυπητήρια
+  answer: my condolences
+  explanation: Said when someone has died.
+  lemma: Συλλυπητήρια
+  target: Συλλυπητήρια
+  sentence: Τα συλλυπητήριά μου για τον παππού σου.
+  sentenceTranslation: My condolences for your grandfather.
+  acceptedAnswers:
+    - condolences
+  reading: Silipitíria
+  grammarTags:
+    - phrase
+- id: greek-b1-113
+  level: B1
+  frequencyRank: 113
+  situation: daily-routine
+  cardType: recognition
+  prompt: μαλώνω
+  answer: I argue
+  explanation: With a direct object it means to scold.
+  lemma: μαλώνω
+  target: μαλώνω
+  sentence: Μαλώνω συχνά με τον αδερφό μου.
+  sentenceTranslation: I often argue with my brother.
+  acceptedAnswers:
+    - I quarrel
+    - I tell off
+  reading: malóno
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-114
+  level: B1
+  frequencyRank: 114
+  situation: greetings
+  cardType: production
+  prompt: May it go well!
+  answer: Με το καλό!
+  explanation: Said about upcoming births, weddings and trips.
+  lemma: Με το καλό
+  target: Με το καλό!
+  sentence: Παντρεύεστε τον Μάιο; Με το καλό!
+  sentenceTranslation: Are you getting married in May? May it go well!
+  acceptedAnswers:
+    - Με το καλό
+  hint: (wish before a future event)
+  reading: Me to kaló!
+  grammarTags:
+    - phrase
+- id: greek-b1-115
+  level: B1
+  frequencyRank: 115
+  situation: daily-routine
+  cardType: cloze
+  prompt: Μαλώσαμε το πρωί, αλλά μετά τα ___.
+  answer: βρήκαμε
+  explanation: Τα βρίσκω literally means to find them.
+  lemma: τα βρίσκω
+  target: βρήκαμε
+  sentence: Μαλώσαμε το πρωί, αλλά μετά τα βρήκαμε.
+  sentenceTranslation: We argued this morning, but then we made up.
+  hint: (we made up, after a fight)
+  reading: Malósame to proí, alá metá ta vríkame.
+  grammarTags:
+    - verb
+    - past
+- id: greek-b1-116
+  level: B1
+  frequencyRank: 116
+  situation: work-study
+  cardType: recognition
+  prompt: το προσόν
+  answer: the qualification
+  explanation: The plural is προσόντα.
+  lemma: προσόν
+  target: το προσόν
+  sentence: Τα αγγλικά είναι απαραίτητο προσόν.
+  sentenceTranslation: English is a necessary qualification.
+  acceptedAnswers:
+    - the asset
+    - qualification
+    - asset
+  reading: to prosón
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-117
+  level: B1
+  frequencyRank: 117
+  situation: daily-routine
+  cardType: production
+  prompt: I hug
+  answer: αγκαλιάζω
+  explanation: The noun is αγκαλιά.
+  lemma: αγκαλιάζω
+  target: αγκαλιάζω
+  sentence: Αγκαλιάζω τη μαμά μου στο αεροδρόμιο.
+  sentenceTranslation: I hug my mum at the airport.
+  reading: angalyázo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-118
+  level: B1
+  frequencyRank: 118
+  situation: work-study
+  cardType: cloze
+  prompt: Η Κατερίνα ___ σε μια μεγάλη εταιρεία.
+  answer: προσλήφθηκε
+  explanation: Passive past of προσλαμβάνω.
+  lemma: προσλαμβάνω
+  target: προσλήφθηκε
+  sentence: Η Κατερίνα προσλήφθηκε σε μια μεγάλη εταιρεία.
+  sentenceTranslation: Katerina was hired by a big company.
+  hint: (was hired)
+  reading: I Katerína proslífthike se mya megháli etería.
+  grammarTags:
+    - verb
+    - past
+    - mediopassive
+- id: greek-b1-119
+  level: B1
+  frequencyRank: 119
+  situation: opinions
+  cardType: recognition
+  prompt: αντιθέτως
+  answer: on the contrary
+  explanation: Αντίθετα is the less formal form.
+  lemma: αντιθέτως
+  target: αντιθέτως
+  sentence: Δεν βαρέθηκα· αντιθέτως, πέρασα τέλεια.
+  sentenceTranslation: I wasn't bored; on the contrary, I had a great time.
+  reading: andithétos
+  grammarTags:
+    - adverb
+- id: greek-b1-120
+  level: B1
+  frequencyRank: 120
+  situation: work-study
+  cardType: production
+  prompt: I fire / dismiss
+  answer: απολύω
+  explanation: I was fired is απολύθηκα.
+  lemma: απολύω
+  target: απολύω
+  sentence: Δεν απολύω κανέναν χωρίς λόγο.
+  sentenceTranslation: I don't fire anyone without reason.
+  hint: (from a job)
+  reading: apolío
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-121
+  level: B1
+  frequencyRank: 121
+  situation: opinions
+  cardType: cloze
+  prompt: Είναι ___ ότι κάτι συμβαίνει.
+  answer: προφανές
+  explanation: The adverb is προφανώς.
+  lemma: προφανής
+  target: προφανές
+  sentence: Είναι προφανές ότι κάτι συμβαίνει.
+  sentenceTranslation: It is obvious that something is happening.
+  acceptedAnswers:
+    - φανερό
+  hint: (obvious, neuter)
+  reading: Íne profanés óti káti simvéni.
+  grammarTags:
+    - adjective
+- id: greek-b1-122
+  level: B1
+  frequencyRank: 122
+  situation: time-numbers
+  cardType: recognition
+  prompt: εγκαίρως
+  answer: in time
+  explanation: From καιρός. A slightly formal adverb.
+  lemma: εγκαίρως
+  target: εγκαίρως
+  sentence: Ειδοποίησέ με εγκαίρως, σε παρακαλώ.
+  sentenceTranslation: Let me know in good time, please.
+  acceptedAnswers:
+    - in good time
+    - on time
+  reading: engéros
+  grammarTags:
+    - adverb
+- id: greek-b1-123
+  level: B1
+  frequencyRank: 123
+  situation: opinions
+  cardType: production
+  prompt: I support
+  answer: υποστηρίζω
+  explanation: Also means to claim or argue.
+  lemma: υποστηρίζω
+  target: υποστηρίζω
+  sentence: Υποστηρίζω την ομάδα της πόλης μου.
+  sentenceTranslation: I support my city's team.
+  reading: ipostirízo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-124
+  level: B1
+  frequencyRank: 124
+  situation: time-numbers
+  cardType: cloze
+  prompt: Την ___ των Χριστουγέννων μαγειρεύουμε όλοι.
+  answer: παραμονή
+  explanation: Followed by the genitive.
+  lemma: παραμονή
+  target: παραμονή
+  sentence: Την παραμονή των Χριστουγέννων μαγειρεύουμε όλοι.
+  sentenceTranslation: On Christmas Eve we all cook.
+  hint: (eve, day before)
+  reading: Tin paramoní ton Hristuyénon mayirévume óli.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-125
+  level: B1
+  frequencyRank: 125
+  situation: food-dining
+  cardType: recognition
+  prompt: η γεύση
+  answer: the taste
+  explanation: The verb is γεύομαι.
+  lemma: γεύση
+  target: η γεύση
+  sentence: Η γεύση θυμίζει καρύδι.
+  sentenceTranslation: The taste reminds you of walnut.
+  acceptedAnswers:
+    - the flavour
+    - the flavor
+    - taste
+    - flavour
+    - flavor
+  reading: i yéfsi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-126
+  level: B1
+  frequencyRank: 126
+  situation: time-numbers
+  cardType: production
+  prompt: the priority
+  answer: η προτεραιότητα
+  explanation: Also right of way when driving.
+  lemma: προτεραιότητα
+  target: η προτεραιότητα
+  sentence: Η οικογένεια είναι η προτεραιότητά μου.
+  sentenceTranslation: Family is my priority.
+  acceptedAnswers:
+    - προτεραιότητα
+  reading: i protereótita
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-127
+  level: B1
+  frequencyRank: 127
+  situation: food-dining
+  cardType: cloze
+  prompt: Χρειαζόμαστε μόνο πέντε ___.
+  answer: υλικά
+  explanation: The singular υλικό also means material.
+  lemma: υλικό
+  target: υλικά
+  sentence: Χρειαζόμαστε μόνο πέντε υλικά.
+  sentenceTranslation: We only need five ingredients.
+  acceptedAnswers:
+    - συστατικά
+  hint: (ingredients)
+  reading: Hriazómaste móno pénde iliká.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - plural
+- id: greek-b1-128
+  level: B1
+  frequencyRank: 128
+  situation: daily-routine
+  cardType: recognition
+  prompt: η κοινωνία
+  answer: society
+  explanation: The adjective is κοινωνικός.
+  lemma: κοινωνία
+  target: η κοινωνία
+  sentence: Η κοινωνία αλλάζει πιο γρήγορα από τους νόμους.
+  sentenceTranslation: Society changes faster than laws.
+  acceptedAnswers:
+    - the society
+  reading: i kinonía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-129
+  level: B1
+  frequencyRank: 129
+  situation: food-dining
+  cardType: production
+  prompt: I bake / roast / grill
+  answer: ψήνω
+  explanation: One verb for baking, roasting and grilling.
+  lemma: ψήνω
+  target: ψήνω
+  sentence: Ψήνω κουλουράκια με τα παιδιά.
+  sentenceTranslation: I'm baking cookies with the kids.
+  reading: psíno
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-130
+  level: B1
+  frequencyRank: 130
+  situation: daily-routine
+  cardType: cloze
+  prompt: Δουλεύω ως ___ σε ένα καταφύγιο ζώων.
+  answer: εθελοντής
+  explanation: The feminine is εθελόντρια.
+  lemma: εθελοντής
+  target: εθελοντής
+  sentence: Δουλεύω ως εθελοντής σε ένα καταφύγιο ζώων.
+  sentenceTranslation: I work as a volunteer at an animal shelter.
+  hint: (volunteer, masculine)
+  reading: Dhulévo os ethelondís se éna katafíyo zóon.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-b1-131
+  level: B1
+  frequencyRank: 131
+  situation: opinions
+  cardType: recognition
+  prompt: τα νέα
+  answer: the news
+  explanation: Plural in Greek. Τι νέα asks what's new.
+  lemma: νέα
+  target: τα νέα
+  sentence: Τα νέα δεν είναι ευχάριστα.
+  sentenceTranslation: The news is not pleasant.
+  acceptedAnswers:
+    - news
+  reading: ta néa
+  grammarTags:
+    - noun
+    - neuter
+    - plural
+- id: greek-b1-132
+  level: B1
+  frequencyRank: 132
+  situation: daily-routine
+  cardType: production
+  prompt: the law
+  answer: ο νόμος
+  explanation: The source of the English ending -nomy.
+  lemma: νόμος
+  target: ο νόμος
+  sentence: Ο νόμος ισχύει για όλους.
+  sentenceTranslation: The law applies to everyone.
+  acceptedAnswers:
+    - νόμος
+  reading: o nómos
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-b1-133
+  level: B1
+  frequencyRank: 133
+  situation: opinions
+  cardType: cloze
+  prompt: Με ___ η κατάσταση του παππού.
+  answer: ανησυχεί
+  explanation: The worrying thing is the subject.
+  lemma: ανησυχώ
+  target: ανησυχεί
+  sentence: Με ανησυχεί η κατάσταση του παππού.
+  sentenceTranslation: Grandpa's condition worries me.
+  acceptedAnswers:
+    - προβληματίζει
+  hint: (worries, it … me)
+  reading: Me anisihí i katástasi tu papú.
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-134
+  level: B1
+  frequencyRank: 134
+  situation: daily-routine
+  cardType: recognition
+  prompt: οι εκλογές
+  answer: the elections
+  explanation: From εκλέγω, to elect.
+  lemma: εκλογές
+  target: οι εκλογές
+  sentence: Οι εκλογές γίνονται την Κυριακή.
+  sentenceTranslation: The elections take place on Sunday.
+  acceptedAnswers:
+    - the election
+    - elections
+    - election
+  reading: i ekloyés
+  grammarTags:
+    - noun
+    - feminine
+    - plural
+- id: greek-b1-135
+  level: B1
+  frequencyRank: 135
+  situation: opinions
+  cardType: production
+  prompt: the situation
+  answer: η κατάσταση
+  explanation: Also means condition or list.
+  lemma: κατάσταση
+  target: η κατάσταση
+  sentence: Η κατάσταση είναι υπό έλεγχο.
+  sentenceTranslation: The situation is under control.
+  acceptedAnswers:
+    - κατάσταση
+  reading: i katástasi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-136
+  level: B1
+  frequencyRank: 136
+  situation: daily-routine
+  cardType: cloze
+  prompt: Η ___ ανακοίνωσε νέα μέτρα.
+  answer: κυβέρνηση
+  explanation: The verb is κυβερνώ, to govern.
+  lemma: κυβέρνηση
+  target: κυβέρνηση
+  sentence: Η κυβέρνηση ανακοίνωσε νέα μέτρα.
+  sentenceTranslation: The government announced new measures.
+  hint: (government)
+  reading: I kivérnisi anakínose néa métra.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-137
+  level: B1
+  frequencyRank: 137
+  situation: connectors
+  cardType: recognition
+  prompt: ακόμα κι αν
+  answer: even if
+  explanation: Κι stands for και before a vowel.
+  lemma: ακόμα κι αν
+  target: ακόμα κι αν
+  sentence: Θα πάω ακόμα κι αν βρέχει.
+  sentenceTranslation: I'll go even if it rains.
+  reading: akóma ki an
+  grammarTags:
+    - conjunction
+- id: greek-b1-138
+  level: B1
+  frequencyRank: 138
+  situation: daily-routine
+  cardType: production
+  prompt: I vote
+  answer: ψηφίζω
+  explanation: The vote is ψήφος, a feminine noun.
+  lemma: ψηφίζω
+  target: ψηφίζω
+  sentence: Ψηφίζω πάντα στο χωριό μου.
+  sentenceTranslation: I always vote in my village.
+  reading: psifízo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-139
+  level: B1
+  frequencyRank: 139
+  situation: connectors
+  cardType: cloze
+  prompt: Μίλα δυνατά ___ να σε ακούσουμε.
+  answer: έτσι ώστε
+  explanation: Ώστε alone also works.
+  lemma: έτσι ώστε
+  target: έτσι ώστε
+  sentence: Μίλα δυνατά έτσι ώστε να σε ακούσουμε.
+  sentenceTranslation: Speak loudly so that we hear you.
+  acceptedAnswers:
+    - ώστε
+  hint: (so that, result, two words)
+  reading: Míla dhinatá étsi óste na se akúsume.
+  grammarTags:
+    - conjunction
+- id: greek-b1-140
+  level: B1
+  frequencyRank: 140
+  situation: travel
+  cardType: recognition
+  prompt: σου συνιστώ
+  answer: I recommend to you
+  explanation: Followed by να or a noun.
+  lemma: συνιστώ
+  target: σου συνιστώ
+  sentence: Σου συνιστώ να πας τον Σεπτέμβριο.
+  sentenceTranslation: I recommend that you go in September.
+  acceptedAnswers:
+    - I advise you
+  reading: su sinistó
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-141
+  level: B1
+  frequencyRank: 141
+  situation: connectors
+  cardType: production
+  prompt: specifically
+  answer: συγκεκριμένα
+  explanation: The adjective is συγκεκριμένος.
+  lemma: συγκεκριμένα
+  target: συγκεκριμένα
+  sentence: Θέλω να μου πεις συγκεκριμένα τι έγινε.
+  sentenceTranslation: I want you to tell me specifically what happened.
+  reading: singekriména
+  grammarTags:
+    - adverb
+- id: greek-b1-142
+  level: B1
+  frequencyRank: 142
+  situation: travel
+  cardType: cloze
+  prompt: Αποφεύγω την ___ του Αυγούστου.
+  answer: πολυκοσμία
+  explanation: From πολύς and κόσμος.
+  lemma: πολυκοσμία
+  target: πολυκοσμία
+  sentence: Αποφεύγω την πολυκοσμία του Αυγούστου.
+  sentenceTranslation: I avoid the August crowds.
+  hint: (crowd / crowding)
+  reading: Apofévgho tin polikozmía tu Avghústu.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-143
+  level: B1
+  frequencyRank: 143
+  situation: health-help
+  cardType: recognition
+  prompt: το σύμπτωμα
+  answer: the symptom
+  explanation: The plural is συμπτώματα.
+  lemma: σύμπτωμα
+  target: το σύμπτωμα
+  sentence: Το πρώτο σύμπτωμα είναι ο πυρετός.
+  sentenceTranslation: The first symptom is fever.
+  acceptedAnswers:
+    - symptom
+  reading: to símptoma
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-144
+  level: B1
+  frequencyRank: 144
+  situation: travel
+  cardType: production
+  prompt: I explore
+  answer: εξερευνώ
+  explanation: The noun is εξερεύνηση.
+  lemma: εξερευνώ
+  target: εξερευνώ
+  sentence: Εξερευνώ την πόλη με τα πόδια.
+  sentenceTranslation: I explore the city on foot.
+  reading: exerevnó
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-145
+  level: B1
+  frequencyRank: 145
+  situation: health-help
+  cardType: cloze
+  prompt: Κάνατε το ___ για τη γρίπη;
+  answer: εμβόλιο
+  explanation: Κάνω εμβόλιο means to get vaccinated.
+  lemma: εμβόλιο
+  target: εμβόλιο
+  sentence: Κάνατε το εμβόλιο για τη γρίπη;
+  sentenceTranslation: Did you have the flu vaccine?
+  hint: (vaccine)
+  reading: Kánate to emvólio ya ti ghrípi?
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+- id: greek-b1-146
+  level: B1
+  frequencyRank: 146
+  situation: work-study
+  cardType: recognition
+  prompt: η έρευνα
+  answer: the research
+  explanation: Also used for a police investigation.
+  lemma: έρευνα
+  target: η έρευνα
+  sentence: Η έρευνα δείχνει ότι κοιμόμαστε λίγο.
+  sentenceTranslation: The research shows that we sleep little.
+  acceptedAnswers:
+    - the survey
+    - research
+    - survey
+  reading: i érevna
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-147
+  level: B1
+  frequencyRank: 147
+  situation: health-help
+  cardType: production
+  prompt: the flu
+  answer: η γρίπη
+  explanation: From French grippe.
+  lemma: γρίπη
+  target: η γρίπη
+  sentence: Η γρίπη με κράτησε μια βδομάδα στο κρεβάτι.
+  sentenceTranslation: The flu kept me in bed for a week.
+  acceptedAnswers:
+    - γρίπη
+  reading: i ghrípi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-148
+  level: B1
+  frequencyRank: 148
+  situation: work-study
+  cardType: cloze
+  prompt: Οι ___ της στη χημεία είναι εντυπωσιακές.
+  answer: γνώσεις
+  explanation: Usually plural for what someone knows.
+  lemma: γνώση
+  target: γνώσεις
+  sentence: Οι γνώσεις της στη χημεία είναι εντυπωσιακές.
+  sentenceTranslation: Her knowledge of chemistry is impressive.
+  hint: (knowledge)
+  reading: I ghnósis tis sti himía íne endiposiakés.
+  grammarTags:
+    - noun
+    - feminine
+    - plural
+- id: greek-b1-149
+  level: B1
+  frequencyRank: 149
+  situation: health-help
+  cardType: recognition
+  prompt: ο ψυχολόγος
+  answer: the psychologist
+  explanation: Same form for men and women.
+  lemma: ψυχολόγος
+  target: ο ψυχολόγος
+  sentence: Μιλάω με έναν ψυχολόγο κάθε εβδομάδα.
+  sentenceTranslation: I talk to a psychologist every week.
+  reading: o psihológhos
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+  acceptedAnswers:
+    - psychologist
+- id: greek-b1-150
+  level: B1
+  frequencyRank: 150
+  situation: work-study
+  cardType: production
+  prompt: the goal / target
+  answer: ο στόχος
+  explanation: Βάζω στόχο means to set a goal.
+  lemma: στόχος
+  target: ο στόχος
+  sentence: Ο στόχος μου είναι να μιλάω άνετα.
+  sentenceTranslation: My goal is to speak comfortably.
+  acceptedAnswers:
+    - στόχος
+    - ο σκοπός
+    - σκοπός
+  reading: o stóhos
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-b1-151
+  level: B1
+  frequencyRank: 151
+  situation: health-help
+  cardType: cloze
+  prompt: Πρέπει να έχεις ___ με τα παιδιά.
+  answer: υπομονή
+  explanation: Κάνω υπομονή is equally common.
+  lemma: υπομονή
+  target: υπομονή
+  sentence: Πρέπει να έχεις υπομονή με τα παιδιά.
+  sentenceTranslation: You must have patience with children.
+  hint: (patience)
+  reading: Prépi na éhis ipomoní me ta pedhyá.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-152
+  level: B1
+  frequencyRank: 152
+  situation: work-study
+  cardType: recognition
+  prompt: καταφέρνω
+  answer: I manage
+  explanation: Followed by να.
+  lemma: καταφέρνω
+  target: καταφέρνω
+  sentence: Δεν καταφέρνω να συγκεντρωθώ.
+  sentenceTranslation: I can't manage to concentrate.
+  acceptedAnswers:
+    - I succeed in
+  reading: kataférno
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-153
+  level: B1
+  frequencyRank: 153
+  situation: health-help
+  cardType: production
+  prompt: I recover
+  answer: αναρρώνω
+  explanation: The noun is ανάρρωση.
+  lemma: αναρρώνω
+  target: αναρρώνω
+  sentence: Αναρρώνω σιγά σιγά από την εγχείρηση.
+  sentenceTranslation: I am slowly recovering from the operation.
+  acceptedAnswers:
+    - γίνομαι καλά
+  hint: (from illness)
+  reading: anaróno
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-154
+  level: B1
+  frequencyRank: 154
+  situation: work-study
+  cardType: cloze
+  prompt: ___ ένα δύσκολο έργο στη δουλειά.
+  answer: Ανέλαβα
+  explanation: Past of αναλαμβάνω.
+  lemma: αναλαμβάνω
+  target: Ανέλαβα
+  sentence: Ανέλαβα ένα δύσκολο έργο στη δουλειά.
+  sentenceTranslation: I took on a difficult project at work.
+  hint: (I took on / undertook)
+  reading: Anélava éna dhískolo érgho sti dhulyá.
+  grammarTags:
+    - verb
+    - past
+- id: greek-b1-155
+  level: B1
+  frequencyRank: 155
+  situation: opinions
+  cardType: recognition
+  prompt: η προτίμηση
+  answer: the preference
+  explanation: The verb is προτιμώ.
+  lemma: προτίμηση
+  target: η προτίμηση
+  sentence: Η προτίμησή μου είναι ξεκάθαρη.
+  sentenceTranslation: My preference is clear.
+  acceptedAnswers:
+    - preference
+  reading: i protímisi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-156
+  level: B1
+  frequencyRank: 156
+  situation: work-study
+  cardType: production
+  prompt: I choose / select
+  answer: επιλέγω
+  explanation: Διαλέγω is the everyday synonym.
+  lemma: επιλέγω
+  target: επιλέγω
+  sentence: Επιλέγω πάντα τον πιο εύκολο τρόπο.
+  sentenceTranslation: I always choose the easiest way.
+  acceptedAnswers:
+    - διαλέγω
+  reading: epilégho
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-157
+  level: B1
+  frequencyRank: 157
+  situation: opinions
+  cardType: cloze
+  prompt: Τα επιχειρήματά του δεν είναι ___.
+  answer: πειστικά
+  explanation: From πείθω, to persuade.
+  lemma: πειστικός
+  target: πειστικά
+  sentence: Τα επιχειρήματά του δεν είναι πειστικά.
+  sentenceTranslation: His arguments are not convincing.
+  hint: (convincing, neuter plural)
+  reading: Ta epihirímatá tu dhen íne pistiká.
+  grammarTags:
+    - adjective
+- id: greek-b1-158
+  level: B1
+  frequencyRank: 158
+  situation: daily-routine
+  cardType: recognition
+  prompt: η καθημερινότητα
+  answer: everyday life
+  explanation: From κάθε and ημέρα.
+  lemma: καθημερινότητα
+  target: η καθημερινότητα
+  sentence: Η καθημερινότητα στην πόλη με κουράζει.
+  sentenceTranslation: Everyday life in the city tires me.
+  acceptedAnswers:
+    - daily life
+    - the daily routine
+    - daily routine
+  reading: i kathimerinótita
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-159
+  level: B1
+  frequencyRank: 159
+  situation: opinions
+  cardType: production
+  prompt: the argument
+  answer: το επιχείρημα
+  explanation: A quarrel is καβγάς.
+  lemma: επιχείρημα
+  target: το επιχείρημα
+  sentence: Το επιχείρημα αυτό είναι αδύναμο.
+  sentenceTranslation: This argument is weak.
+  acceptedAnswers:
+    - επιχείρημα
+  hint: (a reason in debate)
+  reading: to epihírima
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-160
+  level: B1
+  frequencyRank: 160
+  situation: daily-routine
+  cardType: cloze
+  prompt: Μοιραζόμαστε τις ___ του σπιτιού.
+  answer: δουλειές
+  explanation: Plural of δουλειά.
+  lemma: δουλειά
+  target: δουλειές
+  sentence: Μοιραζόμαστε τις δουλειές του σπιτιού.
+  sentenceTranslation: We share the household chores.
+  acceptedAnswers:
+    - εργασίες
+  hint: (chores)
+  reading: Mirazómaste tis dhulyés tu spityú.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - plural
+- id: greek-b1-161
+  level: B1
+  frequencyRank: 161
+  situation: time-numbers
+  cardType: recognition
+  prompt: στις αρχές
+  answer: at the beginning of
+  explanation: Followed by the genitive. The end is στα τέλη.
+  lemma: στις αρχές
+  target: στις αρχές
+  sentence: Θα φύγω στις αρχές του Ιουλίου.
+  sentenceTranslation: I will leave at the beginning of July.
+  acceptedAnswers:
+    - in early
+  reading: stis arhés
+  grammarTags:
+    - phrase
+- id: greek-b1-162
+  level: B1
+  frequencyRank: 162
+  situation: daily-routine
+  cardType: production
+  prompt: I share
+  answer: μοιράζομαι
+  explanation: Active μοιράζω means to hand out.
+  lemma: μοιράζομαι
+  target: μοιράζομαι
+  sentence: Μοιράζομαι το δωμάτιο με μια φίλη.
+  sentenceTranslation: I share the room with a friend.
+  reading: mirázome
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-163
+  level: B1
+  frequencyRank: 163
+  situation: time-numbers
+  cardType: cloze
+  prompt: Επιστρέφουμε στα ___ Αυγούστου.
+  answer: τέλη
+  explanation: Used with months. The singular is τέλος.
+  lemma: τέλος
+  target: τέλη
+  sentence: Επιστρέφουμε στα τέλη Αυγούστου.
+  sentenceTranslation: We return at the end of August.
+  hint: (end, plural, towards the …)
+  reading: Epistréfume sta téli Avghústu.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - plural
+- id: greek-b1-164
+  level: B1
+  frequencyRank: 164
+  situation: daily-routine
+  cardType: recognition
+  prompt: χαλαρώνω
+  answer: I relax
+  explanation: The adjective is χαλαρός.
+  lemma: χαλαρώνω
+  target: χαλαρώνω
+  sentence: Χαλαρώνω με ένα καλό βιβλίο.
+  sentenceTranslation: I relax with a good book.
+  reading: halaróno
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-165
+  level: B1
+  frequencyRank: 165
+  situation: time-numbers
+  cardType: production
+  prompt: at the same time / simultaneously
+  answer: ταυτόχρονα
+  explanation: From αυτός, same, and χρόνος, time.
+  lemma: ταυτόχρονα
+  target: ταυτόχρονα
+  sentence: Μη μιλάτε όλοι ταυτόχρονα!
+  sentenceTranslation: Don't all talk at the same time!
+  acceptedAnswers:
+    - συγχρόνως
+    - την ίδια στιγμή
+  reading: taftóhrona
+  grammarTags:
+    - adverb
+- id: greek-b1-166
+  level: B1
+  frequencyRank: 166
+  situation: daily-routine
+  cardType: cloze
+  prompt: Τι κάνεις στον ___ χρόνο σου;
+  answer: ελεύθερο
+  explanation: Accusative masculine to match χρόνο.
+  lemma: ελεύθερος
+  target: ελεύθερο
+  sentence: Τι κάνεις στον ελεύθερο χρόνο σου;
+  sentenceTranslation: What do you do in your free time?
+  hint: (free, masculine object)
+  reading: Ti kánis ston eléfthero hróno su?
+  grammarTags:
+    - adjective
+- id: greek-b1-167
+  level: B1
+  frequencyRank: 167
+  situation: shopping
+  cardType: recognition
+  prompt: η κατανάλωση
+  answer: consumption
+  explanation: A consumer is καταναλωτής.
+  lemma: κατανάλωση
+  target: η κατανάλωση
+  sentence: Η κατανάλωση ρεύματος αυξήθηκε.
+  sentenceTranslation: Electricity consumption increased.
+  acceptedAnswers:
+    - the consumption
+  reading: i katanálosi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-168
+  level: B1
+  frequencyRank: 168
+  situation: daily-routine
+  cardType: production
+  prompt: I'm bored / I can't be bothered
+  answer: βαριέμαι
+  explanation: With να it means not feeling like doing something.
+  lemma: βαριέμαι
+  target: βαριέμαι
+  sentence: Βαριέμαι να μαγειρέψω απόψε.
+  sentenceTranslation: I can't be bothered to cook tonight.
+  reading: variéme
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-169
+  level: B1
+  frequencyRank: 169
+  situation: shopping
+  cardType: cloze
+  prompt: Το μαγαζί έχει ___ στα παπούτσια.
+  answer: προσφορά
+  explanation: The verb is προσφέρω, to offer.
+  lemma: προσφορά
+  target: προσφορά
+  sentence: Το μαγαζί έχει προσφορά στα παπούτσια.
+  sentenceTranslation: The shop has an offer on shoes.
+  hint: (offer / deal)
+  reading: To maghazí éhi prosforá sta papútsia.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-170
+  level: B1
+  frequencyRank: 170
+  situation: connectors
+  cardType: recognition
+  prompt: αφού
+  answer: after
+  explanation: Also gives a known reason, like since.
+  lemma: αφού
+  target: αφού
+  sentence: Αφού φάμε, θα πάμε μια βόλτα.
+  sentenceTranslation: After we eat, we'll go for a walk.
+  acceptedAnswers:
+    - since
+    - once
+  reading: afú
+  grammarTags:
+    - conjunction
+- id: greek-b1-171
+  level: B1
+  frequencyRank: 171
+  situation: shopping
+  cardType: production
+  prompt: I borrow
+  answer: δανείζομαι
+  explanation: Active δανείζω means to lend.
+  lemma: δανείζομαι
+  target: δανείζομαι
+  sentence: Δανείζομαι βιβλία από τη βιβλιοθήκη.
+  sentenceTranslation: I borrow books from the library.
+  reading: dhanízome
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-172
+  level: B1
+  frequencyRank: 172
+  situation: connectors
+  cardType: cloze
+  prompt: ___ μεγαλώνω, γίνομαι πιο ήρεμη.
+  answer: Όσο
+  explanation: Often pairs with τόσο, as in the more, the more.
+  lemma: όσο
+  target: Όσο
+  sentence: Όσο μεγαλώνω, γίνομαι πιο ήρεμη.
+  sentenceTranslation: As I get older, I become calmer.
+  hint: (as / the more, one word)
+  reading: Óso meghalóno, yínome pyo íremi.
+  grammarTags:
+    - conjunction
+- id: greek-b1-173
+  level: B1
+  frequencyRank: 173
+  situation: travel
+  cardType: recognition
+  prompt: καθυστερώ
+  answer: I am delayed
+  explanation: The noun is καθυστέρηση.
+  lemma: καθυστερώ
+  target: καθυστερώ
+  sentence: Συγγνώμη που καθυστερώ, έχει κίνηση.
+  sentenceTranslation: Sorry I'm running late, there's traffic.
+  acceptedAnswers:
+    - I'm late
+    - I delay
+  reading: kathisteró
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-174
+  level: B1
+  frequencyRank: 174
+  situation: connectors
+  cardType: production
+  prompt: besides / after all
+  answer: εξάλλου
+  explanation: Adds a supporting reason.
+  lemma: εξάλλου
+  target: εξάλλου
+  sentence: Δεν πειράζει, εξάλλου έχουμε χρόνο.
+  sentenceTranslation: It doesn't matter, besides, we have time.
+  acceptedAnswers:
+    - άλλωστε
+  reading: exálu
+  grammarTags:
+    - adverb
+- id: greek-b1-175
+  level: B1
+  frequencyRank: 175
+  situation: travel
+  cardType: cloze
+  prompt: Θέλω να ___ όλα τα νησιά κάποτε.
+  answer: γυρίσω
+  explanation: Γυρίζω means to return, turn or go around.
+  lemma: γυρίζω
+  target: γυρίσω
+  sentence: Θέλω να γυρίσω όλα τα νησιά κάποτε.
+  sentenceTranslation: I want to go round all the islands someday.
+  hint: (to go around, islands, places)
+  reading: Thélo na yiríso óla ta nisyá kápote.
+  grammarTags:
+    - verb
+    - subjunctive
+- id: greek-b1-176
+  level: B1
+  frequencyRank: 176
+  situation: opinions
+  cardType: recognition
+  prompt: κατά βάθος
+  answer: deep down
+  explanation: From βάθος, depth.
+  lemma: κατά βάθος
+  target: κατά βάθος
+  sentence: Κατά βάθος είναι καλός άνθρωπος.
+  sentenceTranslation: Deep down he is a good person.
+  reading: katá váthos
+  grammarTags:
+    - phrase
+- id: greek-b1-177
+  level: B1
+  frequencyRank: 177
+  situation: travel
+  cardType: production
+  prompt: the adventure
+  answer: η περιπέτεια
+  explanation: The adjective is περιπετειώδης.
+  lemma: περιπέτεια
+  target: η περιπέτεια
+  sentence: Η περιπέτεια άρχισε στο λιμάνι.
+  sentenceTranslation: The adventure started at the port.
+  acceptedAnswers:
+    - περιπέτεια
+  reading: i peripétia
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-178
+  level: B1
+  frequencyRank: 178
+  situation: opinions
+  cardType: cloze
+  prompt: Από τη ___ έχεις δίκιο, από την άλλη όχι.
+  answer: μία πλευρά
+  explanation: Μεριά can replace πλευρά.
+  lemma: μία πλευρά
+  target: μία πλευρά
+  sentence: Από τη μία πλευρά έχεις δίκιο, από την άλλη όχι.
+  sentenceTranslation: On the one hand you're right, on the other you're not.
+  acceptedAnswers:
+    - μια πλευρά
+    - μια μεριά
+    - μία μεριά
+  hint: (on the one hand, two words after από τη)
+  reading: Apó ti mía plevrá éhis dhíkio, apó tin áli óhi.
+  grammarTags:
+    - phrase
+- id: greek-b1-179
+  level: B1
+  frequencyRank: 179
+  situation: daily-routine
+  cardType: production
+  prompt: I am not going to
+  answer: δεν πρόκειται να
+  explanation: Πρόκειται να never changes form.
+  lemma: δεν πρόκειται να
+  target: δεν πρόκειται να
+  sentence: Δεν πρόκειται να ξαναπάω εκεί.
+  sentenceTranslation: I'm not going to go there again.
+  hint: (firm refusal, impersonal)
+  reading: dhen prókite na
+  grammarTags:
+    - phrase
+- id: greek-b1-180
+  level: B1
+  frequencyRank: 180
+  situation: opinions
+  cardType: production
+  prompt: the advantage
+  answer: το πλεονέκτημα
+  explanation: The opposite is μειονέκτημα.
+  lemma: πλεονέκτημα
+  target: το πλεονέκτημα
+  sentence: Το πλεονέκτημα είναι η χαμηλή τιμή.
+  sentenceTranslation: The advantage is the low price.
+  acceptedAnswers:
+    - πλεονέκτημα
+  reading: to pleonéktima
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-181
+  level: B1
+  frequencyRank: 181
+  situation: work-study
+  cardType: recognition
+  prompt: η επιχείρηση
+  answer: the business
+  explanation: A businessman is επιχειρηματίας.
+  lemma: επιχείρηση
+  target: η επιχείρηση
+  sentence: Η επιχείρηση ανήκει στην οικογένειά του.
+  sentenceTranslation: The business belongs to his family.
+  acceptedAnswers:
+    - the enterprise
+    - business
+    - enterprise
+  reading: i epihírisi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-182
+  level: B1
+  frequencyRank: 182
+  situation: opinions
+  cardType: recognition
+  prompt: το μειονέκτημα
+  answer: the disadvantage
+  explanation: From μείον, less.
+  lemma: μειονέκτημα
+  target: το μειονέκτημα
+  sentence: Το μειονέκτημα είναι η απόσταση.
+  sentenceTranslation: The drawback is the distance.
+  acceptedAnswers:
+    - the drawback
+    - disadvantage
+    - drawback
+  reading: to mionéktima
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-183
+  level: B1
+  frequencyRank: 183
+  situation: work-study
+  cardType: cloze
+  prompt: Δεν θα ___ να τελειώσω σήμερα.
+  answer: προλάβω
+  explanation: From προλαβαίνω, to do something in time.
+  lemma: προλαβαίνω
+  target: προλάβω
+  sentence: Δεν θα προλάβω να τελειώσω σήμερα.
+  sentenceTranslation: I won't have time to finish today.
+  hint: (I'll have time / manage in time)
+  reading: Dhen tha prolávo na telyóso símera.
+  grammarTags:
+    - verb
+    - future
+- id: greek-b1-184
+  level: B1
+  frequencyRank: 184
+  situation: opinions
+  cardType: cloze
+  prompt: Δεν πρόκειται να αλλάξω ___.
+  answer: γνώμη
+  explanation: Greek changes opinion, not mind.
+  lemma: γνώμη
+  target: γνώμη
+  sentence: Δεν πρόκειται να αλλάξω γνώμη.
+  sentenceTranslation: I'm not going to change my mind.
+  acceptedAnswers:
+    - άποψη
+  hint: (mind / opinion)
+  reading: Dhen prókite na aláxo ghnómi.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-185
+  level: B1
+  frequencyRank: 185
+  situation: work-study
+  cardType: production
+  prompt: the signature
+  answer: η υπογραφή
+  explanation: The verb is υπογράφω.
+  lemma: υπογραφή
+  target: η υπογραφή
+  sentence: Η υπογραφή σας λείπει από εδώ.
+  sentenceTranslation: Your signature is missing here.
+  acceptedAnswers:
+    - υπογραφή
+  reading: i ipoghrafí
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-186
+  level: B1
+  frequencyRank: 186
+  situation: daily-routine
+  cardType: recognition
+  prompt: λείπω
+  answer: I am away
+  explanation: Μου λείπεις means I miss you.
+  lemma: λείπω
+  target: λείπω
+  sentence: Λείπω από την πόλη όλη την εβδομάδα.
+  sentenceTranslation: I'm away from the city all week.
+  acceptedAnswers:
+    - I'm away
+    - I am missing
+  reading: lípo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-187
+  level: B1
+  frequencyRank: 187
+  situation: travel
+  cardType: recognition
+  prompt: ο ταξιδιώτης
+  answer: the traveller
+  explanation: The feminine is ταξιδιώτισσα.
+  lemma: ταξιδιώτης
+  target: ο ταξιδιώτης
+  sentence: Ο ταξιδιώτης ρώτησε για τον δρόμο.
+  sentenceTranslation: The traveller asked about the road.
+  acceptedAnswers:
+    - the traveler
+    - traveller
+    - traveler
+  hint: (male)
+  reading: o taxidhyótis
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-b1-188
+  level: B1
+  frequencyRank: 188
+  situation: daily-routine
+  cardType: cloze
+  prompt: Μου ___ πολύ, πότε θα γυρίσεις;
+  answer: λείπεις
+  explanation: The missed person is the subject.
+  lemma: λείπω
+  target: λείπεις
+  sentence: Μου λείπεις πολύ, πότε θα γυρίσεις;
+  sentenceTranslation: I miss you a lot, when will you come back?
+  hint: (you are missed, I miss you)
+  reading: Mu lípis polí, póte tha yirísis?
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-189
+  level: B1
+  frequencyRank: 189
+  situation: travel
+  cardType: cloze
+  prompt: Μας σταμάτησαν στο ___ για έλεγχο.
+  answer: τελωνείο
+  explanation: From τέλος in its old sense of tax.
+  lemma: τελωνείο
+  target: τελωνείο
+  sentence: Μας σταμάτησαν στο τελωνείο για έλεγχο.
+  sentenceTranslation: They stopped us at customs for a check.
+  hint: (customs, at the border)
+  reading: Mas stamátisan sto telonío ya élenho.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+- id: greek-b1-190
+  level: B1
+  frequencyRank: 190
+  situation: daily-routine
+  cardType: production
+  prompt: the friendship
+  answer: η φιλία
+  explanation: Compare φίλος, friend.
+  lemma: φιλία
+  target: η φιλία
+  sentence: Η φιλία μας κρατάει από το σχολείο.
+  sentenceTranslation: Our friendship goes back to school.
+  acceptedAnswers:
+    - φιλία
+  reading: i filía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-191
+  level: B1
+  frequencyRank: 191
+  situation: travel
+  cardType: production
+  prompt: the departure
+  answer: η αναχώρηση
+  explanation: The opposite is άφιξη.
+  lemma: αναχώρηση
+  target: η αναχώρηση
+  sentence: Η αναχώρηση είναι στις έξι ακριβώς.
+  sentenceTranslation: Departure is at six sharp.
+  acceptedAnswers:
+    - αναχώρηση
+  reading: i anahórisi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-192
+  level: B1
+  frequencyRank: 192
+  situation: health-help
+  cardType: cloze
+  prompt: Προσπαθώ να ___ πριν από το καλοκαίρι.
+  answer: αδυνατίσω
+  explanation: The opposite is παχαίνω.
+  lemma: αδυνατίζω
+  target: αδυνατίσω
+  sentence: Προσπαθώ να αδυνατίσω πριν από το καλοκαίρι.
+  sentenceTranslation: I'm trying to lose weight before summer.
+  hint: (to lose weight, to get thin)
+  reading: Prospathó na adhinatíso prin apó to kalokéri.
+  grammarTags:
+    - verb
+    - subjunctive
+- id: greek-b1-193
+  level: B1
+  frequencyRank: 193
+  situation: travel
+  cardType: recognition
+  prompt: η άφιξη
+  answer: the arrival
+  explanation: Look for Αφίξεις at airports.
+  lemma: άφιξη
+  target: η άφιξη
+  sentence: Η άφιξη του πλοίου καθυστερεί.
+  sentenceTranslation: The ship's arrival is delayed.
+  acceptedAnswers:
+    - arrival
+  reading: i áfixi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-194
+  level: B1
+  frequencyRank: 194
+  situation: health-help
+  cardType: production
+  prompt: the nutrition / diet
+  answer: η διατροφή
+  explanation: A weight-loss diet is δίαιτα.
+  lemma: διατροφή
+  target: η διατροφή
+  sentence: Η διατροφή μας επηρεάζει την ψυχολογία.
+  sentenceTranslation: Our diet affects our mood.
+  acceptedAnswers:
+    - διατροφή
+  hint: (way of eating)
+  reading: i dhiatrofí
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-195
+  level: B1
+  frequencyRank: 195
+  situation: connectors
+  cardType: production
+  prompt: oddly enough / paradoxically
+  answer: παραδόξως
+  explanation: Related to the English word paradox.
+  lemma: παραδόξως
+  target: παραδόξως
+  sentence: Παραδόξως, κανείς δεν παραπονέθηκε.
+  sentenceTranslation: Oddly enough, nobody complained.
+  acceptedAnswers:
+    - περιέργως
+  reading: paradhóxos
+  grammarTags:
+    - adverb
+- id: greek-b1-196
+  level: B1
+  frequencyRank: 196
+  situation: health-help
+  cardType: recognition
+  prompt: η αναπηρία
+  answer: the disability
+  explanation: People with disabilities are άτομα με αναπηρία.
+  lemma: αναπηρία
+  target: η αναπηρία
+  sentence: Η αναπηρία του δεν τον σταματάει.
+  sentenceTranslation: His disability doesn't stop him.
+  acceptedAnswers:
+    - disability
+  reading: i anapiría
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-197
+  level: B1
+  frequencyRank: 197
+  situation: connectors
+  cardType: recognition
+  prompt: με λίγα λόγια
+  answer: in short
+  explanation: Useful for summing up a story.
+  lemma: με λίγα λόγια
+  target: με λίγα λόγια
+  sentence: Με λίγα λόγια, χάσαμε το πλοίο.
+  sentenceTranslation: In short, we missed the ship.
+  acceptedAnswers:
+    - in a few words
+  reading: me lígha lóya
+  grammarTags:
+    - phrase
+- id: greek-b1-198
+  level: B1
+  frequencyRank: 198
+  situation: health-help
+  cardType: cloze
+  prompt: Έχετε ιδιωτική ___ υγείας;
+  answer: ασφάλεια
+  explanation: Also means safety. The plural also means fuses.
+  lemma: ασφάλεια
+  target: ασφάλεια
+  sentence: Έχετε ιδιωτική ασφάλεια υγείας;
+  sentenceTranslation: Do you have private health insurance?
+  acceptedAnswers:
+    - ασφάλιση
+  hint: (insurance)
+  reading: Éhete idhiotikí asfália iyías?
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-199
+  level: B1
+  frequencyRank: 199
+  situation: connectors
+  cardType: cloze
+  prompt: ___ προσπαθώ, δεν τα καταφέρνω.
+  answer: Όσο κι αν
+  explanation: Three words introducing a concession.
+  lemma: όσο κι αν
+  target: Όσο κι αν
+  sentence: Όσο κι αν προσπαθώ, δεν τα καταφέρνω.
+  sentenceTranslation: However much I try, I don't manage it.
+  hint: (as much as, however much)
+  reading: Óso ki an prospathó, dhen ta kataférno.
+  grammarTags:
+    - phrase
+- id: greek-b1-200
+  level: B1
+  frequencyRank: 200
+  situation: time-numbers
+  cardType: cloze
+  prompt: Συναντιόμαστε κάθε ___ για έναν καφέ.
+  answer: τόσο
+  explanation: Κάθε τόσο is a fixed phrase.
+  lemma: κάθε τόσο
+  target: τόσο
+  sentence: Συναντιόμαστε κάθε τόσο για έναν καφέ.
+  sentenceTranslation: We meet every so often for a coffee.
+  hint: (from time to time / once in a while, one word after κάθε)
+  reading: Sinandyómaste káthe tóso ya énan kafé.
+  grammarTags:
+    - phrase
+- id: greek-b1-201
+  level: B1
+  frequencyRank: 201
+  situation: connectors
+  cardType: production
+  prompt: that goes without saying
+  answer: εννοείται
+  explanation: Very common in casual agreement.
+  lemma: εννοείται
+  target: εννοείται
+  sentence: Θα έρθεις αύριο; Εννοείται!
+  sentenceTranslation: Are you coming tomorrow? That goes without saying!
+  acceptedAnswers:
+    - αυτονόητο
+    - βέβαια
+  reading: enoíte
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-202
+  level: B1
+  frequencyRank: 202
+  situation: time-numbers
+  cardType: production
+  prompt: in the future
+  answer: στο μέλλον
+  explanation: In the past is στο παρελθόν.
+  lemma: στο μέλλον
+  target: στο μέλλον
+  sentence: Στο μέλλον θέλω δικό μου μαγαζί.
+  sentenceTranslation: In the future I want my own shop.
+  reading: sto mélon
+  grammarTags:
+    - phrase
+- id: greek-b1-203
+  level: B1
+  frequencyRank: 203
+  situation: connectors
+  cardType: recognition
+  prompt: όσο για
+  answer: as for
+  explanation: Changes the topic to someone or something.
+  lemma: όσο για
+  target: όσο για
+  sentence: Όσο για μένα, είμαι έτοιμη.
+  sentenceTranslation: As for me, I'm ready.
+  reading: óso ya
+  grammarTags:
+    - phrase
+- id: greek-b1-204
+  level: B1
+  frequencyRank: 204
+  situation: time-numbers
+  cardType: recognition
+  prompt: το παρελθόν
+  answer: the past
+  explanation: The opposite is το μέλλον.
+  lemma: παρελθόν
+  target: το παρελθόν
+  sentence: Το παρελθόν δεν αλλάζει.
+  sentenceTranslation: The past doesn't change.
+  acceptedAnswers:
+    - past
+  reading: to parelthón
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-205
+  level: B1
+  frequencyRank: 205
+  situation: connectors
+  cardType: cloze
+  prompt: Πάρε ___ θέλεις από το ψυγείο.
+  answer: ό,τι
+  explanation: The comma separates it from ότι, that.
+  lemma: ό,τι
+  target: ό,τι
+  sentence: Πάρε ό,τι θέλεις από το ψυγείο.
+  sentenceTranslation: Take whatever you want from the fridge.
+  hint: (whatever, anything that)
+  reading: Páre ó,ti thélis apó to psiyío.
+  grammarTags:
+    - pronoun
+- id: greek-b1-206
+  level: B1
+  frequencyRank: 206
+  situation: time-numbers
+  cardType: cloze
+  prompt: Έχω ___ να σε δω, πού χάθηκες;
+  answer: καιρό
+  explanation: Έχω καιρό να plus a verb means it has been a while.
+  lemma: καιρός
+  target: καιρό
+  sentence: Έχω καιρό να σε δω, πού χάθηκες;
+  sentenceTranslation: I haven't seen you for ages, where have you been?
+  acceptedAnswers:
+    - χρόνια
+  hint: (a long time)
+  reading: Ého keró na se dho, pú háthikes?
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+- id: greek-b1-207
+  level: B1
+  frequencyRank: 207
+  situation: connectors
+  cardType: production
+  prompt: wherever
+  answer: όπου
+  explanation: Also means where in relative clauses.
+  lemma: όπου
+  target: όπου
+  sentence: Κάθισε όπου θέλεις εσύ.
+  sentenceTranslation: Sit wherever you want.
+  acceptedAnswers:
+    - οπουδήποτε
+  reading: ópu
+  grammarTags:
+    - adverb
+- id: greek-b1-208
+  level: B1
+  frequencyRank: 208
+  situation: time-numbers
+  cardType: production
+  prompt: the period
+  answer: η περίοδος
+  explanation: Feminine despite the -ος ending.
+  lemma: περίοδος
+  target: η περίοδος
+  sentence: Η περίοδος αυτή ήταν δύσκολη.
+  sentenceTranslation: This period was difficult.
+  acceptedAnswers:
+    - περίοδος
+  hint: (of time)
+  reading: i períodhos
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-209
+  level: B1
+  frequencyRank: 209
+  situation: connectors
+  cardType: recognition
+  prompt: όποιος
+  answer: whoever
+  explanation: Compare ποιος, who.
+  lemma: όποιος
+  target: όποιος
+  sentence: Όποιος θέλει, μπορεί να έρθει.
+  sentenceTranslation: Whoever wants to can come.
+  hint: (masculine)
+  reading: ópios
+  grammarTags:
+    - pronoun
+- id: greek-b1-210
+  level: B1
+  frequencyRank: 210
+  situation: greetings
+  cardType: recognition
+  prompt: Τι έγινε;
+  answer: what happened?
+  explanation: Among friends it can simply mean what's up.
+  lemma: Τι έγινε
+  target: Τι έγινε;
+  sentence: Τι έγινε, γιατί κλαις;
+  sentenceTranslation: What happened, why are you crying?
+  acceptedAnswers:
+    - what's up?
+  reading: Ti éyine?
+  grammarTags:
+    - phrase
+- id: greek-b1-211
+  level: B1
+  frequencyRank: 211
+  situation: food-dining
+  cardType: recognition
+  prompt: ο λογαριασμός
+  answer: the bill
+  explanation: Also a bank or online account.
+  lemma: λογαριασμός
+  target: ο λογαριασμός
+  sentence: Ο λογαριασμός ήταν μεγαλύτερος από ό,τι περίμενα.
+  sentenceTranslation: The bill was bigger than I expected.
+  acceptedAnswers:
+    - the account
+    - the check
+    - bill
+    - account
+    - check
+  reading: o loghariazmós
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-b1-212
+  level: B1
+  frequencyRank: 212
+  situation: greetings
+  cardType: cloze
+  prompt: Συγγνώμη που σας ___ τόσο αργά.
+  answer: ενοχλώ
+  explanation: Followed by a direct object.
+  lemma: ενοχλώ
+  target: ενοχλώ
+  sentence: Συγγνώμη που σας ενοχλώ τόσο αργά.
+  sentenceTranslation: Sorry to disturb you so late.
+  hint: (I disturb)
+  reading: Singnómi pu sas enohló tóso arghá.
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-213
+  level: B1
+  frequencyRank: 213
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ τρία πιάτα και ένα γλυκό.
+  answer: Μοιραστήκαμε
+  explanation: Past of μοιράζομαι.
+  lemma: μοιράζομαι
+  target: Μοιραστήκαμε
+  sentence: Μοιραστήκαμε τρία πιάτα και ένα γλυκό.
+  sentenceTranslation: We shared three dishes and a dessert.
+  hint: (we shared)
+  reading: Mirastíkame tría pyáta ke éna ghlikó.
+  grammarTags:
+    - verb
+    - past
+    - mediopassive
+- id: greek-b1-214
+  level: B1
+  frequencyRank: 214
+  situation: greetings
+  cardType: production
+  prompt: Until we meet again
+  answer: Καλή αντάμωση
+  explanation: A warm farewell when a long time will pass.
+  lemma: Καλή αντάμωση
+  target: Καλή αντάμωση
+  sentence: Καλή αντάμωση, φίλοι μου, του χρόνου!
+  sentenceTranslation: Until we meet again, my friends, next year!
+  reading: Kalí andámosi
+  grammarTags:
+    - phrase
+- id: greek-b1-215
+  level: B1
+  frequencyRank: 215
+  situation: food-dining
+  cardType: production
+  prompt: the appetite / the mood
+  answer: η όρεξη
+  explanation: Δεν έχω όρεξη also means I'm not in the mood.
+  lemma: όρεξη
+  target: η όρεξη
+  sentence: Η όρεξή μου χάθηκε.
+  sentenceTranslation: My appetite disappeared.
+  acceptedAnswers:
+    - όρεξη
+  hint: (for something)
+  reading: i órexi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-216
+  level: B1
+  frequencyRank: 216
+  situation: greetings
+  cardType: recognition
+  prompt: η φιλοξενία
+  answer: the hospitality
+  explanation: From φίλος and ξένος, friend to strangers.
+  lemma: φιλοξενία
+  target: η φιλοξενία
+  sentence: Σας ευχαριστούμε για τη φιλοξενία.
+  sentenceTranslation: We thank you for the hospitality.
+  acceptedAnswers:
+    - hospitality
+  reading: i filoxenía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-217
+  level: B1
+  frequencyRank: 217
+  situation: food-dining
+  cardType: recognition
+  prompt: πικρός
+  answer: bitter
+  explanation: Used for tastes and feelings.
+  lemma: πικρός
+  target: πικρός
+  sentence: Ο καφές χωρίς ζάχαρη είναι πικρός.
+  sentenceTranslation: Coffee without sugar is bitter.
+  hint: (masculine)
+  reading: pikrós
+  grammarTags:
+    - adjective
+- id: greek-b1-218
+  level: B1
+  frequencyRank: 218
+  situation: greetings
+  cardType: cloze
+  prompt: Θέλω να ___ για χθες.
+  answer: ζητήσω συγγνώμη
+  explanation: Literally to ask for sorry.
+  lemma: ζητάω συγγνώμη
+  target: ζητήσω συγγνώμη
+  sentence: Θέλω να ζητήσω συγγνώμη για χθες.
+  sentenceTranslation: I want to apologise for yesterday.
+  hint: (to apologise, two words)
+  reading: Thélo na zitíso singnómi ya hthes.
+  grammarTags:
+    - phrase
+- id: greek-b1-219
+  level: B1
+  frequencyRank: 219
+  situation: food-dining
+  cardType: cloze
+  prompt: Τι φαγητό ___ από χθες;
+  answer: έμεινε
+  explanation: Past of μένω, here to be left over.
+  lemma: μένω
+  target: έμεινε
+  sentence: Τι φαγητό έμεινε από χθες;
+  sentenceTranslation: What food is left from yesterday?
+  acceptedAnswers:
+    - περίσσεψε
+  hint: (was left)
+  reading: Ti fayitó émine apó hthes?
+  grammarTags:
+    - verb
+    - past
+- id: greek-b1-220
+  level: B1
+  frequencyRank: 220
+  situation: greetings
+  cardType: production
+  prompt: I invite
+  answer: προσκαλώ
+  explanation: The invitation is πρόσκληση.
+  lemma: προσκαλώ
+  target: προσκαλώ
+  sentence: Προσκαλώ όλους τους φίλους μου.
+  sentenceTranslation: I'm inviting all my friends.
+  acceptedAnswers:
+    - καλώ
+  reading: proskaló
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-221
+  level: B1
+  frequencyRank: 221
+  situation: food-dining
+  cardType: production
+  prompt: sour
+  answer: ξινός
+  explanation: Used for lemon and yoghurt.
+  lemma: ξινός
+  target: ξινός
+  sentence: Ο χυμός είναι πολύ ξινός.
+  sentenceTranslation: The juice is very sour.
+  hint: (masculine)
+  reading: xinós
+  grammarTags:
+    - adjective
+- id: greek-b1-222
+  level: B1
+  frequencyRank: 222
+  situation: shopping
+  cardType: recognition
+  prompt: η ποσότητα
+  answer: the quantity
+  explanation: Compare ποιότητα, quality.
+  lemma: ποσότητα
+  target: η ποσότητα
+  sentence: Η ποσότητα δεν φτάνει για όλους.
+  sentenceTranslation: The quantity isn't enough for everyone.
+  acceptedAnswers:
+    - the amount
+    - quantity
+    - amount
+  reading: i posótita
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-223
+  level: B1
+  frequencyRank: 223
+  situation: daily-routine
+  cardType: recognition
+  prompt: επηρεάζω
+  answer: I influence
+  explanation: The noun is επιρροή or επίδραση.
+  lemma: επηρεάζω
+  target: επηρεάζω
+  sentence: Ο καιρός επηρεάζει τη διάθεσή μου.
+  sentenceTranslation: The weather affects my mood.
+  acceptedAnswers:
+    - I affect
+  reading: epireázo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-224
+  level: B1
+  frequencyRank: 224
+  situation: shopping
+  cardType: cloze
+  prompt: Κάνω ___ για να αγοράσω αυτοκίνητο.
+  answer: οικονομία
+  explanation: Κάνω οικονομία is the set phrase.
+  lemma: οικονομία
+  target: οικονομία
+  sentence: Κάνω οικονομία για να αγοράσω αυτοκίνητο.
+  sentenceTranslation: I'm saving money to buy a car.
+  acceptedAnswers:
+    - αποταμίευση
+  hint: (saving / economising, noun)
+  reading: Káno ikonomía ya na aghoráso aftokínito.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-225
+  level: B1
+  frequencyRank: 225
+  situation: daily-routine
+  cardType: cloze
+  prompt: Σήμερα έχω πολύ καλή ___.
+  answer: διάθεση
+  explanation: Greek uses to have a mood.
+  lemma: διάθεση
+  target: διάθεση
+  sentence: Σήμερα έχω πολύ καλή διάθεση.
+  sentenceTranslation: I'm in a very good mood today.
+  hint: (mood)
+  reading: Símera ého polí kalí dhiáthesi.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-226
+  level: B1
+  frequencyRank: 226
+  situation: shopping
+  cardType: production
+  prompt: the plastic bag
+  answer: η σακούλα
+  explanation: A handbag is τσάντα.
+  lemma: σακούλα
+  target: η σακούλα
+  sentence: Η σακούλα σκίστηκε στον δρόμο.
+  sentenceTranslation: The plastic bag tore on the way.
+  acceptedAnswers:
+    - σακούλα
+  reading: i sakúla
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-227
+  level: B1
+  frequencyRank: 227
+  situation: daily-routine
+  cardType: production
+  prompt: I get angry
+  answer: θυμώνω
+  explanation: The past is θύμωσα.
+  lemma: θυμώνω
+  target: θυμώνω
+  sentence: Θυμώνω όταν λένε ψέματα.
+  sentenceTranslation: I get angry when they tell lies.
+  reading: thimóno
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-228
+  level: B1
+  frequencyRank: 228
+  situation: shopping
+  cardType: recognition
+  prompt: αξίζει τον κόπο
+  answer: it's worth the effort
+  explanation: Κόπος means effort.
+  lemma: αξίζει τον κόπο
+  target: αξίζει τον κόπο
+  sentence: Είναι ακριβό, αλλά αξίζει τον κόπο.
+  sentenceTranslation: It's expensive, but it's worth it.
+  acceptedAnswers:
+    - it is worth it
+    - it's worth it
+  reading: axízi ton kópo
+  grammarTags:
+    - phrase
+- id: greek-b1-229
+  level: B1
+  frequencyRank: 229
+  situation: daily-routine
+  cardType: recognition
+  prompt: ντρέπομαι
+  answer: I am embarrassed
+  explanation: The noun is ντροπή.
+  lemma: ντρέπομαι
+  target: ντρέπομαι
+  sentence: Ντρέπομαι να μιλήσω μπροστά σε κόσμο.
+  sentenceTranslation: I'm shy about speaking in front of people.
+  acceptedAnswers:
+    - I am ashamed
+    - I am shy
+  reading: drépome
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-230
+  level: B1
+  frequencyRank: 230
+  situation: shopping
+  cardType: cloze
+  prompt: Το βιβλίο ___, θα έρθει πάλι αύριο.
+  answer: εξαντλήθηκε
+  explanation: Passive past of εξαντλώ.
+  lemma: εξαντλώ
+  target: εξαντλήθηκε
+  sentence: Το βιβλίο εξαντλήθηκε, θα έρθει πάλι αύριο.
+  sentenceTranslation: The book has sold out, it will come again tomorrow.
+  acceptedAnswers:
+    - τελείωσε
+  hint: (has sold out)
+  reading: To vivlío exandlíthike, tha érthi páli ávrio.
+  grammarTags:
+    - verb
+    - past
+    - mediopassive
+- id: greek-b1-231
+  level: B1
+  frequencyRank: 231
+  situation: daily-routine
+  cardType: cloze
+  prompt: Μη μου λες ___, ξέρω τι έγινε.
+  answer: ψέματα
+  explanation: The singular is ψέμα.
+  lemma: ψέμα
+  target: ψέματα
+  sentence: Μη μου λες ψέματα, ξέρω τι έγινε.
+  sentenceTranslation: Don't tell me lies, I know what happened.
+  hint: (lies)
+  reading: Mi mu les psémata, xéro ti éyine.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - plural
+- id: greek-b1-232
+  level: B1
+  frequencyRank: 232
+  situation: shopping
+  cardType: production
+  prompt: the owner
+  answer: ο ιδιοκτήτης
+  explanation: The feminine is ιδιοκτήτρια.
+  lemma: ιδιοκτήτης
+  target: ο ιδιοκτήτης
+  sentence: Ο ιδιοκτήτης ζητάει δύο ενοίκια.
+  sentenceTranslation: The owner asks for two months' rent.
+  acceptedAnswers:
+    - ιδιοκτήτης
+  reading: o idhioktítis
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-b1-233
+  level: B1
+  frequencyRank: 233
+  situation: daily-routine
+  cardType: production
+  prompt: I cry
+  answer: κλαίω
+  explanation: The past is έκλαψα.
+  lemma: κλαίω
+  target: κλαίω
+  sentence: Κλαίω πάντα στους γάμους.
+  sentenceTranslation: I always cry at weddings.
+  reading: kléo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-234
+  level: B1
+  frequencyRank: 234
+  situation: work-study
+  cardType: recognition
+  prompt: η εκπαίδευση
+  answer: education
+  explanation: The verb is εκπαιδεύω, to train.
+  lemma: εκπαίδευση
+  target: η εκπαίδευση
+  sentence: Η εκπαίδευση είναι δωρεάν στην Ελλάδα.
+  sentenceTranslation: Education is free in Greece.
+  acceptedAnswers:
+    - training
+  reading: i ekpédhefsi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-235
+  level: B1
+  frequencyRank: 235
+  situation: daily-routine
+  cardType: recognition
+  prompt: γελάω
+  answer: I laugh
+  explanation: Γελάω με means to laugh at.
+  lemma: γελάω
+  target: γελάω
+  sentence: Γελάω με τα αστεία του.
+  sentenceTranslation: I laugh at his jokes.
+  reading: yeláo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-236
+  level: B1
+  frequencyRank: 236
+  situation: work-study
+  cardType: cloze
+  prompt: Πήρε ___ για το μεταπτυχιακό της.
+  answer: υποτροφία
+  explanation: The holder is υπότροφος.
+  lemma: υποτροφία
+  target: υποτροφία
+  sentence: Πήρε υποτροφία για το μεταπτυχιακό της.
+  sentenceTranslation: She got a scholarship for her master's.
+  hint: (scholarship)
+  reading: Píre ipotrofía ya to metaptihiakó tis.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-237
+  level: B1
+  frequencyRank: 237
+  situation: daily-routine
+  cardType: cloze
+  prompt: Έχω ωραίες ___ από το χωριό.
+  answer: αναμνήσεις
+  explanation: The singular is ανάμνηση.
+  lemma: ανάμνηση
+  target: αναμνήσεις
+  sentence: Έχω ωραίες αναμνήσεις από το χωριό.
+  sentenceTranslation: I have nice memories of the village.
+  hint: (memories)
+  reading: Ého orées anamnísis apó to horió.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - plural
+- id: greek-b1-238
+  level: B1
+  frequencyRank: 238
+  situation: work-study
+  cardType: production
+  prompt: the science
+  answer: η επιστήμη
+  explanation: A scientist is επιστήμονας.
+  lemma: επιστήμη
+  target: η επιστήμη
+  sentence: Η επιστήμη προχωράει γρήγορα.
+  sentenceTranslation: Science advances quickly.
+  acceptedAnswers:
+    - επιστήμη
+  reading: i epistími
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-239
+  level: B1
+  frequencyRank: 239
+  situation: daily-routine
+  cardType: production
+  prompt: the loneliness
+  answer: η μοναξιά
+  explanation: From μόνος, alone.
+  lemma: μοναξιά
+  target: η μοναξιά
+  sentence: Η μοναξιά στην πόλη είναι μεγάλη.
+  sentenceTranslation: Loneliness in the city is great.
+  acceptedAnswers:
+    - μοναξιά
+  reading: i monaxyá
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-240
+  level: B1
+  frequencyRank: 240
+  situation: work-study
+  cardType: recognition
+  prompt: ο υπάλληλος
+  answer: the employee
+  explanation: A civil servant is δημόσιος υπάλληλος.
+  lemma: υπάλληλος
+  target: ο υπάλληλος
+  sentence: Ο υπάλληλος δεν ήξερε την απάντηση.
+  sentenceTranslation: The employee didn't know the answer.
+  acceptedAnswers:
+    - the clerk
+    - employee
+    - clerk
+  reading: o ipálilos
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-b1-241
+  level: B1
+  frequencyRank: 241
+  situation: opinions
+  cardType: recognition
+  prompt: αξιόπιστος
+  answer: reliable
+  explanation: Joins άξιος, worthy, and πίστη, trust.
+  lemma: αξιόπιστος
+  target: αξιόπιστος
+  sentence: Ο μηχανικός μας είναι αξιόπιστος.
+  sentenceTranslation: Our mechanic is reliable.
+  acceptedAnswers:
+    - trustworthy
+  hint: (masculine)
+  reading: axiópistos
+  grammarTags:
+    - adjective
+- id: greek-b1-242
+  level: B1
+  frequencyRank: 242
+  situation: work-study
+  cardType: cloze
+  prompt: Ψάχνω δουλειά ___ απασχόλησης.
+  answer: πλήρους
+  explanation: Genitive of πλήρης. Part-time is μερικής απασχόλησης.
+  lemma: πλήρης
+  target: πλήρους
+  sentence: Ψάχνω δουλειά πλήρους απασχόλησης.
+  sentenceTranslation: I'm looking for full-time work.
+  hint: (full, genitive, full-time)
+  reading: Psáhno dhulyá plírus apashólisis.
+  grammarTags:
+    - adjective
+    - genitive
+- id: greek-b1-243
+  level: B1
+  frequencyRank: 243
+  situation: opinions
+  cardType: cloze
+  prompt: Μην είσαι τόσο ___, μοιράσου το!
+  answer: εγωιστής
+  explanation: A noun in Greek. The feminine is εγωίστρια.
+  lemma: εγωιστής
+  target: εγωιστής
+  sentence: Μην είσαι τόσο εγωιστής, μοιράσου το!
+  sentenceTranslation: Don't be so selfish, share it!
+  hint: (selfish, masculine)
+  reading: Min íse tóso eghoistís, mirásu to!
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-b1-244
+  level: B1
+  frequencyRank: 244
+  situation: work-study
+  cardType: production
+  prompt: the pension / retirement
+  answer: η σύνταξη
+  explanation: Βγαίνω στη σύνταξη means to retire.
+  lemma: σύνταξη
+  target: η σύνταξη
+  sentence: Η σύνταξη δεν φτάνει για όλα.
+  sentenceTranslation: The pension isn't enough for everything.
+  acceptedAnswers:
+    - σύνταξη
+  reading: i síndaxi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-245
+  level: B1
+  frequencyRank: 245
+  situation: opinions
+  cardType: production
+  prompt: I exaggerate
+  answer: υπερβάλλω
+  explanation: The noun is υπερβολή.
+  lemma: υπερβάλλω
+  target: υπερβάλλω
+  sentence: Δεν υπερβάλλω, ήταν τεράστιο.
+  sentenceTranslation: I'm not exaggerating, it was huge.
+  reading: iperválo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-246
+  level: B1
+  frequencyRank: 246
+  situation: work-study
+  cardType: recognition
+  prompt: εξασκούμαι
+  answer: I practise
+  explanation: The noun is εξάσκηση.
+  lemma: εξασκούμαι
+  target: εξασκούμαι
+  sentence: Εξασκούμαι στα ελληνικά κάθε μέρα.
+  sentenceTranslation: I practise Greek every day.
+  acceptedAnswers:
+    - I practice
+  reading: exaskúme
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-247
+  level: B1
+  frequencyRank: 247
+  situation: opinions
+  cardType: recognition
+  prompt: γελοίος
+  answer: ridiculous
+  explanation: From γελάω, to laugh.
+  lemma: γελοίος
+  target: γελοίος
+  sentence: Ο νέος κανόνας είναι γελοίος.
+  sentenceTranslation: The new rule is ridiculous.
+  hint: (masculine)
+  reading: yelíos
+  grammarTags:
+    - adjective
+- id: greek-b1-248
+  level: B1
+  frequencyRank: 248
+  situation: work-study
+  cardType: cloze
+  prompt: Μιλάει ___ τέσσερις γλώσσες.
+  answer: άπταιστα
+  explanation: From α-, without, and πταίω, to err.
+  lemma: άπταιστα
+  target: άπταιστα
+  sentence: Μιλάει άπταιστα τέσσερις γλώσσες.
+  sentenceTranslation: She speaks four languages fluently.
+  acceptedAnswers:
+    - άψογα
+  hint: (fluently, adverb)
+  reading: Milái áptesta téseris ghlóses.
+  grammarTags:
+    - adverb
+- id: greek-b1-249
+  level: B1
+  frequencyRank: 249
+  situation: opinions
+  cardType: cloze
+  prompt: Είμαι ___ του καπνίσματος σε κλειστούς χώρους.
+  answer: κατά
+  explanation: Takes the genitive. In favour is υπέρ.
+  lemma: κατά
+  target: κατά
+  sentence: Είμαι κατά του καπνίσματος σε κλειστούς χώρους.
+  sentenceTranslation: I am against smoking indoors.
+  acceptedAnswers:
+    - εναντίον
+  hint: (against)
+  reading: Íme katá tu kapnízmatos se klistús hórus.
+  grammarTags:
+    - preposition
+- id: greek-b1-250
+  level: B1
+  frequencyRank: 250
+  situation: work-study
+  cardType: production
+  prompt: I translate
+  answer: μεταφράζω
+  explanation: The noun is μετάφραση.
+  lemma: μεταφράζω
+  target: μεταφράζω
+  sentence: Μεταφράζω άρθρα από τα αγγλικά.
+  sentenceTranslation: I translate articles from English.
+  reading: metafrázo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-251
+  level: B1
+  frequencyRank: 251
+  situation: opinions
+  cardType: production
+  prompt: I judge
+  answer: κρίνω
+  explanation: The judge is κριτής, or δικαστής in court.
+  lemma: κρίνω
+  target: κρίνω
+  sentence: Δεν κρίνω κανέναν από τα ρούχα.
+  sentenceTranslation: I don't judge anyone by their clothes.
+  reading: kríno
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-252
+  level: B1
+  frequencyRank: 252
+  situation: daily-routine
+  cardType: production
+  prompt: I refuse
+  answer: αρνούμαι
+  explanation: The past is αρνήθηκα.
+  lemma: αρνούμαι
+  target: αρνούμαι
+  sentence: Αρνούμαι να πληρώσω τόσα λεφτά.
+  sentenceTranslation: I refuse to pay so much money.
+  reading: arnúme
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-253
+  level: B1
+  frequencyRank: 253
+  situation: opinions
+  cardType: recognition
+  prompt: έχω την εντύπωση
+  answer: I have the impression
+  explanation: Followed by ότι.
+  lemma: έχω την εντύπωση
+  target: έχω την εντύπωση
+  sentence: Έχω την εντύπωση ότι σε ξέρω.
+  sentenceTranslation: I have the impression that I know you.
+  reading: ého tin endíposi
+  grammarTags:
+    - phrase
+- id: greek-b1-254
+  level: B1
+  frequencyRank: 254
+  situation: health-help
+  cardType: recognition
+  prompt: η ασθένεια
+  answer: the illness
+  explanation: More formal than αρρώστια.
+  lemma: ασθένεια
+  target: η ασθένεια
+  sentence: Η ασθένεια δεν είναι μεταδοτική.
+  sentenceTranslation: The disease isn't contagious.
+  acceptedAnswers:
+    - the disease
+    - illness
+    - disease
+  reading: i asthénia
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-255
+  level: B1
+  frequencyRank: 255
+  situation: opinions
+  cardType: cloze
+  prompt: Θα ___ να μου το πεις νωρίτερα.
+  answer: έπρεπε
+  explanation: Θα έπρεπε softens πρέπει into should.
+  lemma: πρέπει
+  target: έπρεπε
+  sentence: Θα έπρεπε να μου το πεις νωρίτερα.
+  sentenceTranslation: You should have told me earlier.
+  hint: (should, past form after θα)
+  reading: Tha éprepe na mu to pis norítera.
+  grammarTags:
+    - verb
+    - conditional
+- id: greek-b1-256
+  level: B1
+  frequencyRank: 256
+  situation: health-help
+  cardType: cloze
+  prompt: Είμαι ___, δεν αντέχω άλλο.
+  answer: εξαντλημένη
+  explanation: Stronger than κουρασμένη.
+  lemma: εξαντλημένος
+  target: εξαντλημένη
+  sentence: Είμαι εξαντλημένη, δεν αντέχω άλλο.
+  sentenceTranslation: I'm exhausted, I can't take any more.
+  acceptedAnswers:
+    - πτώμα
+  hint: (exhausted, feminine)
+  reading: Íme exandliméni, dhen andého álo.
+  grammarTags:
+    - adjective
+- id: greek-b1-257
+  level: B1
+  frequencyRank: 257
+  situation: daily-routine
+  cardType: recognition
+  prompt: η τεχνολογία
+  answer: technology
+  explanation: Joins τέχνη, art or craft, and λόγος.
+  lemma: τεχνολογία
+  target: η τεχνολογία
+  sentence: Η τεχνολογία έχει αλλάξει τη ζωή μας.
+  sentenceTranslation: Technology has changed our lives.
+  acceptedAnswers:
+    - the technology
+  reading: i tehnoloyía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-258
+  level: B1
+  frequencyRank: 258
+  situation: health-help
+  cardType: production
+  prompt: I can stand / endure
+  answer: αντέχω
+  explanation: The noun is αντοχή.
+  lemma: αντέχω
+  target: αντέχω
+  sentence: Δεν αντέχω τη ζέστη του Ιουλίου.
+  sentenceTranslation: I can't stand the July heat.
+  reading: andého
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-259
+  level: B1
+  frequencyRank: 259
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ξέχασα να ___ το κινητό μου.
+  answer: φορτίσω
+  explanation: The charger is φορτιστής.
+  lemma: φορτίζω
+  target: φορτίσω
+  sentence: Ξέχασα να φορτίσω το κινητό μου.
+  sentenceTranslation: I forgot to charge my mobile.
+  hint: (to charge)
+  reading: Xéhasa na fortíso to kinitó mu.
+  grammarTags:
+    - verb
+    - subjunctive
+- id: greek-b1-260
+  level: B1
+  frequencyRank: 260
+  situation: health-help
+  cardType: recognition
+  prompt: πνίγομαι
+  answer: I'm drowning
+  explanation: Used literally and figuratively.
+  lemma: πνίγομαι
+  target: πνίγομαι
+  sentence: Πνίγομαι στη δουλειά αυτόν τον μήνα.
+  sentenceTranslation: I'm drowning in work this month.
+  acceptedAnswers:
+    - I am drowning
+    - I'm choking
+  reading: pníghome
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-261
+  level: B1
+  frequencyRank: 261
+  situation: daily-routine
+  cardType: production
+  prompt: the password / code
+  answer: ο κωδικός
+  explanation: A PIN is usually just called πιν.
+  lemma: κωδικός
+  target: ο κωδικός
+  sentence: Ο κωδικός πρέπει να έχει δέκα ψηφία.
+  sentenceTranslation: The password must have ten digits.
+  acceptedAnswers:
+    - κωδικός
+  reading: o kodhikós
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-b1-262
+  level: B1
+  frequencyRank: 262
+  situation: health-help
+  cardType: cloze
+  prompt: Κάποιος πρέπει να ___ την πυροσβεστική!
+  answer: καλέσει
+  explanation: The fire brigade number is 199.
+  lemma: καλώ
+  target: καλέσει
+  sentence: Κάποιος πρέπει να καλέσει την πυροσβεστική!
+  sentenceTranslation: Someone must call the fire brigade!
+  acceptedAnswers:
+    - ειδοποιήσει
+  hint: (to call)
+  reading: Kápios prépi na kalési tin pirozvestikí!
+  grammarTags:
+    - verb
+    - subjunctive
+- id: greek-b1-263
+  level: B1
+  frequencyRank: 263
+  situation: daily-routine
+  cardType: recognition
+  prompt: κατεβάζω
+  answer: I download
+  explanation: Upload is ανεβάζω.
+  lemma: κατεβάζω
+  target: κατεβάζω
+  sentence: Κατεβάζω τραγούδια στο κινητό.
+  sentenceTranslation: I download songs to my phone.
+  acceptedAnswers:
+    - I take down
+    - I lower
+  reading: katevázo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-264
+  level: B1
+  frequencyRank: 264
+  situation: health-help
+  cardType: production
+  prompt: the fire
+  answer: η φωτιά
+  explanation: A large wildfire is πυρκαγιά.
+  lemma: φωτιά
+  target: η φωτιά
+  sentence: Η φωτιά έκαψε όλο το δάσος.
+  sentenceTranslation: The fire burned the whole forest.
+  acceptedAnswers:
+    - φωτιά
+  reading: i fotyá
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-265
+  level: B1
+  frequencyRank: 265
+  situation: daily-routine
+  cardType: cloze
+  prompt: Η ___ εδώ είναι πολύ αργή.
+  answer: σύνδεση
+  explanation: The verb is συνδέομαι.
+  lemma: σύνδεση
+  target: σύνδεση
+  sentence: Η σύνδεση εδώ είναι πολύ αργή.
+  sentenceTranslation: The connection here is very slow.
+  hint: (connection)
+  reading: I síndhesi edhó íne polí aryí.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-266
+  level: B1
+  frequencyRank: 266
+  situation: health-help
+  cardType: recognition
+  prompt: ο σεισμός
+  answer: the earthquake
+  explanation: Greece has frequent small ones.
+  lemma: σεισμός
+  target: ο σεισμός
+  sentence: Ο σεισμός έγινε αισθητός στην Αθήνα.
+  sentenceTranslation: The earthquake was felt in Athens.
+  acceptedAnswers:
+    - earthquake
+  reading: o sizmós
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-b1-267
+  level: B1
+  frequencyRank: 267
+  situation: daily-routine
+  cardType: production
+  prompt: the screen
+  answer: η οθόνη
+  explanation: From old Greek for fine linen.
+  lemma: οθόνη
+  target: η οθόνη
+  sentence: Η οθόνη ράγισε όταν έπεσε.
+  sentenceTranslation: The screen cracked when it fell.
+  acceptedAnswers:
+    - οθόνη
+  reading: i othóni
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-268
+  level: B1
+  frequencyRank: 268
+  situation: work-study
+  cardType: recognition
+  prompt: αποθηκεύω
+  answer: I save
+  explanation: Used for computer files and for storage. To rescue is σώζω.
+  lemma: αποθηκεύω
+  target: αποθηκεύω
+  sentence: Αποθηκεύω το αρχείο κάθε πέντε λεπτά.
+  sentenceTranslation: I save the file every five minutes.
+  acceptedAnswers:
+    - I store
+  reading: apothikévo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-269
+  level: B1
+  frequencyRank: 269
+  situation: travel
+  cardType: recognition
+  prompt: η κατεύθυνση
+  answer: the direction
+  explanation: From ευθεία, straight line.
+  lemma: κατεύθυνση
+  target: η κατεύθυνση
+  sentence: Πηγαίνουμε σε λάθος κατεύθυνση.
+  sentenceTranslation: We are going in the wrong direction.
+  acceptedAnswers:
+    - direction
+  reading: i katéfthinsi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-270
+  level: B1
+  frequencyRank: 270
+  situation: work-study
+  cardType: cloze
+  prompt: ___ κατά λάθος όλες τις φωτογραφίες.
+  answer: Διέγραψα
+  explanation: Past of διαγράφω. Σβήνω is less formal.
+  lemma: διαγράφω
+  target: Διέγραψα
+  sentence: Διέγραψα κατά λάθος όλες τις φωτογραφίες.
+  sentenceTranslation: I accidentally deleted all the photos.
+  acceptedAnswers:
+    - Έσβησα
+  hint: (I deleted)
+  reading: Dhiéghrapsa katá láthos óles tis fotoghrafíes.
+  grammarTags:
+    - verb
+    - past
+- id: greek-b1-271
+  level: B1
+  frequencyRank: 271
+  situation: travel
+  cardType: cloze
+  prompt: Αν δεν βιαστείς, θα ___ το λεωφορείο.
+  answer: χάσουμε
+  explanation: Χάνω means both lose and miss.
+  lemma: χάνω
+  target: χάσουμε
+  sentence: Αν δεν βιαστείς, θα χάσουμε το λεωφορείο.
+  sentenceTranslation: If you don't hurry, we'll miss the bus.
+  hint: (we will miss)
+  reading: An dhen viastís, tha hásume to leoforío.
+  grammarTags:
+    - verb
+    - future
+- id: greek-b1-272
+  level: B1
+  frequencyRank: 272
+  situation: work-study
+  cardType: production
+  prompt: the content / contents
+  answer: το περιεχόμενο
+  explanation: The verb is περιέχω, to contain.
+  lemma: περιεχόμενο
+  target: το περιεχόμενο
+  sentence: Το περιεχόμενο του μαθήματος είναι ενδιαφέρον.
+  sentenceTranslation: The content of the lesson is interesting.
+  acceptedAnswers:
+    - περιεχόμενο
+  reading: to periehómeno
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-273
+  level: B1
+  frequencyRank: 273
+  situation: travel
+  cardType: production
+  prompt: I am in a hurry
+  answer: βιάζομαι
+  explanation: The noun is βιασύνη.
+  lemma: βιάζομαι
+  target: βιάζομαι
+  sentence: Δεν μπορώ τώρα, βιάζομαι.
+  sentenceTranslation: I can't now, I'm in a hurry.
+  reading: vyázome
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-274
+  level: B1
+  frequencyRank: 274
+  situation: daily-routine
+  cardType: recognition
+  prompt: η παράδοση
+  answer: the tradition
+  explanation: Also used for delivery of goods.
+  lemma: παράδοση
+  target: η παράδοση
+  sentence: Η παράδοση αυτή έχει βαθιές ρίζες.
+  sentenceTranslation: This tradition has deep roots.
+  acceptedAnswers:
+    - the delivery
+    - tradition
+    - delivery
+  reading: i parádhosi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-275
+  level: B1
+  frequencyRank: 275
+  situation: travel
+  cardType: recognition
+  prompt: η απόσταση
+  answer: the distance
+  explanation: Από απόσταση means from a distance.
+  lemma: απόσταση
+  target: η απόσταση
+  sentence: Η απόσταση είναι μόνο δύο χιλιόμετρα.
+  sentenceTranslation: The distance is only two kilometres.
+  acceptedAnswers:
+    - distance
+  reading: i apóstasi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-276
+  level: B1
+  frequencyRank: 276
+  situation: daily-routine
+  cardType: cloze
+  prompt: Κάθε νησί έχει τα δικά του ___.
+  answer: έθιμα
+  explanation: The singular is έθιμο.
+  lemma: έθιμο
+  target: έθιμα
+  sentence: Κάθε νησί έχει τα δικά του έθιμα.
+  sentenceTranslation: Every island has its own customs.
+  hint: (customs, traditional habits)
+  reading: Káthe nisí éhi ta dhiká tu éthima.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - plural
+- id: greek-b1-277
+  level: B1
+  frequencyRank: 277
+  situation: travel
+  cardType: cloze
+  prompt: Βάλε τη ___ σου πριν ξεκινήσουμε.
+  answer: ζώνη
+  explanation: Also the word for a clothing belt.
+  lemma: ζώνη
+  target: ζώνη
+  sentence: Βάλε τη ζώνη σου πριν ξεκινήσουμε.
+  sentenceTranslation: Put on your seat belt before we set off.
+  hint: (belt)
+  reading: Vále ti zóni su prin xekinísume.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-278
+  level: B1
+  frequencyRank: 278
+  situation: daily-routine
+  cardType: production
+  prompt: I celebrate
+  answer: γιορτάζω
+  explanation: Also means to have your name day.
+  lemma: γιορτάζω
+  target: γιορτάζω
+  sentence: Γιορτάζω τα γενέθλιά μου με φίλους.
+  sentenceTranslation: I celebrate my birthday with friends.
+  reading: yortázo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-279
+  level: B1
+  frequencyRank: 279
+  situation: travel
+  cardType: production
+  prompt: I set off / start
+  answer: ξεκινάω
+  explanation: Used for trips and activities.
+  lemma: ξεκινάω
+  target: ξεκινάω
+  sentence: Ξεκινάω από το σπίτι στις επτά.
+  sentenceTranslation: I set off from home at seven.
+  acceptedAnswers:
+    - ξεκινώ
+    - αρχίζω
+  reading: xekináo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-280
+  level: B1
+  frequencyRank: 280
+  situation: daily-routine
+  cardType: recognition
+  prompt: το Πάσχα
+  answer: Easter
+  explanation: The most important holiday in Greece.
+  lemma: Πάσχα
+  target: το Πάσχα
+  sentence: Το Πάσχα πάμε πάντα στο χωριό.
+  sentenceTranslation: At Easter we always go to the village.
+  reading: to Pásha
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-281
+  level: B1
+  frequencyRank: 281
+  situation: travel
+  cardType: recognition
+  prompt: ο ξένος
+  answer: the foreigner
+  explanation: Also an adjective meaning foreign.
+  lemma: ξένος
+  target: ο ξένος
+  sentence: Ο ξένος δεν ήξερε τα έθιμα.
+  sentenceTranslation: The foreigner didn't know the customs.
+  acceptedAnswers:
+    - the stranger
+    - the foreign man
+    - foreigner
+    - stranger
+    - foreign man
+  reading: o xénos
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-b1-282
+  level: B1
+  frequencyRank: 282
+  situation: daily-routine
+  cardType: cloze
+  prompt: Οι παππούδες μου έχουν μεγάλη ___ στον Θεό.
+  answer: πίστη
+  explanation: The verb is πιστεύω.
+  lemma: πίστη
+  target: πίστη
+  sentence: Οι παππούδες μου έχουν μεγάλη πίστη στον Θεό.
+  sentenceTranslation: My grandparents have great faith in God.
+  hint: (faith)
+  reading: I papúdhes mu éhun megháli písti ston Theó.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-283
+  level: B1
+  frequencyRank: 283
+  situation: travel
+  cardType: cloze
+  prompt: ___ σε ένα μοναστήρι στο βουνό.
+  answer: Διανυκτερεύσαμε
+  explanation: From νύχτα, night. Διανυκτερεύον is an all-night pharmacy.
+  lemma: διανυκτερεύω
+  target: Διανυκτερεύσαμε
+  sentence: Διανυκτερεύσαμε σε ένα μοναστήρι στο βουνό.
+  sentenceTranslation: We stayed overnight in a monastery on the mountain.
+  acceptedAnswers:
+    - Κοιμηθήκαμε
+  hint: (we stayed overnight)
+  reading: Dhianikteréfsame se éna monastíri sto vunó.
+  grammarTags:
+    - verb
+    - past
+- id: greek-b1-284
+  level: B1
+  frequencyRank: 284
+  situation: daily-routine
+  cardType: production
+  prompt: the art
+  answer: η τέχνη
+  explanation: An artist is καλλιτέχνης.
+  lemma: τέχνη
+  target: η τέχνη
+  sentence: Η τέχνη με βοηθάει να εκφράζομαι.
+  sentenceTranslation: Art helps me express myself.
+  acceptedAnswers:
+    - τέχνη
+  reading: i téhni
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-285
+  level: B1
+  frequencyRank: 285
+  situation: travel
+  cardType: production
+  prompt: the tent / stage
+  answer: η σκηνή
+  explanation: Source of the English word scene.
+  lemma: σκηνή
+  target: η σκηνή
+  sentence: Η σκηνή χωράει τέσσερα άτομα.
+  sentenceTranslation: The tent fits four people.
+  acceptedAnswers:
+    - σκηνή
+  reading: i skiní
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-286
+  level: B1
+  frequencyRank: 286
+  situation: daily-routine
+  cardType: recognition
+  prompt: ο συγγραφέας
+  answer: the writer
+  explanation: Same form for men and women.
+  lemma: συγγραφέας
+  target: ο συγγραφέας
+  sentence: Ο συγγραφέας υπέγραψε το βιβλίο μου.
+  sentenceTranslation: The author signed my book.
+  acceptedAnswers:
+    - the author
+    - writer
+    - author
+  reading: o singraféas
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-b1-287
+  level: B1
+  frequencyRank: 287
+  situation: opinions
+  cardType: recognition
+  prompt: με συγκινεί
+  answer: it moves me
+  explanation: The adjective is συγκινητικός.
+  lemma: συγκινώ
+  target: με συγκινεί
+  sentence: Με συγκινεί αυτό το τραγούδι.
+  sentenceTranslation: This song moves me.
+  acceptedAnswers:
+    - it touches me
+  reading: me singiní
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-288
+  level: B1
+  frequencyRank: 288
+  situation: daily-routine
+  cardType: cloze
+  prompt: Η ___ της ταινίας είναι πολύ απλή.
+  answer: υπόθεση
+  explanation: Also means a matter or a legal case.
+  lemma: υπόθεση
+  target: υπόθεση
+  sentence: Η υπόθεση της ταινίας είναι πολύ απλή.
+  sentenceTranslation: The plot of the film is very simple.
+  acceptedAnswers:
+    - πλοκή
+  hint: (plot)
+  reading: I ipóthesi tis tenías íne polí aplí.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-289
+  level: B1
+  frequencyRank: 289
+  situation: opinions
+  cardType: cloze
+  prompt: Μου ___ η καλοσύνη τους.
+  answer: έκανε εντύπωση
+  explanation: Literally it made me an impression.
+  lemma: κάνω εντύπωση
+  target: έκανε εντύπωση
+  sentence: Μου έκανε εντύπωση η καλοσύνη τους.
+  sentenceTranslation: Their kindness impressed me.
+  hint: (impressed, two words, literally made an impression)
+  reading: Mu ékane endíposi i kalosíni tus.
+  grammarTags:
+    - phrase
+- id: greek-b1-290
+  level: B1
+  frequencyRank: 290
+  situation: daily-routine
+  cardType: production
+  prompt: the performance / show
+  answer: η παράσταση
+  explanation: Used for theatre and dance.
+  lemma: παράσταση
+  target: η παράσταση
+  sentence: Η παράσταση κράτησε τρεις ώρες.
+  sentenceTranslation: The performance lasted three hours.
+  acceptedAnswers:
+    - παράσταση
+  reading: i parástasi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-291
+  level: B1
+  frequencyRank: 291
+  situation: opinions
+  cardType: production
+  prompt: I admire
+  answer: θαυμάζω
+  explanation: The noun is θαυμασμός.
+  lemma: θαυμάζω
+  target: θαυμάζω
+  sentence: Θαυμάζω το θάρρος της.
+  sentenceTranslation: I admire her courage.
+  reading: thavmázo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-292
+  level: B1
+  frequencyRank: 292
+  situation: connectors
+  cardType: recognition
+  prompt: σύμφωνα με
+  answer: according to
+  explanation: Followed by the accusative.
+  lemma: σύμφωνα με
+  target: σύμφωνα με
+  sentence: Σύμφωνα με την πρόβλεψη, θα χιονίσει.
+  sentenceTranslation: According to the forecast, it will snow.
+  reading: símfona me
+  grammarTags:
+    - preposition
+- id: greek-b1-293
+  level: B1
+  frequencyRank: 293
+  situation: opinions
+  cardType: recognition
+  prompt: το θάρρος
+  answer: courage
+  explanation: Παίρνω θάρρος means to take courage.
+  lemma: θάρρος
+  target: το θάρρος
+  sentence: Το θάρρος του μας έσωσε.
+  sentenceTranslation: His courage saved us.
+  acceptedAnswers:
+    - the courage
+  reading: to tháros
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-294
+  level: B1
+  frequencyRank: 294
+  situation: connectors
+  cardType: cloze
+  prompt: Σου το δανείζω με τον ___ να το προσέχεις.
+  answer: όρο
+  explanation: Με τον όρο να is a set phrase.
+  lemma: όρος
+  target: όρο
+  sentence: Σου το δανείζω με τον όρο να το προσέχεις.
+  sentenceTranslation: I'll lend it to you on condition that you look after it.
+  hint: (condition)
+  reading: Su to dhanízo me ton óro na to proséhis.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+- id: greek-b1-295
+  level: B1
+  frequencyRank: 295
+  situation: opinions
+  cardType: cloze
+  prompt: Μη ___ τους άλλους για τα λεφτά τους.
+  answer: ζηλεύεις
+  explanation: A verb in Greek. The noun is ζήλια.
+  lemma: ζηλεύω
+  target: ζηλεύεις
+  sentence: Μη ζηλεύεις τους άλλους για τα λεφτά τους.
+  sentenceTranslation: Don't be jealous of others for their money.
+  hint: (you are jealous, verb)
+  reading: Mi zilévis tus álus ya ta leftá tus.
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-296
+  level: B1
+  frequencyRank: 296
+  situation: connectors
+  cardType: production
+  prompt: in order to
+  answer: προκειμένου να
+  explanation: Formal version of για να.
+  lemma: προκειμένου να
+  target: προκειμένου να
+  sentence: Έφυγε νωρίς προκειμένου να προλάβει το τρένο.
+  sentenceTranslation: He left early in order to catch the train.
+  acceptedAnswers:
+    - ώστε να
+  hint: (formal, two words)
+  reading: prokiménu na
+  grammarTags:
+    - conjunction
+- id: greek-b1-297
+  level: B1
+  frequencyRank: 297
+  situation: opinions
+  cardType: production
+  prompt: the flaw / fault
+  answer: το ελάττωμα
+  explanation: The opposite is προτέρημα.
+  lemma: ελάττωμα
+  target: το ελάττωμα
+  sentence: Το ελάττωμά μου είναι η τεμπελιά.
+  sentenceTranslation: My flaw is laziness.
+  acceptedAnswers:
+    - ελάττωμα
+  hint: (of character)
+  reading: to elátoma
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-298
+  level: B1
+  frequencyRank: 298
+  situation: connectors
+  cardType: recognition
+  prompt: από τη στιγμή που
+  answer: from the moment that
+  explanation: Can mark time or a reason.
+  lemma: από τη στιγμή που
+  target: από τη στιγμή που
+  sentence: Από τη στιγμή που συμφωνείς, προχωράμε.
+  sentenceTranslation: Since you agree, we're going ahead.
+  acceptedAnswers:
+    - since
+    - once
+  reading: apó ti stighmí pu
+  grammarTags:
+    - conjunction
+- id: greek-b1-299
+  level: B1
+  frequencyRank: 299
+  situation: opinions
+  cardType: recognition
+  prompt: πεισματάρης
+  answer: stubborn
+  explanation: The feminine is πεισματάρα.
+  lemma: πεισματάρης
+  target: πεισματάρης
+  sentence: Ο πατέρας μου είναι πολύ πεισματάρης.
+  sentenceTranslation: My father is very stubborn.
+  hint: (masculine)
+  reading: pizmatáris
+  grammarTags:
+    - adjective
+- id: greek-b1-300
+  level: B1
+  frequencyRank: 300
+  situation: connectors
+  cardType: cloze
+  prompt: ___ άργησε, αλλά ξέχασε και τα κλειδιά.
+  answer: Όχι μόνο
+  explanation: Followed later by αλλά και.
+  lemma: όχι μόνο
+  target: Όχι μόνο
+  sentence: Όχι μόνο άργησε, αλλά ξέχασε και τα κλειδιά.
+  sentenceTranslation: Not only was he late, but he also forgot the keys.
+  hint: (not only, … but also)
+  reading: Óhi móno áryise, alá xéhase ke ta klidhyá.
+  grammarTags:
+    - conjunction
+- id: greek-b1-301
+  level: B1
+  frequencyRank: 301
+  situation: opinions
+  cardType: cloze
+  prompt: Θα είμαι ___ μαζί σου, δεν μου άρεσε.
+  answer: ειλικρινής
+  explanation: Same form for masculine and feminine.
+  lemma: ειλικρινής
+  target: ειλικρινής
+  sentence: Θα είμαι ειλικρινής μαζί σου, δεν μου άρεσε.
+  sentenceTranslation: I'll be honest with you, I didn't like it.
+  hint: (honest, feminine)
+  reading: Tha íme ilikrinís mazí su, dhen mu árese.
+  grammarTags:
+    - adjective
+- id: greek-b1-302
+  level: B1
+  frequencyRank: 302
+  situation: connectors
+  cardType: production
+  prompt: in contrast to / unlike
+  answer: σε αντίθεση με
+  explanation: From αντίθετος, opposite.
+  lemma: σε αντίθεση με
+  target: σε αντίθεση με
+  sentence: Σε αντίθεση με εμένα, αυτός ξυπνάει νωρίς.
+  sentenceTranslation: Unlike me, he wakes up early.
+  acceptedAnswers:
+    - αντίθετα με
+  reading: se andíthesi me
+  grammarTags:
+    - phrase
+- id: greek-b1-303
+  level: B1
+  frequencyRank: 303
+  situation: opinions
+  cardType: production
+  prompt: lazy
+  answer: τεμπέλης
+  explanation: The feminine is τεμπέλα.
+  lemma: τεμπέλης
+  target: τεμπέλης
+  sentence: Ο γάτος μας είναι πολύ τεμπέλης.
+  sentenceTranslation: Our tomcat is very lazy.
+  hint: (masculine)
+  reading: tembélis
+  grammarTags:
+    - adjective
+- id: greek-b1-304
+  level: B1
+  frequencyRank: 304
+  situation: connectors
+  cardType: recognition
+  prompt: κυρίως
+  answer: mainly
+  explanation: From κύριος, main.
+  lemma: κυρίως
+  target: κυρίως
+  sentence: Τρώμε κυρίως λαχανικά και όσπρια.
+  sentenceTranslation: We eat mainly vegetables and pulses.
+  acceptedAnswers:
+    - mostly
+  reading: kiríos
+  grammarTags:
+    - adverb
+- id: greek-b1-305
+  level: B1
+  frequencyRank: 305
+  situation: work-study
+  cardType: recognition
+  prompt: η ισορροπία
+  answer: the balance
+  explanation: From ίσος, equal, and ροπή, inclination.
+  lemma: ισορροπία
+  target: η ισορροπία
+  sentence: Η ισορροπία ανάμεσα σε δουλειά και ζωή μετράει.
+  sentenceTranslation: The balance between work and life matters.
+  acceptedAnswers:
+    - balance
+  reading: i isoropía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-306
+  level: B1
+  frequencyRank: 306
+  situation: connectors
+  cardType: cloze
+  prompt: ___ ότι θα καθυστερήσουμε λίγο.
+  answer: Φαίνεται
+  explanation: Followed by ότι or πως.
+  lemma: φαίνομαι
+  target: Φαίνεται
+  sentence: Φαίνεται ότι θα καθυστερήσουμε λίγο.
+  sentenceTranslation: It seems that we'll be a little late.
+  hint: (it seems)
+  reading: Fénete óti tha kathisterísume lígho.
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-307
+  level: B1
+  frequencyRank: 307
+  situation: work-study
+  cardType: cloze
+  prompt: Θα πάρω ___ την επόμενη εβδομάδα.
+  answer: άδεια
+  explanation: Also means permission or licence.
+  lemma: άδεια
+  target: άδεια
+  sentence: Θα πάρω άδεια την επόμενη εβδομάδα.
+  sentenceTranslation: I'll take leave next week.
+  hint: (leave, time off)
+  reading: Tha páro ádhia tin epómeni evdhomádha.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-308
+  level: B1
+  frequencyRank: 308
+  situation: connectors
+  cardType: production
+  prompt: probably
+  answer: μάλλον
+  explanation: More certain than ίσως.
+  lemma: μάλλον
+  target: μάλλον
+  sentence: Μάλλον θα μείνω σπίτι απόψε.
+  sentenceTranslation: I'll probably stay home tonight.
+  acceptedAnswers:
+    - πιθανόν
+    - πιθανώς
+    - πιθανότατα
+  reading: málon
+  grammarTags:
+    - adverb
+- id: greek-b1-309
+  level: B1
+  frequencyRank: 309
+  situation: work-study
+  cardType: production
+  prompt: the overtime
+  answer: οι υπερωρίες
+  explanation: From υπέρ, over, and ώρα, hour.
+  lemma: υπερωρία
+  target: οι υπερωρίες
+  sentence: Οι υπερωρίες πληρώνονται καλά εδώ.
+  sentenceTranslation: Overtime is paid well here.
+  acceptedAnswers:
+    - υπερωρίες
+  reading: i iperoríes
+  grammarTags:
+    - noun
+    - feminine
+    - plural
+- id: greek-b1-310
+  level: B1
+  frequencyRank: 310
+  situation: connectors
+  cardType: recognition
+  prompt: οπωσδήποτε
+  answer: definitely
+  explanation: Stronger than βέβαια.
+  lemma: οπωσδήποτε
+  target: οπωσδήποτε
+  sentence: Πρέπει οπωσδήποτε να δεις αυτή την ταινία.
+  sentenceTranslation: You definitely must see this film.
+  acceptedAnswers:
+    - without fail
+    - by all means
+  reading: opozdhípote
+  grammarTags:
+    - adverb
+- id: greek-b1-311
+  level: B1
+  frequencyRank: 311
+  situation: work-study
+  cardType: recognition
+  prompt: η προσπάθεια
+  answer: the effort
+  explanation: The verb is προσπαθώ.
+  lemma: προσπάθεια
+  target: η προσπάθεια
+  sentence: Η προσπάθεια έχει μεγαλύτερη σημασία.
+  sentenceTranslation: The effort matters more.
+  acceptedAnswers:
+    - the attempt
+    - effort
+    - attempt
+  reading: i prospáthia
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-312
+  level: B1
+  frequencyRank: 312
+  situation: connectors
+  cardType: cloze
+  prompt: Δεν έχω ___ ένα ευρώ πάνω μου.
+  answer: ούτε
+  explanation: Ούτε in a negative sentence means not even.
+  lemma: ούτε καν
+  target: ούτε
+  sentence: Δεν έχω ούτε ένα ευρώ πάνω μου.
+  sentenceTranslation: I don't have even one euro on me.
+  hint: (not even)
+  reading: Dhen ého úte éna evró páno mu.
+  grammarTags:
+    - adverb
+  acceptedAnswers:
+    - ούτε καν
+- id: greek-b1-313
+  level: B1
+  frequencyRank: 313
+  situation: work-study
+  cardType: cloze
+  prompt: Η σύσκεψη ___ για την Τρίτη.
+  answer: αναβλήθηκε
+  explanation: Passive past of αναβάλλω.
+  lemma: αναβάλλω
+  target: αναβλήθηκε
+  sentence: Η σύσκεψη αναβλήθηκε για την Τρίτη.
+  sentenceTranslation: The meeting was postponed until Tuesday.
+  acceptedAnswers:
+    - μεταφέρθηκε
+  hint: (was postponed)
+  reading: I sískepsi anavlíthike ya tin Tríti.
+  grammarTags:
+    - verb
+    - past
+    - mediopassive
+- id: greek-b1-314
+  level: B1
+  frequencyRank: 314
+  situation: connectors
+  cardType: production
+  prompt: even / at least
+  answer: έστω
+  explanation: Introduces a minimum you would accept.
+  lemma: έστω
+  target: έστω
+  sentence: Μείνε έστω πέντε λεπτά ακόμα.
+  sentenceTranslation: Stay at least five more minutes.
+  acceptedAnswers:
+    - τουλάχιστον
+  hint: (if only)
+  reading: ésto
+  grammarTags:
+    - adverb
+- id: greek-b1-315
+  level: B1
+  frequencyRank: 315
+  situation: work-study
+  cardType: production
+  prompt: the progress
+  answer: η πρόοδος
+  explanation: Feminine despite the -ος ending.
+  lemma: πρόοδος
+  target: η πρόοδος
+  sentence: Η πρόοδός σου είναι φανερή.
+  sentenceTranslation: Your progress is obvious.
+  acceptedAnswers:
+    - πρόοδος
+  reading: i próodhos
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-316
+  level: B1
+  frequencyRank: 316
+  situation: shopping
+  cardType: recognition
+  prompt: η ζήτηση
+  answer: the demand
+  explanation: From ζητάω, to ask for.
+  lemma: ζήτηση
+  target: η ζήτηση
+  sentence: Η ζήτηση ανεβάζει τις τιμές.
+  sentenceTranslation: Demand raises prices.
+  acceptedAnswers:
+    - demand
+  reading: i zítisi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-317
+  level: B1
+  frequencyRank: 317
+  situation: work-study
+  cardType: recognition
+  prompt: προτείνω
+  answer: I suggest
+  explanation: Followed by να. The noun is πρόταση.
+  lemma: προτείνω
+  target: προτείνω
+  sentence: Προτείνω να κάνουμε ένα διάλειμμα.
+  sentenceTranslation: I suggest we take a break.
+  acceptedAnswers:
+    - I propose
+    - I recommend
+  reading: protíno
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-318
+  level: B1
+  frequencyRank: 318
+  situation: shopping
+  cardType: cloze
+  prompt: Πληρώνουμε πολλούς ___ κάθε χρόνο.
+  answer: φόρους
+  explanation: VAT is ΦΠΑ.
+  lemma: φόρος
+  target: φόρους
+  sentence: Πληρώνουμε πολλούς φόρους κάθε χρόνο.
+  sentenceTranslation: We pay a lot of taxes every year.
+  hint: (taxes)
+  reading: Plirónume polús fórus káthe hróno.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - plural
+- id: greek-b1-319
+  level: B1
+  frequencyRank: 319
+  situation: work-study
+  cardType: cloze
+  prompt: Η ___ σας μας ενδιαφέρει πολύ.
+  answer: πρότασή
+  explanation: Also means sentence in grammar.
+  lemma: πρόταση
+  target: πρότασή
+  sentence: Η πρότασή σας μας ενδιαφέρει πολύ.
+  sentenceTranslation: Your proposal interests us a lot.
+  hint: (proposal)
+  reading: I prótasí sas mas endhiaféri polí.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+  acceptedAnswers:
+    - πρόταση
+- id: greek-b1-320
+  level: B1
+  frequencyRank: 320
+  situation: shopping
+  cardType: production
+  prompt: the loan
+  answer: το δάνειο
+  explanation: The verb is δανείζω, to lend.
+  lemma: δάνειο
+  target: το δάνειο
+  sentence: Το δάνειο τελειώνει σε δέκα χρόνια.
+  sentenceTranslation: The loan ends in ten years.
+  acceptedAnswers:
+    - δάνειο
+  reading: to dhánio
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-321
+  level: B1
+  frequencyRank: 321
+  situation: work-study
+  cardType: production
+  prompt: I concentrate
+  answer: συγκεντρώνομαι
+  explanation: From κέντρο, centre.
+  lemma: συγκεντρώνομαι
+  target: συγκεντρώνομαι
+  sentence: Συγκεντρώνομαι καλύτερα με ησυχία.
+  sentenceTranslation: I concentrate better when it's quiet.
+  reading: singendrónome
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-322
+  level: B1
+  frequencyRank: 322
+  situation: shopping
+  cardType: recognition
+  prompt: χρωστάω
+  answer: I owe
+  explanation: Μου for the person you owe goes before the verb.
+  lemma: χρωστάω
+  target: χρωστάω
+  sentence: Σου χρωστάω είκοσι ευρώ.
+  sentenceTranslation: I owe you twenty euros.
+  reading: hrostáo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-323
+  level: B1
+  frequencyRank: 323
+  situation: health-help
+  cardType: recognition
+  prompt: απορροφώ
+  answer: I absorb
+  explanation: Forms in -ά and -άει are both used.
+  lemma: απορροφώ
+  target: απορροφώ
+  sentence: Το σώμα απορροφά τη βιταμίνη εύκολα.
+  sentenceTranslation: The body absorbs the vitamin easily.
+  reading: aporofó
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-324
+  level: B1
+  frequencyRank: 324
+  situation: shopping
+  cardType: cloze
+  prompt: Το σακάκι δεν μου ___, είναι μικρό.
+  answer: κάνει
+  explanation: Μου κάνει means it fits me.
+  lemma: κάνω
+  target: κάνει
+  sentence: Το σακάκι δεν μου κάνει, είναι μικρό.
+  sentenceTranslation: The jacket doesn't fit me, it's small.
+  acceptedAnswers:
+    - χωράει
+  hint: (fits)
+  reading: To sakáki dhen mu káni, íne mikró.
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-325
+  level: B1
+  frequencyRank: 325
+  situation: health-help
+  cardType: cloze
+  prompt: ___ το κάπνισμα πριν από έναν χρόνο.
+  answer: Έκοψα
+  explanation: Past of κόβω, literally to cut.
+  lemma: κόβω
+  target: Έκοψα
+  sentence: Έκοψα το κάπνισμα πριν από έναν χρόνο.
+  sentenceTranslation: I quit smoking a year ago.
+  acceptedAnswers:
+    - Σταμάτησα
+  hint: (I quit / cut)
+  reading: Ékopsa to kápnizma prin apó énan hróno.
+  grammarTags:
+    - verb
+    - past
+- id: greek-b1-326
+  level: B1
+  frequencyRank: 326
+  situation: shopping
+  cardType: production
+  prompt: broken / out of order
+  answer: χαλασμένος
+  explanation: Also used for spoiled food.
+  lemma: χαλασμένος
+  target: χαλασμένος
+  sentence: Ο ανελκυστήρας είναι πάλι χαλασμένος.
+  sentenceTranslation: The lift is broken again.
+  hint: (masculine)
+  reading: halazménos
+  grammarTags:
+    - adjective
+- id: greek-b1-327
+  level: B1
+  frequencyRank: 327
+  situation: health-help
+  cardType: production
+  prompt: the danger
+  answer: ο κίνδυνος
+  explanation: The adjective is επικίνδυνος.
+  lemma: κίνδυνος
+  target: ο κίνδυνος
+  sentence: Ο κίνδυνος πέρασε πια.
+  sentenceTranslation: The danger has passed now.
+  acceptedAnswers:
+    - κίνδυνος
+  reading: o kíndhinos
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-b1-328
+  level: B1
+  frequencyRank: 328
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ θα μάθεις όλους τους κανόνες.
+  answer: Σιγά σιγά
+  explanation: Repeating an adverb is common in Greek.
+  lemma: σιγά σιγά
+  target: Σιγά σιγά
+  sentence: Σιγά σιγά θα μάθεις όλους τους κανόνες.
+  sentenceTranslation: Little by little you'll learn all the rules.
+  acceptedAnswers:
+    - Λίγο λίγο
+  hint: (gradually / little by little, two identical words)
+  reading: Sighá sighá tha máthis ólus tus kanónes.
+  grammarTags:
+    - phrase
+- id: greek-b1-329
+  level: B1
+  frequencyRank: 329
+  situation: health-help
+  cardType: recognition
+  prompt: προστατεύω
+  answer: I protect
+  explanation: The noun is προστασία.
+  lemma: προστατεύω
+  target: προστατεύω
+  sentence: Προστατεύω το δέρμα μου από τον ήλιο.
+  sentenceTranslation: I protect my skin from the sun.
+  reading: prostatévo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-330
+  level: B1
+  frequencyRank: 330
+  situation: time-numbers
+  cardType: production
+  prompt: in the meantime
+  answer: εν τω μεταξύ
+  explanation: An old phrase still common in speech.
+  lemma: εν τω μεταξύ
+  target: εν τω μεταξύ
+  sentence: Εν τω μεταξύ, άρχισε να νυχτώνει.
+  sentenceTranslation: In the meantime, it started to get dark.
+  acceptedAnswers:
+    - στο μεταξύ
+  hint: (three words, set phrase)
+  reading: en to metaxí
+  grammarTags:
+    - phrase
+- id: greek-b1-331
+  level: B1
+  frequencyRank: 331
+  situation: health-help
+  cardType: cloze
+  prompt: Σε περίπτωση ___ καλέστε το εκατόν δώδεκα.
+  answer: ανάγκης
+  explanation: Genitive of ανάγκη, need.
+  lemma: ανάγκη
+  target: ανάγκης
+  sentence: Σε περίπτωση ανάγκης καλέστε το εκατόν δώδεκα.
+  sentenceTranslation: In case of emergency call 112.
+  hint: (emergency / need)
+  reading: Se períptosi anángis kaléste to ekatón dhódheka.
+  grammarTags:
+    - noun
+    - feminine
+    - genitive
+    - singular
+- id: greek-b1-332
+  level: B1
+  frequencyRank: 332
+  situation: time-numbers
+  cardType: recognition
+  prompt: κάποτε
+  answer: once
+  explanation: Works for past and future.
+  lemma: κάποτε
+  target: κάποτε
+  sentence: Κάποτε εδώ υπήρχε ένα σινεμά.
+  sentenceTranslation: Once there was a cinema here.
+  acceptedAnswers:
+    - at some point
+    - someday
+  reading: kápote
+  grammarTags:
+    - adverb
+- id: greek-b1-333
+  level: B1
+  frequencyRank: 333
+  situation: health-help
+  cardType: production
+  prompt: the need
+  answer: η ανάγκη
+  explanation: Έχω ανάγκη means I need.
+  lemma: ανάγκη
+  target: η ανάγκη
+  sentence: Η ανάγκη για ύπνο είναι μεγάλη.
+  sentenceTranslation: The need for sleep is great.
+  acceptedAnswers:
+    - ανάγκη
+  reading: i anángi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-334
+  level: B1
+  frequencyRank: 334
+  situation: time-numbers
+  cardType: cloze
+  prompt: Παλιά ___ ένας φούρνος σε κάθε γειτονιά.
+  answer: υπήρχε
+  explanation: Past continuous of υπάρχει, there is.
+  lemma: υπάρχω
+  target: υπήρχε
+  sentence: Παλιά υπήρχε ένας φούρνος σε κάθε γειτονιά.
+  sentenceTranslation: There used to be a bakery in every neighbourhood.
+  hint: (there used to be)
+  reading: Palyá ipírhe énas fúrnos se káthe yitonyá.
+  grammarTags:
+    - verb
+    - past-continuous
+- id: greek-b1-335
+  level: B1
+  frequencyRank: 335
+  situation: health-help
+  cardType: recognition
+  prompt: η αϋπνία
+  answer: insomnia
+  explanation: Formed from α-, without, and ύπνος.
+  lemma: αϋπνία
+  target: η αϋπνία
+  sentence: Υποφέρω από αϋπνία εδώ και μήνες.
+  sentenceTranslation: I have suffered from insomnia for months.
+  reading: i aipnía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+  acceptedAnswers:
+    - the insomnia
+- id: greek-b1-336
+  level: B1
+  frequencyRank: 336
+  situation: time-numbers
+  cardType: production
+  prompt: the moment
+  answer: η στιγμή
+  explanation: Μια στιγμή means just a moment.
+  lemma: στιγμή
+  target: η στιγμή
+  sentence: Η στιγμή δεν είναι κατάλληλη.
+  sentenceTranslation: The moment isn't right.
+  acceptedAnswers:
+    - στιγμή
+  reading: i stighmí
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-337
+  level: B1
+  frequencyRank: 337
+  situation: greetings
+  cardType: recognition
+  prompt: Χαθήκαμε!
+  answer: we haven't seen each other in ages!
+  explanation: Literally we got lost.
+  lemma: χάνομαι
+  target: Χαθήκαμε!
+  sentence: Χαθήκαμε! Πρέπει να βρεθούμε σύντομα.
+  sentenceTranslation: Long time no see! We must meet soon.
+  acceptedAnswers:
+    - long time no see!
+    - we lost touch!
+  reading: Hathíkame!
+  grammarTags:
+    - verb
+    - past
+    - mediopassive
+- id: greek-b1-338
+  level: B1
+  frequencyRank: 338
+  situation: food-dining
+  cardType: recognition
+  prompt: η φασολάδα
+  answer: the bean soup
+  explanation: Often called the national dish of Greece.
+  lemma: φασολάδα
+  target: η φασολάδα
+  sentence: Η φασολάδα θέλει σιγανή φωτιά.
+  sentenceTranslation: Bean soup needs a low heat.
+  acceptedAnswers:
+    - bean soup
+  reading: i fasoládha
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-339
+  level: B1
+  frequencyRank: 339
+  situation: greetings
+  cardType: cloze
+  prompt: Σου εύχομαι ό,τι ___ στη νέα σου ζωή.
+  answer: καλύτερο
+  explanation: Ό,τι καλύτερο means the very best.
+  lemma: καλύτερος
+  target: καλύτερο
+  sentence: Σου εύχομαι ό,τι καλύτερο στη νέα σου ζωή.
+  sentenceTranslation: I wish you all the best in your new life.
+  hint: (best)
+  reading: Su éfhome ó,ti kalítero sti néa su zoí.
+  grammarTags:
+    - adjective
+- id: greek-b1-340
+  level: B1
+  frequencyRank: 340
+  situation: food-dining
+  cardType: cloze
+  prompt: Βάλε το νερό να ___ πρώτα.
+  answer: βράσει
+  explanation: From βράζω. Boiled is βραστός.
+  lemma: βράζω
+  target: βράσει
+  sentence: Βάλε το νερό να βράσει πρώτα.
+  sentenceTranslation: Put the water on to boil first.
+  hint: (to boil)
+  reading: Vále to neró na vrási próta.
+  grammarTags:
+    - verb
+    - subjunctive
+- id: greek-b1-341
+  level: B1
+  frequencyRank: 341
+  situation: greetings
+  cardType: production
+  prompt: I wish
+  answer: εύχομαι
+  explanation: The wish itself is ευχή.
+  lemma: εύχομαι
+  target: εύχομαι
+  sentence: Σου εύχομαι υγεία και χαρά.
+  sentenceTranslation: I wish you health and joy.
+  hint: (something for someone)
+  reading: éfhome
+  grammarTags:
+    - verb
+    - present
+    - mediopassive
+- id: greek-b1-342
+  level: B1
+  frequencyRank: 342
+  situation: food-dining
+  cardType: production
+  prompt: I add
+  answer: προσθέτω
+  explanation: Plus in maths is συν.
+  lemma: προσθέτω
+  target: προσθέτω
+  sentence: Προσθέτω το αλάτι στο τέλος.
+  sentenceTranslation: I add the salt at the end.
+  reading: prosthéto
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-343
+  level: B1
+  frequencyRank: 343
+  situation: daily-routine
+  cardType: recognition
+  prompt: ανήκω
+  answer: I belong
+  explanation: Followed by σε.
+  lemma: ανήκω
+  target: ανήκω
+  sentence: Ανήκω σε μια ορειβατική ομάδα.
+  sentenceTranslation: I belong to a climbing club.
+  reading: aníko
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-344
+  level: B1
+  frequencyRank: 344
+  situation: work-study
+  cardType: cloze
+  prompt: Δεν πρέπει να τα ___ τώρα.
+  answer: παρατήσεις
+  explanation: Τα παρατάω is the idiom, with τα always present.
+  lemma: παρατάω
+  target: παρατήσεις
+  sentence: Δεν πρέπει να τα παρατήσεις τώρα.
+  sentenceTranslation: You mustn't give up now.
+  hint: (you give up)
+  reading: Dhen prépi na ta paratísis tóra.
+  grammarTags:
+    - verb
+    - subjunctive
+- id: greek-b1-345
+  level: B1
+  frequencyRank: 345
+  situation: daily-routine
+  cardType: recognition
+  prompt: η σύμπτωση
+  answer: the coincidence
+  explanation: Κατά σύμπτωση means by chance.
+  lemma: σύμπτωση
+  target: η σύμπτωση
+  sentence: Τι σύμπτωση να σε βρω εδώ!
+  sentenceTranslation: What a coincidence to find you here!
+  acceptedAnswers:
+    - coincidence
+  reading: i símptosi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-346
+  level: B1
+  frequencyRank: 346
+  situation: travel
+  cardType: cloze
+  prompt: Αν ___ τη Χίο, πήγαινε στα μεσαιωνικά χωριά.
+  answer: επισκεφτείς
+  explanation: Short form of επισκέπτομαι after αν.
+  lemma: επισκέπτομαι
+  target: επισκεφτείς
+  sentence: Αν επισκεφτείς τη Χίο, πήγαινε στα μεσαιωνικά χωριά.
+  sentenceTranslation: If you visit Chios, go to the medieval villages.
+  acceptedAnswers:
+    - πας
+  hint: (you visit)
+  reading: An episkeftís ti Hío, píyene sta meseoniká horiá.
+  grammarTags:
+    - verb
+    - subjunctive
+    - mediopassive
+- id: greek-b1-347
+  level: B1
+  frequencyRank: 347
+  situation: daily-routine
+  cardType: production
+  prompt: I moan / nag
+  answer: γκρινιάζω
+  explanation: Γκ at the start of a word sounds like g.
+  lemma: γκρινιάζω
+  target: γκρινιάζω
+  sentence: Γκρινιάζω πολύ όταν πεινάω.
+  sentenceTranslation: I moan a lot when I'm hungry.
+  reading: grinyázo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-348
+  level: B1
+  frequencyRank: 348
+  situation: food-dining
+  cardType: recognition
+  prompt: η συνταγή της γιαγιάς
+  answer: grandma's recipe
+  explanation: Feminine genitive adds -ς to article and noun.
+  lemma: συνταγή της γιαγιάς
+  target: η συνταγή της γιαγιάς
+  sentence: Η συνταγή της γιαγιάς είναι μυστική.
+  sentenceTranslation: Grandma's recipe is secret.
+  acceptedAnswers:
+    - grandmother's recipe
+  reading: i sindayí tis yayás
+  grammarTags:
+    - phrase
+- id: greek-b1-349
+  level: B1
+  frequencyRank: 349
+  situation: daily-routine
+  cardType: recognition
+  prompt: τα πάω καλά
+  answer: I get along well
+  explanation: Followed by με for people.
+  lemma: πάω καλά
+  target: τα πάω καλά
+  sentence: Τα πάω καλά με την πεθερά μου.
+  sentenceTranslation: I get along well with my mother-in-law.
+  acceptedAnswers:
+    - I do well
+  reading: ta páo kalá
+  grammarTags:
+    - phrase
+- id: greek-b1-350
+  level: B1
+  frequencyRank: 350
+  situation: opinions
+  cardType: cloze
+  prompt: ___ που πούλησα το σπίτι.
+  answer: Μετάνιωσα
+  explanation: Past of μετανιώνω. Followed by που.
+  lemma: μετανιώνω
+  target: Μετάνιωσα
+  sentence: Μετάνιωσα που πούλησα το σπίτι.
+  sentenceTranslation: I regretted selling the house.
+  hint: (I regretted)
+  reading: Metániosa pu púlisa to spíti.
+  grammarTags:
+    - verb
+    - past
+- id: greek-b1-351
+  level: B1
+  frequencyRank: 351
+  situation: daily-routine
+  cardType: cloze
+  prompt: Κάποιος πρέπει να ___ τη γιαγιά.
+  answer: φροντίζει
+  explanation: The noun is φροντίδα.
+  lemma: φροντίζω
+  target: φροντίζει
+  sentence: Κάποιος πρέπει να φροντίζει τη γιαγιά.
+  sentenceTranslation: Someone has to take care of grandma.
+  acceptedAnswers:
+    - προσέχει
+  hint: (to take care, of a person)
+  reading: Kápios prépi na frondízi ti yayá.
+  grammarTags:
+    - verb
+    - subjunctive
+- id: greek-b1-352
+  level: B1
+  frequencyRank: 352
+  situation: work-study
+  cardType: recognition
+  prompt: η ειδικότητα
+  answer: the specialty
+  explanation: From ειδικός, expert.
+  lemma: ειδικότητα
+  target: η ειδικότητα
+  sentence: Η ειδικότητά της είναι η καρδιολογία.
+  sentenceTranslation: Her specialty is cardiology.
+  acceptedAnswers:
+    - the specialization
+    - specialty
+    - specialization
+  reading: i idhikótita
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-353
+  level: B1
+  frequencyRank: 353
+  situation: daily-routine
+  cardType: production
+  prompt: the responsibility
+  answer: η ευθύνη
+  explanation: Αναλαμβάνω την ευθύνη means to take responsibility.
+  lemma: ευθύνη
+  target: η ευθύνη
+  sentence: Η ευθύνη είναι όλη δική μου.
+  sentenceTranslation: The responsibility is all mine.
+  acceptedAnswers:
+    - ευθύνη
+  reading: i efthíni
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-354
+  level: B1
+  frequencyRank: 354
+  situation: shopping
+  cardType: cloze
+  prompt: Αγόρασα ένα ___ αυτοκίνητο.
+  answer: μεταχειρισμένο
+  explanation: The opposite is καινούριο.
+  lemma: μεταχειρισμένος
+  target: μεταχειρισμένο
+  sentence: Αγόρασα ένα μεταχειρισμένο αυτοκίνητο.
+  sentenceTranslation: I bought a second-hand car.
+  hint: (second-hand, neuter)
+  reading: Aghórasa éna metahirizméno aftokínito.
+  grammarTags:
+    - adjective
+- id: greek-b1-355
+  level: B1
+  frequencyRank: 355
+  situation: daily-routine
+  cardType: recognition
+  prompt: εκφράζω
+  answer: I express
+  explanation: The noun is έκφραση.
+  lemma: εκφράζω
+  target: εκφράζω
+  sentence: Δύσκολα εκφράζω αυτό που νιώθω.
+  sentenceTranslation: I find it hard to express what I feel.
+  reading: ekfrázo
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-356
+  level: B1
+  frequencyRank: 356
+  situation: health-help
+  cardType: recognition
+  prompt: η ψυχραιμία
+  answer: composure
+  explanation: From ψυχρός, cold, and αίμα, blood.
+  lemma: ψυχραιμία
+  target: η ψυχραιμία
+  sentence: Η ψυχραιμία του μας βοήθησε στον σεισμό.
+  sentenceTranslation: His composure helped us in the earthquake.
+  acceptedAnswers:
+    - calmness
+    - coolness
+  reading: i psihremía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-357
+  level: B1
+  frequencyRank: 357
+  situation: daily-routine
+  cardType: cloze
+  prompt: Πιστεύω στην ___ των δύο φύλων.
+  answer: ισότητα
+  explanation: From ίσος, equal.
+  lemma: ισότητα
+  target: ισότητα
+  sentence: Πιστεύω στην ισότητα των δύο φύλων.
+  sentenceTranslation: I believe in gender equality.
+  hint: (equality)
+  reading: Pistévo stin isótita ton dhío fílon.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-358
+  level: B1
+  frequencyRank: 358
+  situation: opinions
+  cardType: production
+  prompt: I evaluate / assess
+  answer: αξιολογώ
+  explanation: The noun is αξιολόγηση.
+  lemma: αξιολογώ
+  target: αξιολογώ
+  sentence: Αξιολογώ τους μαθητές στο τέλος του χρόνου.
+  sentenceTranslation: I assess the pupils at the end of the year.
+  reading: axiologhó
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-359
+  level: B1
+  frequencyRank: 359
+  situation: daily-routine
+  cardType: production
+  prompt: the right
+  answer: το δικαίωμα
+  explanation: Ανθρώπινα δικαιώματα are human rights.
+  lemma: δικαίωμα
+  target: το δικαίωμα
+  sentence: Το δικαίωμα στην εκπαίδευση είναι βασικό.
+  sentenceTranslation: The right to education is basic.
+  acceptedAnswers:
+    - δικαίωμα
+  hint: (legal or moral)
+  reading: to dhikéoma
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-360
+  level: B1
+  frequencyRank: 360
+  situation: travel
+  cardType: recognition
+  prompt: η ξενάγηση
+  answer: the guided tour
+  explanation: A tour guide is ξεναγός.
+  lemma: ξενάγηση
+  target: η ξενάγηση
+  sentence: Η ξενάγηση αρχίζει μπροστά στην πύλη.
+  sentenceTranslation: The guided tour starts in front of the gate.
+  acceptedAnswers:
+    - guided tour
+  reading: i xenáyisi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-361
+  level: B1
+  frequencyRank: 361
+  situation: daily-routine
+  cardType: recognition
+  prompt: η νοοτροπία
+  answer: the mentality
+  explanation: From νους, mind, and τρόπος, way.
+  lemma: νοοτροπία
+  target: η νοοτροπία
+  sentence: Η νοοτροπία αλλάζει πολύ αργά.
+  sentenceTranslation: The mentality changes very slowly.
+  acceptedAnswers:
+    - the mindset
+    - mentality
+    - mindset
+  reading: i nootropía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-362
+  level: B1
+  frequencyRank: 362
+  situation: health-help
+  cardType: cloze
+  prompt: Ο θείος μου ___ δύο εβδομάδες.
+  answer: νοσηλεύτηκε
+  explanation: Past of νοσηλεύομαι.
+  lemma: νοσηλεύομαι
+  target: νοσηλεύτηκε
+  sentence: Ο θείος μου νοσηλεύτηκε δύο εβδομάδες.
+  sentenceTranslation: My uncle was in hospital for two weeks.
+  hint: (was in hospital, one word)
+  reading: O thíos mu nosiléftike dhío evdhomádhes.
+  grammarTags:
+    - verb
+    - past
+    - mediopassive
+- id: greek-b1-363
+  level: B1
+  frequencyRank: 363
+  situation: daily-routine
+  cardType: cloze
+  prompt: Τους ___ η γιαγιά τους στο χωριό.
+  answer: μεγάλωσε
+  explanation: With an object μεγαλώνω means to raise.
+  lemma: μεγαλώνω
+  target: μεγάλωσε
+  sentence: Τους μεγάλωσε η γιαγιά τους στο χωριό.
+  sentenceTranslation: Their grandmother raised them in the village.
+  acceptedAnswers:
+    - ανέθρεψε
+  hint: (raised, brought up)
+  reading: Tus meghálose i yayá tus sto horió.
+  grammarTags:
+    - verb
+    - past
+- id: greek-b1-364
+  level: B1
+  frequencyRank: 364
+  situation: connectors
+  cardType: recognition
+  prompt: λόγω
+  answer: because of
+  explanation: Followed by the genitive.
+  lemma: λόγω
+  target: λόγω
+  sentence: Λόγω της βροχής, ο αγώνας αναβλήθηκε.
+  sentenceTranslation: Because of the rain, the match was postponed.
+  acceptedAnswers:
+    - due to
+  reading: lógho
+  grammarTags:
+    - preposition
+- id: greek-b1-365
+  level: B1
+  frequencyRank: 365
+  situation: opinions
+  cardType: cloze
+  prompt: Θα ___ να είχα σπουδάσει μουσική.
+  answer: ήθελα
+  explanation: Θα plus past plus να είχα expresses regret.
+  lemma: θέλω
+  target: ήθελα
+  sentence: Θα ήθελα να είχα σπουδάσει μουσική.
+  sentenceTranslation: I would like to have studied music.
+  hint: (I would like, verb after θα)
+  reading: Tha íthela na íha spudhási musikí.
+  grammarTags:
+    - verb
+    - conditional
+- id: greek-b1-366
+  level: B1
+  frequencyRank: 366
+  situation: work-study
+  cardType: recognition
+  prompt: η άσκηση
+  answer: the exercise
+  explanation: Used for homework and for physical exercise.
+  lemma: άσκηση
+  target: η άσκηση
+  sentence: Η άσκηση θέλει χρόνο και υπομονή.
+  sentenceTranslation: Practice takes time and patience.
+  acceptedAnswers:
+    - the practice
+    - exercise
+    - practice
+  reading: i áskisi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-367
+  level: B1
+  frequencyRank: 367
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ τον θόρυβο μετά από έναν μήνα.
+  answer: Συνήθισα
+  explanation: Past of συνηθίζω.
+  lemma: συνηθίζω
+  target: Συνήθισα
+  sentence: Συνήθισα τον θόρυβο μετά από έναν μήνα.
+  sentenceTranslation: I got used to the noise after a month.
+  hint: (I got used to)
+  reading: Siníthisa ton thórivo metá apó énan mína.
+  grammarTags:
+    - verb
+    - past
+- id: greek-b1-368
+  level: B1
+  frequencyRank: 368
+  situation: time-numbers
+  cardType: cloze
+  prompt: ___ μετακόμισε, δεν τον έχω δει.
+  answer: Από τότε που
+  explanation: Literally from then that.
+  lemma: από τότε που
+  target: Από τότε που
+  sentence: Από τότε που μετακόμισε, δεν τον έχω δει.
+  sentenceTranslation: Since he moved, I haven't seen him.
+  acceptedAnswers:
+    - αφότου
+  hint: (since, three words)
+  reading: Apó tóte pu metakómise, dhen ton ého dhi.
+  grammarTags:
+    - conjunction
+- id: greek-b1-369
+  level: B1
+  frequencyRank: 369
+  situation: daily-routine
+  cardType: production
+  prompt: the noise
+  answer: ο θόρυβος
+  explanation: The adjective is θορυβώδης.
+  lemma: θόρυβος
+  target: ο θόρυβος
+  sentence: Ο θόρυβος δεν με αφήνει να κοιμηθώ.
+  sentenceTranslation: The noise doesn't let me sleep.
+  acceptedAnswers:
+    - θόρυβος
+  reading: o thórivos
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-b1-370
+  level: B1
+  frequencyRank: 370
+  situation: opinions
+  cardType: recognition
+  prompt: η φαντασία
+  answer: the imagination
+  explanation: The adjective is φανταστικός.
+  lemma: φαντασία
+  target: η φαντασία
+  sentence: Η φαντασία των παιδιών δεν έχει όρια.
+  sentenceTranslation: Children's imagination has no limits.
+  acceptedAnswers:
+    - the fantasy
+    - imagination
+    - fantasy
+  reading: i fandasía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-371
+  level: B1
+  frequencyRank: 371
+  situation: travel
+  cardType: cloze
+  prompt: Πρέπει να κάνεις ___ στο Σύνταγμα.
+  answer: αλλαγή
+  explanation: Said for changing metro lines.
+  lemma: αλλαγή
+  target: αλλαγή
+  sentence: Πρέπει να κάνεις αλλαγή στο Σύνταγμα.
+  sentenceTranslation: You have to change at Syntagma.
+  acceptedAnswers:
+    - μετεπιβίβαση
+  hint: (change / transfer)
+  reading: Prépi na kánis alayí sto Síndaghma.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: greek-b1-372
+  level: B1
+  frequencyRank: 372
+  situation: shopping
+  cardType: recognition
+  prompt: η κατάθεση
+  answer: the deposit
+  explanation: The opposite is ανάληψη, withdrawal.
+  lemma: κατάθεση
+  target: η κατάθεση
+  sentence: Έκανα μια κατάθεση στον λογαριασμό σου.
+  sentenceTranslation: I made a deposit into your account.
+  acceptedAnswers:
+    - the testimony
+    - deposit
+    - testimony
+  reading: i katáthesi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-373
+  level: B1
+  frequencyRank: 373
+  situation: food-dining
+  cardType: cloze
+  prompt: Πέθανα της ___, πότε τρώμε;
+  answer: πείνας
+  explanation: Πεθαίνω της πείνας takes the genitive.
+  lemma: πείνα
+  target: πείνας
+  sentence: Πέθανα της πείνας, πότε τρώμε;
+  sentenceTranslation: I'm dying of hunger, when do we eat?
+  hint: (hunger)
+  reading: Péthana tis pínas, póte tróme?
+  grammarTags:
+    - noun
+    - feminine
+    - genitive
+    - singular
+- id: greek-b1-374
+  level: B1
+  frequencyRank: 374
+  situation: daily-routine
+  cardType: recognition
+  prompt: το χόμπι
+  answer: the hobby
+  explanation: A loanword that never changes.
+  lemma: χόμπι
+  target: το χόμπι
+  sentence: Το χόμπι μου είναι η φωτογραφία.
+  sentenceTranslation: My hobby is photography.
+  acceptedAnswers:
+    - hobby
+  reading: to hóbi
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-375
+  level: B1
+  frequencyRank: 375
+  situation: work-study
+  cardType: cloze
+  prompt: Με ___ για τη δουλειά μου.
+  answer: επαίνεσαν
+  explanation: Past of επαινώ. The noun is έπαινος.
+  lemma: επαινώ
+  target: επαίνεσαν
+  sentence: Με επαίνεσαν για τη δουλειά μου.
+  sentenceTranslation: They praised me for my work.
+  acceptedAnswers:
+    - παίνεψαν
+  hint: (they praised)
+  reading: Me epénesan ya ti dhulyá mu.
+  grammarTags:
+    - verb
+    - past
+- id: greek-b1-376
+  level: B1
+  frequencyRank: 376
+  situation: opinions
+  cardType: cloze
+  prompt: Αυτό που λες δεν βγάζει ___.
+  answer: νόημα
+  explanation: Βγάζω νόημα literally means to bring out meaning.
+  lemma: νόημα
+  target: νόημα
+  sentence: Αυτό που λες δεν βγάζει νόημα.
+  sentenceTranslation: What you're saying doesn't make sense.
+  hint: (sense / meaning)
+  reading: Aftó pu les dhen vgházi nóima.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+- id: greek-b1-377
+  level: B1
+  frequencyRank: 377
+  situation: work-study
+  cardType: production
+  prompt: the previous work experience
+  answer: η προϋπηρεσία
+  explanation: Common in job adverts.
+  lemma: προϋπηρεσία
+  target: η προϋπηρεσία
+  sentence: Η προϋπηρεσία είναι απαραίτητη για τη θέση.
+  sentenceTranslation: Previous experience is necessary for the position.
+  acceptedAnswers:
+    - προϋπηρεσία
+  hint: (formal, one word)
+  reading: i proipiresía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-378
+  level: B1
+  frequencyRank: 378
+  situation: connectors
+  cardType: recognition
+  prompt: με αποτέλεσμα να
+  answer: with the result that
+  explanation: Αποτέλεσμα means result.
+  lemma: με αποτέλεσμα να
+  target: με αποτέλεσμα να
+  sentence: Έχασα τα κλειδιά, με αποτέλεσμα να μείνω έξω.
+  sentenceTranslation: I lost my keys, with the result that I was locked out.
+  acceptedAnswers:
+    - resulting in
+  reading: me apotélezma na
+  grammarTags:
+    - conjunction
+- id: greek-b1-379
+  level: B1
+  frequencyRank: 379
+  situation: daily-routine
+  cardType: cloze
+  prompt: Το σπίτι ___ πριν από εκατό χρόνια.
+  answer: χτίστηκε
+  explanation: Passive past of χτίζω.
+  lemma: χτίζω
+  target: χτίστηκε
+  sentence: Το σπίτι χτίστηκε πριν από εκατό χρόνια.
+  sentenceTranslation: The house was built a hundred years ago.
+  acceptedAnswers:
+    - κτίστηκε
+  hint: (was built)
+  reading: To spíti htístike prin apó ekató hrónia.
+  grammarTags:
+    - verb
+    - past
+    - mediopassive
+- id: greek-b1-380
+  level: B1
+  frequencyRank: 380
+  situation: travel
+  cardType: recognition
+  prompt: το τοπίο
+  answer: the landscape
+  explanation: From τόπος, place.
+  lemma: τοπίο
+  target: το τοπίο
+  sentence: Το τοπίο θυμίζει φεγγάρι.
+  sentenceTranslation: The landscape is like the moon.
+  acceptedAnswers:
+    - the scenery
+    - landscape
+    - scenery
+  reading: to topío
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: greek-b1-381
+  level: B1
+  frequencyRank: 381
+  situation: health-help
+  cardType: cloze
+  prompt: ___ από τη ζέστη στην ουρά.
+  answer: Λιποθύμησα
+  explanation: Past of λιποθυμώ.
+  lemma: λιποθυμάω
+  target: Λιποθύμησα
+  sentence: Λιποθύμησα από τη ζέστη στην ουρά.
+  sentenceTranslation: I fainted from the heat in the queue.
+  hint: (I fainted)
+  reading: Lipothímisa apó ti zésti stin urá.
+  grammarTags:
+    - verb
+    - past
+- id: greek-b1-382
+  level: B1
+  frequencyRank: 382
+  situation: greetings
+  cardType: recognition
+  prompt: Να περάσετε καλά!
+  answer: have a good time!
+  explanation: Να plus a verb can express a wish.
+  lemma: Να περάσετε καλά
+  target: Να περάσετε καλά!
+  sentence: Καλές διακοπές, να περάσετε καλά!
+  sentenceTranslation: Happy holidays, have a good time!
+  acceptedAnswers:
+    - have a nice time!
+    - enjoy yourselves!
+  reading: Na perásete kalá!
+  grammarTags:
+    - phrase
+- id: greek-b1-383
+  level: B1
+  frequencyRank: 383
+  situation: opinions
+  cardType: cloze
+  prompt: Μπορείς να ___ πάνω μου.
+  answer: βασιστείς
+  explanation: From βασίζομαι. Followed by σε or πάνω μου.
+  lemma: βασίζομαι
+  target: βασιστείς
+  sentence: Μπορείς να βασιστείς πάνω μου.
+  sentenceTranslation: You can rely on me.
+  acceptedAnswers:
+    - στηριχτείς
+  hint: (you rely on)
+  reading: Borís na vasistís páno mu.
+  grammarTags:
+    - verb
+    - subjunctive
+    - mediopassive
+- id: greek-b1-384
+  level: B1
+  frequencyRank: 384
+  situation: time-numbers
+  cardType: cloze
+  prompt: Κάθε ___ πηγαίνεις στο γυμναστήριο;
+  answer: πότε
+  explanation: Κάθε πότε asks how often.
+  lemma: κάθε πότε
+  target: πότε
+  sentence: Κάθε πότε πηγαίνεις στο γυμναστήριο;
+  sentenceTranslation: How often do you go to the gym?
+  hint: (when, every when means how often)
+  reading: Káthe póte piyénis sto yimnastírio?
+  grammarTags:
+    - adverb
+- id: greek-b1-385
+  level: B1
+  frequencyRank: 385
+  situation: opinions
+  cardType: recognition
+  prompt: η προκατάληψη
+  answer: the prejudice
+  explanation: Also used for superstition.
+  lemma: προκατάληψη
+  target: η προκατάληψη
+  sentence: Η προκατάληψη γεννιέται από την άγνοια.
+  sentenceTranslation: Prejudice is born of ignorance.
+  acceptedAnswers:
+    - the superstition
+    - the bias
+    - prejudice
+    - superstition
+    - bias
+  reading: i prokatálipsi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-386
+  level: B1
+  frequencyRank: 386
+  situation: daily-routine
+  cardType: recognition
+  prompt: ο χαρακτήρας
+  answer: the character
+  explanation: Used for people and for letters or symbols.
+  lemma: χαρακτήρας
+  target: ο χαρακτήρας
+  sentence: Ο χαρακτήρας του δεν αλλάζει εύκολα.
+  sentenceTranslation: His character doesn't change easily.
+  acceptedAnswers:
+    - the personality
+    - character
+    - personality
+  reading: o haraktíras
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: greek-b1-387
+  level: B1
+  frequencyRank: 387
+  situation: shopping
+  cardType: cloze
+  prompt: ___ όλο τον μισθό μου σε μία μέρα.
+  answer: Ξόδεψα
+  explanation: Past of ξοδεύω.
+  lemma: ξοδεύω
+  target: Ξόδεψα
+  sentence: Ξόδεψα όλο τον μισθό μου σε μία μέρα.
+  sentenceTranslation: I spent my whole salary in one day.
+  acceptedAnswers:
+    - Χάλασα
+  hint: (I spent)
+  reading: Xódhepsa ólo ton misthó mu se mía méra.
+  grammarTags:
+    - verb
+    - past
+- id: greek-b1-388
+  level: B1
+  frequencyRank: 388
+  situation: travel
+  cardType: production
+  prompt: the coast
+  answer: η ακτή
+  explanation: A beach for swimming is παραλία.
+  lemma: ακτή
+  target: η ακτή
+  sentence: Η ακτή εδώ είναι γεμάτη βράχια.
+  sentenceTranslation: The coast here is full of rocks.
+  acceptedAnswers:
+    - ακτή
+  reading: i aktí
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-389
+  level: B1
+  frequencyRank: 389
+  situation: daily-routine
+  cardType: cloze
+  prompt: Αυτή η μυρωδιά μου ___ τα παιδικά μου χρόνια.
+  answer: θυμίζει
+  explanation: Compare θυμάμαι, to remember.
+  lemma: θυμίζω
+  target: θυμίζει
+  sentence: Αυτή η μυρωδιά μου θυμίζει τα παιδικά μου χρόνια.
+  sentenceTranslation: This smell reminds me of my childhood.
+  hint: (reminds, it … me of)
+  reading: Aftí i mirodhyá mu thimízi ta pedhiká mu hrónia.
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-390
+  level: B1
+  frequencyRank: 390
+  situation: work-study
+  cardType: recognition
+  prompt: η εφαρμογή
+  answer: the app
+  explanation: A job application is αίτηση.
+  lemma: εφαρμογή
+  target: η εφαρμογή
+  sentence: Η εφαρμογή δεν ανοίγει στο κινητό μου.
+  sentenceTranslation: The app doesn't open on my phone.
+  acceptedAnswers:
+    - the application
+    - app
+    - application
+  reading: i efarmoyí
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-391
+  level: B1
+  frequencyRank: 391
+  situation: connectors
+  cardType: cloze
+  prompt: Μείνε εδώ ___ χρειαστεί.
+  answer: για όσο
+  explanation: Followed by the short verb form for the future.
+  lemma: για όσο
+  target: για όσο
+  sentence: Μείνε εδώ για όσο χρειαστεί.
+  sentenceTranslation: Stay here for as long as necessary.
+  hint: (as long as, the time during which)
+  reading: Míne edhó ya óso hriastí.
+  grammarTags:
+    - phrase
+  acceptedAnswers:
+    - όσο
+- id: greek-b1-392
+  level: B1
+  frequencyRank: 392
+  situation: food-dining
+  cardType: recognition
+  prompt: η γαστρονομία
+  answer: gastronomy
+  explanation: From old Greek γαστήρ, stomach.
+  lemma: γαστρονομία
+  target: η γαστρονομία
+  sentence: Η γαστρονομία της Κρήτης είναι διάσημη.
+  sentenceTranslation: Cretan gastronomy is famous.
+  acceptedAnswers:
+    - the cuisine
+    - cuisine
+  reading: i ghastronomía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-393
+  level: B1
+  frequencyRank: 393
+  situation: greetings
+  cardType: cloze
+  prompt: ___ να σας δω το καλοκαίρι.
+  answer: Ανυπομονώ
+  explanation: Contains υπομονή, patience, with the negative αν-.
+  lemma: ανυπομονώ
+  target: Ανυπομονώ
+  sentence: Ανυπομονώ να σας δω το καλοκαίρι.
+  sentenceTranslation: I can't wait to see you in summer.
+  hint: (I can't wait, one word)
+  reading: Anipomonó na sas dho to kalokéri.
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-394
+  level: B1
+  frequencyRank: 394
+  situation: health-help
+  cardType: recognition
+  prompt: η ευεξία
+  answer: well-being
+  explanation: From ευ, well.
+  lemma: ευεξία
+  target: η ευεξία
+  sentence: Η γυμναστική φέρνει ευεξία σε όλους μας.
+  sentenceTranslation: Exercise brings well-being to all of us.
+  acceptedAnswers:
+    - wellness
+  reading: i evexía
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-395
+  level: B1
+  frequencyRank: 395
+  situation: opinions
+  cardType: cloze
+  prompt: ___ να πληρώσω εγώ απόψε.
+  answer: Επιμένω
+  explanation: Followed by να or ότι.
+  lemma: επιμένω
+  target: Επιμένω
+  sentence: Επιμένω να πληρώσω εγώ απόψε.
+  sentenceTranslation: I insist on paying tonight.
+  hint: (I insist)
+  reading: Epiméno na pliróso eghó apópse.
+  grammarTags:
+    - verb
+    - present
+- id: greek-b1-396
+  level: B1
+  frequencyRank: 396
+  situation: daily-routine
+  cardType: recognition
+  prompt: η γενιά
+  answer: the generation
+  explanation: From the same root as γεννιέμαι.
+  lemma: γενιά
+  target: η γενιά
+  sentence: Η γενιά μας μεγάλωσε χωρίς ίντερνετ.
+  sentenceTranslation: Our generation grew up without the internet.
+  acceptedAnswers:
+    - generation
+  reading: i yenyá
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-397
+  level: B1
+  frequencyRank: 397
+  situation: travel
+  cardType: recognition
+  prompt: η παράκαμψη
+  answer: the detour
+  explanation: Seen on road signs.
+  lemma: παράκαμψη
+  target: η παράκαμψη
+  sentence: Κάναμε μια παράκαμψη λόγω έργων.
+  sentenceTranslation: We took a detour because of roadworks.
+  acceptedAnswers:
+    - the bypass
+    - detour
+    - bypass
+  reading: i parákampsi
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: greek-b1-398
+  level: B1
+  frequencyRank: 398
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ το σπίτι από τον παππού μου.
+  answer: Κληρονόμησα
+  explanation: Past of κληρονομώ.
+  lemma: κληρονομώ
+  target: Κληρονόμησα
+  sentence: Κληρονόμησα το σπίτι από τον παππού μου.
+  sentenceTranslation: I inherited the house from my grandfather.
+  hint: (I inherited)
+  reading: Klironómisa to spíti apó ton papú mu.
+  grammarTags:
+    - verb
+    - past
+- id: greek-b1-399
+  level: B1
+  frequencyRank: 399
+  situation: work-study
+  cardType: cloze
+  prompt: Δούλεψε σκληρά για να ___ τον στόχο της.
+  answer: πετύχει
+  explanation: From πετυχαίνω, to succeed or achieve.
+  lemma: πετυχαίνω
+  target: πετύχει
+  sentence: Δούλεψε σκληρά για να πετύχει τον στόχο της.
+  sentenceTranslation: She worked hard to achieve her goal.
+  acceptedAnswers:
+    - κατακτήσει
+  hint: (to achieve)
+  reading: Dhúlepse sklirá ya na petíhi ton stóho tis.
+  grammarTags:
+    - verb
+    - subjunctive
+- id: greek-b1-400
+  level: B1
+  frequencyRank: 400
+  situation: opinions
+  cardType: recognition
+  prompt: η υπόσχεση
+  answer: the promise
+  explanation: The verb is υπόσχομαι.
+  lemma: υπόσχεση
+  target: η υπόσχεση
+  sentence: Η υπόσχεση είναι υπόσχεση.
+  sentenceTranslation: A promise is a promise.
+  acceptedAnswers:
+    - promise
+  reading: i ipóshesi
+  grammarTags:
+    - noun
+    - feminine
+    - singular

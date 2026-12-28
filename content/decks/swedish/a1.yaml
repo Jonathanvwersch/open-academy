@@ -1,0 +1,5051 @@
+- id: swedish-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  prompt: hej
+  answer: hi
+  explanation: The default greeting at any time of day and in almost any setting.
+  lemma: hej
+  target: Hej
+  sentence: Hej, jag heter Anna.
+  sentenceTranslation: Hi, my name is Anna.
+  acceptedAnswers:
+    - hello
+  grammarTags:
+    - interjection
+- id: swedish-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: opinions
+  cardType: recognition
+  prompt: ja
+  answer: "yes"
+  explanation: Swedes often say it while breathing in.
+  lemma: ja
+  target: Ja
+  sentence: Ja, jag är hungrig.
+  sentenceTranslation: Yes, I am hungry.
+  grammarTags:
+    - interjection
+- id: swedish-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: greetings
+  cardType: production
+  prompt: thank you
+  answer: tack
+  explanation: Tack also works as please at the end of an order.
+  lemma: tack
+  target: Tack
+  sentence: Tack för hjälpen i dag!
+  sentenceTranslation: Thank you for the help today!
+  acceptedAnswers:
+    - tack så mycket
+    - tackar
+  grammarTags:
+    - interjection
+- id: swedish-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: opinions
+  cardType: recognition
+  prompt: nej
+  answer: "no"
+  explanation: Nej tack is the polite way to turn something down.
+  lemma: nej
+  target: Nej
+  sentence: Nej, jag är inte trött.
+  sentenceTranslation: No, I am not tired.
+  grammarTags:
+    - interjection
+- id: swedish-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: greetings
+  cardType: cloze
+  prompt: ___, var är toaletten?
+  answer: Ursäkta
+  explanation: Use it to get attention before a question.
+  lemma: ursäkta
+  target: Ursäkta
+  sentence: Ursäkta, var är toaletten?
+  sentenceTranslation: Excuse me, where is the toilet?
+  acceptedAnswers:
+    - förlåt
+  hint: (excuse me)
+  grammarTags:
+    - interjection
+- id: swedish-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: greetings
+  cardType: production
+  prompt: good morning
+  answer: god morgon
+  explanation: Common until about ten in the morning.
+  lemma: god morgon
+  target: God morgon
+  sentence: God morgon, har du sovit gott?
+  sentenceTranslation: Good morning, have you slept well?
+  acceptedAnswers:
+    - godmorgon
+  grammarTags:
+    - phrase
+- id: swedish-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: work-study
+  cardType: production
+  prompt: I don't understand
+  answer: Jag förstår inte
+  explanation: The word inte follows the verb in a main clause.
+  lemma: jag förstår inte
+  target: jag förstår inte
+  sentence: Förlåt, men jag förstår inte.
+  sentenceTranslation: Sorry, but I don't understand.
+  acceptedAnswers:
+    - jag fattar inte
+  grammarTags:
+    - phrase
+- id: swedish-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: greetings
+  cardType: recognition
+  prompt: hej då
+  answer: goodbye
+  explanation: The everyday way to end a meeting or a phone call.
+  lemma: hej då
+  target: Hej då
+  sentence: Hej då, vi ses i morgon!
+  sentenceTranslation: Bye, see you tomorrow!
+  acceptedAnswers:
+    - bye
+    - bye-bye
+  grammarTags:
+    - phrase
+- id: swedish-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: greetings
+  cardType: recognition
+  prompt: förlåt
+  answer: sorry
+  explanation: Use it for a real apology. Ursäkta is lighter.
+  lemma: förlåt
+  target: Förlåt
+  sentence: Förlåt, det var mitt fel.
+  sentenceTranslation: Sorry, it was my fault.
+  acceptedAnswers:
+    - I'm sorry
+    - excuse me
+  grammarTags:
+    - interjection
+- id: swedish-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: travel
+  cardType: recognition
+  prompt: Talar du engelska?
+  answer: Do you speak English?
+  explanation: Yes or no questions start with the verb. Pratar du engelska is just as common.
+  lemma: talar du engelska
+  target: talar du engelska
+  sentence: Ursäkta, talar du engelska?
+  sentenceTranslation: Excuse me, do you speak English?
+  acceptedAnswers:
+    - Do you speak English
+  grammarTags:
+    - phrase
+- id: swedish-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: greetings
+  cardType: cloze
+  prompt: Jag ___ Erik och kommer från Kanada.
+  answer: heter
+  explanation: Forms are heta, heter, hette, hetat. Swedish says I am called rather than my name is.
+  lemma: heta
+  target: heter
+  sentence: Jag heter Erik och kommer från Kanada.
+  sentenceTranslation: My name is Erik and I come from Canada.
+  hint: (am called)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: greetings
+  cardType: production
+  prompt: What is your name?
+  answer: Vad heter du?
+  explanation: Du is used with nearly everyone in Sweden, including strangers.
+  lemma: vad heter du
+  target: vad heter du
+  sentence: Hej, vad heter du?
+  sentenceTranslation: Hi, what is your name?
+  acceptedAnswers:
+    - Vad heter du
+  grammarTags:
+    - phrase
+- id: swedish-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: work-study
+  cardType: cloze
+  prompt: Jag talar lite ___ nu.
+  answer: svenska
+  explanation: Language names are written with a small letter.
+  lemma: svenska
+  target: svenska
+  sentence: Jag talar lite svenska nu.
+  sentenceTranslation: I speak a little Swedish now.
+  hint: (Swedish)
+  grammarTags:
+    - noun
+- id: swedish-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: greetings
+  cardType: recognition
+  prompt: Hur mår du?
+  answer: How are you?
+  explanation: The question asks about health and mood. A common reply is Bra, tack.
+  lemma: hur mår du
+  target: hur mår du
+  sentence: Hej Lisa, hur mår du i dag?
+  sentenceTranslation: Hi Lisa, how are you today?
+  acceptedAnswers:
+    - How are you doing?
+    - How do you feel?
+    - How are you
+    - How are you doing
+    - How do you feel
+  grammarTags:
+    - phrase
+- id: swedish-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: greetings
+  cardType: cloze
+  prompt: Jag mår ___, tack.
+  answer: bra
+  explanation: Bra means good or well and never changes form.
+  lemma: bra
+  target: bra
+  sentence: Jag mår bra, tack.
+  sentenceTranslation: I am fine, thank you.
+  hint: (fine)
+  grammarTags:
+    - adverb
+- id: swedish-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: health-help
+  cardType: recognition
+  prompt: Kan du hjälpa mig?
+  answer: Can you help me?
+  explanation: Kan du is a friendly start to any request.
+  lemma: kan du hjälpa mig
+  target: kan du hjälpa mig
+  sentence: Hej, kan du hjälpa mig lite?
+  sentenceTranslation: Hi, can you help me a little?
+  acceptedAnswers:
+    - Could you help me?
+    - Can you help me
+    - Could you help me
+  grammarTags:
+    - phrase
+- id: swedish-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: greetings
+  cardType: recognition
+  prompt: trevligt att träffas
+  answer: nice to meet you
+  explanation: Said when you meet someone for the first time.
+  lemma: trevligt att träffas
+  target: trevligt att träffas
+  sentence: Hej Omar, trevligt att träffas!
+  sentenceTranslation: Hi Omar, nice to meet you!
+  acceptedAnswers:
+    - pleased to meet you
+  grammarTags:
+    - phrase
+- id: swedish-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: health-help
+  cardType: production
+  prompt: help
+  answer: hjälp
+  explanation: Shout this in an emergency and call 112.
+  lemma: hjälp
+  target: Hjälp
+  sentence: Hjälp, det brinner i köket!
+  sentenceTranslation: Help, there is a fire in the kitchen!
+  grammarTags:
+    - interjection
+- id: swedish-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: travel
+  cardType: recognition
+  prompt: Var är toaletten?
+  answer: Where is the toilet?
+  explanation: Var asks about a place where something is.
+  lemma: var är toaletten
+  target: var är toaletten
+  sentence: Ursäkta mig, var är toaletten?
+  sentenceTranslation: Excuse me, where is the toilet?
+  acceptedAnswers:
+    - Where is the bathroom?
+    - Where is the toilet
+    - Where is the bathroom
+  grammarTags:
+    - phrase
+- id: swedish-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: shopping
+  cardType: cloze
+  prompt: Hur mycket ___ det här?
+  answer: kostar
+  explanation: Forms are kosta, kostar, kostade, kostat. Hur mycket kostar is the key phrase for prices.
+  lemma: kosta
+  target: kostar
+  sentence: Hur mycket kostar det här?
+  sentenceTranslation: How much does this cost?
+  hint: (costs)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: food-dining
+  cardType: recognition
+  prompt: Jag skulle vilja ha
+  answer: I would like
+  explanation: A polite way to order food or ask for something in a shop.
+  lemma: jag skulle vilja ha
+  target: Jag skulle vilja ha
+  sentence: Jag skulle vilja ha en kopp kaffe.
+  sentenceTranslation: I would like a cup of coffee.
+  acceptedAnswers:
+    - I'd like
+  grammarTags:
+    - phrase
+- id: swedish-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: food-dining
+  cardType: production
+  prompt: The bill, please
+  answer: Notan, tack
+  explanation: Tack does the job of please here. Many places take cards only.
+  lemma: notan, tack
+  target: notan, tack
+  sentence: Ursäkta, kan vi få notan, tack?
+  sentenceTranslation: Excuse me, can we have the bill, please?
+  acceptedAnswers:
+    - kan jag få notan, tack
+    - kan vi få notan, tack
+  grammarTags:
+    - phrase
+- id: swedish-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: greetings
+  cardType: recognition
+  prompt: varsågod
+  answer: here you are
+  explanation: Said when handing something over and also as a reply to thanks.
+  lemma: varsågod
+  target: varsågod
+  sentence: Här är ditt kaffe, varsågod.
+  sentenceTranslation: Here is your coffee, here you go.
+  acceptedAnswers:
+    - here you go
+    - you're welcome
+  grammarTags:
+    - interjection
+- id: swedish-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: opinions
+  cardType: cloze
+  prompt: Jag ___ inte var han är.
+  answer: vet
+  explanation: Forms are veta, vet, visste, vetat. Use veta for facts and känna for people.
+  lemma: veta
+  target: vet
+  sentence: Jag vet inte var han är.
+  sentenceTranslation: I don't know where he is.
+  hint: (know)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: work-study
+  cardType: recognition
+  prompt: Kan du säga det igen?
+  answer: Can you say that again?
+  explanation: Useful when someone speaks too fast.
+  lemma: kan du säga det igen
+  target: kan du säga det igen
+  sentence: Förlåt, kan du säga det igen?
+  sentenceTranslation: Sorry, can you say that again?
+  acceptedAnswers:
+    - Could you say that again?
+    - Can you say that again
+    - Could you say that again
+  grammarTags:
+    - phrase
+- id: swedish-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: greetings
+  cardType: production
+  prompt: good night
+  answer: god natt
+  explanation: Said only at bedtime. In the evening greet with god kväll.
+  lemma: god natt
+  target: God natt
+  sentence: God natt och sov gott!
+  sentenceTranslation: Good night and sleep well!
+  acceptedAnswers:
+    - godnatt
+  grammarTags:
+    - phrase
+- id: swedish-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: greetings
+  cardType: recognition
+  prompt: välkommen
+  answer: welcome
+  explanation: Forms are välkommen, välkommet, välkomna. Use välkomna when you greet several people.
+  lemma: välkommen
+  target: välkommen
+  sentence: Hej och välkommen till Sverige!
+  sentenceTranslation: Hello and welcome to Sweden!
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: work-study
+  cardType: recognition
+  prompt: Vad betyder det?
+  answer: What does that mean?
+  explanation: Betyder comes from betyda, to mean.
+  lemma: vad betyder det
+  target: Vad betyder det
+  sentence: Vad betyder det på engelska?
+  sentenceTranslation: What does that mean in English?
+  acceptedAnswers:
+    - What does it mean?
+    - What does that mean
+    - What does it mean
+  grammarTags:
+    - phrase
+- id: swedish-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: greetings
+  cardType: cloze
+  prompt: Hej då, ___ på måndag!
+  answer: vi ses
+  explanation: Literally we see each other. It ends a chat with someone you will meet again.
+  lemma: vi ses
+  target: vi ses
+  sentence: Hej då, vi ses på måndag!
+  sentenceTranslation: Bye, see you on Monday!
+  hint: (see you)
+  grammarTags:
+    - phrase
+- id: swedish-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: travel
+  cardType: recognition
+  prompt: Jag kommer från
+  answer: I come from
+  explanation: Add a country or city after från.
+  lemma: jag kommer från
+  target: Jag kommer från
+  sentence: Jag kommer från en liten stad.
+  sentenceTranslation: I come from a small town.
+  acceptedAnswers:
+    - I am from
+    - I'm from
+  grammarTags:
+    - phrase
+- id: swedish-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: opinions
+  cardType: cloze
+  prompt: Det är ___, ingen fara.
+  answer: okej
+  explanation: Used just like okay in English.
+  lemma: okej
+  target: okej
+  sentence: Det är okej, ingen fara.
+  sentenceTranslation: It's okay, no problem.
+  acceptedAnswers:
+    - ok
+  hint: (okay)
+  grammarTags:
+    - adjective
+- id: swedish-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: greetings
+  cardType: recognition
+  prompt: ingen fara
+  answer: no worries
+  explanation: A relaxed reply to an apology.
+  lemma: ingen fara
+  target: Ingen fara
+  sentence: Ingen fara, vi har tid.
+  sentenceTranslation: No worries, we have time.
+  acceptedAnswers:
+    - no problem
+    - don't worry
+  grammarTags:
+    - phrase
+- id: swedish-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: health-help
+  cardType: production
+  prompt: I am ill
+  answer: Jag är sjuk
+  explanation: Say this when you call in sick to work or school.
+  lemma: jag är sjuk
+  target: Jag är sjuk
+  sentence: Jag är sjuk och stannar hemma.
+  sentenceTranslation: I am ill and staying at home.
+  grammarTags:
+    - phrase
+- id: swedish-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: health-help
+  cardType: recognition
+  prompt: Ring en ambulans!
+  answer: Call an ambulance!
+  explanation: The emergency number in Sweden is 112.
+  lemma: ring en ambulans
+  target: ring en ambulans
+  sentence: Snälla, ring en ambulans nu!
+  sentenceTranslation: Please, call an ambulance now!
+  acceptedAnswers:
+    - Call an ambulance
+  grammarTags:
+    - phrase
+- id: swedish-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: shopping
+  cardType: cloze
+  prompt: Kan jag betala med ___ här?
+  answer: kort
+  explanation: Kort is an ett word. Ett kort can also mean a photo.
+  lemma: kort
+  target: kort
+  sentence: Kan jag betala med kort här?
+  sentenceTranslation: Can I pay by card here?
+  hint: (card)
+  grammarTags:
+    - noun
+- id: swedish-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: greetings
+  cardType: recognition
+  prompt: ha det bra
+  answer: take care
+  explanation: A warm way to say goodbye to anyone.
+  lemma: ha det bra
+  target: ha det bra
+  sentence: Hej då och ha det bra!
+  sentenceTranslation: Goodbye and take care!
+  acceptedAnswers:
+    - have a good one
+  grammarTags:
+    - phrase
+- id: swedish-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: connectors
+  cardType: recognition
+  prompt: jag
+  answer: I
+  explanation: Usually pronounced ya without the g. It becomes mig as an object.
+  lemma: jag
+  target: Jag
+  sentence: Jag är från Spanien.
+  sentenceTranslation: I am from Spain.
+  grammarTags:
+    - pronoun
+- id: swedish-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: daily-routine
+  cardType: cloze
+  prompt: Min mamma ___ hemma.
+  answer: är
+  explanation: Forms are vara, är, var, varit. The verb has one form for all persons and is often pronounced e.
+  lemma: vara
+  target: är
+  sentence: Min mamma är hemma.
+  sentenceTranslation: My mum is at home.
+  hint: (is)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: connectors
+  cardType: recognition
+  prompt: det
+  answer: it
+  explanation: The t is usually silent. It also fills the subject slot in weather phrases.
+  lemma: det
+  target: Det
+  sentence: Det är kallt i dag.
+  sentenceTranslation: It is cold today.
+  acceptedAnswers:
+    - that
+  grammarTags:
+    - pronoun
+- id: swedish-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: daily-routine
+  cardType: recognition
+  prompt: har
+  answer: have
+  explanation: Forms are ha, har, hade, haft. Also used to build the perfect, as in har ätit.
+  lemma: ha
+  target: har
+  sentence: Vi har två barn.
+  sentenceTranslation: We have two children.
+  acceptedAnswers:
+    - has
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: connectors
+  cardType: cloze
+  prompt: Var bor ___ nu?
+  answer: du
+  explanation: Used for one person, even strangers and bosses. The object form is dig.
+  lemma: du
+  target: du
+  sentence: Var bor du nu?
+  sentenceTranslation: Where do you live now?
+  hint: (you, one person)
+  grammarTags:
+    - pronoun
+- id: swedish-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: travel
+  cardType: cloze
+  prompt: Boken ligger ___ stolen.
+  answer: på
+  explanation: Also used for at with many places, as in på jobbet.
+  lemma: på
+  target: på
+  sentence: Boken ligger på stolen.
+  sentenceTranslation: The book is on the chair.
+  hint: (on)
+  grammarTags:
+    - preposition
+- id: swedish-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: connectors
+  cardType: recognition
+  prompt: inte
+  answer: not
+  explanation: Inte comes after the verb in a main clause.
+  lemma: inte
+  target: inte
+  sentence: Jag är inte svensk.
+  sentenceTranslation: I am not Swedish.
+  grammarTags:
+    - adverb
+- id: swedish-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: travel
+  cardType: recognition
+  prompt: i
+  answer: in
+  explanation: Used for being inside places, cities and countries.
+  lemma: i
+  target: i
+  sentence: Vi bor i ett rött hus.
+  sentenceTranslation: We live in a red house.
+  grammarTags:
+    - preposition
+- id: swedish-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: connectors
+  cardType: cloze
+  prompt: Jag dricker kaffe ___ te.
+  answer: och
+  explanation: Often pronounced like a short å in fast speech.
+  lemma: och
+  target: och
+  sentence: Jag dricker kaffe och te.
+  sentenceTranslation: I drink coffee and tea.
+  hint: (and)
+  grammarTags:
+    - conjunction
+- id: swedish-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: travel
+  cardType: recognition
+  prompt: var
+  answer: where
+  explanation: Var asks about position. Vart asks about direction.
+  lemma: var
+  target: Var
+  sentence: Var ligger hotellet någonstans?
+  sentenceTranslation: Where is the hotel?
+  acceptedAnswers:
+    - was
+  grammarTags:
+    - question word
+- id: swedish-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: connectors
+  cardType: recognition
+  prompt: vi
+  answer: we
+  explanation: The object form is oss.
+  lemma: vi
+  target: Vi
+  sentence: Vi bor i Stockholm.
+  sentenceTranslation: We live in Stockholm.
+  grammarTags:
+    - pronoun
+- id: swedish-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: daily-routine
+  cardType: recognition
+  prompt: kan
+  answer: can
+  explanation: Forms are kunna, kan, kunde, kunnat. Followed by an infinitive without att.
+  lemma: kunna
+  target: kan
+  sentence: Hon kan tala tre språk.
+  sentenceTranslation: She can speak three languages.
+  acceptedAnswers:
+    - is able to
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: connectors
+  cardType: recognition
+  prompt: för
+  answer: for
+  explanation: Before an adjective it means too, as in för dyrt.
+  lemma: för
+  target: för
+  sentence: Den här boken är för dig.
+  sentenceTranslation: This book is for you.
+  acceptedAnswers:
+    - too
+  grammarTags:
+    - preposition
+- id: swedish-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: travel
+  cardType: cloze
+  prompt: Vi åker ___ Sverige i maj.
+  answer: till
+  explanation: Used for movement towards a place.
+  lemma: till
+  target: till
+  sentence: Vi åker till Sverige i maj.
+  sentenceTranslation: We are going to Sweden in May.
+  hint: (to)
+  grammarTags:
+    - preposition
+- id: swedish-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: connectors
+  cardType: recognition
+  prompt: han
+  answer: he
+  explanation: The object form is honom.
+  lemma: han
+  target: Han
+  sentence: Han är min bror.
+  sentenceTranslation: He is my brother.
+  grammarTags:
+    - pronoun
+- id: swedish-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: time-numbers
+  cardType: production
+  prompt: one
+  answer: ett
+  explanation: Ett is used with ett words and when counting. Use en with en words.
+  lemma: ett
+  target: ett
+  sentence: Jag har ett barn.
+  sentenceTranslation: I have one child.
+  acceptedAnswers:
+    - en
+  hint: (counting)
+  grammarTags:
+    - number
+- id: swedish-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: connectors
+  cardType: cloze
+  prompt: Jag bor ___ min familj.
+  answer: med
+  explanation: Often pronounced me in casual speech.
+  lemma: med
+  target: med
+  sentence: Jag bor med min familj.
+  sentenceTranslation: I live with my family.
+  hint: (with)
+  grammarTags:
+    - preposition
+- id: swedish-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: daily-routine
+  cardType: cloze
+  prompt: Jag ___ sova nu.
+  answer: vill
+  explanation: Forms are vilja, vill, ville, velat. Followed by an infinitive without att. Use vill ha before a noun.
+  lemma: vilja
+  target: vill
+  sentence: Jag vill sova nu.
+  sentenceTranslation: I want to sleep now.
+  hint: (want)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: connectors
+  cardType: recognition
+  prompt: vad
+  answer: what
+  explanation: The d is often silent in speech.
+  lemma: vad
+  target: Vad
+  sentence: Vad gör du på jobbet?
+  sentenceTranslation: What do you do at work?
+  grammarTags:
+    - question word
+- id: swedish-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: time-numbers
+  cardType: production
+  prompt: now
+  answer: nu
+  explanation: Just nu means right now.
+  lemma: nu
+  target: nu
+  sentence: Vad gör du nu?
+  sentenceTranslation: What are you doing now?
+  acceptedAnswers:
+    - just nu
+  grammarTags:
+    - adverb
+- id: swedish-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: connectors
+  cardType: cloze
+  prompt: Kan du ringa ___ i kväll?
+  answer: mig
+  explanation: Pronounced mej, and sometimes written that way.
+  lemma: mig
+  target: mig
+  sentence: Kan du ringa mig i kväll?
+  sentenceTranslation: Can you call me tonight?
+  acceptedAnswers:
+    - mej
+  hint: (me)
+  grammarTags:
+    - pronoun
+- id: swedish-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: greetings
+  cardType: cloze
+  prompt: Min syster ___ i kväll.
+  answer: kommer
+  explanation: Forms are komma, kommer, kom, kommit. Kommer att plus infinitive talks about the future.
+  lemma: komma
+  target: kommer
+  sentence: Min syster kommer i kväll.
+  sentenceTranslation: My sister is coming tonight.
+  hint: (comes)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: connectors
+  cardType: recognition
+  prompt: här
+  answer: here
+  explanation: Här shows position. Hit shows movement to this place.
+  lemma: här
+  target: Här
+  sentence: Här finns ett bra kafé.
+  sentenceTranslation: There is a good café here.
+  grammarTags:
+    - adverb
+- id: swedish-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: travel
+  cardType: cloze
+  prompt: Bussen stannar ___ borta.
+  answer: där
+  explanation: Där shows position. Dit shows movement to that place.
+  lemma: där
+  target: där
+  sentence: Bussen stannar där borta.
+  sentenceTranslation: The bus stops over there.
+  hint: (there)
+  grammarTags:
+    - adverb
+- id: swedish-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: connectors
+  cardType: recognition
+  prompt: så
+  answer: so
+  explanation: Also means then at the start of a result.
+  lemma: så
+  target: så
+  sentence: Varför är du så tyst?
+  sentenceTranslation: Why are you so quiet?
+  grammarTags:
+    - adverb
+- id: swedish-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: daily-routine
+  cardType: production
+  prompt: must
+  answer: måste
+  explanation: Present and past look the same. Måste inte usually means do not have to in Swedish.
+  lemma: måste
+  target: måste
+  sentence: Jag måste gå nu.
+  sentenceTranslation: I must go now.
+  hint: (necessity)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: connectors
+  cardType: cloze
+  prompt: Vad gör ___ i dag?
+  answer: de
+  explanation: Written de but pronounced dom in everyday speech.
+  lemma: de
+  target: de
+  sentence: Vad gör de i dag?
+  sentenceTranslation: What are they doing today?
+  acceptedAnswers:
+    - dom
+  hint: (they)
+  grammarTags:
+    - pronoun
+- id: swedish-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: daily-routine
+  cardType: recognition
+  prompt: gör
+  answer: do
+  explanation: Forms are göra, gör, gjorde, gjort. The g is pronounced like an English y.
+  lemma: göra
+  target: gör
+  sentence: Vad gör du i helgen?
+  sentenceTranslation: What are you doing this weekend?
+  acceptedAnswers:
+    - does
+    - make
+    - makes
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: connectors
+  cardType: recognition
+  prompt: men
+  answer: but
+  explanation: Joins two main clauses without changing word order.
+  lemma: men
+  target: men
+  sentence: Han är trött men glad.
+  sentenceTranslation: He is tired but happy.
+  grammarTags:
+    - conjunction
+- id: swedish-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: opinions
+  cardType: production
+  prompt: good
+  answer: bra
+  explanation: Bra never changes form. For food use god.
+  lemma: bra
+  target: bra
+  sentence: Det är en bra bok.
+  sentenceTranslation: It is a good book.
+  hint: (not about food)
+  grammarTags:
+    - adjective
+- id: swedish-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: connectors
+  cardType: recognition
+  prompt: ni
+  answer: you
+  explanation: Used for more than one person. The object form is er.
+  lemma: ni
+  target: ni
+  sentence: Är ni hungriga nu?
+  sentenceTranslation: Are you all hungry now?
+  acceptedAnswers:
+    - you all
+  grammarTags:
+    - pronoun
+- id: swedish-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: travel
+  cardType: recognition
+  prompt: från
+  answer: from
+  explanation: The n is often dropped in speech.
+  lemma: från
+  target: från
+  sentence: Tåget från Göteborg är sent.
+  sentenceTranslation: The train from Gothenburg is late.
+  grammarTags:
+    - preposition
+- id: swedish-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: connectors
+  cardType: production
+  prompt: she
+  answer: hon
+  explanation: The object form is henne.
+  lemma: hon
+  target: Hon
+  sentence: Hon är min syster.
+  sentenceTranslation: She is my sister.
+  grammarTags:
+    - pronoun
+- id: swedish-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: travel
+  cardType: recognition
+  prompt: går
+  answer: walk
+  explanation: Forms are gå, går, gick, gått. Gå means go on foot. Use åka for going by vehicle.
+  lemma: gå
+  target: går
+  sentence: Jag går till skolan varje dag.
+  sentenceTranslation: I walk to school every day.
+  acceptedAnswers:
+    - go
+    - walks
+    - goes
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: connectors
+  cardType: recognition
+  prompt: hur
+  answer: how
+  explanation: Combines with adjectives, as in hur gammal and hur långt.
+  lemma: hur
+  target: Hur
+  sentence: Hur kommer man till stationen?
+  sentenceTranslation: How do you get to the station?
+  grammarTags:
+    - question word
+- id: swedish-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: time-numbers
+  cardType: recognition
+  prompt: i går
+  answer: yesterday
+  explanation: Also written igår. Use it with the past tense.
+  lemma: i går
+  target: I går
+  sentence: I går var jag sjuk.
+  sentenceTranslation: Yesterday I was ill.
+  grammarTags:
+    - adverb
+- id: swedish-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: connectors
+  cardType: cloze
+  prompt: Det här är ___ fru.
+  answer: min
+  explanation: Min with en words, mitt with ett words and mina with plurals.
+  lemma: min
+  target: min
+  sentence: Det här är min fru.
+  sentenceTranslation: This is my wife.
+  hint: (my)
+  grammarTags:
+    - pronoun
+- id: swedish-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: opinions
+  cardType: production
+  prompt: very
+  answer: mycket
+  explanation: Before an adjective it means very. Before a noun it means much.
+  lemma: mycket
+  target: mycket
+  sentence: Kaffet är mycket varmt.
+  sentenceTranslation: The coffee is very hot.
+  acceptedAnswers:
+    - väldigt
+  grammarTags:
+    - adverb
+- id: swedish-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: connectors
+  cardType: recognition
+  prompt: din
+  answer: your
+  explanation: Din with en words, ditt with ett words and dina with plurals.
+  lemma: din
+  target: din
+  sentence: Är det här din väska?
+  sentenceTranslation: Is this your bag?
+  grammarTags:
+    - pronoun
+- id: swedish-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: greetings
+  cardType: production
+  prompt: thank you very much
+  answer: tack så mycket
+  explanation: Tack för maten is what guests say after a meal.
+  lemma: tack så mycket
+  target: Tack så mycket
+  sentence: Tack så mycket för maten!
+  sentenceTranslation: Thank you very much for the food!
+  acceptedAnswers:
+    - tusen tack
+    - tack så jättemycket
+  grammarTags:
+    - phrase
+- id: swedish-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: connectors
+  cardType: recognition
+  prompt: när
+  answer: when
+  explanation: Also joins clauses, as in när jag var liten.
+  lemma: när
+  target: När
+  sentence: När börjar filmen i kväll?
+  sentenceTranslation: When does the film start tonight?
+  grammarTags:
+    - question word
+- id: swedish-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: opinions
+  cardType: recognition
+  prompt: kanske
+  answer: maybe
+  explanation: Very common for soft answers.
+  lemma: kanske
+  target: Kanske
+  sentence: Kanske kommer han i morgon.
+  sentenceTranslation: Maybe he will come tomorrow.
+  acceptedAnswers:
+    - perhaps
+  grammarTags:
+    - adverb
+- id: swedish-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: connectors
+  cardType: production
+  prompt: or
+  answer: eller
+  explanation: Eller hur at the end of a sentence means right.
+  lemma: eller
+  target: eller
+  sentence: Vill du ha te eller kaffe?
+  sentenceTranslation: Do you want tea or coffee?
+  grammarTags:
+    - conjunction
+- id: swedish-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: opinions
+  cardType: recognition
+  prompt: lite
+  answer: a little
+  explanation: Works before adjectives, verbs and uncountable nouns.
+  lemma: lite
+  target: lite
+  sentence: Jag är lite trött nu.
+  sentenceTranslation: I am a bit tired now.
+  acceptedAnswers:
+    - a bit
+  grammarTags:
+    - adverb
+- id: swedish-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: connectors
+  cardType: cloze
+  prompt: ___ är du så glad?
+  answer: Varför
+  explanation: A typical answer starts with därför att or för att.
+  lemma: varför
+  target: Varför
+  sentence: Varför är du så glad?
+  sentenceTranslation: Why are you so happy?
+  hint: (why)
+  grammarTags:
+    - question word
+- id: swedish-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: daily-routine
+  cardType: recognition
+  prompt: behöver
+  answer: need
+  explanation: Forms are behöva, behöver, behövde, behövt. Can take a noun or an infinitive without att.
+  lemma: behöva
+  target: behöver
+  sentence: Jag behöver en ny telefon.
+  sentenceTranslation: I need a new phone.
+  acceptedAnswers:
+    - needs
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: connectors
+  cardType: recognition
+  prompt: alla
+  answer: everyone
+  explanation: Takes plural adjectives, as in trötta.
+  lemma: alla
+  target: Alla
+  sentence: Alla är trötta i dag.
+  sentenceTranslation: Everyone is tired today.
+  acceptedAnswers:
+    - all
+    - everybody
+  grammarTags:
+    - pronoun
+- id: swedish-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: daily-routine
+  cardType: recognition
+  prompt: ser
+  answer: see
+  explanation: Forms are se, ser, såg, sett. Titta på is used when you look at something on purpose.
+  lemma: se
+  target: ser
+  sentence: Jag ser en stor hund.
+  sentenceTranslation: I see a big dog.
+  acceptedAnswers:
+    - sees
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: connectors
+  cardType: production
+  prompt: who
+  answer: vem
+  explanation: Vems means whose.
+  lemma: vem
+  target: Vem
+  sentence: Vem är din lärare?
+  sentenceTranslation: Who is your teacher?
+  grammarTags:
+    - question word
+- id: swedish-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: time-numbers
+  cardType: cloze
+  prompt: Jag äter ___ kött.
+  answer: aldrig
+  explanation: Placed right after the verb in a main clause.
+  lemma: aldrig
+  target: aldrig
+  sentence: Jag äter aldrig kött.
+  sentenceTranslation: I never eat meat.
+  hint: (never)
+  grammarTags:
+    - adverb
+- id: swedish-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: connectors
+  cardType: cloze
+  prompt: Det ___ en bank här.
+  answer: finns
+  explanation: Forms are finnas, finns, fanns, funnits. Det finns means there is or there are.
+  lemma: finnas
+  target: finns
+  sentence: Det finns en bank här.
+  sentenceTranslation: There is a bank here.
+  hint: (is, there is)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: time-numbers
+  cardType: recognition
+  prompt: två
+  answer: two
+  explanation: Nouns after two and up take the plural.
+  lemma: två
+  target: Två
+  sentence: Två kaffe till oss, tack!
+  sentenceTranslation: Two coffees for us, please!
+  grammarTags:
+    - number
+- id: swedish-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: connectors
+  cardType: production
+  prompt: his
+  answer: hans
+  explanation: Use sin instead when he is the subject of the same clause.
+  lemma: hans
+  target: Hans
+  sentence: Hans bil är röd.
+  sentenceTranslation: His car is red.
+  grammarTags:
+    - pronoun
+- id: swedish-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: greetings
+  cardType: cloze
+  prompt: Vad ___ hon om filmen?
+  answer: säger
+  explanation: Forms are säga, säger, sa, sagt. Often pronounced säjer.
+  lemma: säga
+  target: säger
+  sentence: Vad säger hon om filmen?
+  sentenceTranslation: What does she say about the film?
+  hint: (says)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: connectors
+  cardType: production
+  prompt: something
+  answer: något
+  explanation: Often shortened to nåt in speech.
+  lemma: något
+  target: något
+  sentence: Vill du ha något att dricka?
+  sentenceTranslation: Do you want something to drink?
+  acceptedAnswers:
+    - någonting
+    - nåt
+  grammarTags:
+    - pronoun
+- id: swedish-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: daily-routine
+  cardType: cloze
+  prompt: Min ___ heter Karin.
+  answer: mamma
+  explanation: Common gender, en mamma. The plural is mammor. No definite ending is needed after min.
+  lemma: mamma
+  target: mamma
+  sentence: Min mamma heter Karin.
+  sentenceTranslation: My mum is called Karin.
+  acceptedAnswers:
+    - mor
+    - morsa
+  hint: (mum)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - indefinite
+- id: swedish-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: connectors
+  cardType: production
+  prompt: also
+  answer: också
+  explanation: Också usually sits after the verb. Speakers also use med for the same idea.
+  lemma: också
+  target: också
+  sentence: Jag vill också följa med.
+  sentenceTranslation: I also want to come along.
+  acceptedAnswers:
+    - även
+  grammarTags:
+    - adverb
+- id: swedish-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: daily-routine
+  cardType: recognition
+  prompt: pappa
+  answer: dad
+  explanation: Common gender, en pappa. The plural is pappor. No definite ending is needed after min.
+  lemma: pappa
+  target: pappa
+  sentence: Min pappa lagar mat.
+  sentenceTranslation: My dad is cooking.
+  acceptedAnswers:
+    - daddy
+    - father
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - indefinite
+- id: swedish-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: work-study
+  cardType: recognition
+  prompt: rätt
+  answer: right
+  explanation: En rätt can also mean a dish on a menu.
+  lemma: rätt
+  target: rätt
+  sentence: Ja, det är helt rätt.
+  sentenceTranslation: Yes, that is completely right.
+  acceptedAnswers:
+    - correct
+  grammarTags:
+    - adjective
+- id: swedish-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: time-numbers
+  cardType: recognition
+  prompt: alltid
+  answer: always
+  explanation: Placed right after the verb in a main clause.
+  lemma: alltid
+  target: alltid
+  sentence: Han är alltid glad.
+  sentenceTranslation: He is always happy.
+  grammarTags:
+    - adverb
+- id: swedish-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: connectors
+  cardType: recognition
+  prompt: utan
+  answer: without
+  explanation: After a negative, utan can also mean but rather.
+  lemma: utan
+  target: utan
+  sentence: Jag dricker kaffe utan mjölk.
+  sentenceTranslation: I drink coffee without milk.
+  grammarTags:
+    - preposition
+- id: swedish-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: work-study
+  cardType: production
+  prompt: wrong
+  answer: fel
+  explanation: Fel never changes form. Ett fel is an error.
+  lemma: fel
+  target: fel
+  sentence: Svaret är tyvärr fel.
+  sentenceTranslation: The answer is unfortunately wrong.
+  grammarTags:
+    - adjective
+- id: swedish-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: daily-routine
+  cardType: cloze
+  prompt: Jag går ___ klockan fem.
+  answer: hem
+  explanation: Hem shows movement. Hemma shows position.
+  lemma: hem
+  target: hem
+  sentence: Jag går hem klockan fem.
+  sentenceTranslation: I go home at five o'clock.
+  hint: (home, movement)
+  grammarTags:
+    - adverb
+- id: swedish-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: time-numbers
+  cardType: recognition
+  prompt: i dag
+  answer: today
+  explanation: Also written idag. A time phrase first puts the verb before the subject.
+  lemma: i dag
+  target: I dag
+  sentence: I dag är det fredag.
+  sentenceTranslation: Today it is Friday.
+  grammarTags:
+    - adverb
+- id: swedish-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: work-study
+  cardType: recognition
+  prompt: förstår
+  answer: understand
+  explanation: Forms are förstå, förstår, förstod, förstått. The stress is on the second syllable.
+  lemma: förstå
+  target: Förstår
+  sentence: Förstår du vad jag säger?
+  sentenceTranslation: Do you understand what I am saying?
+  acceptedAnswers:
+    - understands
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: opinions
+  cardType: recognition
+  prompt: älskar
+  answer: love
+  explanation: Forms are älska, älskar, älskade, älskat. Strong word. Jag älskar dig means I love you.
+  lemma: älska
+  target: älskar
+  sentence: Jag älskar svensk musik.
+  sentenceTranslation: I love Swedish music.
+  acceptedAnswers:
+    - loves
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: time-numbers
+  cardType: cloze
+  prompt: Vi stannar här i ___ dagar.
+  answer: tre
+  explanation: Trettio is thirty and tretton is thirteen.
+  lemma: tre
+  target: tre
+  sentence: Vi stannar här i tre dagar.
+  sentenceTranslation: We are staying here for three days.
+  hint: (three)
+  grammarTags:
+    - number
+- id: swedish-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: connectors
+  cardType: recognition
+  prompt: hennes
+  answer: her
+  explanation: Use sin instead when she is the subject of the same clause.
+  lemma: hennes
+  target: Hennes
+  sentence: Hennes bror bor i Norge.
+  sentenceTranslation: Her brother lives in Norway.
+  acceptedAnswers:
+    - hers
+  grammarTags:
+    - pronoun
+- id: swedish-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: shopping
+  cardType: recognition
+  prompt: titta
+  answer: look
+  explanation: Forms are titta, tittar, tittade, tittat. Add på before the thing you look at.
+  lemma: titta
+  target: titta
+  sentence: Jag vill bara titta, tack.
+  sentenceTranslation: I just want to look, thanks.
+  acceptedAnswers:
+    - watch
+    - to look
+    - to watch
+  grammarTags:
+    - verb
+    - infinitive
+- id: swedish-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: opinions
+  cardType: cloze
+  prompt: Min bror ___ varm choklad.
+  answer: gillar
+  explanation: Forms are gilla, gillar, gillade, gillat. An informal and very common word. Tycker om means the same.
+  lemma: gilla
+  target: gillar
+  sentence: Min bror gillar varm choklad.
+  sentenceTranslation: My brother likes hot chocolate.
+  acceptedAnswers:
+    - tycker om
+  hint: (likes)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: travel
+  cardType: production
+  prompt: beneath
+  answer: under
+  explanation: Also means during, as in under sommaren.
+  lemma: under
+  target: under
+  sentence: Katten ligger under bordet.
+  sentenceTranslation: The cat is lying under the table.
+  grammarTags:
+    - preposition
+- id: swedish-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: opinions
+  cardType: cloze
+  prompt: Jag ___ att filmen är bra.
+  answer: tycker
+  explanation: Forms are tycka, tycker, tyckte, tyckt. Use tycka for opinions, tro for beliefs and tänka for thinking.
+  lemma: tycka
+  target: tycker
+  sentence: Jag tycker att filmen är bra.
+  sentenceTranslation: I think that the film is good.
+  hint: (think, opinion)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: greetings
+  cardType: cloze
+  prompt: ___, kan du hjälpa mig?
+  answer: Snälla
+  explanation: Used when you really ask for a favour. For orders just add tack.
+  lemma: snälla
+  target: Snälla
+  sentence: Snälla, kan du hjälpa mig?
+  sentenceTranslation: Please, can you help me?
+  hint: (please)
+  grammarTags:
+    - interjection
+- id: swedish-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: daily-routine
+  cardType: recognition
+  prompt: står
+  answer: stand
+  explanation: Forms are stå, står, stod, stått. Also used for things placed upright, such as cups and cars.
+  lemma: stå
+  target: står
+  sentence: Han står vid dörren.
+  sentenceTranslation: He is standing by the door.
+  acceptedAnswers:
+    - stands
+    - is standing
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: opinions
+  cardType: recognition
+  prompt: god
+  answer: tasty
+  explanation: Forms are god, gott, goda. Use it for food and drink. Use bra for most other things.
+  lemma: god
+  target: god
+  sentence: Soppan är varm och god.
+  sentenceTranslation: The soup is hot and tasty.
+  acceptedAnswers:
+    - good
+    - delicious
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: greetings
+  cardType: recognition
+  prompt: pratar
+  answer: talk
+  explanation: Forms are prata, pratar, pratade, pratat. The everyday verb for talking. Tala is slightly more formal.
+  lemma: prata
+  target: pratar
+  sentence: Vi pratar svenska på jobbet.
+  sentenceTranslation: We speak Swedish at work.
+  acceptedAnswers:
+    - talks
+    - speak
+    - speaks
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: time-numbers
+  cardType: cloze
+  prompt: Vi åker till Malmö ___.
+  answer: i morgon
+  explanation: Also written imorgon. I morse means this morning.
+  lemma: i morgon
+  target: i morgon
+  sentence: Vi åker till Malmö i morgon.
+  sentenceTranslation: We are going to Malmö tomorrow.
+  acceptedAnswers:
+    - imorgon
+  hint: (tomorrow)
+  grammarTags:
+    - adverb
+- id: swedish-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: greetings
+  cardType: recognition
+  prompt: god kväll
+  answer: good evening
+  explanation: A polite evening greeting. Friends usually just say hej.
+  lemma: god kväll
+  target: God kväll
+  sentence: God kväll och välkomna, allihop!
+  sentenceTranslation: Good evening and welcome, everyone!
+  grammarTags:
+    - phrase
+- id: swedish-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: work-study
+  cardType: cloze
+  prompt: Skriv ditt ___ här, tack.
+  answer: namn
+  explanation: Ett namn, namnet. Förnamn is first name and efternamn is surname.
+  lemma: namn
+  target: namn
+  sentence: Skriv ditt namn här, tack.
+  sentenceTranslation: Write your name here, please.
+  hint: (name)
+  grammarTags:
+    - noun
+- id: swedish-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: greetings
+  cardType: cloze
+  prompt: Jag vill ___ dina föräldrar.
+  answer: träffa
+  explanation: Forms are träffa, träffar, träffade, träffat.
+  lemma: träffa
+  target: träffa
+  sentence: Jag vill träffa dina föräldrar.
+  sentenceTranslation: I want to meet your parents.
+  acceptedAnswers:
+    - möta
+  hint: (meet)
+  grammarTags:
+    - verb
+    - infinitive
+- id: swedish-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: time-numbers
+  cardType: recognition
+  prompt: sedan
+  answer: then
+  explanation: Often shortened to sen in speech.
+  lemma: sedan
+  target: sedan
+  sentence: Vi äter först och sedan går vi.
+  sentenceTranslation: We eat first and then we leave.
+  acceptedAnswers:
+    - since
+  grammarTags:
+    - adverb
+- id: swedish-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: connectors
+  cardType: recognition
+  prompt: ingenting
+  answer: nothing
+  explanation: Inget means the same and is shorter.
+  lemma: ingenting
+  target: ingenting
+  sentence: Det finns ingenting i kylen.
+  sentenceTranslation: There is nothing in the fridge.
+  grammarTags:
+    - pronoun
+- id: swedish-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: opinions
+  cardType: recognition
+  prompt: stor
+  answer: big
+  explanation: Forms are stor, stort, stora.
+  lemma: stor
+  target: stor
+  sentence: Stockholm är en stor stad.
+  sentenceTranslation: Stockholm is a big city.
+  acceptedAnswers:
+    - large
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: time-numbers
+  cardType: recognition
+  prompt: sex
+  answer: six
+  explanation: Sextio is sixty and sexton is sixteen.
+  lemma: sex
+  target: sex
+  sentence: Jag vaknar klockan sex.
+  sentenceTranslation: I wake up at six o'clock.
+  grammarTags:
+    - number
+- id: swedish-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ står utanför huset.
+  answer: Bilen
+  explanation: Common gender, en bil. The definite form is bilen. The plural is bilar.
+  lemma: bil
+  target: Bilen
+  sentence: Bilen står utanför huset.
+  sentenceTranslation: The car is outside the house.
+  hint: (the car)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: time-numbers
+  cardType: production
+  prompt: five
+  answer: fem
+  explanation: Femtio is fifty and femton is fifteen.
+  lemma: fem
+  target: fem
+  sentence: Bussen går om fem minuter.
+  sentenceTranslation: The bus leaves in five minutes.
+  grammarTags:
+    - number
+- id: swedish-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: opinions
+  cardType: production
+  prompt: small
+  answer: liten
+  explanation: Forms are liten, litet, små. Irregular. The definite form is lilla and the plural is små.
+  lemma: liten
+  target: liten
+  sentence: Han har en liten hund.
+  sentenceTranslation: He has a small dog.
+  hint: (with en words)
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: health-help
+  cardType: cloze
+  prompt: Ring ___ med en gång!
+  answer: polisen
+  explanation: Common gender, en polis. The definite form is polisen. The plural is poliser. En polis is one police officer. Polisen can mean the whole force.
+  lemma: polis
+  target: polisen
+  sentence: Ring polisen med en gång!
+  sentenceTranslation: Call the police right away!
+  hint: (the police)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: daily-routine
+  cardType: recognition
+  prompt: hemma
+  answer: at home
+  explanation: Hemma shows position. Hem shows movement towards home.
+  lemma: hemma
+  target: hemma
+  sentence: Jag är hemma hela dagen.
+  sentenceTranslation: I am at home all day.
+  acceptedAnswers:
+    - home
+  grammarTags:
+    - adverb
+- id: swedish-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: time-numbers
+  cardType: cloze
+  prompt: Vänta i tio ___, tack.
+  answer: minuter
+  explanation: Plural of en minut.
+  lemma: minut
+  target: minuter
+  sentence: Vänta i tio minuter, tack.
+  sentenceTranslation: Wait for ten minutes, please.
+  hint: (minutes)
+  grammarTags:
+    - noun
+    - plural
+- id: swedish-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: daily-routine
+  cardType: cloze
+  prompt: Katten ___ i min säng.
+  answer: ligger
+  explanation: Forms are ligga, ligger, låg, legat. Also tells where a building or town is located.
+  lemma: ligga
+  target: ligger
+  sentence: Katten ligger i min säng.
+  sentenceTranslation: The cat is lying in my bed.
+  hint: (is lying)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: travel
+  cardType: recognition
+  prompt: väntar
+  answer: wait
+  explanation: Forms are vänta, väntar, väntade, väntat. Always add på before what you wait for.
+  lemma: vänta
+  target: väntar
+  sentence: Jag väntar på bussen.
+  sentenceTranslation: I am waiting for the bus.
+  acceptedAnswers:
+    - waits
+    - am waiting
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: time-numbers
+  cardType: recognition
+  prompt: fyra
+  answer: four
+  explanation: Fyrtio is forty and is pronounced förti.
+  lemma: fyra
+  target: fyra
+  sentence: Hon har fyra katter.
+  sentenceTranslation: She has four cats.
+  grammarTags:
+    - number
+- id: swedish-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: travel
+  cardType: production
+  prompt: goes
+  answer: åker
+  explanation: Forms are åka, åker, åkte, åkt. Used for travel by vehicle.
+  lemma: åka
+  target: åker
+  sentence: Hon åker buss till jobbet.
+  sentenceTranslation: She goes to work by bus.
+  acceptedAnswers:
+    - reser
+  hint: (by vehicle)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: opinions
+  cardType: recognition
+  prompt: kul
+  answer: fun
+  explanation: Informal and unchanging. Vad kul means how nice.
+  lemma: kul
+  target: kul
+  sentence: Det var kul att träffa dig.
+  sentenceTranslation: It was fun to meet you.
+  grammarTags:
+    - adjective
+- id: swedish-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: daily-routine
+  cardType: cloze
+  prompt: Min pappa ___ på ett sjukhus.
+  answer: jobbar
+  explanation: Forms are jobba, jobbar, jobbade, jobbat. Everyday word. Arbetar is a little more formal.
+  lemma: jobba
+  target: jobbar
+  sentence: Min pappa jobbar på ett sjukhus.
+  sentenceTranslation: My dad works at a hospital.
+  acceptedAnswers:
+    - arbetar
+  hint: (works)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: opinions
+  cardType: recognition
+  prompt: ny
+  answer: new
+  explanation: Forms are ny, nytt, nya.
+  lemma: ny
+  target: ny
+  sentence: Min cykel är helt ny.
+  sentenceTranslation: My bicycle is completely new.
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: travel
+  cardType: recognition
+  prompt: långt
+  answer: far
+  explanation: From lång, long. Used for distance.
+  lemma: långt
+  target: långt
+  sentence: Är det långt till centrum?
+  sentenceTranslation: Is it far to the centre?
+  acceptedAnswers:
+    - a long way
+  grammarTags:
+    - adverb
+- id: swedish-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: opinions
+  cardType: recognition
+  prompt: svårt
+  answer: difficult
+  explanation: Forms are svår, svårt, svåra.
+  lemma: svår
+  target: svårt
+  sentence: Är svenska svårt för dig?
+  sentenceTranslation: Is Swedish difficult for you?
+  acceptedAnswers:
+    - hard
+  grammarTags:
+    - adjective
+    - neuter
+- id: swedish-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: daily-routine
+  cardType: recognition
+  prompt: huset
+  answer: the house
+  explanation: Neuter gender, ett hus. The definite form is huset. The plural looks the same.
+  lemma: hus
+  target: Huset
+  sentence: Huset har ett rött tak.
+  sentenceTranslation: The house has a red roof.
+  acceptedAnswers:
+    - house
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: time-numbers
+  cardType: cloze
+  prompt: Jag jobbar ___ hemma.
+  answer: ibland
+  explanation: Can also open a sentence, with the verb next.
+  lemma: ibland
+  target: ibland
+  sentence: Jag jobbar ibland hemma.
+  sentenceTranslation: I sometimes work at home.
+  hint: (sometimes)
+  grammarTags:
+    - adverb
+- id: swedish-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: daily-routine
+  cardType: production
+  prompt: brother
+  answer: bror
+  explanation: Common gender, en bror. The plural is bröder. Bror is short for broder, which gives the plural.
+  lemma: bror
+  target: bror
+  sentence: Har du en bror?
+  sentenceTranslation: Do you have a brother?
+  acceptedAnswers:
+    - en bror
+    - brorsa
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - indefinite
+- id: swedish-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: opinions
+  cardType: production
+  prompt: happy
+  answer: glad
+  explanation: Forms are glad, glatt, glada.
+  lemma: glad
+  target: glad
+  sentence: Hon är glad i dag.
+  sentenceTranslation: She is happy today.
+  acceptedAnswers:
+    - lycklig
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: travel
+  cardType: recognition
+  prompt: nära
+  answer: near
+  explanation: The opposite is långt från.
+  lemma: nära
+  target: nära
+  sentence: Vi bor nära havet.
+  sentenceTranslation: We live near the sea.
+  acceptedAnswers:
+    - close to
+    - close
+  grammarTags:
+    - preposition
+- id: swedish-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: daily-routine
+  cardType: production
+  prompt: live
+  answer: bor
+  explanation: Forms are bo, bor, bodde, bott. Bo is about your home. Leva is about being alive.
+  lemma: bo
+  target: bor
+  sentence: Jag bor i en liten lägenhet.
+  sentenceTranslation: I live in a small flat.
+  hint: (in a place)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: time-numbers
+  cardType: recognition
+  prompt: tio
+  answer: ten
+  explanation: Often pronounced tie in casual speech.
+  lemma: tio
+  target: tio
+  sentence: Boken kostar tio kronor.
+  sentenceTranslation: The book costs ten kronor.
+  grammarTags:
+    - number
+- id: swedish-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: daily-routine
+  cardType: cloze
+  prompt: Hunden ___ under bordet.
+  answer: sitter
+  explanation: Forms are sitta, sitter, satt, suttit.
+  lemma: sitta
+  target: sitter
+  sentence: Hunden sitter under bordet.
+  sentenceTranslation: The dog is sitting under the table.
+  hint: (sits)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: shopping
+  cardType: production
+  prompt: the money
+  answer: pengarna
+  explanation: Plural noun. The indefinite form is pengar. Always plural in Swedish.
+  lemma: pengar
+  target: Pengarna
+  sentence: Pengarna ligger i väskan.
+  sentenceTranslation: The money is in the bag.
+  grammarTags:
+    - noun
+    - plural
+    - definite
+- id: swedish-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: daily-routine
+  cardType: recognition
+  prompt: mannen
+  answer: the man
+  explanation: Common gender, en man. The definite form is mannen. The plural is män. Min man means my husband.
+  lemma: man
+  target: Mannen
+  sentence: Mannen läser en tidning.
+  sentenceTranslation: The man is reading a newspaper.
+  acceptedAnswers:
+    - the husband
+    - man
+    - husband
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: opinions
+  cardType: cloze
+  prompt: Min katt är mycket ___.
+  answer: gammal
+  explanation: Forms are gammal, gammalt, gamla.
+  lemma: gammal
+  target: gammal
+  sentence: Min katt är mycket gammal.
+  sentenceTranslation: My cat is very old.
+  hint: (old)
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: work-study
+  cardType: cloze
+  prompt: Hon är på ___ nu.
+  answer: jobbet
+  explanation: Neuter gender, ett jobb. The definite form is jobbet. The plural looks the same. På jobbet means at work.
+  lemma: jobb
+  target: jobbet
+  sentence: Hon är på jobbet nu.
+  sentenceTranslation: She is at work now.
+  acceptedAnswers:
+    - arbetet
+  hint: (the job)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: daily-routine
+  cardType: cloze
+  prompt: Kan du öppna ___?
+  answer: dörren
+  explanation: Common gender, en dörr. The definite form is dörren. The plural is dörrar.
+  lemma: dörr
+  target: dörren
+  sentence: Kan du öppna dörren?
+  sentenceTranslation: Can you open the door?
+  hint: (the door)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: health-help
+  cardType: recognition
+  prompt: hjälper
+  answer: help
+  explanation: Forms are hjälpa, hjälper, hjälpte, hjälpt.
+  lemma: hjälpa
+  target: hjälper
+  sentence: Hon hjälper sin mormor varje dag.
+  sentenceTranslation: She helps her grandmother every day.
+  acceptedAnswers:
+    - helps
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: time-numbers
+  cardType: recognition
+  prompt: dagen
+  answer: the day
+  explanation: Common gender, en dag. The definite form is dagen. The plural is dagar.
+  lemma: dag
+  target: Dagen
+  sentence: Dagen är kort i december.
+  sentenceTranslation: The day is short in December.
+  acceptedAnswers:
+    - day
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: daily-routine
+  cardType: recognition
+  prompt: syster
+  answer: sister
+  explanation: Common gender, en syster. The plural is systrar.
+  lemma: syster
+  target: syster
+  sentence: Min syster är tio år.
+  sentenceTranslation: My sister is ten years old.
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - indefinite
+- id: swedish-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: time-numbers
+  cardType: production
+  prompt: the clock
+  answer: klockan
+  explanation: Common gender, en klocka. The definite form is klockan. The plural is klockor. Vad är klockan means what time is it.
+  lemma: klocka
+  target: Klockan
+  sentence: Klockan på väggen går fel.
+  sentenceTranslation: The clock on the wall is wrong.
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: opinions
+  cardType: cloze
+  prompt: Provet är ___ för henne.
+  answer: lätt
+  explanation: Forms are lätt, lätt, lätta. Lätt also means light in weight.
+  lemma: lätt
+  target: lätt
+  sentence: Provet är lätt för henne.
+  sentenceTranslation: The test is easy for her.
+  acceptedAnswers:
+    - enkelt
+  hint: (easy)
+  grammarTags:
+    - adjective
+    - neuter
+- id: swedish-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: work-study
+  cardType: recognition
+  prompt: skolan
+  answer: the school
+  explanation: Common gender, en skola. The definite form is skolan. The plural is skolor.
+  lemma: skola
+  target: Skolan
+  sentence: Skolan börjar i augusti.
+  sentenceTranslation: School starts in August.
+  acceptedAnswers:
+    - school
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: opinions
+  cardType: production
+  prompt: fun
+  answer: roligt
+  explanation: Forms are rolig, roligt, roliga. Roligt can mean both fun and funny.
+  lemma: rolig
+  target: roligt
+  sentence: Det är roligt att dansa.
+  sentenceTranslation: It is fun to dance.
+  acceptedAnswers:
+    - kul
+  hint: (neuter form)
+  grammarTags:
+    - adjective
+    - neuter
+- id: swedish-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: work-study
+  cardType: recognition
+  prompt: lär mig
+  answer: learn
+  explanation: Forms are lära sig, lär sig, lärde sig, lärt sig. Reflexive verb. The pronoun changes to match the subject.
+  lemma: lära sig
+  target: lär mig
+  sentence: Jag lär mig svenska på nätet.
+  sentenceTranslation: I am learning Swedish online.
+  acceptedAnswers:
+    - am learning
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: health-help
+  cardType: recognition
+  prompt: ont
+  answer: pain
+  explanation: Neuter form of ond. Ha ont i is the pattern for saying that something hurts.
+  lemma: ont
+  target: ont
+  sentence: Jag har ont i ryggen i dag.
+  sentenceTranslation: My back hurts today.
+  acceptedAnswers:
+    - hurt
+    - ache
+  grammarTags:
+    - adjective
+    - neuter
+- id: swedish-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: shopping
+  cardType: cloze
+  prompt: Kan jag ___ nu?
+  answer: betala
+  explanation: Forms are betala, betalar, betalade, betalat.
+  lemma: betala
+  target: betala
+  sentence: Kan jag betala nu?
+  sentenceTranslation: Can I pay now?
+  hint: (pay)
+  grammarTags:
+    - verb
+    - infinitive
+- id: swedish-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: health-help
+  cardType: production
+  prompt: the head
+  answer: huvudet
+  explanation: Neuter gender, ett huvud. The definite form is huvudet. The plural is huvuden. Ont i plus a body part in the definite form tells where it hurts.
+  lemma: huvud
+  target: huvudet
+  sentence: Jag har ont i huvudet.
+  sentenceTranslation: I have a headache.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: opinions
+  cardType: cloze
+  prompt: Vilken ___ jacka du har!
+  answer: fin
+  explanation: Forms are fin, fint, fina. The en form is used with jacka.
+  lemma: fin
+  target: fin
+  sentence: Vilken fin jacka du har!
+  sentenceTranslation: What a nice jacket you have!
+  acceptedAnswers:
+    - snygg
+  hint: (nice)
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: time-numbers
+  cardType: cloze
+  prompt: Vi äter middag ___ i dag.
+  answer: sent
+  explanation: The adjective is sen, sent, sena.
+  lemma: sent
+  target: sent
+  sentence: Vi äter middag sent i dag.
+  sentenceTranslation: We are eating dinner late today.
+  hint: (late)
+  grammarTags:
+    - adverb
+- id: swedish-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: opinions
+  cardType: recognition
+  prompt: vacker
+  answer: beautiful
+  explanation: Forms are vacker, vackert, vackra.
+  lemma: vacker
+  target: vacker
+  sentence: Sjön är vacker på kvällen.
+  sentenceTranslation: The lake is beautiful in the evening.
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: time-numbers
+  cardType: recognition
+  prompt: natten
+  answer: the night
+  explanation: Common gender, en natt. The definite form is natten. The plural is nätter. I natt means last night or tonight, depending on tense.
+  lemma: natt
+  target: Natten
+  sentence: Natten är lång på vintern.
+  sentenceTranslation: The night is long in winter.
+  acceptedAnswers:
+    - night
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: opinions
+  cardType: recognition
+  prompt: snäll
+  answer: kind
+  explanation: Forms are snäll, snällt, snälla. Snälla on its own means please when begging.
+  lemma: snäll
+  target: snäll
+  sentence: Min lärare är snäll.
+  sentenceTranslation: My teacher is kind.
+  acceptedAnswers:
+    - nice
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: food-dining
+  cardType: recognition
+  prompt: äter
+  answer: eat
+  explanation: Forms are äta, äter, åt, ätit. The present ending r is the same for all persons.
+  lemma: äta
+  target: äter
+  sentence: Vi äter middag klockan sex.
+  sentenceTranslation: We eat dinner at six o'clock.
+  acceptedAnswers:
+    - eats
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: daily-routine
+  cardType: production
+  prompt: the family
+  answer: familjen
+  explanation: Common gender, en familj. The definite form is familjen. The plural is familjer.
+  lemma: familj
+  target: familjen
+  sentence: Hela familjen är här nu.
+  sentenceTranslation: The whole family is here now.
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: time-numbers
+  cardType: cloze
+  prompt: Veckan har ___ dagar.
+  answer: sju
+  explanation: Begins with the Swedish sj sound, made far back in the mouth.
+  lemma: sju
+  target: sju
+  sentence: Veckan har sju dagar.
+  sentenceTranslation: The week has seven days.
+  hint: (seven)
+  grammarTags:
+    - number
+- id: swedish-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: opinions
+  cardType: recognition
+  prompt: trött
+  answer: tired
+  explanation: Forms are trött, trött, trötta.
+  lemma: trött
+  target: trött
+  sentence: Jag är alltid trött på måndagar.
+  sentenceTranslation: I am always tired on Mondays.
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: greetings
+  cardType: recognition
+  prompt: hälsa
+  answer: say hello
+  explanation: Forms are hälsa, hälsar, hälsade, hälsat. As a noun, hälsa means health.
+  lemma: hälsa
+  target: Hälsa
+  sentence: Hälsa din mamma från mig!
+  sentenceTranslation: Say hello to your mum from me!
+  acceptedAnswers:
+    - greet
+    - say hi
+    - to say hello
+    - to greet
+    - to say hi
+    - health
+  grammarTags:
+    - verb
+    - infinitive
+- id: swedish-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: opinions
+  cardType: cloze
+  prompt: Vädret är ___ i dag.
+  answer: dåligt
+  explanation: Forms are dålig, dåligt, dåliga.
+  lemma: dålig
+  target: dåligt
+  sentence: Vädret är dåligt i dag.
+  sentenceTranslation: The weather is bad today.
+  hint: (bad)
+  grammarTags:
+    - adjective
+    - neuter
+- id: swedish-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: time-numbers
+  cardType: recognition
+  prompt: åtta
+  answer: eight
+  explanation: Åttio is eighty.
+  lemma: åtta
+  target: åtta
+  sentence: Jag börjar jobba klockan åtta.
+  sentenceTranslation: I start work at eight o'clock.
+  grammarTags:
+    - number
+- id: swedish-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: work-study
+  cardType: production
+  prompt: writes
+  answer: skriver
+  explanation: Forms are skriva, skriver, skrev, skrivit. Skriva ut means print.
+  lemma: skriva
+  target: skriver
+  sentence: Han skriver ett mejl till chefen.
+  sentenceTranslation: He is writing an email to the boss.
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: time-numbers
+  cardType: recognition
+  prompt: ofta
+  answer: often
+  explanation: Placed right after the verb in a main clause.
+  lemma: ofta
+  target: ofta
+  sentence: Vi går ofta på bio.
+  sentenceTranslation: We often go to the cinema.
+  grammarTags:
+    - adverb
+- id: swedish-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: daily-routine
+  cardType: recognition
+  prompt: rummet
+  answer: the room
+  explanation: Neuter gender, ett rum. The definite form is rummet. The plural looks the same.
+  lemma: rum
+  target: Rummet
+  sentence: Rummet har två fönster.
+  sentenceTranslation: The room has two windows.
+  acceptedAnswers:
+    - room
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: time-numbers
+  cardType: production
+  prompt: the evening
+  answer: kvällen
+  explanation: Common gender, en kväll. The definite form is kvällen. The plural is kvällar. I kväll means tonight.
+  lemma: kväll
+  target: kvällen
+  sentence: Vi tittar på teve på kvällen.
+  sentenceTranslation: We watch TV in the evening.
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: travel
+  cardType: cloze
+  prompt: ___ har många sjöar.
+  answer: Landet
+  explanation: Neuter gender, ett land. The definite form is landet. The plural is länder. På landet means in the countryside.
+  lemma: land
+  target: Landet
+  sentence: Landet har många sjöar.
+  sentenceTranslation: The country has many lakes.
+  hint: (the country)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ leker i parken.
+  answer: Barnet
+  explanation: Neuter gender, ett barn. The definite form is barnet. The plural looks the same as the singular.
+  lemma: barn
+  target: Barnet
+  sentence: Barnet leker i parken.
+  sentenceTranslation: The child is playing in the park.
+  hint: (the child)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: travel
+  cardType: recognition
+  prompt: staden
+  answer: the city
+  explanation: Common gender, en stad. The definite form is staden. The plural is städer. In speech staden is usually shortened to stan.
+  lemma: stad
+  target: Staden
+  sentence: Staden är vacker på sommaren.
+  sentenceTranslation: The city is beautiful in the summer.
+  acceptedAnswers:
+    - the town
+    - city
+    - town
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: time-numbers
+  cardType: cloze
+  prompt: Hela ___ var varm.
+  answer: veckan
+  explanation: Common gender, en vecka. The definite form is veckan. The plural is veckor. Swedes often refer to weeks by number.
+  lemma: vecka
+  target: veckan
+  sentence: Hela veckan var varm.
+  sentenceTranslation: The whole week was warm.
+  hint: (the week)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: work-study
+  cardType: cloze
+  prompt: Hon ___ på läraren.
+  answer: lyssnar
+  explanation: Forms are lyssna, lyssnar, lyssnade, lyssnat. Add på before what you listen to.
+  lemma: lyssna
+  target: lyssnar
+  sentence: Hon lyssnar på läraren.
+  sentenceTranslation: She is listening to the teacher.
+  hint: (listens)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: daily-routine
+  cardType: recognition
+  prompt: sover
+  answer: sleep
+  explanation: Forms are sova, sover, sov, sovit. Swedish has no separate form for is sleeping.
+  lemma: sova
+  target: sover
+  sentence: Barnet sover i sin säng.
+  sentenceTranslation: The child is sleeping in its bed.
+  acceptedAnswers:
+    - sleeps
+    - is sleeping
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: travel
+  cardType: production
+  prompt: straight ahead
+  answer: rakt fram
+  explanation: Used for directions on foot and by car.
+  lemma: rakt fram
+  target: rakt fram
+  sentence: Gå rakt fram i två minuter.
+  sentenceTranslation: Go straight ahead for two minutes.
+  acceptedAnswers:
+    - rakt framåt
+    - rakt
+  grammarTags:
+    - phrase
+- id: swedish-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: daily-routine
+  cardType: production
+  prompt: the woman
+  answer: kvinnan
+  explanation: Common gender, en kvinna. The definite form is kvinnan. The plural is kvinnor.
+  lemma: kvinna
+  target: Kvinnan
+  sentence: Kvinnan har en röd jacka.
+  sentenceTranslation: The woman has a red jacket.
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: work-study
+  cardType: production
+  prompt: the question
+  answer: frågan
+  explanation: Common gender, en fråga. The definite form is frågan. The plural is frågor.
+  lemma: fråga
+  target: Frågan
+  sentence: Frågan är svår för mig.
+  sentenceTranslation: The question is difficult for me.
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: daily-routine
+  cardType: recognition
+  prompt: flickan
+  answer: the girl
+  explanation: Common gender, en flicka. The definite form is flickan. The plural is flickor. Tjej is the casual word for girl or young woman.
+  lemma: flicka
+  target: Flickan
+  sentence: Flickan dricker ett glas mjölk.
+  sentenceTranslation: The girl is drinking a glass of milk.
+  acceptedAnswers:
+    - girl
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: health-help
+  cardType: cloze
+  prompt: ___ ligger nära parken.
+  answer: Sjukhuset
+  explanation: Neuter gender, ett sjukhus. The definite form is sjukhuset. The plural looks the same.
+  lemma: sjukhus
+  target: Sjukhuset
+  sentence: Sjukhuset ligger nära parken.
+  sentenceTranslation: The hospital is near the park.
+  hint: (the hospital)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: shopping
+  cardType: cloze
+  prompt: Han har en ___ hund.
+  answer: svart
+  explanation: Forms are svart, svart, svarta.
+  lemma: svart
+  target: svart
+  sentence: Han har en svart hund.
+  sentenceTranslation: He has a black dog.
+  hint: (black)
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: food-dining
+  cardType: production
+  prompt: the water
+  answer: vattnet
+  explanation: Neuter gender, ett vatten. The definite form is vattnet. It has no usual plural. Kranvatten is tap water and is safe to drink in Sweden.
+  lemma: vatten
+  target: Vattnet
+  sentence: Vattnet i sjön är kallt.
+  sentenceTranslation: The water in the lake is cold.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: travel
+  cardType: recognition
+  prompt: vänster
+  answer: left
+  explanation: Till vänster means to the left or on the left.
+  lemma: vänster
+  target: vänster
+  sentence: Toaletten är till vänster.
+  sentenceTranslation: The toilet is on the left.
+  grammarTags:
+    - adverb
+- id: swedish-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ spelar fotboll i parken.
+  answer: Pojken
+  explanation: Common gender, en pojke. The definite form is pojken. The plural is pojkar. Kille is the casual word for boy or guy.
+  lemma: pojke
+  target: Pojken
+  sentence: Pojken spelar fotboll i parken.
+  sentenceTranslation: The boy plays football in the park.
+  acceptedAnswers:
+    - killen
+  hint: (the boy)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: time-numbers
+  cardType: recognition
+  prompt: tidigt
+  answer: early
+  explanation: The adjective is tidig, tidigt, tidiga.
+  lemma: tidigt
+  target: tidigt
+  sentence: Jag äter alltid frukost tidigt.
+  sentenceTranslation: I always eat breakfast early.
+  grammarTags:
+    - adverb
+- id: swedish-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: health-help
+  cardType: production
+  prompt: dangerous
+  answer: farligt
+  explanation: Forms are farlig, farligt, farliga.
+  lemma: farlig
+  target: farligt
+  sentence: Det är farligt att köra fort.
+  sentenceTranslation: It is dangerous to drive fast.
+  hint: (neuter form)
+  grammarTags:
+    - adjective
+    - neuter
+- id: swedish-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: time-numbers
+  cardType: production
+  prompt: nine
+  answer: nio
+  explanation: Often pronounced nie in casual speech.
+  lemma: nio
+  target: nio
+  sentence: Skolan har nio lärare.
+  sentenceTranslation: The school has nine teachers.
+  grammarTags:
+    - number
+- id: swedish-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: travel
+  cardType: cloze
+  prompt: Gå till ___ vid banken.
+  answer: höger
+  explanation: Till höger means to the right.
+  lemma: höger
+  target: höger
+  sentence: Gå till höger vid banken.
+  sentenceTranslation: Go right at the bank.
+  hint: (right, direction)
+  grammarTags:
+    - adverb
+- id: swedish-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: time-numbers
+  cardType: production
+  prompt: the year
+  answer: året
+  explanation: Neuter gender, ett år. The definite form is året. The plural looks the same.
+  lemma: år
+  target: Året
+  sentence: Året har tolv månader.
+  sentenceTranslation: The year has twelve months.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: food-dining
+  cardType: cloze
+  prompt: Är du ___ nu?
+  answer: hungrig
+  explanation: Forms are hungrig, hungrigt, hungriga.
+  lemma: hungrig
+  target: hungrig
+  sentence: Är du hungrig nu?
+  sentenceTranslation: Are you hungry now?
+  hint: (hungry)
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: travel
+  cardType: production
+  prompt: the street
+  answer: gatan
+  explanation: Common gender, en gata. The definite form is gatan. The plural is gator.
+  lemma: gata
+  target: Gatan
+  sentence: Gatan är tom på natten.
+  sentenceTranslation: The street is empty at night.
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: food-dining
+  cardType: production
+  prompt: drinks
+  answer: dricker
+  explanation: Forms are dricka, dricker, drack, druckit. Compare English drink, drank, drunk.
+  lemma: dricka
+  target: dricker
+  sentence: Han dricker vatten till maten.
+  sentenceTranslation: He drinks water with the food.
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: health-help
+  cardType: recognition
+  prompt: handen
+  answer: the hand
+  explanation: Common gender, en hand. The definite form is handen. The plural is händer. Swedish uses the definite form where English says his hand.
+  lemma: hand
+  target: handen
+  sentence: Han har en penna i handen.
+  sentenceTranslation: He has a pen in his hand.
+  acceptedAnswers:
+    - hand
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: food-dining
+  cardType: cloze
+  prompt: Kan jag få ett ___ vatten?
+  answer: glas
+  explanation: Ett glas, glaset, glasen. No word for of is needed after a measure.
+  lemma: glas
+  target: glas
+  sentence: Kan jag få ett glas vatten?
+  sentenceTranslation: Can I have a glass of water?
+  hint: (glass)
+  grammarTags:
+    - noun
+- id: swedish-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: shopping
+  cardType: cloze
+  prompt: Hon ___ bröd varje morgon.
+  answer: köper
+  explanation: Forms are köpa, köper, köpte, köpt. The k sounds like sh before ö.
+  lemma: köpa
+  target: köper
+  sentence: Hon köper bröd varje morgon.
+  sentenceTranslation: She buys bread every morning.
+  hint: (buys)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ är mjuk och varm.
+  answer: Sängen
+  explanation: Common gender, en säng. The definite form is sängen. The plural is sängar.
+  lemma: säng
+  target: Sängen
+  sentence: Sängen är mjuk och varm.
+  sentenceTranslation: The bed is soft and warm.
+  hint: (the bed)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: work-study
+  cardType: production
+  prompt: the book
+  answer: boken
+  explanation: Common gender, en bok. The definite form is boken. The plural is böcker. The vowel changes in the plural.
+  lemma: bok
+  target: Boken
+  sentence: Boken är lång men bra.
+  sentenceTranslation: The book is long but good.
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: daily-routine
+  cardType: recognition
+  prompt: telefonen
+  answer: the phone
+  explanation: Common gender, en telefon. The definite form is telefonen. The plural is telefoner. A mobile is en mobil.
+  lemma: telefon
+  target: Telefonen
+  sentence: Telefonen ringer i köket.
+  sentenceTranslation: The phone is ringing in the kitchen.
+  acceptedAnswers:
+    - the telephone
+    - phone
+    - telephone
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: work-study
+  cardType: recognition
+  prompt: läser
+  answer: read
+  explanation: Forms are läsa, läser, läste, läst. Läsa can also mean study a subject.
+  lemma: läsa
+  target: läser
+  sentence: Hon läser en bok på svenska.
+  sentenceTranslation: She is reading a book in Swedish.
+  acceptedAnswers:
+    - reads
+    - study
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: daily-routine
+  cardType: production
+  prompt: opens
+  answer: öppnar
+  explanation: Forms are öppna, öppnar, öppnade, öppnat.
+  lemma: öppna
+  target: öppnar
+  sentence: Hon öppnar fönstret på natten.
+  sentenceTranslation: She opens the window at night.
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ på restaurangen är god.
+  answer: Maten
+  explanation: Common gender, en mat. The definite form is maten. It has no usual plural.
+  lemma: mat
+  target: Maten
+  sentence: Maten på restaurangen är god.
+  sentenceTranslation: The food at the restaurant is good.
+  hint: (the food)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: shopping
+  cardType: recognition
+  prompt: vit
+  answer: white
+  explanation: Forms are vit, vitt, vita.
+  lemma: vit
+  target: vit
+  sentence: Snön är vit och kall.
+  sentenceTranslation: The snow is white and cold.
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: time-numbers
+  cardType: cloze
+  prompt: Jag dricker te på ___.
+  answer: morgonen
+  explanation: Common gender, en morgon. The definite form is morgonen. The plural is morgnar. Speakers often shorten it to morron.
+  lemma: morgon
+  target: morgonen
+  sentence: Jag dricker te på morgonen.
+  sentenceTranslation: I drink tea in the morning.
+  hint: (the morning)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: daily-routine
+  cardType: production
+  prompt: the key
+  answer: nyckeln
+  explanation: Common gender, en nyckel. The definite form is nyckeln. The plural is nycklar. The e drops out in the plural.
+  lemma: nyckel
+  target: Nyckeln
+  sentence: Nyckeln ligger på bordet.
+  sentenceTranslation: The key is on the table.
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: work-study
+  cardType: cloze
+  prompt: Hur säger man ___ på svenska?
+  answer: ordet
+  explanation: Neuter gender, ett ord. The definite form is ordet. The plural looks the same.
+  lemma: ord
+  target: ordet
+  sentence: Hur säger man ordet på svenska?
+  sentenceTranslation: How do you say the word in Swedish?
+  hint: (the word)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: shopping
+  cardType: production
+  prompt: blue
+  answer: blå
+  explanation: Forms are blå, blått, blå. The plural can be blå or blåa.
+  lemma: blå
+  target: blå
+  sentence: Himlen är blå i dag.
+  sentenceTranslation: The sky is blue today.
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: food-dining
+  cardType: recognition
+  prompt: laga mat
+  answer: cook
+  explanation: Forms are laga mat, lagar mat, lagade mat, lagat mat. Laga alone also means repair.
+  lemma: laga mat
+  target: laga mat
+  sentence: Kan du laga mat?
+  sentenceTranslation: Can you cook?
+  acceptedAnswers:
+    - to cook
+  grammarTags:
+    - verb
+    - infinitive
+- id: swedish-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: work-study
+  cardType: cloze
+  prompt: ___ är tomt i juli.
+  answer: Kontoret
+  explanation: Neuter gender, ett kontor. The definite form is kontoret. The plural looks the same. Many Swedes take long summer holidays in July.
+  lemma: kontor
+  target: Kontoret
+  sentence: Kontoret är tomt i juli.
+  sentenceTranslation: The office is empty in July.
+  hint: (the office)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: opinions
+  cardType: cloze
+  prompt: Det är ___ i juli.
+  answer: varmt
+  explanation: Forms are varm, varmt, varma. Varm covers both warm and hot in most cases.
+  lemma: varm
+  target: varmt
+  sentence: Det är varmt i juli.
+  sentenceTranslation: It is warm in July.
+  hint: (warm)
+  grammarTags:
+    - adjective
+    - neuter
+- id: swedish-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: daily-routine
+  cardType: production
+  prompt: the table
+  answer: bordet
+  explanation: Neuter gender, ett bord. The definite form is bordet. The plural looks the same.
+  lemma: bord
+  target: Bordet
+  sentence: Bordet är för litet.
+  sentenceTranslation: The table is too small.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: time-numbers
+  cardType: recognition
+  prompt: hundra
+  answer: hundred
+  explanation: No plural ending, so two hundred is tvåhundra.
+  lemma: hundra
+  target: hundra
+  sentence: Tröjan kostar hundra kronor.
+  sentenceTranslation: The sweater costs a hundred kronor.
+  acceptedAnswers:
+    - one hundred
+    - a hundred
+  grammarTags:
+    - number
+- id: swedish-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: daily-routine
+  cardType: recognition
+  prompt: hunden
+  answer: the dog
+  explanation: Common gender, en hund. The definite form is hunden. The plural is hundar.
+  lemma: hund
+  target: Hunden
+  sentence: Hunden vill gå ut nu.
+  sentenceTranslation: The dog wants to go out now.
+  acceptedAnswers:
+    - dog
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: opinions
+  cardType: recognition
+  prompt: kallt
+  answer: cold
+  explanation: Forms are kall, kallt, kalla.
+  lemma: kall
+  target: kallt
+  sentence: Det är mycket kallt ute.
+  sentenceTranslation: It is very cold outside.
+  grammarTags:
+    - adjective
+    - neuter
+- id: swedish-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: daily-routine
+  cardType: recognition
+  prompt: köket
+  answer: the kitchen
+  explanation: Neuter gender, ett kök. The definite form is köket. The plural looks the same. The k is pronounced like sh here.
+  lemma: kök
+  target: Köket
+  sentence: Köket är litet men fint.
+  sentenceTranslation: The kitchen is small but nice.
+  acceptedAnswers:
+    - kitchen
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: work-study
+  cardType: recognition
+  prompt: svaret
+  answer: the answer
+  explanation: Neuter gender, ett svar. The definite form is svaret. The plural looks the same.
+  lemma: svar
+  target: Svaret
+  sentence: Svaret är inte rätt.
+  sentenceTranslation: The answer is not correct.
+  acceptedAnswers:
+    - answer
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ är öppet i kväll.
+  answer: Fönstret
+  explanation: Neuter gender, ett fönster. The definite form is fönstret. The plural looks the same.
+  lemma: fönster
+  target: Fönstret
+  sentence: Fönstret är öppet i kväll.
+  sentenceTranslation: The window is open tonight.
+  hint: (the window)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: travel
+  cardType: production
+  prompt: the hotel
+  answer: hotellet
+  explanation: Neuter gender, ett hotell. The definite form is hotellet. The plural looks the same.
+  lemma: hotell
+  target: Hotellet
+  sentence: Hotellet har gratis frukost.
+  sentenceTranslation: The hotel has free breakfast.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: time-numbers
+  cardType: cloze
+  prompt: Vad ska du göra i ___?
+  answer: helgen
+  explanation: Common gender, en helg. The definite form is helgen. The plural is helger. I helgen can mean this weekend or last weekend.
+  lemma: helg
+  target: helgen
+  sentence: Vad ska du göra i helgen?
+  sentenceTranslation: What are you going to do at the weekend?
+  hint: (the weekend)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: travel
+  cardType: production
+  prompt: the train
+  answer: tåget
+  explanation: Neuter gender, ett tåg. The definite form is tåget. The plural looks the same. Swedish says that a train goes at a time.
+  lemma: tåg
+  target: Tåget
+  sentence: Tåget går klockan nio.
+  sentenceTranslation: The train leaves at nine o'clock.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: shopping
+  cardType: cloze
+  prompt: ___ är tung i dag.
+  answer: Väskan
+  explanation: Common gender, en väska. The definite form is väskan. The plural is väskor.
+  lemma: väska
+  target: Väskan
+  sentence: Väskan är tung i dag.
+  sentenceTranslation: The bag is heavy today.
+  hint: (the bag)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: travel
+  cardType: recognition
+  prompt: stationen
+  answer: the station
+  explanation: Common gender, en station. The definite form is stationen. The plural is stationer.
+  lemma: station
+  target: Stationen
+  sentence: Stationen ligger mitt i stan.
+  sentenceTranslation: The station is in the middle of town.
+  acceptedAnswers:
+    - station
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: shopping
+  cardType: recognition
+  prompt: affären
+  answer: the shop
+  explanation: Common gender, en affär. The definite form is affären. The plural is affärer.
+  lemma: affär
+  target: Affären
+  sentence: Affären stänger klockan nio.
+  sentenceTranslation: The shop closes at nine o'clock.
+  acceptedAnswers:
+    - the store
+    - shop
+    - store
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: daily-routine
+  cardType: cloze
+  prompt: Barnet ___ mycket tidigt.
+  answer: vaknar
+  explanation: Forms are vakna, vaknar, vaknade, vaknat.
+  lemma: vakna
+  target: vaknar
+  sentence: Barnet vaknar mycket tidigt.
+  sentenceTranslation: The child wakes up very early.
+  hint: (wakes up)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: travel
+  cardType: recognition
+  prompt: bussen
+  answer: the bus
+  explanation: Common gender, en buss. The definite form is bussen. The plural is bussar.
+  lemma: buss
+  target: Bussen
+  sentence: Bussen kommer om fem minuter.
+  sentenceTranslation: The bus is coming in five minutes.
+  acceptedAnswers:
+    - bus
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: shopping
+  cardType: recognition
+  prompt: röd
+  answer: red
+  explanation: Forms are röd, rött, röda.
+  lemma: röd
+  target: röd
+  sentence: Jag har en röd cykel.
+  sentenceTranslation: I have a red bicycle.
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: daily-routine
+  cardType: recognition
+  prompt: stänger
+  answer: close
+  explanation: Forms are stänga, stänger, stängde, stängt. Stänga av means switch off.
+  lemma: stänga
+  target: stänger
+  sentence: Banken stänger klockan tre.
+  sentenceTranslation: The bank closes at three o'clock.
+  acceptedAnswers:
+    - closes
+    - shut
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ är klar klockan sju.
+  answer: Middagen
+  explanation: Common gender, en middag. The definite form is middagen. The plural is middagar. The word once meant midday but is now the evening meal.
+  lemma: middag
+  target: Middagen
+  sentence: Middagen är klar klockan sju.
+  sentenceTranslation: Dinner is ready at seven o'clock.
+  hint: (the dinner)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: shopping
+  cardType: production
+  prompt: open
+  answer: öppet
+  explanation: Forms are öppen, öppet, öppna.
+  lemma: öppen
+  target: öppet
+  sentence: Är museet öppet i dag?
+  sentenceTranslation: Is the museum open today?
+  hint: (neuter form)
+  grammarTags:
+    - adjective
+    - neuter
+- id: swedish-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: health-help
+  cardType: cloze
+  prompt: Barnet har ont i ___.
+  answer: magen
+  explanation: Common gender, en mage. The definite form is magen. The plural is magar.
+  lemma: mage
+  target: magen
+  sentence: Barnet har ont i magen.
+  sentenceTranslation: The child has a stomach ache.
+  hint: (the stomach)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: opinions
+  cardType: cloze
+  prompt: ___ är lite för hög.
+  answer: Musiken
+  explanation: Common gender, en musik. The definite form is musiken. It has no usual plural. Hög means loud here.
+  lemma: musik
+  target: Musiken
+  sentence: Musiken är lite för hög.
+  sentenceTranslation: The music is a bit too loud.
+  hint: (the music)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: time-numbers
+  cardType: cloze
+  prompt: Vi äter tacos på ___.
+  answer: fredag
+  explanation: Tacos on Friday night is a common Swedish family habit.
+  lemma: fredag
+  target: fredag
+  sentence: Vi äter tacos på fredag.
+  sentenceTranslation: We are eating tacos on Friday.
+  hint: (Friday)
+  grammarTags:
+    - noun
+- id: swedish-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: health-help
+  cardType: recognition
+  prompt: läkaren
+  answer: the doctor
+  explanation: Common gender, en läkare. The definite form is läkaren. The plural looks the same. Doktorn is also common in speech.
+  lemma: läkare
+  target: Läkaren
+  sentence: Läkaren kommer om en timme.
+  sentenceTranslation: The doctor is coming in an hour.
+  acceptedAnswers:
+    - doctor
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: time-numbers
+  cardType: recognition
+  prompt: månaden
+  answer: the month
+  explanation: Common gender, en månad. The definite form is månaden. The plural is månader.
+  lemma: månad
+  target: Månaden
+  sentence: Månaden har trettio dagar.
+  sentenceTranslation: The month has thirty days.
+  acceptedAnswers:
+    - month
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: travel
+  cardType: recognition
+  prompt: flygplatsen
+  answer: the airport
+  explanation: Common gender, en flygplats. The definite form is flygplatsen. The plural is flygplatser.
+  lemma: flygplats
+  target: flygplatsen
+  sentence: Hur långt är det till flygplatsen?
+  sentenceTranslation: How far is it to the airport?
+  acceptedAnswers:
+    - airport
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: time-numbers
+  cardType: recognition
+  prompt: lördag
+  answer: Saturday
+  explanation: Many children get sweets on this day, called lördagsgodis.
+  lemma: lördag
+  target: lördag
+  sentence: På lördag ska vi dansa.
+  sentenceTranslation: On Saturday we are going to dance.
+  grammarTags:
+    - noun
+- id: swedish-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: work-study
+  cardType: recognition
+  prompt: datorn
+  answer: the computer
+  explanation: Common gender, en dator. The definite form is datorn. The plural is datorer.
+  lemma: dator
+  target: Datorn
+  sentence: Datorn är gammal och långsam.
+  sentenceTranslation: The computer is old and slow.
+  acceptedAnswers:
+    - computer
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: time-numbers
+  cardType: recognition
+  prompt: måndag
+  answer: Monday
+  explanation: Days are written with a small letter. På måndag means this coming Monday.
+  lemma: måndag
+  target: måndag
+  sentence: Kursen börjar på måndag.
+  sentenceTranslation: The course starts on Monday.
+  grammarTags:
+    - noun
+- id: swedish-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: health-help
+  cardType: recognition
+  prompt: ögat
+  answer: the eye
+  explanation: Neuter gender, ett öga. The definite form is ögat. The plural is ögon. The plural is irregular.
+  lemma: öga
+  target: ögat
+  sentence: Jag har något i ögat.
+  sentenceTranslation: I have something in my eye.
+  acceptedAnswers:
+    - eye
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: shopping
+  cardType: recognition
+  prompt: stängt
+  answer: closed
+  explanation: Forms are stängd, stängt, stängda.
+  lemma: stängd
+  target: stängt
+  sentence: Kaféet är stängt på söndag.
+  sentenceTranslation: The café is closed on Sunday.
+  acceptedAnswers:
+    - shut
+  grammarTags:
+    - adjective
+    - neuter
+- id: swedish-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: time-numbers
+  cardType: cloze
+  prompt: Min syster är ___ år.
+  answer: tjugo
+  explanation: Add digits directly, as in tjugoett and tjugotvå.
+  lemma: tjugo
+  target: tjugo
+  sentence: Min syster är tjugo år.
+  sentenceTranslation: My sister is twenty years old.
+  hint: (twenty)
+  grammarTags:
+    - number
+- id: swedish-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: daily-routine
+  cardType: cloze
+  prompt: ___ från skolan heter Sara.
+  answer: Vännen
+  explanation: Common gender, en vän. The definite form is vännen. The plural is vänner. Kompis is a more casual word.
+  lemma: vän
+  target: Vännen
+  sentence: Vännen från skolan heter Sara.
+  sentenceTranslation: The friend from school is called Sara.
+  acceptedAnswers:
+    - kompisen
+  hint: (the friend)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: time-numbers
+  cardType: recognition
+  prompt: sommaren
+  answer: the summer
+  explanation: Common gender, en sommar. The definite form is sommaren. The plural is somrar.
+  lemma: sommar
+  target: Sommaren
+  sentence: Sommaren är kort i Sverige.
+  sentenceTranslation: The summer is short in Sweden.
+  acceptedAnswers:
+    - summer
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: travel
+  cardType: cloze
+  prompt: ___ finns i min telefon.
+  answer: Kartan
+  explanation: Common gender, en karta. The definite form is kartan. The plural is kartor.
+  lemma: karta
+  target: Kartan
+  sentence: Kartan finns i min telefon.
+  sentenceTranslation: The map is in my phone.
+  hint: (the map)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: time-numbers
+  cardType: recognition
+  prompt: söndag
+  answer: Sunday
+  explanation: På söndagar means on Sundays in general.
+  lemma: söndag
+  target: söndag
+  sentence: Jag ska vila på söndag.
+  sentenceTranslation: I am going to rest on Sunday.
+  grammarTags:
+    - noun
+- id: swedish-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: daily-routine
+  cardType: recognition
+  prompt: badrummet
+  answer: the bathroom
+  explanation: Neuter gender, ett badrum. The definite form is badrummet. The plural looks the same.
+  lemma: badrum
+  target: Badrummet
+  sentence: Badrummet är till höger.
+  sentenceTranslation: The bathroom is on the right.
+  acceptedAnswers:
+    - bathroom
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: shopping
+  cardType: recognition
+  prompt: skorna
+  answer: the shoes
+  explanation: Plural noun. The indefinite form is skor. The singular is en sko.
+  lemma: skor
+  target: Skorna
+  sentence: Skorna är nya och snygga.
+  sentenceTranslation: The shoes are new and stylish.
+  acceptedAnswers:
+    - shoes
+  grammarTags:
+    - noun
+    - plural
+    - definite
+- id: swedish-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: food-dining
+  cardType: recognition
+  prompt: restaurangen
+  answer: the restaurant
+  explanation: Common gender, en restaurang. The definite form is restaurangen. The plural is restauranger.
+  lemma: restaurang
+  target: Restaurangen
+  sentence: Restaurangen ligger nära stationen.
+  sentenceTranslation: The restaurant is near the station.
+  acceptedAnswers:
+    - restaurant
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: shopping
+  cardType: recognition
+  prompt: dyrt
+  answer: expensive
+  explanation: Forms are dyr, dyrt, dyra. The t ending appears because det is neuter.
+  lemma: dyr
+  target: dyrt
+  sentence: Det är dyrt att bo i Stockholm.
+  sentenceTranslation: It is expensive to live in Stockholm.
+  grammarTags:
+    - adjective
+    - neuter
+- id: swedish-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: daily-routine
+  cardType: production
+  prompt: the cat
+  answer: katten
+  explanation: Common gender, en katt. The definite form is katten. The plural is katter.
+  lemma: katt
+  target: Katten
+  sentence: Katten sover på stolen.
+  sentenceTranslation: The cat is sleeping on the chair.
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: shopping
+  cardType: recognition
+  prompt: grön
+  answer: green
+  explanation: Forms are grön, grönt, gröna.
+  lemma: grön
+  target: grön
+  sentence: Skogen är grön i maj.
+  sentenceTranslation: The forest is green in May.
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: daily-routine
+  cardType: recognition
+  prompt: stolen
+  answer: the chair
+  explanation: Common gender, en stol. The definite form is stolen. The plural is stolar.
+  lemma: stol
+  target: Stolen
+  sentence: Stolen är gammal men bra.
+  sentenceTranslation: The chair is old but good.
+  acceptedAnswers:
+    - chair
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: health-help
+  cardType: production
+  prompt: the foot
+  answer: foten
+  explanation: Common gender, en fot. The definite form is foten. The plural is fötter. The vowel changes in the plural.
+  lemma: fot
+  target: foten
+  sentence: Min bror har ont i foten.
+  sentenceTranslation: My brother's foot hurts.
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: time-numbers
+  cardType: production
+  prompt: the winter
+  answer: vintern
+  explanation: Common gender, en vinter. The definite form is vintern. The plural is vintrar.
+  lemma: vinter
+  target: Vintern
+  sentence: Vintern är mörk och kall.
+  sentenceTranslation: The winter is dark and cold.
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: food-dining
+  cardType: recognition
+  prompt: kaffet
+  answer: the coffee
+  explanation: Neuter gender, ett kaffe. The definite form is kaffet. It has no usual plural. You can order en kaffe when you mean one cup.
+  lemma: kaffe
+  target: Kaffet
+  sentence: Kaffet är för varmt.
+  sentenceTranslation: The coffee is too hot.
+  acceptedAnswers:
+    - coffee
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: shopping
+  cardType: recognition
+  prompt: kronor
+  answer: Swedish crowns
+  explanation: Plural of en krona, the Swedish currency. Written kr on price tags.
+  lemma: krona
+  target: kronor
+  sentence: Det kostar tjugo kronor.
+  sentenceTranslation: It costs twenty kronor.
+  acceptedAnswers:
+    - crowns
+  grammarTags:
+    - noun
+    - plural
+- id: swedish-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: health-help
+  cardType: recognition
+  prompt: feber
+  answer: fever
+  explanation: Common gender, en feber. The plural is febrar. Used without an article after har.
+  lemma: feber
+  target: feber
+  sentence: Min dotter har feber i dag.
+  sentenceTranslation: My daughter has a fever today.
+  acceptedAnswers:
+    - a temperature
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - indefinite
+- id: swedish-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: shopping
+  cardType: cloze
+  prompt: Det är ___ att äta här.
+  answer: billigt
+  explanation: Forms are billig, billigt, billiga.
+  lemma: billig
+  target: billigt
+  sentence: Det är billigt att äta här.
+  sentenceTranslation: It is cheap to eat here.
+  hint: (cheap)
+  grammarTags:
+    - adjective
+    - neuter
+- id: swedish-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: food-dining
+  cardType: cloze
+  prompt: Hunden är mycket ___.
+  answer: törstig
+  explanation: Forms are törstig, törstigt, törstiga.
+  lemma: törstig
+  target: törstig
+  sentence: Hunden är mycket törstig.
+  sentenceTranslation: The dog is very thirsty.
+  hint: (thirsty)
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: health-help
+  cardType: recognition
+  prompt: medicinen
+  answer: the medicine
+  explanation: Common gender, en medicin. The definite form is medicinen. The plural is mediciner.
+  lemma: medicin
+  target: Medicinen
+  sentence: Medicinen hjälper mig att sova.
+  sentenceTranslation: The medicine helps me to sleep.
+  acceptedAnswers:
+    - medicine
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: food-dining
+  cardType: recognition
+  prompt: fika
+  answer: coffee break
+  explanation: Forms are fika, fikar, fikade, fikat. A social break with coffee and often something sweet.
+  lemma: fika
+  target: fika
+  sentence: Ska vi fika efter jobbet?
+  sentenceTranslation: Shall we have a coffee after work?
+  acceptedAnswers:
+    - to have a coffee break
+    - have a coffee break
+    - have coffee
+    - to have coffee
+    - a coffee break
+  grammarTags:
+    - verb
+    - infinitive
+- id: swedish-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: time-numbers
+  cardType: recognition
+  prompt: timmen
+  answer: the hour
+  explanation: Common gender, en timme. The definite form is timmen. The plural is timmar. For clock time use klockan, not timme.
+  lemma: timme
+  target: Timmen
+  sentence: Timmen går mycket fort.
+  sentenceTranslation: The hour goes very fast.
+  acceptedAnswers:
+    - hour
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: food-dining
+  cardType: recognition
+  prompt: äpplet
+  answer: the apple
+  explanation: Neuter gender, ett äpple. The definite form is äpplet. The plural is äpplen.
+  lemma: äpple
+  target: Äpplet
+  sentence: Äpplet är rött och gott.
+  sentenceTranslation: The apple is red and tasty.
+  acceptedAnswers:
+    - apple
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: work-study
+  cardType: recognition
+  prompt: språket
+  answer: the language
+  explanation: Neuter gender, ett språk. The definite form is språket. The plural looks the same.
+  lemma: språk
+  target: Språket
+  sentence: Språket är svårt men roligt.
+  sentenceTranslation: The language is difficult but fun.
+  acceptedAnswers:
+    - language
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: food-dining
+  cardType: recognition
+  prompt: lunchen
+  answer: the lunch
+  explanation: Common gender, en lunch. The definite form is lunchen. The plural is luncher. Many places serve a set lunch called dagens.
+  lemma: lunch
+  target: Lunchen
+  sentence: Lunchen kostar hundra kronor.
+  sentenceTranslation: The lunch costs a hundred kronor.
+  acceptedAnswers:
+    - lunch
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: work-study
+  cardType: cloze
+  prompt: ___ är gratis för alla.
+  answer: Kursen
+  explanation: Common gender, en kurs. The definite form is kursen. The plural is kurser.
+  lemma: kurs
+  target: Kursen
+  sentence: Kursen är gratis för alla.
+  sentenceTranslation: The course is free for everyone.
+  hint: (the course)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ är färsk i dag.
+  answer: Fisken
+  explanation: Common gender, en fisk. The definite form is fisken. The plural is fiskar.
+  lemma: fisk
+  target: Fisken
+  sentence: Fisken är färsk i dag.
+  sentenceTranslation: The fish is fresh today.
+  hint: (the fish)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: shopping
+  cardType: recognition
+  prompt: tröjan
+  answer: the sweater
+  explanation: Common gender, en tröja. The definite form is tröjan. The plural is tröjor. T-shirt is en t-tröja or en t-shirt.
+  lemma: tröja
+  target: Tröjan
+  sentence: Tröjan är för stor.
+  sentenceTranslation: The sweater is too big.
+  acceptedAnswers:
+    - the jumper
+    - the top
+    - sweater
+    - jumper
+    - top
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: food-dining
+  cardType: production
+  prompt: the cheese
+  answer: osten
+  explanation: Common gender, en ost. The definite form is osten. The plural is ostar.
+  lemma: ost
+  target: Osten
+  sentence: Osten kommer från Frankrike.
+  sentenceTranslation: The cheese comes from France.
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: work-study
+  cardType: cloze
+  prompt: Hon ___ medicin i Lund.
+  answer: studerar
+  explanation: Forms are studera, studerar, studerade, studerat.
+  lemma: studera
+  target: studerar
+  sentence: Hon studerar medicin i Lund.
+  sentenceTranslation: She is studying medicine in Lund.
+  acceptedAnswers:
+    - läser
+    - pluggar
+  hint: (studies)
+  grammarTags:
+    - verb
+    - present
+- id: swedish-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ öppnar klockan åtta.
+  answer: Kaféet
+  explanation: Neuter gender, ett kafé. The definite form is kaféet. The plural is kaféer. Swedes go there for fika, a coffee break with something sweet.
+  lemma: kafé
+  target: Kaféet
+  sentence: Kaféet öppnar klockan åtta.
+  sentenceTranslation: The café opens at eight o'clock.
+  acceptedAnswers:
+    - fiket
+    - caféet
+  hint: (the café)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: shopping
+  cardType: cloze
+  prompt: ___ är blå och varm.
+  answer: Jackan
+  explanation: Common gender, en jacka. The definite form is jackan. The plural is jackor.
+  lemma: jacka
+  target: Jackan
+  sentence: Jackan är blå och varm.
+  sentenceTranslation: The jacket is blue and warm.
+  hint: (the jacket)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: food-dining
+  cardType: recognition
+  prompt: vinet
+  answer: the wine
+  explanation: Neuter gender, ett vin. The definite form is vinet. The plural is viner. Bottles are sold in the state shop Systembolaget.
+  lemma: vin
+  target: Vinet
+  sentence: Vinet kommer från Italien.
+  sentenceTranslation: The wine comes from Italy.
+  acceptedAnswers:
+    - wine
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: shopping
+  cardType: cloze
+  prompt: Bussen är ___ och stor.
+  answer: gul
+  explanation: Forms are gul, gult, gula.
+  lemma: gul
+  target: gul
+  sentence: Bussen är gul och stor.
+  sentenceTranslation: The bus is yellow and big.
+  hint: (yellow)
+  grammarTags:
+    - adjective
+    - common
+- id: swedish-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: food-dining
+  cardType: recognition
+  prompt: potatisen
+  answer: the potato
+  explanation: Common gender, en potatis. The definite form is potatisen. The plural is potatisar. Often used in the singular for potatoes in general.
+  lemma: potatis
+  target: Potatisen
+  sentence: Potatisen är inte klar än.
+  sentenceTranslation: The potatoes are not ready yet.
+  acceptedAnswers:
+    - the potatoes
+    - potato
+    - potatoes
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: travel
+  cardType: cloze
+  prompt: ___ är två timmar sent.
+  answer: Flyget
+  explanation: Neuter gender, ett flyg. The definite form is flyget. The plural looks the same.
+  lemma: flyg
+  target: Flyget
+  sentence: Flyget är två timmar sent.
+  sentenceTranslation: The flight is two hours late.
+  acceptedAnswers:
+    - planet
+  hint: (the flight)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: food-dining
+  cardType: recognition
+  prompt: köttet
+  answer: the meat
+  explanation: Neuter gender, ett kött. The definite form is köttet. It has no usual plural. The k is pronounced like sh here.
+  lemma: kött
+  target: Köttet
+  sentence: Köttet är lite torrt.
+  sentenceTranslation: The meat is a bit dry.
+  acceptedAnswers:
+    - meat
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: shopping
+  cardType: recognition
+  prompt: påsen
+  answer: the bag
+  explanation: Common gender, en påse. The definite form is påsen. The plural is påsar. Shops charge for bags, so cashiers often ask if you want one.
+  lemma: påse
+  target: Påsen
+  sentence: Påsen kostar sju kronor.
+  sentenceTranslation: The bag costs seven kronor.
+  acceptedAnswers:
+    - the carrier bag
+    - bag
+    - carrier bag
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ står på bordet.
+  answer: Smöret
+  explanation: Neuter gender, ett smör. The definite form is smöret. It has no usual plural.
+  lemma: smör
+  target: Smöret
+  sentence: Smöret står på bordet.
+  sentenceTranslation: The butter is on the table.
+  hint: (the butter)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: work-study
+  cardType: recognition
+  prompt: läraren
+  answer: the teacher
+  explanation: Common gender, en lärare. The definite form is läraren. The plural looks the same.
+  lemma: lärare
+  target: Läraren
+  sentence: Läraren pratar mycket långsamt.
+  sentenceTranslation: The teacher speaks very slowly.
+  acceptedAnswers:
+    - teacher
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: food-dining
+  cardType: recognition
+  prompt: frukosten
+  answer: the breakfast
+  explanation: Common gender, en frukost. The definite form is frukosten. The plural is frukostar.
+  lemma: frukost
+  target: Frukosten
+  sentence: Frukosten på hotellet är jättebra.
+  sentenceTranslation: The breakfast at the hotel is great.
+  acceptedAnswers:
+    - breakfast
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: travel
+  cardType: recognition
+  prompt: cykeln
+  answer: the bicycle
+  explanation: Common gender, en cykel. The definite form is cykeln. The plural is cyklar.
+  lemma: cykel
+  target: Cykeln
+  sentence: Cykeln står utanför affären.
+  sentenceTranslation: The bicycle is outside the shop.
+  acceptedAnswers:
+    - the bike
+    - bicycle
+    - bike
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: food-dining
+  cardType: production
+  prompt: the beer
+  answer: ölen
+  explanation: Common gender, en öl. The definite form is ölen. The plural looks the same. En öl is one glass or bottle. Ölet means beer as a substance.
+  lemma: öl
+  target: Ölen
+  sentence: Ölen är kall och god.
+  sentenceTranslation: The beer is cold and tasty.
+  acceptedAnswers:
+    - ölet
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: work-study
+  cardType: production
+  prompt: the pen
+  answer: pennan
+  explanation: Common gender, en penna. The definite form is pennan. The plural is pennor. Penna covers both pen and pencil.
+  lemma: penna
+  target: pennan
+  sentence: Får jag låna pennan?
+  sentenceTranslation: May I borrow the pen?
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: food-dining
+  cardType: recognition
+  prompt: menyn
+  answer: the menu
+  explanation: Common gender, en meny. The definite form is menyn. The plural is menyer.
+  lemma: meny
+  target: menyn
+  sentence: Kan vi få se menyn?
+  sentenceTranslation: Can we see the menu?
+  acceptedAnswers:
+    - menu
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: travel
+  cardType: cloze
+  prompt: ___ kostar trettio kronor.
+  answer: Biljetten
+  explanation: Common gender, en biljett. The definite form is biljetten. The plural is biljetter.
+  lemma: biljett
+  target: Biljetten
+  sentence: Biljetten kostar trettio kronor.
+  sentenceTranslation: The ticket costs thirty kronor.
+  hint: (the ticket)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: food-dining
+  cardType: recognition
+  prompt: ägget
+  answer: the egg
+  explanation: Neuter gender, ett ägg. The definite form is ägget. The plural looks the same.
+  lemma: ägg
+  target: Ägget
+  sentence: Ägget kokar i fem minuter.
+  sentenceTranslation: The egg boils for five minutes.
+  acceptedAnswers:
+    - egg
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: travel
+  cardType: recognition
+  prompt: passet
+  answer: the passport
+  explanation: Neuter gender, ett pass. The definite form is passet. The plural looks the same.
+  lemma: pass
+  target: Passet
+  sentence: Passet ligger i min väska.
+  sentenceTranslation: The passport is in my bag.
+  acceptedAnswers:
+    - passport
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: food-dining
+  cardType: recognition
+  prompt: brödet
+  answer: the bread
+  explanation: Neuter gender, ett bröd. The definite form is brödet. The plural looks the same.
+  lemma: bröd
+  target: Brödet
+  sentence: Brödet ligger på bordet.
+  sentenceTranslation: The bread is on the table.
+  acceptedAnswers:
+    - bread
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: travel
+  cardType: recognition
+  prompt: huvudstaden
+  answer: the capital
+  explanation: Common gender, en huvudstad. The definite form is huvudstaden. The plural is huvudstäder.
+  lemma: huvudstad
+  target: huvudstaden
+  sentence: Stockholm är huvudstaden i Sverige.
+  sentenceTranslation: Stockholm is the capital of Sweden.
+  acceptedAnswers:
+    - the capital city
+    - capital
+    - capital city
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: food-dining
+  cardType: cloze
+  prompt: ___ är varm och god.
+  answer: Kakan
+  explanation: Common gender, en kaka. The definite form is kakan. The plural is kakor. Kaka is a cookie or a plain cake. A layered cream cake is en tårta.
+  lemma: kaka
+  target: Kakan
+  sentence: Kakan är varm och god.
+  sentenceTranslation: The cake is warm and tasty.
+  hint: (the cake)
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite
+- id: swedish-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: health-help
+  cardType: recognition
+  prompt: apoteket
+  answer: the pharmacy
+  explanation: Neuter gender, ett apotek. The definite form is apoteket. The plural looks the same.
+  lemma: apotek
+  target: Apoteket
+  sentence: Apoteket är öppet till sju.
+  sentenceTranslation: The pharmacy is open until seven.
+  acceptedAnswers:
+    - the chemist's
+    - pharmacy
+    - chemist's
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: food-dining
+  cardType: production
+  prompt: the tea
+  answer: teet
+  explanation: Neuter gender, ett te. The definite form is teet. It has no usual plural.
+  lemma: te
+  target: Teet
+  sentence: Teet är inte varmt längre.
+  sentenceTranslation: The tea is not hot any more.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: work-study
+  cardType: recognition
+  prompt: papperet
+  answer: the paper
+  explanation: Neuter gender, ett papper. The definite form is papperet. The plural looks the same. The form pappret is also correct.
+  lemma: papper
+  target: Papperet
+  sentence: Papperet ligger på golvet.
+  sentenceTranslation: The paper is lying on the floor.
+  acceptedAnswers:
+    - paper
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - definite
+- id: swedish-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: food-dining
+  cardType: production
+  prompt: the milk
+  answer: mjölken
+  explanation: Common gender, en mjölk. The definite form is mjölken. It has no usual plural.
+  lemma: mjölk
+  target: Mjölken
+  sentence: Mjölken står i kylen.
+  sentenceTranslation: The milk is in the fridge.
+  grammarTags:
+    - noun
+    - common
+    - singular
+    - definite

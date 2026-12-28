@@ -1,0 +1,4973 @@
+- id: polish-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  prompt: dzień dobry
+  answer: good morning
+  explanation: Polite greeting used from morning until early evening.
+  lemma: dzień dobry
+  target: dzień dobry
+  sentence: Dzień dobry, czy mówi pani po angielsku?
+  sentenceTranslation: Good morning, do you speak English, ma'am?
+  acceptedAnswers:
+    - hello
+    - good day
+    - good afternoon
+  grammarTags:
+    - phrase
+- id: polish-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: food-dining
+  cardType: cloze
+  prompt: Dla mnie herbata, ___.
+  answer: proszę
+  explanation: Proszę also means "here you are" and "you're welcome".
+  lemma: proszę
+  target: proszę
+  sentence: Dla mnie herbata, proszę.
+  sentenceTranslation: Tea for me, please.
+  hint: (please)
+  grammarTags:
+    - phrase
+- id: polish-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: greetings
+  cardType: recognition
+  prompt: dziękuję
+  answer: thank you
+  explanation: Use za plus accusative to say what you are thankful for.
+  lemma: dziękować
+  target: dziękuję
+  sentence: Dziękuję bardzo za pomoc.
+  sentenceTranslation: Thank you very much for your help.
+  acceptedAnswers:
+    - thanks
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: health-help
+  cardType: production
+  prompt: excuse me
+  answer: przepraszam
+  explanation: Works both for getting attention and for apologising.
+  lemma: przepraszać
+  target: przepraszam
+  sentence: Przepraszam, gdzie jest toaleta?
+  sentenceTranslation: Excuse me, where is the toilet?
+  hint: (also means I'm sorry)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: greetings
+  cardType: recognition
+  prompt: cześć
+  answer: hi
+  explanation: Informal word for both meeting and leaving friends.
+  lemma: cześć
+  target: cześć
+  sentence: Cześć, jak się masz dzisiaj?
+  sentenceTranslation: Hi, how are you today?
+  acceptedAnswers:
+    - hello
+    - bye
+  grammarTags:
+    - interjection
+- id: polish-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: health-help
+  cardType: cloze
+  prompt: Przepraszam, ale nie ___.
+  answer: rozumiem
+  explanation: First person singular of rozumieć. The pronoun ja is normally dropped.
+  lemma: rozumieć
+  target: rozumiem
+  sentence: Przepraszam, ale nie rozumiem.
+  sentenceTranslation: Sorry, but I don't understand.
+  hint: (I understand)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: greetings
+  cardType: recognition
+  prompt: do widzenia
+  answer: goodbye
+  explanation: Standard polite goodbye in shops, offices and with strangers.
+  lemma: do widzenia
+  target: do widzenia
+  sentence: Dziękuję za wszystko i do widzenia.
+  sentenceTranslation: Thank you for everything and goodbye.
+  grammarTags:
+    - phrase
+- id: polish-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: travel
+  cardType: cloze
+  prompt: Proszę powiedzieć, ___ dworzec.
+  answer: gdzie jest
+  explanation: Gdzie asks about location. Use gdzie są for plural things.
+  lemma: gdzie jest
+  target: gdzie jest
+  sentence: Proszę powiedzieć, gdzie jest dworzec.
+  sentenceTranslation: Please tell me where the station is.
+  hint: (where is)
+  grammarTags:
+    - phrase
+- id: polish-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: food-dining
+  cardType: production
+  prompt: I'd like a coffee, please
+  answer: poproszę kawę
+  explanation: Poproszę plus accusative is the everyday way to order.
+  lemma: poproszę kawę
+  target: poproszę kawę
+  sentence: Dzień dobry, poproszę kawę z mlekiem.
+  sentenceTranslation: Hello, I'd like a coffee with milk, please.
+  acceptedAnswers:
+    - poproszę o kawę
+  grammarTags:
+    - phrase
+- id: polish-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: shopping
+  cardType: recognition
+  prompt: ile to kosztuje?
+  answer: how much does it cost?
+  explanation: Point at an item and ask this. The verb is kosztować.
+  lemma: ile to kosztuje?
+  target: ile to kosztuje?
+  sentence: Przepraszam, ile to kosztuje?
+  sentenceTranslation: Excuse me, how much does it cost?
+  acceptedAnswers:
+    - how much is it?
+  grammarTags:
+    - phrase
+- id: polish-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: health-help
+  cardType: recognition
+  prompt: nie wiem
+  answer: I don't know
+  explanation: Nie goes directly before the verb. The infinitive is wiedzieć.
+  lemma: nie wiem
+  target: nie wiem
+  sentence: Nie wiem, gdzie ona jest.
+  sentenceTranslation: I don't know where she is.
+  grammarTags:
+    - phrase
+- id: polish-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: greetings
+  cardType: cloze
+  prompt: Dzień dobry, ___ Anna Nowak.
+  answer: nazywam się
+  explanation: Used with your full name. With a first name you can say mam na imię.
+  lemma: nazywam się
+  target: nazywam się
+  sentence: Dzień dobry, nazywam się Anna Nowak.
+  sentenceTranslation: Good morning, my name is Anna Nowak.
+  hint: (my name is)
+  grammarTags:
+    - phrase
+- id: polish-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: greetings
+  cardType: recognition
+  prompt: miło mi
+  answer: nice to meet you
+  explanation: Short form of miło mi pana or panią poznać.
+  lemma: miło mi
+  target: miło mi
+  sentence: Miło mi, jestem Tomek.
+  sentenceTranslation: Nice to meet you, I'm Tomek.
+  acceptedAnswers:
+    - pleased to meet you
+  grammarTags:
+    - phrase
+- id: polish-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: travel
+  cardType: production
+  prompt: I am from England
+  answer: jestem z Anglii
+  explanation: Z plus genitive gives origin, so Anglia becomes Anglii.
+  lemma: jestem z Anglii
+  target: jestem z Anglii
+  sentence: Jestem z Anglii, ale mieszkam tutaj.
+  sentenceTranslation: I am from England, but I live here.
+  acceptedAnswers:
+    - ja jestem z Anglii
+  grammarTags:
+    - phrase
+- id: polish-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: health-help
+  cardType: recognition
+  prompt: czy mówi pan po angielsku?
+  answer: do you speak English?
+  explanation: Say pan to a man and pani to a woman. Czy opens a yes or no question.
+  lemma: czy mówi pan po angielsku?
+  target: czy mówi pan po angielsku?
+  sentence: Przepraszam, czy mówi pan po angielsku?
+  sentenceTranslation: Excuse me, do you speak English, sir?
+  acceptedAnswers:
+    - do you speak English, sir?
+  grammarTags:
+    - phrase
+- id: polish-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: health-help
+  cardType: cloze
+  prompt: ___ pomocy, proszę zadzwonić.
+  answer: Potrzebuję
+  explanation: Potrzebować takes the genitive, so pomoc becomes pomocy.
+  lemma: potrzebować
+  target: Potrzebuję
+  sentence: Potrzebuję pomocy, proszę zadzwonić.
+  sentenceTranslation: I need help, please call.
+  hint: (I need)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: work-study
+  cardType: recognition
+  prompt: proszę mówić wolniej
+  answer: please speak more slowly
+  explanation: Proszę plus infinitive makes a polite request.
+  lemma: proszę mówić wolniej
+  target: proszę mówić wolniej
+  sentence: Nie rozumiem, proszę mówić wolniej.
+  sentenceTranslation: I don't understand, please speak more slowly.
+  acceptedAnswers:
+    - please speak slower
+  grammarTags:
+    - phrase
+- id: polish-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: health-help
+  cardType: cloze
+  prompt: Czy może pani to ___?
+  answer: powtórzyć
+  explanation: Czy może pani plus infinitive is a polite request to a woman.
+  lemma: powtórzyć
+  target: powtórzyć
+  sentence: Czy może pani to powtórzyć?
+  sentenceTranslation: Can you repeat that, ma'am?
+  hint: (repeat)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: food-dining
+  cardType: production
+  prompt: the bill, please
+  answer: poproszę rachunek
+  explanation: Rachunek is the bill in a restaurant. Paragon is a shop receipt.
+  lemma: poproszę rachunek
+  target: poproszę rachunek
+  sentence: Poproszę rachunek, płacę kartą.
+  sentenceTranslation: The bill, please, I'm paying by card.
+  acceptedAnswers:
+    - rachunek, proszę
+    - rachunek proszę
+  grammarTags:
+    - phrase
+- id: polish-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: greetings
+  cardType: recognition
+  prompt: dobry wieczór
+  answer: good evening
+  explanation: Greeting used after dark or from about six in the evening.
+  lemma: dobry wieczór
+  target: dobry wieczór
+  sentence: Dobry wieczór, mam rezerwację na dziś.
+  sentenceTranslation: Good evening, I have a reservation for today.
+  grammarTags:
+    - phrase
+- id: polish-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: greetings
+  cardType: recognition
+  prompt: dobranoc
+  answer: good night
+  explanation: Said only before sleep or at the very end of the evening.
+  lemma: dobranoc
+  target: dobranoc
+  sentence: Jestem zmęczona, dobranoc wszystkim.
+  sentenceTranslation: I'm tired, good night everyone.
+  grammarTags:
+    - interjection
+- id: polish-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: shopping
+  cardType: cloze
+  prompt: Czy mogę zapłacić ___?
+  answer: kartą
+  explanation: Instrumental without a preposition shows the means of payment.
+  lemma: karta
+  target: kartą
+  sentence: Czy mogę zapłacić kartą?
+  sentenceTranslation: Can I pay by card?
+  hint: (by card)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - instrumental
+- id: polish-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: health-help
+  cardType: recognition
+  prompt: proszę mi pomóc
+  answer: please help me
+  explanation: Pomóc takes the dative, so me is mi.
+  lemma: proszę mi pomóc
+  target: proszę mi pomóc
+  sentence: Przepraszam, proszę mi pomóc.
+  sentenceTranslation: Excuse me, please help me.
+  grammarTags:
+    - phrase
+- id: polish-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: greetings
+  cardType: production
+  prompt: see you
+  answer: do zobaczenia
+  explanation: Friendly but neutral. More casual friends say na razie.
+  lemma: do zobaczenia
+  target: do zobaczenia
+  sentence: Do zobaczenia jutro w pracy.
+  sentenceTranslation: See you tomorrow at work.
+  acceptedAnswers:
+    - do zobaczenia!
+    - na razie
+  grammarTags:
+    - phrase
+- id: polish-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: greetings
+  cardType: recognition
+  prompt: jak się masz?
+  answer: how are you?
+  explanation: Informal and to one person. It invites a real answer, not just politeness.
+  lemma: jak się masz?
+  target: jak się masz?
+  sentence: Cześć, Marta, jak się masz?
+  sentenceTranslation: Hi Marta, how are you?
+  grammarTags:
+    - phrase
+- id: polish-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: greetings
+  cardType: cloze
+  prompt: Tak, dziękuję, ___.
+  answer: wszystko w porządku
+  explanation: Also works as a question to check if someone is okay.
+  lemma: wszystko w porządku
+  target: wszystko w porządku
+  sentence: Tak, dziękuję, wszystko w porządku.
+  sentenceTranslation: Yes, thank you, everything is fine.
+  acceptedAnswers:
+    - wszystko dobrze
+  hint: (everything is fine)
+  grammarTags:
+    - phrase
+- id: polish-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: travel
+  cardType: recognition
+  prompt: jeden bilet, proszę
+  answer: one ticket, please
+  explanation: Do plus genitive gives the destination.
+  lemma: jeden bilet, proszę
+  target: jeden bilet, proszę
+  sentence: Jeden bilet, proszę, do Krakowa.
+  sentenceTranslation: One ticket, please, to Kraków.
+  grammarTags:
+    - phrase
+- id: polish-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: shopping
+  cardType: cloze
+  prompt: Dziękuję, ___ na buty.
+  answer: tylko patrzę
+  explanation: Handy reply to a shop assistant. Patrzeć na takes the accusative.
+  lemma: tylko patrzę
+  target: tylko patrzę
+  sentence: Dziękuję, tylko patrzę na buty.
+  sentenceTranslation: Thanks, I'm just looking at the shoes.
+  hint: (just looking)
+  grammarTags:
+    - phrase
+- id: polish-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: health-help
+  cardType: production
+  prompt: I'm lost
+  answer: zgubiłem się
+  explanation: A man says zgubiłem się and a woman says zgubiłam się.
+  lemma: zgubić się
+  target: zgubiłem się
+  sentence: Przepraszam, zgubiłem się w mieście.
+  sentenceTranslation: Excuse me, I got lost in the city.
+  acceptedAnswers:
+    - zgubiłam się
+  hint: (literally I lost myself)
+  grammarTags:
+    - verb
+    - perfective
+    - past
+    - first-person
+    - masculine
+- id: polish-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: greetings
+  cardType: recognition
+  prompt: na zdrowie
+  answer: cheers
+  explanation: Said when drinking a toast and also after a sneeze.
+  lemma: na zdrowie
+  target: na zdrowie
+  sentence: Na zdrowie, to twoje urodziny!
+  sentenceTranslation: Cheers, it's your birthday!
+  acceptedAnswers:
+    - bless you
+  grammarTags:
+    - phrase
+- id: polish-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: food-dining
+  cardType: recognition
+  prompt: smacznego
+  answer: enjoy your meal
+  explanation: Said before eating, even to strangers at nearby tables.
+  lemma: smacznego
+  target: smacznego
+  sentence: Obiad jest gotowy, smacznego!
+  sentenceTranslation: Lunch is ready, enjoy your meal!
+  acceptedAnswers:
+    - bon appetit
+  grammarTags:
+    - interjection
+- id: polish-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: greetings
+  cardType: cloze
+  prompt: Dziękuję bardzo. ___!
+  answer: Nie ma za co
+  explanation: Literally there is nothing to thank for. Proszę works too.
+  lemma: nie ma za co
+  target: Nie ma za co
+  sentence: Dziękuję bardzo. Nie ma za co!
+  sentenceTranslation: Thank you very much. You're welcome!
+  acceptedAnswers:
+    - proszę
+    - nie ma sprawy
+  hint: (you're welcome)
+  grammarTags:
+    - phrase
+- id: polish-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: time-numbers
+  cardType: recognition
+  prompt: która jest godzina?
+  answer: what time is it?
+  explanation: Polish uses która, meaning which, to ask about the hour.
+  lemma: która jest godzina?
+  target: która jest godzina?
+  sentence: Przepraszam, która jest godzina?
+  sentenceTranslation: Excuse me, what time is it?
+  grammarTags:
+    - phrase
+- id: polish-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: work-study
+  cardType: production
+  prompt: how do you say this in Polish?
+  answer: jak to się mówi po polsku?
+  explanation: A very useful question for learners. Po polsku means in Polish.
+  lemma: jak to się mówi po polsku?
+  target: jak to się mówi po polsku?
+  sentence: Przepraszam, jak to się mówi po polsku?
+  sentenceTranslation: Excuse me, how do you say this in Polish?
+  acceptedAnswers:
+    - jak to powiedzieć po polsku?
+    - jak się to mówi po polsku?
+  grammarTags:
+    - phrase
+- id: polish-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: greetings
+  cardType: recognition
+  prompt: mam na imię
+  answer: my name is
+  explanation: Used with a first name only, common in casual settings.
+  lemma: mam na imię
+  target: mam na imię
+  sentence: Mam na imię Kasia, a ty?
+  sentenceTranslation: My name is Kasia, and you?
+  acceptedAnswers:
+    - I'm called
+  grammarTags:
+    - phrase
+- id: polish-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: daily-routine
+  cardType: cloze
+  prompt: Czy to twój dom? ___, mój.
+  answer: Tak
+  explanation: Tak also means so or in this way in other contexts.
+  lemma: tak
+  target: Tak
+  sentence: Czy to twój dom? Tak, mój.
+  sentenceTranslation: Is this your house? Yes, mine.
+  hint: (yes)
+  grammarTags:
+    - particle
+- id: polish-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: daily-routine
+  cardType: recognition
+  prompt: nie
+  answer: "no"
+  explanation: One word covers both no and not.
+  lemma: nie
+  target: nie
+  sentence: Nie, to nie jest mój telefon.
+  sentenceTranslation: No, this is not my phone.
+  acceptedAnswers:
+    - not
+  grammarTags:
+    - particle
+- id: polish-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: travel
+  cardType: cloze
+  prompt: Teraz ___ w Warszawie.
+  answer: jestem
+  explanation: First person of być. The ending makes ja unnecessary.
+  lemma: być
+  target: jestem
+  sentence: Teraz jestem w Warszawie.
+  sentenceTranslation: I am in Warsaw now.
+  hint: (I am)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: daily-routine
+  cardType: production
+  prompt: well
+  answer: dobrze
+  explanation: Adverb of dobry. On its own it also means okay.
+  lemma: dobrze
+  target: dobrze
+  sentence: Ona bardzo dobrze śpiewa.
+  sentenceTranslation: She sings very well.
+  hint: (adverb of good)
+  grammarTags:
+    - adverb
+- id: polish-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: daily-routine
+  cardType: recognition
+  prompt: to jest
+  answer: this is
+  explanation: Used to introduce people and things of any gender.
+  lemma: to jest
+  target: to jest
+  sentence: To jest mój brat Adam.
+  sentenceTranslation: This is my brother Adam.
+  acceptedAnswers:
+    - it is
+    - that is
+  grammarTags:
+    - phrase
+- id: polish-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: connectors
+  cardType: recognition
+  prompt: i
+  answer: and
+  explanation: Joins similar things. A is used instead when contrasting.
+  lemma: i
+  target: i
+  sentence: Mam kota i psa.
+  sentenceTranslation: I have a cat and a dog.
+  grammarTags:
+    - conjunction
+- id: polish-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: daily-routine
+  cardType: cloze
+  prompt: Dziś ___ dużo czasu.
+  answer: mam
+  explanation: First person of mieć. It takes the accusative.
+  lemma: mieć
+  target: mam
+  sentence: Dziś mam dużo czasu.
+  sentenceTranslation: I have a lot of time today.
+  hint: (I have)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: work-study
+  cardType: recognition
+  prompt: co
+  answer: what
+  explanation: Used for things. Kto is used for people.
+  lemma: co
+  target: co
+  sentence: Co robisz dzisiaj wieczorem?
+  sentenceTranslation: What are you doing this evening?
+  grammarTags:
+    - question-word
+- id: polish-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: daily-routine
+  cardType: production
+  prompt: I want
+  answer: chcę
+  explanation: First person of chcieć. Follow it with an infinitive or a noun.
+  lemma: chcieć
+  target: chcę
+  sentence: Chcę iść do domu.
+  sentenceTranslation: I want to go home.
+  acceptedAnswers:
+    - ja chcę
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: connectors
+  cardType: recognition
+  prompt: ale
+  answer: but
+  explanation: A comma always comes before ale.
+  lemma: ale
+  target: ale
+  sentence: Jest zimno, ale ładnie.
+  sentenceTranslation: It's cold but nice.
+  grammarTags:
+    - conjunction
+- id: polish-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: health-help
+  cardType: cloze
+  prompt: Czy ___ tu usiąść?
+  answer: mogę
+  explanation: First person of móc. Czy mogę asks for permission.
+  lemma: móc
+  target: mogę
+  sentence: Czy mogę tu usiąść?
+  sentenceTranslation: Can I sit here?
+  hint: (I can)
+  grammarTags:
+    - verb
+    - imperfective
+    - modal
+    - present
+    - first-person
+- id: polish-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: travel
+  cardType: recognition
+  prompt: tutaj
+  answer: here
+  explanation: Tu is a shorter form with the same meaning.
+  lemma: tutaj
+  target: tutaj
+  sentence: Mieszkam tutaj od roku.
+  sentenceTranslation: I have lived here for a year.
+  grammarTags:
+    - adverb
+- id: polish-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: greetings
+  cardType: cloze
+  prompt: Nie wiem, ___ to jest.
+  answer: kto
+  explanation: Takes a masculine singular verb even when asking about women.
+  lemma: kto
+  target: kto
+  sentence: Nie wiem, kto to jest.
+  sentenceTranslation: I don't know who that is.
+  hint: (who)
+  grammarTags:
+    - question-word
+- id: polish-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: time-numbers
+  cardType: production
+  prompt: now
+  answer: teraz
+  explanation: Teraz means at this moment.
+  lemma: teraz
+  target: teraz
+  sentence: Nie mogę teraz rozmawiać.
+  sentenceTranslation: I can't talk now.
+  grammarTags:
+    - adverb
+- id: polish-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: daily-routine
+  cardType: recognition
+  prompt: muszę
+  answer: I must
+  explanation: First person of musieć, followed by an infinitive.
+  lemma: musieć
+  target: muszę
+  sentence: Muszę już iść do pracy.
+  sentenceTranslation: I have to go to work now.
+  acceptedAnswers:
+    - I have to
+    - I need to
+  grammarTags:
+    - verb
+    - imperfective
+    - modal
+    - present
+    - first-person
+- id: polish-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: time-numbers
+  cardType: recognition
+  prompt: dzisiaj
+  answer: today
+  explanation: Dziś is a shorter form with the same meaning.
+  lemma: dzisiaj
+  target: dzisiaj
+  sentence: Dzisiaj jest bardzo ciepło.
+  sentenceTranslation: Today it's very warm.
+  grammarTags:
+    - adverb
+- id: polish-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: time-numbers
+  cardType: cloze
+  prompt: Do zobaczenia, ___ mam wolne.
+  answer: jutro
+  explanation: Pojutrze means the day after tomorrow.
+  lemma: jutro
+  target: jutro
+  sentence: Do zobaczenia, jutro mam wolne.
+  sentenceTranslation: See you, tomorrow I have the day off.
+  hint: (tomorrow)
+  grammarTags:
+    - adverb
+- id: polish-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: shopping
+  cardType: recognition
+  prompt: dużo
+  answer: a lot
+  explanation: Followed by the genitive, singular or plural.
+  lemma: dużo
+  target: dużo
+  sentence: Ona ma dużo książek.
+  sentenceTranslation: She has a lot of books.
+  acceptedAnswers:
+    - much
+    - many
+    - a lot of
+  grammarTags:
+    - adverb
+- id: polish-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: daily-routine
+  cardType: production
+  prompt: house
+  answer: dom
+  explanation: Dom means house and home. W domu means at home.
+  lemma: dom
+  target: dom
+  sentence: Ten dom jest bardzo stary.
+  sentenceTranslation: This house is very old.
+  hint: (building you live in)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: connectors
+  cardType: recognition
+  prompt: albo
+  answer: or
+  explanation: Offers a choice. In questions Polish prefers czy.
+  lemma: albo
+  target: albo
+  sentence: Kup jabłka albo banany.
+  sentenceTranslation: Buy apples or bananas.
+  grammarTags:
+    - conjunction
+- id: polish-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: work-study
+  cardType: cloze
+  prompt: Cześć, co teraz ___?
+  answer: robisz
+  explanation: Second person of robić, meaning do or make.
+  lemma: robić
+  target: robisz
+  sentence: Cześć, co teraz robisz?
+  sentenceTranslation: Hi, what are you doing now?
+  hint: (are you doing)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - second-person
+- id: polish-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: food-dining
+  cardType: recognition
+  prompt: woda
+  answer: water
+  explanation: Feminine nouns usually end in a. The accusative is wodę.
+  lemma: woda
+  target: woda
+  sentence: Ta woda jest zimna.
+  sentenceTranslation: This water is cold.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: opinions
+  cardType: cloze
+  prompt: Bardzo ___ polską muzykę.
+  answer: lubię
+  explanation: First person of lubić, followed by accusative or infinitive.
+  lemma: lubić
+  target: lubię
+  sentence: Bardzo lubię polską muzykę.
+  sentenceTranslation: I like Polish music very much.
+  hint: (I like)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: daily-routine
+  cardType: production
+  prompt: time
+  answer: czas
+  explanation: Czas is time in general. Godzina is clock time.
+  lemma: czas
+  target: czas
+  sentence: Czas płynie bardzo szybko.
+  sentenceTranslation: Time passes very quickly.
+  hint: (in general, not the hour)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: work-study
+  cardType: recognition
+  prompt: praca
+  answer: work
+  explanation: W pracy means at work and do pracy means to work.
+  lemma: praca
+  target: praca
+  sentence: Moja praca jest ciekawa.
+  sentenceTranslation: My job is interesting.
+  acceptedAnswers:
+    - job
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: time-numbers
+  cardType: recognition
+  prompt: kiedy
+  answer: when
+  explanation: Works in questions and also joins clauses.
+  lemma: kiedy
+  target: kiedy
+  sentence: Kiedy masz urodziny, Aniu?
+  sentenceTranslation: When is your birthday, Ania?
+  grammarTags:
+    - question-word
+- id: polish-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: opinions
+  cardType: cloze
+  prompt: To jest ___ dobry film.
+  answer: bardzo
+  explanation: Placed before adjectives, adverbs and many verbs.
+  lemma: bardzo
+  target: bardzo
+  sentence: To jest bardzo dobry film.
+  sentenceTranslation: This is a very good film.
+  hint: (very)
+  grammarTags:
+    - adverb
+- id: polish-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: daily-routine
+  cardType: recognition
+  prompt: człowiek
+  answer: person
+  explanation: The plural is irregular, ludzie.
+  lemma: człowiek
+  target: człowiek
+  sentence: To jest dobry człowiek.
+  sentenceTranslation: He is a good person.
+  acceptedAnswers:
+    - human
+    - man
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: connectors
+  cardType: production
+  prompt: why
+  answer: dlaczego
+  explanation: Answer with bo or ponieważ, meaning because.
+  lemma: dlaczego
+  target: dlaczego
+  sentence: Dlaczego jeszcze nie śpisz?
+  sentenceTranslation: Why aren't you asleep yet?
+  acceptedAnswers:
+    - czemu
+  grammarTags:
+    - question-word
+- id: polish-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: daily-routine
+  cardType: recognition
+  prompt: dziecko
+  answer: child
+  explanation: Neuter noun with the irregular plural dzieci.
+  lemma: dziecko
+  target: dziecko
+  sentence: To dziecko ma dwa lata.
+  sentenceTranslation: This child is two years old.
+  acceptedAnswers:
+    - kid
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: travel
+  cardType: cloze
+  prompt: Moja siostra mieszka ___.
+  answer: tam
+  explanation: Opposite of tu or tutaj.
+  lemma: tam
+  target: tam
+  sentence: Moja siostra mieszka tam.
+  sentenceTranslation: My sister lives there.
+  hint: (there)
+  grammarTags:
+    - adverb
+- id: polish-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: connectors
+  cardType: recognition
+  prompt: bo
+  answer: because
+  explanation: The everyday spoken word for because. A comma comes before it.
+  lemma: bo
+  target: bo
+  sentence: Nie idę, bo jestem chory.
+  sentenceTranslation: I'm not going because I'm ill.
+  grammarTags:
+    - conjunction
+- id: polish-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: work-study
+  cardType: cloze
+  prompt: Tak, ___, że masz rację.
+  answer: wiem
+  explanation: Wiedzieć is knowing facts. Znać is knowing people or places.
+  lemma: wiedzieć
+  target: wiem
+  sentence: Tak, wiem, że masz rację.
+  sentenceTranslation: Yes, I know that you're right.
+  hint: (I know)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: time-numbers
+  cardType: production
+  prompt: day
+  answer: dzień
+  explanation: The plural is dni. Dobry dzień is not a greeting.
+  lemma: dzień
+  target: dzień
+  sentence: To był długi dzień.
+  sentenceTranslation: It was a long day.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: daily-routine
+  cardType: recognition
+  prompt: kobieta
+  answer: woman
+  explanation: Neutral word for an adult woman. Pani is the polite form.
+  lemma: kobieta
+  target: kobieta
+  sentence: Ta kobieta jest lekarką.
+  sentenceTranslation: This woman is a doctor.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: daily-routine
+  cardType: recognition
+  prompt: mężczyzna
+  answer: man
+  explanation: Ends in a but is masculine, so it takes ten.
+  lemma: mężczyzna
+  target: mężczyzna
+  sentence: Ten mężczyzna mówi po polsku.
+  sentenceTranslation: This man speaks Polish.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: opinions
+  cardType: cloze
+  prompt: Tak, ___ o tobie.
+  answer: myślę
+  explanation: Myśleć o takes the locative. Myślę, że means I think that.
+  lemma: myśleć
+  target: myślę
+  sentence: Tak, myślę o tobie.
+  sentenceTranslation: Yes, I'm thinking about you.
+  hint: (I'm thinking)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: time-numbers
+  cardType: recognition
+  prompt: rok
+  answer: year
+  explanation: The plural is irregular, lata, and after five and up it is lat.
+  lemma: rok
+  target: rok
+  sentence: Ten rok jest trudny.
+  sentenceTranslation: This year is hard.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: daily-routine
+  cardType: production
+  prompt: I'm going
+  answer: idę
+  explanation: Iść is one trip on foot. By vehicle use jechać.
+  lemma: iść
+  target: idę
+  sentence: Idę do sklepu po chleb.
+  sentenceTranslation: I'm going to the shop for bread.
+  acceptedAnswers:
+    - ja idę
+  hint: (on foot, right now)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: opinions
+  cardType: recognition
+  prompt: dobry
+  answer: good
+  explanation: Feminine is dobra and neuter is dobre.
+  lemma: dobry
+  target: dobry
+  sentence: To jest dobry pomysł.
+  sentenceTranslation: This is a good idea.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: shopping
+  cardType: cloze
+  prompt: Ten ___ jest dzisiaj zamknięty.
+  answer: sklep
+  explanation: Masculine noun. W sklepie means in the shop.
+  lemma: sklep
+  target: sklep
+  sentence: Ten sklep jest dzisiaj zamknięty.
+  sentenceTranslation: This shop is closed today.
+  hint: (shop)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: daily-routine
+  cardType: recognition
+  prompt: mój
+  answer: my
+  explanation: Changes with the noun, so mój, moja, moje.
+  lemma: mój
+  target: mój
+  sentence: To jest mój samochód.
+  sentenceTranslation: This is my car.
+  acceptedAnswers:
+    - mine
+  grammarTags:
+    - pronoun
+    - possessive
+    - masculine
+- id: polish-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: work-study
+  cardType: cloze
+  prompt: Ona ___ po hiszpańsku.
+  answer: mówi
+  explanation: Third person of mówić. Languages take po and an ending in u.
+  lemma: mówić
+  target: mówi
+  sentence: Ona mówi po hiszpańsku.
+  sentenceTranslation: She speaks Spanish.
+  hint: (speaks)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - third-person
+- id: polish-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: food-dining
+  cardType: production
+  prompt: to eat
+  answer: jeść
+  explanation: Irregular, so jem means I eat and jedzą means they eat.
+  lemma: jeść
+  target: jeść
+  sentence: Chcę coś jeść, jestem głodny.
+  sentenceTranslation: I want to eat something, I'm hungry.
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+- id: polish-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: time-numbers
+  cardType: recognition
+  prompt: jeden
+  answer: one
+  explanation: Changes for gender, so jeden, jedna, jedno.
+  lemma: jeden
+  target: jeden
+  sentence: Mam tylko jeden klucz.
+  sentenceTranslation: I only have one key.
+  grammarTags:
+    - numeral
+    - masculine
+- id: polish-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: time-numbers
+  cardType: recognition
+  prompt: dwa
+  answer: two
+  explanation: Use dwie with feminine nouns.
+  lemma: dwa
+  target: dwa
+  sentence: Mam dwa psy i kota.
+  sentenceTranslation: I have two dogs and a cat.
+  grammarTags:
+    - numeral
+- id: polish-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: time-numbers
+  cardType: cloze
+  prompt: Poproszę ___ bilety normalne.
+  answer: trzy
+  explanation: Two, three and four take the nominative plural.
+  lemma: trzy
+  target: trzy
+  sentence: Poproszę trzy bilety normalne.
+  sentenceTranslation: Three full price tickets, please.
+  hint: (three)
+  grammarTags:
+    - numeral
+- id: polish-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: daily-routine
+  cardType: recognition
+  prompt: matka
+  answer: mother
+  explanation: Slightly formal. In speech people say mama.
+  lemma: matka
+  target: matka
+  sentence: Moja matka pracuje w szkole.
+  sentenceTranslation: My mother works at a school.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: shopping
+  cardType: production
+  prompt: small
+  answer: mały
+  explanation: Feminine is mała and neuter is małe. The opposite is duży.
+  lemma: mały
+  target: mały
+  sentence: To jest mały pokój.
+  sentenceTranslation: This is a small room.
+  acceptedAnswers:
+    - niewielki
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: shopping
+  cardType: recognition
+  prompt: duży
+  answer: big
+  explanation: Feminine is duża and neuter is duże.
+  lemma: duży
+  target: duży
+  sentence: To jest duży problem.
+  sentenceTranslation: This is a big problem.
+  acceptedAnswers:
+    - large
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: time-numbers
+  cardType: cloze
+  prompt: To kosztuje ___ złotych.
+  answer: pięć
+  explanation: From five upwards the noun goes into the genitive plural.
+  lemma: pięć
+  target: pięć
+  sentence: To kosztuje pięć złotych.
+  sentenceTranslation: It costs five zlotys.
+  hint: (five)
+  grammarTags:
+    - numeral
+- id: polish-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: travel
+  cardType: recognition
+  prompt: miasto
+  answer: city
+  explanation: One word covers both town and city. In the city is w mieście.
+  lemma: miasto
+  target: miasto
+  sentence: To miasto jest bardzo ładne.
+  sentenceTranslation: This city is very pretty.
+  acceptedAnswers:
+    - town
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: daily-routine
+  cardType: cloze
+  prompt: Ja ___ w małym mieszkaniu.
+  answer: mieszkam
+  explanation: Mieszkać is to reside. Żyć is to be alive.
+  lemma: mieszkać
+  target: mieszkam
+  sentence: Ja mieszkam w małym mieszkaniu.
+  sentenceTranslation: I live in a small flat.
+  hint: (live)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: food-dining
+  cardType: production
+  prompt: bread
+  answer: chleb
+  explanation: Masculine noun. A bread roll is bułka.
+  lemma: chleb
+  target: chleb
+  sentence: Ten chleb jest świeży.
+  sentenceTranslation: This bread is fresh.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: opinions
+  cardType: recognition
+  prompt: ładny
+  answer: pretty
+  explanation: Used for things, places, weather and people.
+  lemma: ładny
+  target: ładny
+  sentence: Masz bardzo ładny dom.
+  sentenceTranslation: You have a very pretty house.
+  acceptedAnswers:
+    - nice
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: daily-routine
+  cardType: recognition
+  prompt: ja
+  answer: I
+  explanation: Usually dropped. Say it for contrast or emphasis.
+  lemma: ja
+  target: ja
+  sentence: Ja nie piję kawy, a ty?
+  sentenceTranslation: I don't drink coffee, do you?
+  grammarTags:
+    - pronoun
+    - first-person
+- id: polish-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: opinions
+  cardType: cloze
+  prompt: Bardzo mi się ___ twój pokój.
+  answer: podoba
+  explanation: Podobać się works like "to be pleasing to me", so I is mi.
+  lemma: podobać się
+  target: podoba
+  sentence: Bardzo mi się podoba twój pokój.
+  sentenceTranslation: I like your room very much.
+  hint: (like)
+  grammarTags:
+    - verb
+    - imperfective
+    - reflexive
+    - present
+    - third-person
+- id: polish-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: food-dining
+  cardType: recognition
+  prompt: kawa
+  answer: coffee
+  explanation: The accusative is kawę, as in piję kawę.
+  lemma: kawa
+  target: kawa
+  sentence: Ta kawa jest za gorąca.
+  sentenceTranslation: This coffee is too hot.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: time-numbers
+  cardType: production
+  prompt: hour
+  answer: godzina
+  explanation: Also used for clock time, as in o godzinie piątej.
+  lemma: godzina
+  target: godzina
+  sentence: Jedna godzina to sześćdziesiąt minut.
+  sentenceTranslation: One hour is sixty minutes.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: connectors
+  cardType: recognition
+  prompt: z
+  answer: with
+  explanation: With instrumental it means with. With genitive it means from.
+  lemma: z
+  target: z
+  sentence: Idę do kina z bratem.
+  sentenceTranslation: I'm going to the cinema with my brother.
+  acceptedAnswers:
+    - from
+  grammarTags:
+    - preposition
+- id: polish-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: daily-routine
+  cardType: cloze
+  prompt: Cicho, dziecko już ___.
+  answer: śpi
+  explanation: Third person of spać, to sleep.
+  lemma: spać
+  target: śpi
+  sentence: Cicho, dziecko już śpi.
+  sentenceTranslation: Quiet, the child is already sleeping.
+  hint: (is sleeping)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - third-person
+- id: polish-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: work-study
+  cardType: recognition
+  prompt: szkoła
+  answer: school
+  explanation: W szkole means at school. University is uniwersytet or studia.
+  lemma: szkoła
+  target: szkoła
+  sentence: Moja szkoła jest blisko domu.
+  sentenceTranslation: My school is close to home.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: travel
+  cardType: cloze
+  prompt: Jadę do pracy ___.
+  answer: samochodem
+  explanation: Vehicles take the instrumental without a preposition.
+  lemma: samochód
+  target: samochodem
+  sentence: Jadę do pracy samochodem.
+  sentenceTranslation: I go to work by car.
+  acceptedAnswers:
+    - autem
+  hint: (by car)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - instrumental
+- id: polish-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: daily-routine
+  cardType: production
+  prompt: friend
+  answer: przyjaciel
+  explanation: A close male friend. A looser friend is kolega or znajomy.
+  lemma: przyjaciel
+  target: przyjaciel
+  sentence: Mój przyjaciel mieszka w Gdańsku.
+  sentenceTranslation: My friend lives in Gdańsk.
+  hint: (close, male)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: opinions
+  cardType: recognition
+  prompt: nowy
+  answer: new
+  explanation: Feminine is nowa and neuter is nowe.
+  lemma: nowy
+  target: nowy
+  sentence: Mam nowy telefon i komputer.
+  sentenceTranslation: I have a new phone and computer.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: daily-routine
+  cardType: recognition
+  prompt: ty
+  answer: you
+  explanation: Informal and singular. Use pan or pani with strangers.
+  lemma: ty
+  target: ty
+  sentence: Ja mam czas, a ty?
+  sentenceTranslation: I have time, and you?
+  grammarTags:
+    - pronoun
+    - second-person
+- id: polish-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: shopping
+  cardType: cloze
+  prompt: W sklepie nie ma już ___.
+  answer: chleba
+  explanation: Nie ma always takes the genitive, so chleb becomes chleba.
+  lemma: chleb
+  target: chleba
+  sentence: W sklepie nie ma już chleba.
+  sentenceTranslation: There is no more bread in the shop.
+  hint: (bread)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - genitive
+- id: polish-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: time-numbers
+  cardType: recognition
+  prompt: cztery
+  answer: four
+  explanation: Takes the nominative plural of the noun.
+  lemma: cztery
+  target: cztery
+  sentence: Te krzesła mają cztery nogi.
+  sentenceTranslation: These chairs have four legs.
+  grammarTags:
+    - numeral
+- id: polish-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: food-dining
+  cardType: production
+  prompt: tea
+  answer: herbata
+  explanation: The accusative is herbatę. Poles often drink it with lemon.
+  lemma: herbata
+  target: herbata
+  sentence: Ta herbata jest bez cukru.
+  sentenceTranslation: This tea is without sugar.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: health-help
+  cardType: recognition
+  prompt: lekarz
+  answer: doctor
+  explanation: A female doctor is lekarka. Doktor is the form of address.
+  lemma: lekarz
+  target: lekarz
+  sentence: Ten lekarz mówi po angielsku.
+  sentenceTranslation: This doctor speaks English.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: work-study
+  cardType: cloze
+  prompt: ___ w banku od roku.
+  answer: Pracuję
+  explanation: Verbs in ować change to uję in the present.
+  lemma: pracować
+  target: Pracuję
+  sentence: Pracuję w banku od roku.
+  sentenceTranslation: I've been working at a bank for a year.
+  hint: (I work)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: travel
+  cardType: recognition
+  prompt: ulica
+  answer: street
+  explanation: On the street is na ulicy. In addresses it is shortened to ul.
+  lemma: ulica
+  target: ulica
+  sentence: Ta ulica jest bardzo długa.
+  sentenceTranslation: This street is very long.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: connectors
+  cardType: cloze
+  prompt: Możesz iść do domu, ___ chcesz.
+  answer: jeśli
+  explanation: Jeżeli and jak are common alternatives.
+  lemma: jeśli
+  target: jeśli
+  sentence: Możesz iść do domu, jeśli chcesz.
+  sentenceTranslation: You can go home if you want.
+  acceptedAnswers:
+    - jeżeli
+    - jak
+    - gdy
+  hint: (if)
+  grammarTags:
+    - conjunction
+- id: polish-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: daily-routine
+  cardType: production
+  prompt: mum
+  answer: mama
+  explanation: Everyday word for mother. Calling her, say mamo.
+  lemma: mama
+  target: mama
+  sentence: Moja mama świetnie gotuje.
+  sentenceTranslation: My mum cooks really well.
+  acceptedAnswers:
+    - mamusia
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: opinions
+  cardType: recognition
+  prompt: zły
+  answer: bad
+  explanation: Means bad about things and angry about people.
+  lemma: zły
+  target: zły
+  sentence: To był zły dzień.
+  sentenceTranslation: It was a bad day.
+  acceptedAnswers:
+    - angry
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: daily-routine
+  cardType: recognition
+  prompt: "on"
+  answer: he
+  explanation: Object forms are go, jego and him with prepositions, niego.
+  lemma: "on"
+  target: "on"
+  sentence: On nie lubi mleka.
+  sentenceTranslation: He doesn't like milk.
+  grammarTags:
+    - pronoun
+    - third-person
+    - masculine
+- id: polish-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: time-numbers
+  cardType: cloze
+  prompt: Rano ___ piję kawę.
+  answer: zawsze
+  explanation: Opposite of nigdy, which needs a second negative.
+  lemma: zawsze
+  target: zawsze
+  sentence: Rano zawsze piję kawę.
+  sentenceTranslation: In the morning I always drink coffee.
+  hint: (always)
+  grammarTags:
+    - adverb
+- id: polish-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: food-dining
+  cardType: recognition
+  prompt: mleko
+  answer: milk
+  explanation: Neuter noun. The genitive after nie ma is mleka.
+  lemma: mleko
+  target: mleko
+  sentence: To mleko jest świeże.
+  sentenceTranslation: This milk is fresh.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: travel
+  cardType: production
+  prompt: train
+  answer: pociąg
+  explanation: By train is pociągiem.
+  lemma: pociąg
+  target: pociąg
+  sentence: Ten pociąg jedzie do Warszawy.
+  sentenceTranslation: This train goes to Warsaw.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: shopping
+  cardType: recognition
+  prompt: pieniądze
+  answer: money
+  explanation: Always plural in Polish, so the verb is plural too.
+  lemma: pieniądze
+  target: pieniądze
+  sentence: Gdzie są moje pieniądze?
+  sentenceTranslation: Where is my money?
+  grammarTags:
+    - noun
+    - plural
+- id: polish-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: greetings
+  cardType: cloze
+  prompt: Czy ___ jest z Polski?
+  answer: pani
+  explanation: Polite word for you to a woman. The verb is third person.
+  lemma: pani
+  target: pani
+  sentence: Czy pani jest z Polski?
+  sentenceTranslation: Are you from Poland, ma'am?
+  hint: (polite, to a woman)
+  grammarTags:
+    - pronoun
+    - feminine
+- id: polish-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: health-help
+  cardType: recognition
+  prompt: głowa
+  answer: head
+  explanation: Boli mnie głowa is the normal way to say I have a headache.
+  lemma: głowa
+  target: głowa
+  sentence: Od rana boli mnie głowa.
+  sentenceTranslation: My head has hurt since morning.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: work-study
+  cardType: cloze
+  prompt: Od roku ___ polskiego.
+  answer: uczę się
+  explanation: Uczyć się takes the genitive, so polski becomes polskiego.
+  lemma: uczyć się
+  target: uczę się
+  sentence: Od roku uczę się polskiego.
+  sentenceTranslation: I have been learning Polish for a year.
+  hint: (am learning)
+  grammarTags:
+    - verb
+    - imperfective
+    - reflexive
+    - present
+    - first-person
+- id: polish-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: daily-routine
+  cardType: production
+  prompt: window
+  answer: okno
+  explanation: Neuter noun. The plural is okna.
+  lemma: okno
+  target: okno
+  sentence: To okno jest otwarte.
+  sentenceTranslation: This window is open.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: opinions
+  cardType: recognition
+  prompt: łatwy
+  answer: easy
+  explanation: The opposite is trudny.
+  lemma: łatwy
+  target: łatwy
+  sentence: Ten test jest łatwy.
+  sentenceTranslation: This test is easy.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: daily-routine
+  cardType: recognition
+  prompt: ona
+  answer: she
+  explanation: Object form is ją and possessive is jej.
+  lemma: ona
+  target: ona
+  sentence: Ona jest moją siostrą.
+  sentenceTranslation: She is my sister.
+  grammarTags:
+    - pronoun
+    - third-person
+    - feminine
+- id: polish-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: time-numbers
+  cardType: cloze
+  prompt: W ___ idę do lekarza.
+  answer: poniedziałek
+  explanation: On a day is w plus accusative. Days are not capitalised.
+  lemma: poniedziałek
+  target: poniedziałek
+  sentence: W poniedziałek idę do lekarza.
+  sentenceTranslation: On Monday I'm going to the doctor.
+  hint: (Monday)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - accusative
+- id: polish-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: food-dining
+  cardType: recognition
+  prompt: piwo
+  answer: beer
+  explanation: Neuter noun. Two beers are dwa piwa.
+  lemma: piwo
+  target: piwo
+  sentence: To piwo jest z Polski.
+  sentenceTranslation: This beer is from Poland.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: shopping
+  cardType: production
+  prompt: cheap
+  answer: tani
+  explanation: Feminine is tania. The opposite is drogi.
+  lemma: tani
+  target: tani
+  sentence: Ten telefon jest tani.
+  sentenceTranslation: This phone is cheap.
+  acceptedAnswers:
+    - niedrogi
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: work-study
+  cardType: recognition
+  prompt: książka
+  answer: book
+  explanation: The accusative is książkę.
+  lemma: książka
+  target: książka
+  sentence: Ta książka jest po polsku.
+  sentenceTranslation: This book is in Polish.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: travel
+  cardType: cloze
+  prompt: Proszę skręcić w ___.
+  answer: lewo
+  explanation: W lewo gives direction. Po lewej stronie gives position.
+  lemma: lewo
+  target: lewo
+  sentence: Proszę skręcić w lewo.
+  sentenceTranslation: Please turn left.
+  hint: (left)
+  grammarTags:
+    - adverb
+- id: polish-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: health-help
+  cardType: recognition
+  prompt: pomoc
+  answer: help
+  explanation: Feminine despite ending in a consonant. The verb is pomagać.
+  lemma: pomoc
+  target: pomoc
+  sentence: Dziękuję za pomoc, to miłe.
+  sentenceTranslation: Thanks for the help, that's kind.
+  acceptedAnswers:
+    - aid
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: daily-routine
+  cardType: cloze
+  prompt: Wieczorem często ___ książki.
+  answer: czytam
+  explanation: Czytać follows the easy am, asz, a pattern.
+  lemma: czytać
+  target: czytam
+  sentence: Wieczorem często czytam książki.
+  sentenceTranslation: In the evening I often read books.
+  hint: (I read)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: time-numbers
+  cardType: production
+  prompt: yesterday
+  answer: wczoraj
+  explanation: Przedwczoraj means the day before yesterday.
+  lemma: wczoraj
+  target: wczoraj
+  sentence: Wczoraj byłem w kinie.
+  sentenceTranslation: Yesterday I was at the cinema.
+  grammarTags:
+    - adverb
+- id: polish-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: opinions
+  cardType: recognition
+  prompt: zimny
+  answer: cold
+  explanation: For I'm cold say zimno mi, not the adjective.
+  lemma: zimny
+  target: zimny
+  sentence: Wieje dziś zimny wiatr.
+  sentenceTranslation: A cold wind is blowing today.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: daily-routine
+  cardType: recognition
+  prompt: my
+  answer: we
+  explanation: Usually dropped because the verb ending my shows it.
+  lemma: my
+  target: my
+  sentence: Wy macie psa, a my kota.
+  sentenceTranslation: You have a dog and we have a cat.
+  grammarTags:
+    - pronoun
+    - first-person
+    - plural
+- id: polish-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: food-dining
+  cardType: cloze
+  prompt: Rano ___ tylko wodę.
+  answer: piję
+  explanation: First person of pić, followed by the accusative.
+  lemma: pić
+  target: piję
+  sentence: Rano piję tylko wodę.
+  sentenceTranslation: In the morning I only drink water.
+  hint: (I drink)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: time-numbers
+  cardType: recognition
+  prompt: sześć
+  answer: six
+  explanation: Takes the genitive plural and a singular verb.
+  lemma: sześć
+  target: sześć
+  sentence: W pokoju jest sześć osób.
+  sentenceTranslation: There are six people in the room.
+  grammarTags:
+    - numeral
+- id: polish-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: daily-routine
+  cardType: production
+  prompt: dog
+  answer: pies
+  explanation: The stem shortens in other forms, as in mam psa.
+  lemma: pies
+  target: pies
+  sentence: Ten pies jest bardzo miły.
+  sentenceTranslation: This dog is very friendly.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: travel
+  cardType: recognition
+  prompt: lotnisko
+  answer: airport
+  explanation: At the airport is na lotnisku.
+  lemma: lotnisko
+  target: lotnisko
+  sentence: Lotnisko jest daleko od centrum.
+  sentenceTranslation: The airport is far from the centre.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: health-help
+  cardType: cloze
+  prompt: Bardzo ___ mnie brzuch.
+  answer: boli
+  explanation: The person is in the accusative and the body part is the subject.
+  lemma: boleć
+  target: boli
+  sentence: Bardzo boli mnie brzuch.
+  sentenceTranslation: My stomach hurts a lot.
+  hint: (hurts)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - third-person
+- id: polish-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: connectors
+  cardType: recognition
+  prompt: więc
+  answer: so
+  explanation: Introduces a result. A comma comes before it.
+  lemma: więc
+  target: więc
+  sentence: Jest późno, więc idę spać.
+  sentenceTranslation: It's late, so I'm going to bed.
+  acceptedAnswers:
+    - therefore
+  grammarTags:
+    - conjunction
+- id: polish-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: shopping
+  cardType: cloze
+  prompt: Chcę ___ nowe buty.
+  answer: kupić
+  explanation: Perfective, one completed purchase. The imperfective is kupować.
+  lemma: kupić
+  target: kupić
+  sentence: Chcę kupić nowe buty.
+  sentenceTranslation: I want to buy new shoes.
+  hint: (buy)
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: work-study
+  cardType: production
+  prompt: teacher
+  answer: nauczyciel
+  explanation: A female teacher is nauczycielka.
+  lemma: nauczyciel
+  target: nauczyciel
+  sentence: Nasz nauczyciel jest z Krakowa.
+  sentenceTranslation: Our teacher is from Kraków.
+  hint: (male)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: opinions
+  cardType: recognition
+  prompt: ważny
+  answer: important
+  explanation: About tickets and passports it means valid.
+  lemma: ważny
+  target: ważny
+  sentence: To jest ważny dokument.
+  sentenceTranslation: This is an important document.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: time-numbers
+  cardType: recognition
+  prompt: siedem
+  answer: seven
+  explanation: Followed by the genitive plural, here dni.
+  lemma: siedem
+  target: siedem
+  sentence: Tydzień ma siedem dni.
+  sentenceTranslation: A week has seven days.
+  grammarTags:
+    - numeral
+- id: polish-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: daily-routine
+  cardType: cloze
+  prompt: Mam ___ i dwie siostry.
+  answer: brata
+  explanation: Masculine people take the genitive form in the accusative.
+  lemma: brat
+  target: brata
+  sentence: Mam brata i dwie siostry.
+  sentenceTranslation: I have a brother and two sisters.
+  hint: (brother)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - accusative
+- id: polish-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: food-dining
+  cardType: recognition
+  prompt: mięso
+  answer: meat
+  explanation: Collective neuter noun, normally singular.
+  lemma: mięso
+  target: mięso
+  sentence: Moja żona gotuje mięso.
+  sentenceTranslation: My wife is cooking meat.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: travel
+  cardType: production
+  prompt: castle
+  answer: zamek
+  explanation: The same word also means a lock or a zip.
+  lemma: zamek
+  target: zamek
+  sentence: Ten zamek ma osiemset lat.
+  sentenceTranslation: This castle is eight hundred years old.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: work-study
+  cardType: recognition
+  prompt: uczeń
+  answer: pupil
+  explanation: Used for a school pupil. A university student is student.
+  lemma: uczeń
+  target: uczeń
+  sentence: Ten uczeń bardzo dobrze czyta.
+  sentenceTranslation: This pupil reads very well.
+  acceptedAnswers:
+    - school pupil
+    - schoolchild
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: connectors
+  cardType: cloze
+  prompt: Mówi, ___ nie ma czasu.
+  answer: że
+  explanation: Never dropped in Polish. A comma always comes before it.
+  lemma: że
+  target: że
+  sentence: Mówi, że nie ma czasu.
+  sentenceTranslation: He says that he has no time.
+  hint: (that)
+  grammarTags:
+    - conjunction
+- id: polish-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: daily-routine
+  cardType: recognition
+  prompt: siostra
+  answer: sister
+  explanation: Also used for a nurse or a nun.
+  lemma: siostra
+  target: siostra
+  sentence: Moja siostra ma trzy koty.
+  sentenceTranslation: My sister has three cats.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: opinions
+  cardType: cloze
+  prompt: Ta książka jest bardzo ___.
+  answer: ciekawa
+  explanation: Feminine form agreeing with książka.
+  lemma: ciekawy
+  target: ciekawa
+  sentence: Ta książka jest bardzo ciekawa.
+  sentenceTranslation: This book is very interesting.
+  acceptedAnswers:
+    - interesująca
+  hint: (interesting)
+  grammarTags:
+    - adjective
+    - feminine
+- id: polish-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: time-numbers
+  cardType: production
+  prompt: night
+  answer: noc
+  explanation: Feminine although it ends in a consonant. At night is w nocy.
+  lemma: noc
+  target: noc
+  sentence: To była długa noc.
+  sentenceTranslation: It was a long night.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: shopping
+  cardType: recognition
+  prompt: drogi
+  answer: expensive
+  explanation: Also opens letters, as in drogi Tomku.
+  lemma: drogi
+  target: drogi
+  sentence: Ten sklep jest za drogi.
+  sentenceTranslation: This shop is too expensive.
+  acceptedAnswers:
+    - dear
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: daily-routine
+  cardType: recognition
+  prompt: kot
+  answer: cat
+  explanation: The accusative is kota because it is an animate noun.
+  lemma: kot
+  target: kot
+  sentence: Mój kot śpi cały dzień.
+  sentenceTranslation: My cat sleeps all day.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: travel
+  cardType: cloze
+  prompt: Jutro ___ do Krakowa autobusem.
+  answer: jadę
+  explanation: Jechać is one trip by vehicle. On foot use iść.
+  lemma: jechać
+  target: jadę
+  sentence: Jutro jadę do Krakowa autobusem.
+  sentenceTranslation: Tomorrow I'm going to Kraków by bus.
+  hint: (am going)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: health-help
+  cardType: recognition
+  prompt: szpital
+  answer: hospital
+  explanation: In hospital is w szpitalu.
+  lemma: szpital
+  target: szpital
+  sentence: Ten szpital jest bardzo nowoczesny.
+  sentenceTranslation: This hospital is very modern.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: food-dining
+  cardType: production
+  prompt: apple
+  answer: jabłko
+  explanation: The plural is jabłka and the genitive plural is jabłek.
+  lemma: jabłko
+  target: jabłko
+  sentence: To jabłko jest słodkie.
+  sentenceTranslation: This apple is sweet.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: time-numbers
+  cardType: recognition
+  prompt: wieczór
+  answer: evening
+  explanation: In the evening is wieczorem.
+  lemma: wieczór
+  target: wieczór
+  sentence: To był bardzo miły wieczór.
+  sentenceTranslation: It was a very pleasant evening.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: work-study
+  cardType: cloze
+  prompt: Właśnie ___ długi list.
+  answer: piszę
+  explanation: In pisać the s changes to sz in the present.
+  lemma: pisać
+  target: piszę
+  sentence: Właśnie piszę długi list.
+  sentenceTranslation: I'm just writing a long letter.
+  hint: (am writing)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: opinions
+  cardType: recognition
+  prompt: piękny
+  answer: beautiful
+  explanation: Stronger than ładny.
+  lemma: piękny
+  target: piękny
+  sentence: Dziś jest piękny dzień.
+  sentenceTranslation: Today is a beautiful day.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: daily-routine
+  cardType: cloze
+  prompt: Dziś wieczorem jestem w ___.
+  answer: domu
+  explanation: W domu is at home. Do domu is to home.
+  lemma: dom
+  target: domu
+  sentence: Dziś wieczorem jestem w domu.
+  sentenceTranslation: This evening I'm at home.
+  hint: (home)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - locative
+- id: polish-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: connectors
+  cardType: production
+  prompt: only
+  answer: tylko
+  explanation: Placed right before the word it limits.
+  lemma: tylko
+  target: tylko
+  sentence: Mam tylko dziesięć złotych.
+  sentenceTranslation: I have only ten zlotys.
+  acceptedAnswers:
+    - jedynie
+  grammarTags:
+    - adverb
+- id: polish-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: shopping
+  cardType: recognition
+  prompt: cena
+  answer: price
+  explanation: What is the price is jaka jest cena.
+  lemma: cena
+  target: cena
+  sentence: Cena jest bardzo dobra.
+  sentenceTranslation: The price is very good.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: daily-routine
+  cardType: recognition
+  prompt: ojciec
+  answer: father
+  explanation: In everyday speech people say tata.
+  lemma: ojciec
+  target: ojciec
+  sentence: Mój ojciec jest inżynierem.
+  sentenceTranslation: My father is an engineer.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: time-numbers
+  cardType: cloze
+  prompt: Śpię zwykle ___ godzin.
+  answer: osiem
+  explanation: Followed by the genitive plural godzin.
+  lemma: osiem
+  target: osiem
+  sentence: Śpię zwykle osiem godzin.
+  sentenceTranslation: I usually sleep eight hours.
+  hint: (eight)
+  grammarTags:
+    - numeral
+- id: polish-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: food-dining
+  cardType: recognition
+  prompt: śniadanie
+  answer: breakfast
+  explanation: To eat breakfast is jeść śniadanie.
+  lemma: śniadanie
+  target: śniadanie
+  sentence: Śniadanie jest o ósmej.
+  sentenceTranslation: Breakfast is at eight.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: travel
+  cardType: production
+  prompt: bus
+  answer: autobus
+  explanation: By bus is autobusem.
+  lemma: autobus
+  target: autobus
+  sentence: Ten autobus jedzie do centrum.
+  sentenceTranslation: This bus goes to the centre.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: work-study
+  cardType: recognition
+  prompt: biuro
+  answer: office
+  explanation: In the office is w biurze.
+  lemma: biuro
+  target: biuro
+  sentence: Nasze biuro jest zamknięte.
+  sentenceTranslation: Our office is closed.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: health-help
+  cardType: cloze
+  prompt: Tomek jest ___ i leży w łóżku.
+  answer: chory
+  explanation: A woman is chora.
+  lemma: chory
+  target: chory
+  sentence: Tomek jest chory i leży w łóżku.
+  sentenceTranslation: Tomek is ill and is lying in bed.
+  hint: (ill)
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: connectors
+  cardType: recognition
+  prompt: też
+  answer: also
+  explanation: Usually stands before the verb, not at the end.
+  lemma: też
+  target: też
+  sentence: Ja też lubię czekoladę.
+  sentenceTranslation: I like chocolate too.
+  acceptedAnswers:
+    - too
+  grammarTags:
+    - adverb
+- id: polish-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: opinions
+  cardType: cloze
+  prompt: To jest mój ___ przyjaciel.
+  answer: najlepszy
+  explanation: Irregular superlative of dobry. Better is lepszy.
+  lemma: dobry
+  target: najlepszy
+  sentence: To jest mój najlepszy przyjaciel.
+  sentenceTranslation: This is my best friend.
+  hint: (best)
+  grammarTags:
+    - adjective
+    - superlative
+    - masculine
+- id: polish-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: shopping
+  cardType: production
+  prompt: open
+  answer: otwarty
+  explanation: The opposite is zamknięty.
+  lemma: otwarty
+  target: otwarty
+  sentence: Ten sklep jest otwarty codziennie.
+  sentenceTranslation: This shop is open every day.
+  hint: (adjective, not closed)
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: daily-routine
+  cardType: recognition
+  prompt: żona
+  answer: wife
+  explanation: The plural is żony. Husband is mąż.
+  lemma: żona
+  target: żona
+  sentence: Moja żona jest z Hiszpanii.
+  sentenceTranslation: My wife is from Spain.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: time-numbers
+  cardType: recognition
+  prompt: dziewięć
+  answer: nine
+  explanation: Age uses mieć, literally I have nine years.
+  lemma: dziewięć
+  target: dziewięć
+  sentence: Mam dziewięć lat, mówi Ola.
+  sentenceTranslation: I'm nine years old, says Ola.
+  grammarTags:
+    - numeral
+- id: polish-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: daily-routine
+  cardType: cloze
+  prompt: Nie ___ tu mojego psa.
+  answer: widzę
+  explanation: First person of widzieć. Negation takes the genitive.
+  lemma: widzieć
+  target: widzę
+  sentence: Nie widzę tu mojego psa.
+  sentenceTranslation: I don't see my dog here.
+  hint: (I see)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: food-dining
+  cardType: recognition
+  prompt: obiad
+  answer: lunch
+  explanation: The main hot meal, usually eaten in the early afternoon.
+  lemma: obiad
+  target: obiad
+  sentence: Obiad jest zawsze o drugiej.
+  sentenceTranslation: Lunch is always at two.
+  acceptedAnswers:
+    - dinner
+    - main meal
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: travel
+  cardType: production
+  prompt: station
+  answer: dworzec
+  explanation: A main train or bus station. A single stop is przystanek.
+  lemma: dworzec
+  target: dworzec
+  sentence: Dworzec jest blisko hotelu.
+  sentenceTranslation: The station is near the hotel.
+  acceptedAnswers:
+    - stacja
+  hint: (main one, for trains or coaches)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: shopping
+  cardType: recognition
+  prompt: kupuję
+  answer: I buy
+  explanation: Imperfective, for habits or an action in progress.
+  lemma: kupować
+  target: kupuję
+  sentence: Kupuję warzywa na targu.
+  sentenceTranslation: I buy vegetables at the market.
+  acceptedAnswers:
+    - I'm buying
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: health-help
+  cardType: cloze
+  prompt: Proszę mi dać szklankę ___.
+  answer: wody
+  explanation: Quantities take the genitive.
+  lemma: woda
+  target: wody
+  sentence: Proszę mi dać szklankę wody.
+  sentenceTranslation: Please give me a glass of water.
+  hint: (water)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - genitive
+- id: polish-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: daily-routine
+  cardType: recognition
+  prompt: mąż
+  answer: husband
+  explanation: The accusative and genitive are męża.
+  lemma: mąż
+  target: mąż
+  sentence: Mój mąż pracuje w domu.
+  sentenceTranslation: My husband works at home.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: work-study
+  cardType: cloze
+  prompt: Mam jedno krótkie ___.
+  answer: pytanie
+  explanation: To ask a question is zadać pytanie.
+  lemma: pytanie
+  target: pytanie
+  sentence: Mam jedno krótkie pytanie.
+  sentenceTranslation: I have one short question.
+  hint: (question)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - accusative
+- id: polish-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: time-numbers
+  cardType: production
+  prompt: ten
+  answer: dziesięć
+  explanation: Followed by the genitive plural.
+  lemma: dziesięć
+  target: dziesięć
+  sentence: Za dziesięć minut mam lekcję.
+  sentenceTranslation: I have a lesson in ten minutes.
+  grammarTags:
+    - numeral
+- id: polish-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: opinions
+  cardType: recognition
+  prompt: stary
+  answer: old
+  explanation: Used for people and things. Older is starszy.
+  lemma: stary
+  target: stary
+  sentence: To jest bardzo stary zamek.
+  sentenceTranslation: This is a very old castle.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: travel
+  cardType: recognition
+  prompt: bilet
+  answer: ticket
+  explanation: Bilet normalny is full price and ulgowy is reduced.
+  lemma: bilet
+  target: bilet
+  sentence: Ten bilet jest nieważny.
+  sentenceTranslation: This ticket is not valid.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: time-numbers
+  cardType: cloze
+  prompt: We ___ mam ważny egzamin.
+  answer: wtorek
+  explanation: W becomes we before wtorek to make it easier to say.
+  lemma: wtorek
+  target: wtorek
+  sentence: We wtorek mam ważny egzamin.
+  sentenceTranslation: On Tuesday I have an important exam.
+  hint: (Tuesday)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - accusative
+- id: polish-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: food-dining
+  cardType: recognition
+  prompt: ser
+  answer: cheese
+  explanation: White curd cheese is twaróg or biały ser.
+  lemma: ser
+  target: ser
+  sentence: Ten ser jest bardzo słony.
+  sentenceTranslation: This cheese is very salty.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: daily-routine
+  cardType: production
+  prompt: door
+  answer: drzwi
+  explanation: Always plural in Polish, so say drzwi są.
+  lemma: drzwi
+  target: drzwi
+  sentence: Drzwi są zamknięte na klucz.
+  sentenceTranslation: The door is locked.
+  grammarTags:
+    - noun
+    - plural
+- id: polish-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: connectors
+  cardType: recognition
+  prompt: może
+  answer: maybe
+  explanation: Also third person of móc, meaning can.
+  lemma: może
+  target: może
+  sentence: Może jutro będzie ciepło.
+  sentenceTranslation: Maybe it will be warm tomorrow.
+  acceptedAnswers:
+    - perhaps
+  grammarTags:
+    - adverb
+- id: polish-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: daily-routine
+  cardType: cloze
+  prompt: Zwykle ___ do domu o szóstej.
+  answer: wracam
+  explanation: First person of wracać. Do takes the genitive, so dom becomes domu.
+  lemma: wracać
+  target: wracam
+  sentence: Zwykle wracam do domu o szóstej.
+  sentenceTranslation: I usually get back home at six.
+  hint: (I get back)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: health-help
+  cardType: recognition
+  prompt: apteka
+  answer: pharmacy
+  explanation: Medicines are sold here. A drogeria sells cosmetics.
+  lemma: apteka
+  target: apteka
+  sentence: Apteka jest za rogiem.
+  sentenceTranslation: The pharmacy is round the corner.
+  acceptedAnswers:
+    - chemist's
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: opinions
+  cardType: cloze
+  prompt: Polski nie jest taki ___.
+  answer: trudny
+  explanation: Opposite of łatwy.
+  lemma: trudny
+  target: trudny
+  sentence: Polski nie jest taki trudny.
+  sentenceTranslation: Polish isn't that difficult.
+  acceptedAnswers:
+    - ciężki
+  hint: (difficult)
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: work-study
+  cardType: production
+  prompt: phone
+  answer: telefon
+  explanation: Mobile phone is telefon komórkowy or komórka.
+  lemma: telefon
+  target: telefon
+  sentence: Mój telefon nie działa.
+  sentenceTranslation: My phone isn't working.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: shopping
+  cardType: recognition
+  prompt: biały
+  answer: white
+  explanation: Feminine is biała and neuter is białe.
+  lemma: biały
+  target: biały
+  sentence: Kupiłem biały ser i chleb.
+  sentenceTranslation: I bought white cheese and bread.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: connectors
+  cardType: recognition
+  prompt: dla
+  answer: for
+  explanation: Takes the genitive, so mama becomes mamy.
+  lemma: dla
+  target: dla
+  sentence: Mam prezent dla mamy.
+  sentenceTranslation: I have a present for Mum.
+  grammarTags:
+    - preposition
+    - genitive
+- id: polish-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: time-numbers
+  cardType: cloze
+  prompt: W ___ gramy w tenisa.
+  answer: środę
+  explanation: Środa changes to środę after w because it is feminine accusative.
+  lemma: środa
+  target: środę
+  sentence: W środę gramy w tenisa.
+  sentenceTranslation: On Wednesday we play tennis.
+  hint: (Wednesday)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - accusative
+- id: polish-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: daily-routine
+  cardType: recognition
+  prompt: pokój
+  answer: room
+  explanation: In the room is w pokoju. The word also means peace.
+  lemma: pokój
+  target: pokój
+  sentence: Mój pokój jest mały i jasny.
+  sentenceTranslation: My room is small and bright.
+  acceptedAnswers:
+    - peace
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: food-dining
+  cardType: production
+  prompt: fish
+  answer: ryba
+  explanation: I eat fish is jem rybę.
+  lemma: ryba
+  target: ryba
+  sentence: Ta ryba jest bardzo smaczna.
+  sentenceTranslation: This fish is very tasty.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: travel
+  cardType: recognition
+  prompt: prosto
+  answer: straight ahead
+  explanation: A key word for directions, together with w lewo and w prawo.
+  lemma: prosto
+  target: prosto
+  sentence: Proszę iść cały czas prosto.
+  sentenceTranslation: Please keep going straight ahead.
+  acceptedAnswers:
+    - straight
+  grammarTags:
+    - adverb
+- id: polish-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: opinions
+  cardType: cloze
+  prompt: Bardzo cię ___, mamo.
+  answer: kocham
+  explanation: Used for people and strong passion. For food say lubię.
+  lemma: kochać
+  target: kocham
+  sentence: Bardzo cię kocham, mamo.
+  sentenceTranslation: I love you very much, Mum.
+  hint: (I love)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: shopping
+  cardType: recognition
+  prompt: sklep spożywczy
+  answer: grocery shop
+  explanation: Spożywczy alone is also used in speech.
+  lemma: sklep spożywczy
+  target: sklep spożywczy
+  sentence: Sklep spożywczy jest za bankiem.
+  sentenceTranslation: The grocery shop is behind the bank.
+  acceptedAnswers:
+    - grocery store
+    - food shop
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: health-help
+  cardType: cloze
+  prompt: Pracowałem cały dzień i jestem ___.
+  answer: zmęczony
+  explanation: A woman says zmęczona.
+  lemma: zmęczony
+  target: zmęczony
+  sentence: Pracowałem cały dzień i jestem zmęczony.
+  sentenceTranslation: I worked all day and I'm tired.
+  hint: (tired)
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: time-numbers
+  cardType: production
+  prompt: week
+  answer: tydzień
+  explanation: Other forms start with tygodn, as in dwa tygodnie.
+  lemma: tydzień
+  target: tydzień
+  sentence: Ten tydzień jest bardzo krótki.
+  sentenceTranslation: This week is very short.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: work-study
+  cardType: recognition
+  prompt: lekcja
+  answer: lesson
+  explanation: A lesson at school or a unit in a book.
+  lemma: lekcja
+  target: lekcja
+  sentence: Lekcja zaczyna się o dziewiątej.
+  sentenceTranslation: The lesson starts at nine.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: daily-routine
+  cardType: recognition
+  prompt: oni
+  answer: they
+  explanation: For groups with at least one man. All other groups are one.
+  lemma: oni
+  target: oni
+  sentence: Oni są teraz na wakacjach.
+  sentenceTranslation: They are on holiday now.
+  grammarTags:
+    - pronoun
+    - third-person
+    - plural
+- id: polish-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: food-dining
+  cardType: cloze
+  prompt: Co jest na obiad? Jestem ___.
+  answer: głodny
+  explanation: A woman says głodna.
+  lemma: głodny
+  target: głodny
+  sentence: Co jest na obiad? Jestem głodny.
+  sentenceTranslation: What's for lunch? I'm hungry.
+  acceptedAnswers:
+    - głodna
+  hint: (hungry)
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: travel
+  cardType: recognition
+  prompt: przystanek
+  answer: stop
+  explanation: For buses and trams. A railway station is stacja.
+  lemma: przystanek
+  target: przystanek
+  sentence: Przystanek jest obok szkoły.
+  sentenceTranslation: The bus stop is next to the school.
+  acceptedAnswers:
+    - bus stop
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: daily-routine
+  cardType: production
+  prompt: bed
+  answer: łóżko
+  explanation: In bed is w łóżku.
+  lemma: łóżko
+  target: łóżko
+  sentence: Moje łóżko jest bardzo wygodne.
+  sentenceTranslation: My bed is very comfortable.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: connectors
+  cardType: recognition
+  prompt: bez
+  answer: without
+  explanation: Always takes the genitive.
+  lemma: bez
+  target: bez
+  sentence: Poproszę kawę bez cukru.
+  sentenceTranslation: I'd like a coffee without sugar.
+  grammarTags:
+    - preposition
+    - genitive
+- id: polish-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: time-numbers
+  cardType: cloze
+  prompt: W ___ sklepy są zamknięte.
+  answer: czwartek
+  explanation: Comes from cztery, as the fourth day of the week.
+  lemma: czwartek
+  target: czwartek
+  sentence: W czwartek sklepy są zamknięte.
+  sentenceTranslation: On Thursday the shops are closed.
+  hint: (Thursday)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - accusative
+- id: polish-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: health-help
+  cardType: recognition
+  prompt: ręka
+  answer: hand
+  explanation: The plural is irregular, ręce.
+  lemma: ręka
+  target: ręka
+  sentence: Boli mnie prawa ręka.
+  sentenceTranslation: My right hand hurts.
+  acceptedAnswers:
+    - arm
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: shopping
+  cardType: cloze
+  prompt: Ta kurtka ___ dwieście złotych.
+  answer: kosztuje
+  explanation: Third person of kosztować.
+  lemma: kosztować
+  target: kosztuje
+  sentence: Ta kurtka kosztuje dwieście złotych.
+  sentenceTranslation: This jacket costs two hundred zlotys.
+  hint: (costs)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - third-person
+- id: polish-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: work-study
+  cardType: production
+  prompt: language
+  answer: język
+  explanation: Also means tongue.
+  lemma: język
+  target: język
+  sentence: Polski to piękny język.
+  sentenceTranslation: Polish is a beautiful language.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: opinions
+  cardType: recognition
+  prompt: szczęśliwy
+  answer: happy
+  explanation: Deep happiness. For pleased with something say zadowolony.
+  lemma: szczęśliwy
+  target: szczęśliwy
+  sentence: Jestem dziś bardzo szczęśliwy.
+  sentenceTranslation: I'm very happy today.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: time-numbers
+  cardType: recognition
+  prompt: rano
+  answer: in the morning
+  explanation: An adverb, so no preposition is needed.
+  lemma: rano
+  target: rano
+  sentence: Rano zawsze biegam w parku.
+  sentenceTranslation: In the morning I always run in the park.
+  acceptedAnswers:
+    - morning
+  grammarTags:
+    - adverb
+- id: polish-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: travel
+  cardType: cloze
+  prompt: Mieszkam ___ parku i szkoły.
+  answer: blisko
+  explanation: Takes the genitive. The opposite is daleko od.
+  lemma: blisko
+  target: blisko
+  sentence: Mieszkam blisko parku i szkoły.
+  sentenceTranslation: I live near the park and the school.
+  acceptedAnswers:
+    - niedaleko
+    - obok
+  hint: (near)
+  grammarTags:
+    - adverb
+- id: polish-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: food-dining
+  cardType: recognition
+  prompt: zupa
+  answer: soup
+  explanation: Poles say jeść zupę, to eat soup.
+  lemma: zupa
+  target: zupa
+  sentence: Ta zupa jest jeszcze gorąca.
+  sentenceTranslation: This soup is still hot.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: daily-routine
+  cardType: production
+  prompt: family
+  answer: rodzina
+  explanation: Takes a singular verb.
+  lemma: rodzina
+  target: rodzina
+  sentence: Moja rodzina mieszka na wsi.
+  sentenceTranslation: My family lives in the countryside.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: greetings
+  cardType: recognition
+  prompt: pan
+  answer: you
+  explanation: Polite word for you to a man, with a third person verb.
+  lemma: pan
+  target: pan
+  sentence: Skąd pan jest, z Niemiec?
+  sentenceTranslation: Where are you from, sir, Germany?
+  acceptedAnswers:
+    - sir
+    - Mr
+    - gentleman
+  grammarTags:
+    - pronoun
+    - masculine
+- id: polish-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: health-help
+  cardType: cloze
+  prompt: Zamknij okno, bo jest mi ___.
+  answer: zimno
+  explanation: I'm cold is zimno mi, literally it is cold to me.
+  lemma: zimno
+  target: zimno
+  sentence: Zamknij okno, bo jest mi zimno.
+  sentenceTranslation: Close the window because I'm cold.
+  hint: (cold)
+  grammarTags:
+    - adverb
+- id: polish-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: work-study
+  cardType: recognition
+  prompt: komputer
+  answer: computer
+  explanation: A laptop is simply laptop.
+  lemma: komputer
+  target: komputer
+  sentence: Mój komputer jest bardzo wolny.
+  sentenceTranslation: My computer is very slow.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: opinions
+  cardType: cloze
+  prompt: Ona ___ nie ma racji.
+  answer: chyba
+  explanation: Shows you think so but are not certain.
+  lemma: chyba
+  target: chyba
+  sentence: Ona chyba nie ma racji.
+  sentenceTranslation: She is probably wrong.
+  acceptedAnswers:
+    - pewnie
+    - prawdopodobnie
+  hint: (probably)
+  grammarTags:
+    - adverb
+- id: polish-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: shopping
+  cardType: production
+  prompt: shoes
+  answer: buty
+  explanation: One shoe is but.
+  lemma: but
+  target: buty
+  sentence: Te buty są za małe.
+  sentenceTranslation: These shoes are too small.
+  grammarTags:
+    - noun
+    - plural
+- id: polish-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: daily-routine
+  cardType: recognition
+  prompt: idziesz
+  answer: you're going
+  explanation: Second person of iść, one trip on foot.
+  lemma: iść
+  target: idziesz
+  sentence: Dokąd idziesz tak wcześnie?
+  sentenceTranslation: Where are you going so early?
+  acceptedAnswers:
+    - you are going
+    - are you going
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - second-person
+- id: polish-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: food-dining
+  cardType: recognition
+  prompt: cukier
+  answer: sugar
+  explanation: The e drops in other forms, as in bez cukru.
+  lemma: cukier
+  target: cukier
+  sentence: Cukier jest na stole.
+  sentenceTranslation: The sugar is on the table.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: time-numbers
+  cardType: cloze
+  prompt: W ___ wieczorem idziemy na koncert.
+  answer: piątek
+  explanation: Comes from piąty, meaning fifth.
+  lemma: piątek
+  target: piątek
+  sentence: W piątek wieczorem idziemy na koncert.
+  sentenceTranslation: On Friday evening we're going to a concert.
+  hint: (Friday)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - accusative
+- id: polish-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: travel
+  cardType: recognition
+  prompt: prawo
+  answer: right
+  explanation: W prawo is to the right. The noun prawo also means law.
+  lemma: prawo
+  target: prawo
+  sentence: Teraz proszę skręcić w prawo.
+  sentenceTranslation: Now please turn right.
+  acceptedAnswers:
+    - law
+  grammarTags:
+    - adverb
+- id: polish-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: daily-routine
+  cardType: production
+  prompt: table
+  answer: stół
+  explanation: Ó changes to o in other forms, as in na stole.
+  lemma: stół
+  target: stół
+  sentence: Ten stół jest z drewna.
+  sentenceTranslation: This table is made of wood.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: opinions
+  cardType: recognition
+  prompt: młody
+  answer: young
+  explanation: Younger is młodszy. The opposite is stary.
+  lemma: młody
+  target: młody
+  sentence: On jest jeszcze bardzo młody.
+  sentenceTranslation: He is still very young.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: connectors
+  cardType: cloze
+  prompt: Zadzwoń do mnie, ___ będziesz w domu.
+  answer: kiedy
+  explanation: Polish uses the future after kiedy for future events.
+  lemma: kiedy
+  target: kiedy
+  sentence: Zadzwoń do mnie, kiedy będziesz w domu.
+  sentenceTranslation: Call me when you're home.
+  acceptedAnswers:
+    - gdy
+    - jak
+  hint: (when)
+  grammarTags:
+    - conjunction
+- id: polish-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: shopping
+  cardType: recognition
+  prompt: zapłacić
+  answer: to pay
+  explanation: Perfective. The imperfective is płacić.
+  lemma: zapłacić
+  target: zapłacić
+  sentence: Chcę zapłacić za obiad gotówką.
+  sentenceTranslation: I want to pay for lunch in cash.
+  acceptedAnswers:
+    - pay
+  grammarTags:
+    - verb
+    - perfective
+    - infinitive
+- id: polish-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: work-study
+  cardType: cloze
+  prompt: Muszę zrobić ___ domowe na jutro.
+  answer: zadanie
+  explanation: Zadanie domowe is homework. Alone zadanie means task.
+  lemma: zadanie
+  target: zadanie
+  sentence: Muszę zrobić zadanie domowe na jutro.
+  sentenceTranslation: I have to do my homework for tomorrow.
+  hint: (homework assignment)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - accusative
+- id: polish-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: health-help
+  cardType: production
+  prompt: leg
+  answer: noga
+  explanation: The plural is nogi. The foot is stopa.
+  lemma: noga
+  target: noga
+  sentence: Bardzo boli mnie noga.
+  sentenceTranslation: My leg hurts a lot.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: daily-routine
+  cardType: recognition
+  prompt: mieszkanie
+  answer: flat
+  explanation: In the flat is w mieszkaniu.
+  lemma: mieszkanie
+  target: mieszkanie
+  sentence: Nasze mieszkanie ma dwa pokoje.
+  sentenceTranslation: Our flat has two rooms.
+  acceptedAnswers:
+    - apartment
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: time-numbers
+  cardType: recognition
+  prompt: sobota
+  answer: Saturday
+  explanation: On Saturday is w sobotę.
+  lemma: sobota
+  target: sobota
+  sentence: Sobota to mój ulubiony dzień.
+  sentenceTranslation: Saturday is my favourite day.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: food-dining
+  cardType: cloze
+  prompt: Na deser ___ szarlotkę z lodami.
+  answer: poproszę
+  explanation: The most common polite phrase for ordering, plus accusative.
+  lemma: poprosić
+  target: poproszę
+  sentence: Na deser poproszę szarlotkę z lodami.
+  sentenceTranslation: For dessert I'd like apple cake with ice cream.
+  hint: (I'd like)
+  grammarTags:
+    - verb
+    - perfective
+    - future
+    - first-person
+- id: polish-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: daily-routine
+  cardType: recognition
+  prompt: syn
+  answer: son
+  explanation: The plural is synowie.
+  lemma: syn
+  target: syn
+  sentence: Mój syn chodzi do przedszkola.
+  sentenceTranslation: My son goes to nursery school.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: travel
+  cardType: production
+  prompt: plane
+  answer: samolot
+  explanation: By plane is samolotem.
+  lemma: samolot
+  target: samolot
+  sentence: Nasz samolot ma dwie godziny opóźnienia.
+  sentenceTranslation: Our plane is two hours late.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: shopping
+  cardType: recognition
+  prompt: czarny
+  answer: black
+  explanation: Feminine is czarna and neuter is czarne.
+  lemma: czarny
+  target: czarny
+  sentence: Twój czarny pasek leży na łóżku.
+  sentenceTranslation: Your black belt is lying on the bed.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: health-help
+  cardType: cloze
+  prompt: Życzę ci dużo ___ i szczęścia.
+  answer: zdrowia
+  explanation: A standard wish. Dużo takes the genitive.
+  lemma: zdrowie
+  target: zdrowia
+  sentence: Życzę ci dużo zdrowia i szczęścia.
+  sentenceTranslation: I wish you lots of health and happiness.
+  hint: (health)
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+    - genitive
+- id: polish-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: connectors
+  cardType: recognition
+  prompt: przed
+  answer: before
+  explanation: Takes the instrumental for place and time.
+  lemma: przed
+  target: przed
+  sentence: Przed domem stoi samochód.
+  sentenceTranslation: A car is standing in front of the house.
+  acceptedAnswers:
+    - in front of
+  grammarTags:
+    - preposition
+    - instrumental
+- id: polish-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: opinions
+  cardType: cloze
+  prompt: Ta pizza jest naprawdę ___.
+  answer: smaczna
+  explanation: Feminine form agreeing with pizza.
+  lemma: smaczny
+  target: smaczna
+  sentence: Ta pizza jest naprawdę smaczna.
+  sentenceTranslation: This pizza is really tasty.
+  acceptedAnswers:
+    - pyszna
+    - dobra
+  hint: (tasty)
+  grammarTags:
+    - adjective
+    - feminine
+- id: polish-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: work-study
+  cardType: production
+  prompt: colleague
+  answer: kolega
+  explanation: Masculine although it ends in a. A woman is koleżanka.
+  lemma: kolega
+  target: kolega
+  sentence: To jest mój kolega z biura.
+  sentenceTranslation: This is my colleague from the office.
+  acceptedAnswers:
+    - współpracownik
+  hint: (male, also a mate)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: daily-routine
+  cardType: recognition
+  prompt: kuchnia
+  answer: kitchen
+  explanation: Also means cuisine, as in polska kuchnia.
+  lemma: kuchnia
+  target: kuchnia
+  sentence: Kuchnia jest mała, ale nowa.
+  sentenceTranslation: The kitchen is small but new.
+  acceptedAnswers:
+    - cuisine
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: time-numbers
+  cardType: recognition
+  prompt: miesiąc
+  answer: month
+  explanation: Two months are dwa miesiące and five are pięć miesięcy.
+  lemma: miesiąc
+  target: miesiąc
+  sentence: Jeden miesiąc to za mało.
+  sentenceTranslation: One month is too little.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: daily-routine
+  cardType: cloze
+  prompt: Mamy ___ i dwóch synów.
+  answer: córkę
+  explanation: Córka changes to córkę in the accusative.
+  lemma: córka
+  target: córkę
+  sentence: Mamy córkę i dwóch synów.
+  sentenceTranslation: We have a daughter and two sons.
+  hint: (daughter)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - accusative
+- id: polish-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: food-dining
+  cardType: recognition
+  prompt: kurczak
+  answer: chicken
+  explanation: The food is usually kurczak, a live hen is kura.
+  lemma: kurczak
+  target: kurczak
+  sentence: Kurczak jest już w piekarniku.
+  sentenceTranslation: The chicken is already in the oven.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: travel
+  cardType: production
+  prompt: road
+  answer: droga
+  explanation: Also means way or route. The adjective droga means expensive.
+  lemma: droga
+  target: droga
+  sentence: Ta droga jest zamknięta.
+  sentenceTranslation: This road is closed.
+  acceptedAnswers:
+    - szosa
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: greetings
+  cardType: recognition
+  prompt: na razie
+  answer: see you
+  explanation: Casual goodbye between friends. It also means for the time being.
+  lemma: na razie
+  target: na razie
+  sentence: Muszę już iść, na razie!
+  sentenceTranslation: I have to go now, see you!
+  acceptedAnswers:
+    - bye for now
+    - for now
+  grammarTags:
+    - phrase
+- id: polish-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: shopping
+  cardType: cloze
+  prompt: Ten model jest ___ od tamtego.
+  answer: tańszy
+  explanation: Comparative of tani. Than is od plus genitive.
+  lemma: tani
+  target: tańszy
+  sentence: Ten model jest tańszy od tamtego.
+  sentenceTranslation: This model is cheaper than that one.
+  hint: (cheaper)
+  grammarTags:
+    - adjective
+    - comparative
+    - masculine
+- id: polish-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: health-help
+  cardType: recognition
+  prompt: toaleta
+  answer: toilet
+  explanation: Signs show a circle for women and a triangle for men.
+  lemma: toaleta
+  target: toaleta
+  sentence: Toaleta jest na pierwszym piętrze.
+  sentenceTranslation: The toilet is on the first floor.
+  acceptedAnswers:
+    - restroom
+    - bathroom
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: work-study
+  cardType: cloze
+  prompt: Codziennie ___ pracę o siódmej.
+  answer: zaczynam
+  explanation: Zaczynać is imperfective. One single start is zacząć.
+  lemma: zaczynać
+  target: zaczynam
+  sentence: Codziennie zaczynam pracę o siódmej.
+  sentenceTranslation: Every day I start work at seven.
+  hint: (I start)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: opinions
+  cardType: production
+  prompt: movie
+  answer: film
+  explanation: To watch a film is oglądać film.
+  lemma: film
+  target: film
+  sentence: Ten film jest bardzo smutny.
+  sentenceTranslation: This movie is very sad.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: daily-routine
+  cardType: recognition
+  prompt: słońce
+  answer: sun
+  explanation: Neuter noun. The ł is barely heard in normal speech.
+  lemma: słońce
+  target: słońce
+  sentence: Dzisiaj słońce świeci bardzo mocno.
+  sentenceTranslation: The sun is shining very strongly today.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: time-numbers
+  cardType: recognition
+  prompt: niedziela
+  answer: Sunday
+  explanation: On most Sundays large shops in Poland are closed.
+  lemma: niedziela
+  target: niedziela
+  sentence: Jutro jest niedziela, sklepy są zamknięte.
+  sentenceTranslation: Tomorrow is Sunday, the shops are closed.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: food-dining
+  cardType: cloze
+  prompt: Jem ___ i warzywa codziennie.
+  answer: owoce
+  explanation: Plural in Polish. One piece of fruit is owoc.
+  lemma: owoc
+  target: owoce
+  sentence: Jem owoce i warzywa codziennie.
+  sentenceTranslation: I eat fruit and vegetables every day.
+  hint: (fruit)
+  grammarTags:
+    - noun
+    - plural
+    - accusative
+- id: polish-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: travel
+  cardType: recognition
+  prompt: daleko
+  answer: far
+  explanation: Far from is daleko od plus genitive.
+  lemma: daleko
+  target: daleko
+  sentence: Czy to jest daleko stąd?
+  sentenceTranslation: Is it far from here?
+  acceptedAnswers:
+    - far away
+  grammarTags:
+    - adverb
+- id: polish-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: daily-routine
+  cardType: production
+  prompt: chair
+  answer: krzesło
+  explanation: The plural is krzesła. An armchair is fotel.
+  lemma: krzesło
+  target: krzesło
+  sentence: To krzesło jest wolne.
+  sentenceTranslation: This chair is free.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: connectors
+  cardType: recognition
+  prompt: po
+  answer: after
+  explanation: After in time takes the locative.
+  lemma: po
+  target: po
+  sentence: Po pracy idę na siłownię.
+  sentenceTranslation: After work I go to the gym.
+  acceptedAnswers:
+    - along
+  grammarTags:
+    - preposition
+    - locative
+- id: polish-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: work-study
+  cardType: cloze
+  prompt: Nie ___ tego słowa.
+  answer: znam
+  explanation: Znać is for people, places and words. Facts use wiedzieć.
+  lemma: znać
+  target: znam
+  sentence: Nie znam tego słowa.
+  sentenceTranslation: I don't know this word.
+  hint: (I know)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: health-help
+  cardType: recognition
+  prompt: lekarstwo
+  answer: medicine
+  explanation: Lek is a shorter word with the same meaning.
+  lemma: lekarstwo
+  target: lekarstwo
+  sentence: To lekarstwo jest bez recepty.
+  sentenceTranslation: This medicine is available without a prescription.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: shopping
+  cardType: cloze
+  prompt: Jaki ___ pan nosi?
+  answer: rozmiar
+  explanation: Used for clothes and shoes. For shoes people also say numer.
+  lemma: rozmiar
+  target: rozmiar
+  sentence: Jaki rozmiar pan nosi?
+  sentenceTranslation: What size do you wear, sir?
+  acceptedAnswers:
+    - numer
+  hint: (size)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+    - accusative
+- id: polish-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: opinions
+  cardType: production
+  prompt: hot
+  answer: gorący
+  explanation: For touch and drinks. Weather uses gorąco.
+  lemma: gorący
+  target: gorący
+  sentence: Uwaga, ten talerz jest gorący!
+  sentenceTranslation: Careful, this plate is hot!
+  hint: (very warm, not spicy)
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: daily-routine
+  cardType: recognition
+  prompt: oglądam
+  answer: I watch
+  explanation: For television and films. Oglądać takes the accusative.
+  lemma: oglądać
+  target: oglądam
+  sentence: Wieczorem zawsze oglądam wiadomości.
+  sentenceTranslation: In the evening I always watch the news.
+  acceptedAnswers:
+    - I'm watching
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: time-numbers
+  cardType: recognition
+  prompt: minuta
+  answer: minute
+  explanation: Two minutes are dwie minuty and five are pięć minut.
+  lemma: minuta
+  target: minuta
+  sentence: To jest tylko jedna minuta drogi.
+  sentenceTranslation: It's only one minute away.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: daily-routine
+  cardType: cloze
+  prompt: Moja ___ piecze najlepsze ciasto.
+  answer: babcia
+  explanation: Affectionate everyday word for grandmother.
+  lemma: babcia
+  target: babcia
+  sentence: Moja babcia piecze najlepsze ciasto.
+  sentenceTranslation: My grandma bakes the best cake.
+  hint: (grandma)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: food-dining
+  cardType: recognition
+  prompt: sok
+  answer: juice
+  explanation: Orange juice is sok pomarańczowy.
+  lemma: sok
+  target: sok
+  sentence: Ten sok jest z pomarańczy.
+  sentenceTranslation: This juice is made from oranges.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: shopping
+  cardType: production
+  prompt: market square
+  answer: rynek
+  explanation: The central square of an old town. On it is na rynku.
+  lemma: rynek
+  target: rynek
+  sentence: Rynek w Krakowie jest ogromny.
+  sentenceTranslation: The market square in Kraków is huge.
+  hint: (old town centre)
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: work-study
+  cardType: recognition
+  prompt: słowo
+  answer: word
+  explanation: The plural is słowa and the genitive plural is słów.
+  lemma: słowo
+  target: słowo
+  sentence: Co znaczy to słowo?
+  sentenceTranslation: What does this word mean?
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: travel
+  cardType: cloze
+  prompt: Lubimy ___ stare miasta i zamki.
+  answer: zwiedzać
+  explanation: Used for places. Visiting people is odwiedzać.
+  lemma: zwiedzać
+  target: zwiedzać
+  sentence: Lubimy zwiedzać stare miasta i zamki.
+  sentenceTranslation: We like visiting old towns and castles.
+  hint: (tour or visit places)
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+- id: polish-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: health-help
+  cardType: recognition
+  prompt: telefon alarmowy
+  answer: emergency number
+  explanation: Works for police, ambulance and fire service.
+  lemma: telefon alarmowy
+  target: telefon alarmowy
+  sentence: Telefon alarmowy w Polsce to 112.
+  sentenceTranslation: The emergency number in Poland is 112.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: connectors
+  cardType: cloze
+  prompt: Bank jest zaraz ___ poczty.
+  answer: obok
+  explanation: Takes the genitive.
+  lemma: obok
+  target: obok
+  sentence: Bank jest zaraz obok poczty.
+  sentenceTranslation: The bank is right next to the post office.
+  acceptedAnswers:
+    - koło
+  hint: (next to)
+  grammarTags:
+    - preposition
+    - genitive
+- id: polish-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: time-numbers
+  cardType: production
+  prompt: one hundred
+  answer: sto
+  explanation: Two hundred is dwieście.
+  lemma: sto
+  target: sto
+  sentence: Ten most ma ponad sto lat.
+  sentenceTranslation: This bridge is over a hundred years old.
+  grammarTags:
+    - numeral
+- id: polish-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: opinions
+  cardType: recognition
+  prompt: wolny
+  answer: free
+  explanation: Means free, not occupied, and also slow. Free of charge is darmowy.
+  lemma: wolny
+  target: wolny
+  sentence: Czy ten stolik jest wolny?
+  sentenceTranslation: Is this table free?
+  acceptedAnswers:
+    - slow
+    - vacant
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: daily-routine
+  cardType: recognition
+  prompt: ogród
+  answer: garden
+  explanation: In the garden is w ogrodzie.
+  lemma: ogród
+  target: ogród
+  sentence: Nasz ogród jest pełen kwiatów.
+  sentenceTranslation: Our garden is full of flowers.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: time-numbers
+  cardType: cloze
+  prompt: Czerwiec ma ___ dni.
+  answer: trzydzieści
+  explanation: The tens from twenty to forty have mixed endings.
+  lemma: trzydzieści
+  target: trzydzieści
+  sentence: Czerwiec ma trzydzieści dni.
+  sentenceTranslation: June has thirty days.
+  hint: (thirty)
+  grammarTags:
+    - numeral
+- id: polish-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: food-dining
+  cardType: recognition
+  prompt: kolacja
+  answer: supper
+  explanation: A lighter evening meal, often cold.
+  lemma: kolacja
+  target: kolacja
+  sentence: Kolacja będzie o siódmej.
+  sentenceTranslation: Supper will be at seven.
+  acceptedAnswers:
+    - dinner
+    - evening meal
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: travel
+  cardType: production
+  prompt: map
+  answer: mapa
+  explanation: On the map is na mapie.
+  lemma: mapa
+  target: mapa
+  sentence: Gdzie jest nasza mapa miasta?
+  sentenceTranslation: Where is our city map?
+  acceptedAnswers:
+    - plan
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: work-study
+  cardType: recognition
+  prompt: chodzę
+  answer: I go
+  explanation: Chodzić is for repeated trips. One trip now is idę.
+  lemma: chodzić
+  target: chodzę
+  sentence: Dwa razy w tygodniu chodzę na basen.
+  sentenceTranslation: I go to the swimming pool twice a week.
+  acceptedAnswers:
+    - I walk
+    - I attend
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+- id: polish-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: shopping
+  cardType: cloze
+  prompt: Czy jest ___ rozmiar tej bluzki?
+  answer: większy
+  explanation: Irregular comparative of duży. Smaller is mniejszy.
+  lemma: duży
+  target: większy
+  sentence: Czy jest większy rozmiar tej bluzki?
+  sentenceTranslation: Is there a bigger size of this blouse?
+  hint: (bigger)
+  grammarTags:
+    - adjective
+    - comparative
+    - masculine
+- id: polish-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: health-help
+  cardType: recognition
+  prompt: uwaga
+  answer: attention
+  explanation: A warning word on signs and in announcements.
+  lemma: uwaga
+  target: uwaga
+  sentence: Uwaga, pociąg wjeżdża na peron!
+  sentenceTranslation: Attention, the train is arriving at the platform!
+  acceptedAnswers:
+    - careful
+    - note
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: daily-routine
+  cardType: cloze
+  prompt: Weź parasol, bo ___ deszcz.
+  answer: pada
+  explanation: Pada deszcz is rain and pada śnieg is snow.
+  lemma: padać
+  target: pada
+  sentence: Weź parasol, bo pada deszcz.
+  sentenceTranslation: Take an umbrella because it's raining.
+  hint: (is raining)
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - third-person
+- id: polish-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: opinions
+  cardType: production
+  prompt: favourite
+  answer: ulubiony
+  explanation: Feminine is ulubiona and neuter is ulubione.
+  lemma: ulubiony
+  target: ulubiony
+  sentence: Zielony to mój ulubiony kolor.
+  sentenceTranslation: Green is my favourite colour.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: connectors
+  cardType: recognition
+  prompt: jak
+  answer: how
+  explanation: Asks how, and compares, as in biały jak śnieg.
+  lemma: jak
+  target: jak
+  sentence: Jak daleko jest do morza?
+  sentenceTranslation: How far is it to the sea?
+  acceptedAnswers:
+    - like
+    - as
+  grammarTags:
+    - question-word
+- id: polish-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: time-numbers
+  cardType: recognition
+  prompt: nigdy
+  answer: never
+  explanation: Needs nie before the verb, a double negative.
+  lemma: nigdy
+  target: nigdy
+  sentence: Nigdy nie jem śniadania.
+  sentenceTranslation: I never eat breakfast.
+  grammarTags:
+    - adverb
+- id: polish-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: food-dining
+  cardType: cloze
+  prompt: Mój chłopak nie umie ___.
+  answer: gotować
+  explanation: Also means to boil. Umieć is knowing how to do something.
+  lemma: gotować
+  target: gotować
+  sentence: Mój chłopak nie umie gotować.
+  sentenceTranslation: My boyfriend can't cook.
+  hint: (cook)
+  grammarTags:
+    - verb
+    - imperfective
+    - infinitive
+- id: polish-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: travel
+  cardType: recognition
+  prompt: plaża
+  answer: beach
+  explanation: On the beach is na plaży.
+  lemma: plaża
+  target: plaża
+  sentence: Ta plaża jest prawie pusta.
+  sentenceTranslation: This beach is almost empty.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: daily-routine
+  cardType: production
+  prompt: key
+  answer: klucz
+  explanation: Key to something is klucz do plus genitive.
+  lemma: klucz
+  target: klucz
+  sentence: Gdzie jest mój klucz do domu?
+  sentenceTranslation: Where is my house key?
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: greetings
+  cardType: recognition
+  prompt: witamy
+  answer: welcome
+  explanation: Said by hosts and seen on signs. Państwo is polite plural you.
+  lemma: witać
+  target: witamy
+  sentence: Witamy państwa w naszym hotelu.
+  sentenceTranslation: Welcome to our hotel, ladies and gentlemen.
+  acceptedAnswers:
+    - we welcome you
+  grammarTags:
+    - verb
+    - imperfective
+    - present
+    - first-person
+    - plural
+- id: polish-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: work-study
+  cardType: cloze
+  prompt: Nie ___ jeszcze pływać.
+  answer: umiem
+  explanation: Umieć is a learned skill. Móc is possibility or permission.
+  lemma: umieć
+  target: umiem
+  sentence: Nie umiem jeszcze pływać.
+  sentenceTranslation: I can't swim yet.
+  hint: (I know how to)
+  grammarTags:
+    - verb
+    - imperfective
+    - modal
+    - present
+    - first-person
+- id: polish-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: shopping
+  cardType: recognition
+  prompt: kurtka
+  answer: jacket
+  explanation: A long coat is płaszcz.
+  lemma: kurtka
+  target: kurtka
+  sentence: Ta zielona kurtka jest moja.
+  sentenceTranslation: This green jacket is mine.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: health-help
+  cardType: cloze
+  prompt: Moja córka ma wysoką ___.
+  answer: gorączkę
+  explanation: To have a fever is mieć gorączkę, in the accusative.
+  lemma: gorączka
+  target: gorączkę
+  sentence: Moja córka ma wysoką gorączkę.
+  sentenceTranslation: My daughter has a high fever.
+  acceptedAnswers:
+    - temperaturę
+  hint: (fever)
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+    - accusative
+- id: polish-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: time-numbers
+  cardType: production
+  prompt: autumn
+  answer: jesień
+  explanation: In autumn is jesienią. The noun is feminine.
+  lemma: jesień
+  target: jesień
+  sentence: Złota polska jesień jest piękna.
+  sentenceTranslation: The golden Polish autumn is beautiful.
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: connectors
+  cardType: recognition
+  prompt: jeszcze
+  answer: still
+  explanation: Means still, or more in offers. Jeszcze nie means not yet.
+  lemma: jeszcze
+  target: jeszcze
+  sentence: Czy chcesz jeszcze trochę ciasta?
+  sentenceTranslation: Would you like some more cake?
+  acceptedAnswers:
+    - yet
+    - more
+  grammarTags:
+    - adverb
+- id: polish-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: daily-routine
+  cardType: recognition
+  prompt: brudny
+  answer: dirty
+  explanation: The opposite is czysty.
+  lemma: brudny
+  target: brudny
+  sentence: Ten kubek jest brudny.
+  sentenceTranslation: This mug is dirty.
+  grammarTags:
+    - adjective
+    - masculine
+- id: polish-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: time-numbers
+  cardType: cloze
+  prompt: Autobus odjeżdża za ___ minut.
+  answer: dwadzieścia
+  explanation: Followed by the genitive plural, here minut.
+  lemma: dwadzieścia
+  target: dwadzieścia
+  sentence: Autobus odjeżdża za dwadzieścia minut.
+  sentenceTranslation: The bus leaves in twenty minutes.
+  hint: (twenty)
+  grammarTags:
+    - numeral
+- id: polish-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: food-dining
+  cardType: recognition
+  prompt: talerz
+  answer: plate
+  explanation: Plates and glasses stand in Polish, so the verb is stoi.
+  lemma: talerz
+  target: talerz
+  sentence: Twój talerz stoi na stole.
+  sentenceTranslation: Your plate is on the table.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: travel
+  cardType: production
+  prompt: bridge
+  answer: most
+  explanation: On the bridge is na moście.
+  lemma: most
+  target: most
+  sentence: Ten most jest bardzo wysoki.
+  sentenceTranslation: This bridge is very high.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: daily-routine
+  cardType: recognition
+  prompt: dziewczyna
+  answer: girl
+  explanation: Means a teenage girl or young woman, and also a girlfriend.
+  lemma: dziewczyna
+  target: dziewczyna
+  sentence: Ta dziewczyna gra na gitarze.
+  sentenceTranslation: This girl plays the guitar.
+  acceptedAnswers:
+    - girlfriend
+  grammarTags:
+    - noun
+    - feminine
+    - singular
+- id: polish-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: shopping
+  cardType: cloze
+  prompt: Ta ___ sukienka jest śliczna.
+  answer: zielona
+  explanation: Feminine form agreeing with sukienka.
+  lemma: zielony
+  target: zielona
+  sentence: Ta zielona sukienka jest śliczna.
+  sentenceTranslation: This green dress is lovely.
+  hint: (green)
+  grammarTags:
+    - adjective
+    - feminine
+- id: polish-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: health-help
+  cardType: recognition
+  prompt: ząb
+  answer: tooth
+  explanation: The plural is zęby. A dentist is dentysta.
+  lemma: ząb
+  target: ząb
+  sentence: Boli mnie ten ząb z tyłu.
+  sentenceTranslation: This tooth at the back hurts.
+  grammarTags:
+    - noun
+    - masculine
+    - singular
+- id: polish-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: connectors
+  cardType: cloze
+  prompt: Kino jest ___ bankiem a szkołą.
+  answer: między
+  explanation: Takes the instrumental for location.
+  lemma: między
+  target: między
+  sentence: Kino jest między bankiem a szkołą.
+  sentenceTranslation: The cinema is between the bank and the school.
+  acceptedAnswers:
+    - pomiędzy
+  hint: (between)
+  grammarTags:
+    - preposition
+    - instrumental
+- id: polish-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: travel
+  cardType: production
+  prompt: sea
+  answer: morze
+  explanation: To the seaside is nad morze and at the seaside is nad morzem.
+  lemma: morze
+  target: morze
+  sentence: To morze jest dość zimne.
+  sentenceTranslation: This sea is rather cold.
+  grammarTags:
+    - noun
+    - neuter
+    - singular
+- id: polish-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: opinions
+  cardType: recognition
+  prompt: smutny
+  answer: sad
+  explanation: A woman is smutna.
+  lemma: smutny
+  target: smutny
+  sentence: Dlaczego jesteś taki smutny?
+  sentenceTranslation: Why are you so sad?
+  grammarTags:
+    - adjective
+    - masculine

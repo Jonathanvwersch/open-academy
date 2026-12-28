@@ -1,0 +1,5600 @@
+- id: ukrainian-a1-001
+  level: A1
+  frequencyRank: 1
+  situation: greetings
+  cardType: recognition
+  lemma: Добрий день
+  target: Добрий день
+  prompt: Добрий день
+  answer: good day; hello
+  acceptedAnswers:
+    - good afternoon
+    - hello
+  reading: Dóbryy denʹ
+  sentence: Добрий день, мене звати Олена.
+  sentenceTranslation: Good day, my name is Olena.
+  explanation: The safe polite greeting for shops, offices and strangers from late morning to evening.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-002
+  level: A1
+  frequencyRank: 2
+  situation: health-help
+  cardType: cloze
+  lemma: Вибачте
+  target: Вибачте
+  prompt: ___, де тут туалет?
+  answer: Вибачте
+  acceptedAnswers:
+    - перепрошую
+    - пробачте
+    - даруйте
+  hint: (excuse me, polite)
+  reading: Výbachte
+  sentence: Вибачте, де тут туалет?
+  sentenceTranslation: Excuse me, where is the toilet here?
+  explanation: Works both for getting attention and for saying sorry to a stranger.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-003
+  level: A1
+  frequencyRank: 3
+  situation: greetings
+  cardType: cloze
+  lemma: Доброго ранку
+  target: Доброго ранку
+  prompt: ___, як ви спали?
+  answer: Доброго ранку
+  acceptedAnswers:
+    - добрий ранок
+  hint: (good morning)
+  reading: Dóbroho ránku
+  sentence: Доброго ранку, як ви спали?
+  sentenceTranslation: Good morning, how did you sleep?
+  explanation: Said until late morning. This greeting uses the genitive case, short for a wish.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-004
+  level: A1
+  frequencyRank: 4
+  situation: health-help
+  cardType: recognition
+  lemma: я не розумію
+  target: я не розумію
+  prompt: я не розумію
+  answer: I don't understand
+  acceptedAnswers:
+    - I do not understand
+  reading: ya ne rozumíyu
+  sentence: Вибачте, я не розумію вас.
+  sentenceTranslation: Sorry, I don't understand you.
+  explanation: Put не directly before the verb to make any sentence negative.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-005
+  level: A1
+  frequencyRank: 5
+  situation: greetings
+  cardType: recognition
+  lemma: Привіт
+  target: Привіт
+  prompt: Привіт
+  answer: hi; hello (informal)
+  acceptedAnswers:
+    - hi
+    - hello
+    - hey
+  reading: Pryvít
+  sentence: Привіт, як твої справи?
+  sentenceTranslation: Hi, how are you doing?
+  explanation: Use with friends, family and people your age. Pick Добрий день with strangers.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-006
+  level: A1
+  frequencyRank: 6
+  situation: health-help
+  cardType: cloze
+  lemma: Говоріть повільніше
+  target: Говоріть повільніше
+  prompt: ___, будь ласка, я вчуся.
+  answer: Говоріть повільніше
+  acceptedAnswers:
+    - розмовляйте повільніше
+    - кажіть повільніше
+  hint: (speak more slowly, polite)
+  reading: Hovorítʹ povílʹnishe
+  sentence: Говоріть повільніше, будь ласка, я вчуся.
+  sentenceTranslation: Speak more slowly, please, I am learning.
+  explanation: The ending -іть marks a polite or plural request.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-007
+  level: A1
+  frequencyRank: 7
+  situation: greetings
+  cardType: production
+  lemma: Дякую
+  target: Дякую
+  prompt: thank you
+  answer: Дякую
+  acceptedAnswers:
+    - дякую вам
+    - спасибі
+  hint: (one everyday word)
+  reading: Dyákuyu
+  sentence: Дякую, ви дуже добрі.
+  sentenceTranslation: Thank you, you are very kind.
+  explanation: Literally I thank. Add дуже after it for thank you very much.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-008
+  level: A1
+  frequencyRank: 8
+  situation: health-help
+  cardType: production
+  lemma: ви говорите англійською
+  target: ви говорите англійською
+  prompt: Do you speak English?
+  answer: ви говорите англійською
+  acceptedAnswers:
+    - ви говорите по-англійськи
+    - ви розмовляєте англійською
+    - чи ви говорите англійською
+  hint: (polite)
+  reading: vy hovóryte anhlíysʹkoyu
+  sentence: Вибачте, ви говорите англійською?
+  sentenceTranslation: Excuse me, do you speak English?
+  explanation: Languages after говорити take the instrumental case or по plus -ськи.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-009
+  level: A1
+  frequencyRank: 9
+  situation: greetings
+  cardType: recognition
+  lemma: Будь ласка
+  target: Будь ласка
+  prompt: Будь ласка
+  answer: please; you're welcome
+  acceptedAnswers:
+    - please
+    - you're welcome
+    - here you go
+  reading: Budʹ láska
+  sentence: Будь ласка, сідайте тут.
+  sentenceTranslation: Please, sit here.
+  explanation: One phrase covers please, you're welcome and here you go.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-010
+  level: A1
+  frequencyRank: 10
+  situation: health-help
+  cardType: recognition
+  lemma: Допоможіть
+  target: Допоможіть
+  prompt: Допоможіть
+  answer: help! (call for help)
+  acceptedAnswers:
+    - help
+    - help me
+  reading: Dopomozhítʹ
+  sentence: Допоможіть, мені дуже погано!
+  sentenceTranslation: Help, I feel very unwell!
+  explanation: A plural command that you can shout to anyone nearby.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-011
+  level: A1
+  frequencyRank: 11
+  situation: greetings
+  cardType: recognition
+  lemma: До побачення
+  target: До побачення
+  prompt: До побачення
+  answer: goodbye
+  acceptedAnswers:
+    - bye
+  reading: Do pobáchennya
+  sentence: До побачення, гарного вам дня!
+  sentenceTranslation: Goodbye, have a nice day!
+  explanation: The standard polite farewell. It literally means until seeing.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-012
+  level: A1
+  frequencyRank: 12
+  situation: shopping
+  cardType: cloze
+  lemma: Скільки це коштує
+  target: Скільки це коштує
+  prompt: ___ з доставкою додому?
+  answer: Скільки це коштує
+  acceptedAnswers:
+    - скільки коштує це
+  hint: (how much does this cost)
+  reading: Skílʹky tse kóshtuye
+  sentence: Скільки це коштує з доставкою додому?
+  sentenceTranslation: How much does this cost with home delivery?
+  explanation: Point at an item and ask this. The verb коштувати means to cost.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-013
+  level: A1
+  frequencyRank: 13
+  situation: greetings
+  cardType: recognition
+  lemma: Мене звати
+  target: Мене звати
+  prompt: Мене звати
+  answer: my name is
+  acceptedAnswers:
+    - I am called
+  reading: Mené zváty
+  sentence: Мене звати Андрій, а вас?
+  sentenceTranslation: My name is Andriy, and yours?
+  explanation: Literally they call me. No word for is or name is needed.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-014
+  level: A1
+  frequencyRank: 14
+  situation: travel
+  cardType: recognition
+  lemma: де вокзал
+  target: де вокзал
+  prompt: де вокзал
+  answer: where is the train station?
+  acceptedAnswers:
+    - where is the station
+  reading: de vokzál
+  sentence: Вибачте, будь ласка, де вокзал?
+  sentenceTranslation: Excuse me, please, where is the train station?
+  explanation: Ukrainian drops the verb is in the present, so де plus a noun is a full question.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-015
+  level: A1
+  frequencyRank: 15
+  situation: greetings
+  cardType: production
+  lemma: Дуже приємно
+  target: Дуже приємно
+  prompt: nice to meet you
+  answer: Дуже приємно
+  acceptedAnswers:
+    - приємно познайомитися
+    - радий познайомитися
+    - рада познайомитися
+  hint: (two words)
+  reading: Dúzhe pryyémno
+  sentence: Дуже приємно, я теж із Канади.
+  sentenceTranslation: Nice to meet you, I am from Canada too.
+  explanation: Literally very pleasant. Say it right after hearing a name.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-016
+  level: A1
+  frequencyRank: 16
+  situation: food-dining
+  cardType: cloze
+  lemma: Можна рахунок
+  target: Можна рахунок
+  prompt: ___, будь ласка, ми поспішаємо.
+  answer: Можна рахунок
+  acceptedAnswers:
+    - можна мені рахунок
+    - дайте рахунок
+  hint: (may I have the bill)
+  reading: Mózhna rakhúnok
+  sentence: Можна рахунок, будь ласка, ми поспішаємо.
+  sentenceTranslation: Can we have the bill, please, we are in a hurry.
+  explanation: Можна plus a noun is the easiest polite request in cafes.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-017
+  level: A1
+  frequencyRank: 17
+  situation: greetings
+  cardType: recognition
+  lemma: Як справи
+  target: Як справи
+  prompt: Як справи
+  answer: how are you?
+  acceptedAnswers:
+    - how are you
+    - how are things
+    - how's it going
+  reading: Yak správy
+  sentence: Як справи, все добре?
+  sentenceTranslation: How are things, is everything good?
+  explanation: A friendly question. A typical reply is добре or нормально.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-018
+  level: A1
+  frequencyRank: 18
+  situation: health-help
+  cardType: recognition
+  lemma: я не знаю
+  target: я не знаю
+  prompt: я не знаю
+  answer: I don't know
+  acceptedAnswers:
+    - I do not know
+  reading: ya ne znáyu
+  sentence: Вибачте, я не знаю цього слова.
+  sentenceTranslation: Sorry, I don't know this word.
+  explanation: The verb знати is fully regular, so it is a good model for -ати verbs.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-019
+  level: A1
+  frequencyRank: 19
+  situation: greetings
+  cardType: recognition
+  lemma: На добраніч
+  target: На добраніч
+  prompt: На добраніч
+  answer: good night
+  reading: Na dobránich
+  sentence: На добраніч, солодких снів!
+  sentenceTranslation: Good night, sweet dreams!
+  explanation: Said only at bedtime, never as an evening greeting.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-020
+  level: A1
+  frequencyRank: 20
+  situation: health-help
+  cardType: cloze
+  lemma: Повторіть
+  target: Повторіть
+  prompt: ___, будь ласка, ще раз.
+  answer: Повторіть
+  acceptedAnswers:
+    - скажіть
+  hint: (repeat, polite request)
+  reading: Povtorítʹ
+  sentence: Повторіть, будь ласка, ще раз.
+  sentenceTranslation: Please repeat that one more time.
+  explanation: Pair it with ще раз, meaning once more.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-021
+  level: A1
+  frequencyRank: 21
+  situation: greetings
+  cardType: cloze
+  lemma: Добрий вечір
+  target: Добрий вечір
+  prompt: ___, у вас є столик?
+  answer: Добрий вечір
+  acceptedAnswers:
+    - доброго вечора
+  hint: (good evening)
+  reading: Dóbryy véchir
+  sentence: Добрий вечір, у вас є столик?
+  sentenceTranslation: Good evening, do you have a table?
+  explanation: Вечір is masculine, so the adjective ends in -ий.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-022
+  level: A1
+  frequencyRank: 22
+  situation: food-dining
+  cardType: recognition
+  lemma: Я хочу
+  target: Я хочу
+  prompt: Я хочу
+  answer: I want
+  acceptedAnswers:
+    - I'd like
+  reading: Ya khóchu
+  sentence: Я хочу каву з молоком.
+  sentenceTranslation: I want coffee with milk.
+  explanation: Direct but not rude among friends. In a cafe можна sounds softer.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-023
+  level: A1
+  frequencyRank: 23
+  situation: greetings
+  cardType: production
+  lemma: До зустрічі
+  target: До зустрічі
+  prompt: see you later
+  answer: До зустрічі
+  acceptedAnswers:
+    - до скорого
+    - побачимося
+    - бувай
+  hint: (starts with до)
+  reading: Do zústrichi
+  sentence: До зустрічі, побачимося в суботу.
+  sentenceTranslation: See you, we will meet on Saturday.
+  explanation: Literally until the meeting. Friendly but still polite.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-024
+  level: A1
+  frequencyRank: 24
+  situation: health-help
+  cardType: cloze
+  lemma: Викличте лікаря
+  target: Викличте лікаря
+  prompt: ___, будь ласка, це терміново!
+  answer: Викличте лікаря
+  acceptedAnswers:
+    - викличте лікарку
+  hint: (call a doctor, polite)
+  reading: Výklychte líkarya
+  sentence: Викличте лікаря, будь ласка, це терміново!
+  sentenceTranslation: Please call a doctor, it's urgent!
+  explanation: Викликати means to summon. The number for an ambulance in Ukraine is 103.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-025
+  level: A1
+  frequencyRank: 25
+  situation: greetings
+  cardType: production
+  lemma: Так
+  target: Так
+  prompt: "yes"
+  answer: Так
+  acceptedAnswers:
+    - ага
+    - авжеж
+  hint: (the standard word)
+  reading: Tak
+  sentence: Так, це моя сумка.
+  sentenceTranslation: Yes, this is my bag.
+  explanation: Also means so or this way in longer sentences.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-026
+  level: A1
+  frequencyRank: 26
+  situation: health-help
+  cardType: recognition
+  lemma: я загубився
+  target: я загубився
+  prompt: я загубився
+  answer: I'm lost (man speaking)
+  acceptedAnswers:
+    - I am lost
+    - I got lost
+  reading: ya zahubývsya
+  sentence: Мені потрібна допомога, я загубився.
+  sentenceTranslation: I need help, I'm lost.
+  explanation: A woman says я загубилася, because past tense verbs agree in gender.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-027
+  level: A1
+  frequencyRank: 27
+  situation: greetings
+  cardType: recognition
+  lemma: Ні
+  target: Ні
+  prompt: Ні
+  answer: "no"
+  reading: Ni
+  sentence: Ні, дякую, я не голодна.
+  sentenceTranslation: No, thank you, I'm not hungry.
+  explanation: Ні answers a question. Не goes before a verb or adjective.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-028
+  level: A1
+  frequencyRank: 28
+  situation: shopping
+  cardType: cloze
+  lemma: Я просто дивлюся
+  target: Я просто дивлюся
+  prompt: ___, дякую за допомогу.
+  answer: Я просто дивлюся
+  acceptedAnswers:
+    - я тільки дивлюся
+    - я лише дивлюся
+    - я просто дивлюсь
+  hint: (I'm just looking)
+  reading: Ya prósto dyvlyúsya
+  sentence: Я просто дивлюся, дякую за допомогу.
+  sentenceTranslation: I'm just looking, thank you for the help.
+  explanation: A handy reply when a shop assistant offers help.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-029
+  level: A1
+  frequencyRank: 29
+  situation: greetings
+  cardType: recognition
+  lemma: Нічого страшного
+  target: Нічого страшного
+  prompt: Нічого страшного
+  answer: no problem; it's okay
+  acceptedAnswers:
+    - it's okay
+    - never mind
+    - no worries
+    - don't worry about it
+  reading: Nichóho strashnóho
+  sentence: Нічого страшного, я можу почекати.
+  sentenceTranslation: No problem, I can wait.
+  explanation: The usual reply to an apology. Literally nothing terrible.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-030
+  level: A1
+  frequencyRank: 30
+  situation: travel
+  cardType: production
+  lemma: Я з Америки
+  target: Я з Америки
+  prompt: I'm from America
+  answer: Я з Америки
+  acceptedAnswers:
+    - я зі США
+    - я з США
+    - я із Америки
+  hint: (full sentence)
+  reading: Ya z Améryky
+  sentence: Я з Америки, а ви звідки?
+  sentenceTranslation: I'm from America, and where are you from?
+  explanation: З takes the genitive, so Америка becomes Америки.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-031
+  level: A1
+  frequencyRank: 31
+  situation: greetings
+  cardType: recognition
+  lemma: Смачного
+  target: Смачного
+  prompt: Смачного
+  answer: enjoy your meal
+  acceptedAnswers:
+    - bon appetit
+    - enjoy your food
+  reading: Smachnóho
+  sentence: Смачного, обід на столі!
+  sentenceTranslation: Enjoy your meal, lunch is on the table!
+  explanation: Said before eating. The usual answer is дякую.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-032
+  level: A1
+  frequencyRank: 32
+  situation: health-help
+  cardType: cloze
+  lemma: Як це сказати
+  target: Як це сказати
+  prompt: ___ українською мовою?
+  answer: Як це сказати
+  acceptedAnswers:
+    - як сказати це
+  hint: (how to say this)
+  reading: Yak tse skazáty
+  sentence: Як це сказати українською мовою?
+  sentenceTranslation: How do you say this in Ukrainian?
+  explanation: Uses the bare infinitive сказати, so no person is named.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-033
+  level: A1
+  frequencyRank: 33
+  situation: greetings
+  cardType: recognition
+  lemma: Ласкаво просимо
+  target: Ласкаво просимо
+  prompt: Ласкаво просимо
+  answer: welcome (to a place)
+  acceptedAnswers:
+    - welcome
+  reading: Laskávo prósymo
+  sentence: Ласкаво просимо до нашого міста!
+  sentenceTranslation: Welcome to our city!
+  explanation: You will see this on signs and at entrances. До is followed by the genitive.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-034
+  level: A1
+  frequencyRank: 34
+  situation: travel
+  cardType: recognition
+  lemma: тут вільно
+  target: тут вільно
+  prompt: тут вільно
+  answer: is this seat free?
+  acceptedAnswers:
+    - is it free here
+    - is this free
+    - is this place free
+  reading: tut vílʹno
+  sentence: Вибачте, а тут вільно зараз?
+  sentenceTranslation: Excuse me, is this seat free now?
+  explanation: Ask this on trains and in cafes before sitting down.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-035
+  level: A1
+  frequencyRank: 35
+  situation: greetings
+  cardType: production
+  lemma: Будьмо
+  target: Будьмо
+  prompt: Cheers! (toast)
+  answer: Будьмо
+  acceptedAnswers:
+    - за здоров'я
+    - на здоров'я
+  hint: (one word)
+  reading: Búdʹmo
+  sentence: Будьмо, друзі, за вашу родину!
+  sentenceTranslation: Cheers, friends, to your family!
+  explanation: Literally let us be. Often answered with a loud гей.
+  grammarTags:
+    - phrase
+- id: ukrainian-a1-036
+  level: A1
+  frequencyRank: 36
+  situation: connectors
+  cardType: cloze
+  lemma: я
+  target: я
+  prompt: Привіт, ___ студент із Польщі.
+  answer: я
+  hint: (I)
+  reading: ya
+  sentence: Привіт, я студент із Польщі.
+  sentenceTranslation: Hi, I am a student from Poland.
+  explanation: The verb am is simply left out in the present tense.
+  grammarTags:
+    - pronoun
+    - nominative
+- id: ukrainian-a1-037
+  level: A1
+  frequencyRank: 37
+  situation: daily-routine
+  cardType: recognition
+  lemma: вдома
+  target: вдома
+  prompt: вдома
+  answer: at home
+  acceptedAnswers:
+    - home
+  reading: vdóma
+  sentence: Увечері я завжди вдома.
+  sentenceTranslation: In the evening I am always at home.
+  explanation: Means location only. For motion towards home use додому.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-038
+  level: A1
+  frequencyRank: 38
+  situation: connectors
+  cardType: recognition
+  lemma: ти
+  target: ти
+  prompt: ти
+  answer: you (one person, informal)
+  acceptedAnswers:
+    - you
+  reading: ty
+  sentence: Скажи, ти вже вдома?
+  sentenceTranslation: Tell me, are you home already?
+  explanation: Use ти with friends, children and relatives.
+  grammarTags:
+    - pronoun
+    - nominative
+- id: ukrainian-a1-039
+  level: A1
+  frequencyRank: 39
+  situation: work-study
+  cardType: cloze
+  lemma: працювати
+  target: працюю
+  prompt: Я ___ в банку п'ять років.
+  answer: працюю
+  hint: (I work)
+  reading: pratsyúyu
+  sentence: Я працюю в банку п'ять років.
+  sentenceTranslation: I have worked at a bank for five years.
+  explanation: Ukrainian uses the present tense for actions that started earlier and continue.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+- id: ukrainian-a1-040
+  level: A1
+  frequencyRank: 40
+  situation: shopping
+  cardType: recognition
+  lemma: є
+  target: є
+  prompt: є
+  answer: there is; to have
+  acceptedAnswers:
+    - is
+    - there is
+    - have
+    - are
+  reading: ye
+  sentence: У вас є свіжий хліб?
+  sentenceTranslation: Do you have fresh bread?
+  explanation: У вас є means you have, literally at you there is.
+  grammarTags:
+    - verb
+    - present
+- id: ukrainian-a1-041
+  level: A1
+  frequencyRank: 41
+  situation: food-dining
+  cardType: cloze
+  lemma: вода
+  target: воду
+  prompt: Дайте, будь ласка, холодну ___.
+  answer: воду
+  acceptedAnswers:
+    - водичку
+  hint: (water)
+  reading: vódu
+  sentence: Дайте, будь ласка, холодну воду.
+  sentenceTranslation: Give me cold water, please.
+  explanation: Feminine nouns in -а change to -у when they are the object.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: ukrainian-a1-042
+  level: A1
+  frequencyRank: 42
+  situation: connectors
+  cardType: recognition
+  lemma: це
+  target: це
+  prompt: це
+  answer: this is; this
+  acceptedAnswers:
+    - this
+    - it is
+    - that is
+  reading: tse
+  sentence: Дивись, це наш новий дім.
+  sentenceTranslation: Look, this is our new house.
+  explanation: Це works for this is and these are without changing form.
+  grammarTags:
+    - pronoun
+    - demonstrative
+- id: ukrainian-a1-043
+  level: A1
+  frequencyRank: 43
+  situation: travel
+  cardType: cloze
+  lemma: їхати
+  target: їдемо
+  prompt: Завтра ми ___ до Одеси поїздом.
+  answer: їдемо
+  hint: (we are going, by vehicle)
+  reading: yídemo
+  sentence: Завтра ми їдемо до Одеси поїздом.
+  sentenceTranslation: Tomorrow we are going to Odesa by train.
+  explanation: Їхати is travel by transport. Йти is travel on foot.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - plural
+- id: ukrainian-a1-044
+  level: A1
+  frequencyRank: 44
+  situation: daily-routine
+  cardType: recognition
+  lemma: жити
+  target: живу
+  prompt: живу
+  answer: I live
+  acceptedAnswers:
+    - I am living
+  reading: zhyvú
+  sentence: Я живу у Львові з батьками.
+  sentenceTranslation: I live in Lviv with my parents.
+  explanation: The stem gains в before the endings, as in живу and живеш.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+- id: ukrainian-a1-045
+  level: A1
+  frequencyRank: 45
+  situation: time-numbers
+  cardType: recognition
+  lemma: сьогодні
+  target: сьогодні
+  prompt: сьогодні
+  answer: today
+  reading: sʹohódni
+  sentence: Яка сьогодні погода у Києві?
+  sentenceTranslation: What is the weather like in Kyiv today?
+  explanation: The ь softens с, so say a soft s before the о.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-046
+  level: A1
+  frequencyRank: 46
+  situation: greetings
+  cardType: cloze
+  lemma: ви
+  target: ви
+  prompt: Перепрошую, ___ пан Коваленко?
+  answer: ви
+  hint: (you, polite)
+  reading: vy
+  sentence: Перепрошую, ви пан Коваленко?
+  sentenceTranslation: Excuse me, are you Mr Kovalenko?
+  explanation: Ви is polite for one person and also the plural for any group.
+  grammarTags:
+    - pronoun
+    - nominative
+- id: ukrainian-a1-047
+  level: A1
+  frequencyRank: 47
+  situation: connectors
+  cardType: production
+  lemma: він
+  target: він
+  prompt: he
+  answer: він
+  reading: vin
+  sentence: Мій брат — лікар, і він багато працює.
+  sentenceTranslation: My brother is a doctor, and he works a lot.
+  explanation: Also replaces any masculine noun, such as стіл or хліб.
+  grammarTags:
+    - pronoun
+    - nominative
+- id: ukrainian-a1-048
+  level: A1
+  frequencyRank: 48
+  situation: health-help
+  cardType: recognition
+  lemma: боліти
+  target: болить
+  prompt: болить
+  answer: hurts
+  acceptedAnswers:
+    - aches
+    - is hurting
+  reading: bolýtʹ
+  sentence: Лікарю, у мене болить голова.
+  sentenceTranslation: Doctor, my head hurts.
+  explanation: The body part is the subject, so голова болить means my head hurts.
+  grammarTags:
+    - verb
+    - present
+    - third-person
+    - singular
+- id: ukrainian-a1-049
+  level: A1
+  frequencyRank: 49
+  situation: connectors
+  cardType: recognition
+  lemma: вона
+  target: вона
+  prompt: вона
+  answer: she
+  acceptedAnswers:
+    - it
+  reading: voná
+  sentence: Це Ірина, вона моя сестра.
+  sentenceTranslation: This is Iryna, she is my sister.
+  explanation: Also replaces any feminine noun, such as книга.
+  grammarTags:
+    - pronoun
+    - nominative
+- id: ukrainian-a1-050
+  level: A1
+  frequencyRank: 50
+  situation: opinions
+  cardType: cloze
+  lemma: любити
+  target: люблю
+  prompt: Я дуже ___ українську музику.
+  answer: люблю
+  acceptedAnswers:
+    - обожнюю
+  hint: (I love)
+  reading: lyublyú
+  sentence: Я дуже люблю українську музику.
+  sentenceTranslation: I really love Ukrainian music.
+  explanation: An extra л appears only in the я form and the they form.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+- id: ukrainian-a1-051
+  level: A1
+  frequencyRank: 51
+  situation: food-dining
+  cardType: recognition
+  lemma: хліб
+  target: хліб
+  prompt: хліб
+  answer: bread
+  reading: khlib
+  sentence: На столі свіжий хліб і масло.
+  sentenceTranslation: There is fresh bread and butter on the table.
+  explanation: Final б stays voiced in Ukrainian, unlike in Russian.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-052
+  level: A1
+  frequencyRank: 52
+  situation: time-numbers
+  cardType: cloze
+  lemma: завтра
+  target: завтра
+  prompt: Сьогодні я зайнятий, але ___ вільний.
+  answer: завтра
+  hint: (tomorrow)
+  reading: závtra
+  sentence: Сьогодні я зайнятий, але завтра вільний.
+  sentenceTranslation: Today I am busy, but tomorrow I am free.
+  explanation: Works with future verbs and with the present for fixed plans.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-053
+  level: A1
+  frequencyRank: 53
+  situation: travel
+  cardType: recognition
+  lemma: міст
+  target: міст
+  prompt: міст
+  answer: bridge
+  reading: mist
+  sentence: Цей старий міст дуже красивий.
+  sentenceTranslation: This old bridge is very beautiful.
+  explanation: Do not confuse it with місто, which means city.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-054
+  level: A1
+  frequencyRank: 54
+  situation: connectors
+  cardType: recognition
+  lemma: ми
+  target: ми
+  prompt: ми
+  answer: we
+  reading: my
+  sentence: Сьогодні ми йдемо в кіно.
+  sentenceTranslation: Today we are going to the cinema.
+  explanation: Often dropped when the verb ending already shows the person.
+  grammarTags:
+    - pronoun
+    - nominative
+- id: ukrainian-a1-055
+  level: A1
+  frequencyRank: 55
+  situation: daily-routine
+  cardType: recognition
+  lemma: мама
+  target: мама
+  prompt: мама
+  answer: mum; mom
+  acceptedAnswers:
+    - mom
+    - mum
+    - mother
+  reading: máma
+  sentence: Моя мама готує смачний борщ.
+  sentenceTranslation: My mum cooks tasty borscht.
+  explanation: When you call her directly, say мамо in the vocative.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-056
+  level: A1
+  frequencyRank: 56
+  situation: food-dining
+  cardType: production
+  lemma: кава
+  target: кава
+  prompt: coffee
+  answer: кава
+  reading: káva
+  sentence: Ця кава дуже гаряча.
+  sentenceTranslation: This coffee is very hot.
+  explanation: Feminine in Ukrainian, so say моя кава.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-057
+  level: A1
+  frequencyRank: 57
+  situation: connectors
+  cardType: production
+  lemma: вони
+  target: вони
+  prompt: they
+  answer: вони
+  reading: voný
+  sentence: Де діти, чому вони мовчать?
+  sentenceTranslation: Where are the children, why are they silent?
+  explanation: One form covers all genders.
+  grammarTags:
+    - pronoun
+    - nominative
+- id: ukrainian-a1-058
+  level: A1
+  frequencyRank: 58
+  situation: work-study
+  cardType: recognition
+  lemma: вчитися
+  target: вчуся
+  prompt: вчуся
+  answer: I study
+  acceptedAnswers:
+    - I am studying
+    - I learn
+    - I am learning
+  reading: vchúsya
+  sentence: Я вчуся в університеті у Харкові.
+  sentenceTranslation: I study at a university in Kharkiv.
+  explanation: The ending -ся marks a reflexive verb.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+- id: ukrainian-a1-059
+  level: A1
+  frequencyRank: 59
+  situation: daily-routine
+  cardType: production
+  lemma: тато
+  target: тато
+  prompt: dad
+  answer: тато
+  acceptedAnswers:
+    - татко
+    - батько
+  hint: (informal)
+  reading: táto
+  sentence: Мій тато працює водієм.
+  sentenceTranslation: My dad works as a driver.
+  explanation: Masculine even though it ends in -о. The vocative is тату.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-060
+  level: A1
+  frequencyRank: 60
+  situation: shopping
+  cardType: cloze
+  lemma: великий
+  target: великий
+  prompt: Це дуже ___ магазин одягу.
+  answer: великий
+  hint: (big)
+  reading: velýkyy
+  sentence: Це дуже великий магазин одягу.
+  sentenceTranslation: This is a very big clothes shop.
+  explanation: Masculine adjectives end in -ий and feminine ones in -а.
+  grammarTags:
+    - adjective
+    - masculine
+    - nominative
+- id: ukrainian-a1-061
+  level: A1
+  frequencyRank: 61
+  situation: opinions
+  cardType: recognition
+  lemma: добре
+  target: добре
+  prompt: добре
+  answer: well; good; okay
+  acceptedAnswers:
+    - well
+    - good
+    - fine
+    - ok
+  reading: dóbre
+  sentence: Ти дуже добре говориш українською.
+  sentenceTranslation: You speak Ukrainian very well.
+  explanation: An adverb. It is also the usual way to say okay.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-062
+  level: A1
+  frequencyRank: 62
+  situation: connectors
+  cardType: recognition
+  lemma: що
+  target: що
+  prompt: що
+  answer: what
+  reading: shcho
+  sentence: Скажи, що ти робиш?
+  sentenceTranslation: Tell me, what are you doing?
+  explanation: The letter щ is said as sh plus ch. Що also links clauses as that.
+  grammarTags:
+    - pronoun
+    - interrogative
+- id: ukrainian-a1-063
+  level: A1
+  frequencyRank: 63
+  situation: daily-routine
+  cardType: recognition
+  lemma: йти
+  target: йду
+  prompt: йду
+  answer: I am going (on foot)
+  acceptedAnswers:
+    - I go
+    - I'm walking
+    - I am going
+  reading: ydu
+  sentence: Я вже йду додому пішки.
+  sentenceTranslation: I am already going home on foot.
+  explanation: The infinitive is йти or іти. Use їду when you go by vehicle.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+- id: ukrainian-a1-064
+  level: A1
+  frequencyRank: 64
+  situation: travel
+  cardType: recognition
+  lemma: місто
+  target: місто
+  prompt: місто
+  answer: city; town
+  acceptedAnswers:
+    - city
+    - town
+  reading: místo
+  sentence: Львів — дуже старе місто.
+  sentenceTranslation: Lviv is a very old city.
+  explanation: Do not confuse it with місце, which means place.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+- id: ukrainian-a1-065
+  level: A1
+  frequencyRank: 65
+  situation: time-numbers
+  cardType: cloze
+  lemma: два
+  target: два
+  prompt: У мене є ___ квитки в театр.
+  answer: два
+  hint: (two)
+  reading: dva
+  sentence: У мене є два квитки в театр.
+  sentenceTranslation: I have two theatre tickets.
+  explanation: Два goes with masculine and neuter nouns, дві with feminine nouns.
+  grammarTags:
+    - numeral
+- id: ukrainian-a1-066
+  level: A1
+  frequencyRank: 66
+  situation: food-dining
+  cardType: recognition
+  lemma: суп
+  target: суп
+  prompt: суп
+  answer: soup
+  reading: sup
+  sentence: Цей овочевий суп без м'яса.
+  sentenceTranslation: This vegetable soup is without meat.
+  explanation: Borscht is so important that it is not usually called суп.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-067
+  level: A1
+  frequencyRank: 67
+  situation: connectors
+  cardType: cloze
+  lemma: хто
+  target: хто
+  prompt: Тату, ___ там за дверима?
+  answer: хто
+  hint: (who)
+  reading: khto
+  sentence: Тату, хто там за дверима?
+  sentenceTranslation: Dad, who is there behind the door?
+  explanation: Always takes a singular verb.
+  grammarTags:
+    - pronoun
+    - interrogative
+- id: ukrainian-a1-068
+  level: A1
+  frequencyRank: 68
+  situation: time-numbers
+  cardType: production
+  lemma: один
+  target: один
+  prompt: one (masculine)
+  answer: один
+  hint: (counting form)
+  reading: odýn
+  sentence: У мене тільки один брат.
+  sentenceTranslation: I have only one brother.
+  explanation: The feminine is одна and the neuter is одне.
+  grammarTags:
+    - numeral
+- id: ukrainian-a1-069
+  level: A1
+  frequencyRank: 69
+  situation: connectors
+  cardType: production
+  lemma: де
+  target: де
+  prompt: where (location)
+  answer: де
+  hint: (not direction)
+  reading: de
+  sentence: Не знаю, де мої ключі.
+  sentenceTranslation: I don't know where my keys are.
+  explanation: For motion to a place use куди instead.
+  grammarTags:
+    - adverb
+    - interrogative
+- id: ukrainian-a1-070
+  level: A1
+  frequencyRank: 70
+  situation: daily-routine
+  cardType: recognition
+  lemma: друг
+  target: друг
+  prompt: друг
+  answer: friend (male, close)
+  acceptedAnswers:
+    - friend
+  reading: druh
+  sentence: Мій друг грає на гітарі.
+  sentenceTranslation: My friend plays the guitar.
+  explanation: A female friend is подруга. The plural is друзі.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-071
+  level: A1
+  frequencyRank: 71
+  situation: travel
+  cardType: cloze
+  lemma: поїзд
+  target: поїзд
+  prompt: Наш ___ запізнюється на годину.
+  answer: поїзд
+  acceptedAnswers:
+    - потяг
+  hint: (train)
+  reading: póyizd
+  sentence: Наш поїзд запізнюється на годину.
+  sentenceTranslation: Our train is an hour late.
+  explanation: Also spelled потяг, which is equally common.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-072
+  level: A1
+  frequencyRank: 72
+  situation: health-help
+  cardType: recognition
+  lemma: аптека
+  target: аптека
+  prompt: аптека
+  answer: pharmacy
+  acceptedAnswers:
+    - drugstore
+    - chemist
+  reading: aptéka
+  sentence: Скажіть, де найближча аптека?
+  sentenceTranslation: Tell me, where is the nearest pharmacy?
+  explanation: Look for a green cross. Many in cities open around the clock.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-073
+  level: A1
+  frequencyRank: 73
+  situation: daily-routine
+  cardType: cloze
+  lemma: робити
+  target: робить
+  prompt: Що твій син ___ увечері?
+  answer: робить
+  hint: (does)
+  reading: róbytʹ
+  sentence: Що твій син робить увечері?
+  sentenceTranslation: What does your son do in the evening?
+  explanation: The basic verb for doing and making. The я form is роблю.
+  grammarTags:
+    - verb
+    - present
+    - third-person
+    - singular
+- id: ukrainian-a1-074
+  level: A1
+  frequencyRank: 74
+  situation: food-dining
+  cardType: cloze
+  lemma: овочі
+  target: овочів
+  prompt: Моя мама купила багато ___.
+  answer: овочів
+  hint: (vegetables, after a lot of)
+  reading: óvochiv
+  sentence: Моя мама купила багато овочів.
+  sentenceTranslation: My mum bought a lot of vegetables.
+  explanation: Багато takes the genitive plural, here with -ів.
+  grammarTags:
+    - noun
+    - plural
+    - genitive
+- id: ukrainian-a1-075
+  level: A1
+  frequencyRank: 75
+  situation: work-study
+  cardType: recognition
+  lemma: робота
+  target: робота
+  prompt: робота
+  answer: work; job
+  acceptedAnswers:
+    - work
+    - job
+  reading: robóta
+  sentence: Моя робота дуже цікава.
+  sentenceTranslation: My job is very interesting.
+  explanation: To say at work, use на роботі.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-076
+  level: A1
+  frequencyRank: 76
+  situation: shopping
+  cardType: recognition
+  lemma: гроші
+  target: гроші
+  prompt: гроші
+  answer: money
+  reading: hróshi
+  sentence: Мої гроші лежать у сумці.
+  sentenceTranslation: My money is in the bag.
+  explanation: Always plural in Ukrainian, so the verb is plural too.
+  grammarTags:
+    - noun
+    - plural
+    - nominative
+- id: ukrainian-a1-077
+  level: A1
+  frequencyRank: 77
+  situation: time-numbers
+  cardType: recognition
+  lemma: три
+  target: три
+  prompt: три
+  answer: three
+  acceptedAnswers:
+    - "3"
+  reading: try
+  sentence: Ми чекаємо вже три години.
+  sentenceTranslation: We have been waiting for three hours already.
+  explanation: After 2, 3 and 4 the noun stands in the nominative plural.
+  grammarTags:
+    - numeral
+- id: ukrainian-a1-078
+  level: A1
+  frequencyRank: 78
+  situation: connectors
+  cardType: recognition
+  lemma: і
+  target: і
+  prompt: і
+  answer: and
+  reading: i
+  sentence: Мій тато і мама зараз тут.
+  sentenceTranslation: My dad and mum are here now.
+  explanation: Changes to й or та for smoother sound between vowels.
+  grammarTags:
+    - conjunction
+- id: ukrainian-a1-079
+  level: A1
+  frequencyRank: 79
+  situation: daily-routine
+  cardType: cloze
+  lemma: мати
+  target: маю
+  prompt: Сьогодні я ___ багато часу.
+  answer: маю
+  hint: (I have)
+  reading: máyu
+  sentence: Сьогодні я маю багато часу.
+  sentenceTranslation: I have a lot of time today.
+  explanation: A one-word alternative to у мене є.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+- id: ukrainian-a1-080
+  level: A1
+  frequencyRank: 80
+  situation: connectors
+  cardType: production
+  lemma: але
+  target: але
+  prompt: but
+  answer: але
+  acceptedAnswers:
+    - проте
+    - однак
+    - та
+  hint: (most common word)
+  reading: alé
+  sentence: Квартира маленька, але гарна.
+  sentenceTranslation: The flat is small but nice.
+  explanation: A comma always goes before it.
+  grammarTags:
+    - conjunction
+- id: ukrainian-a1-081
+  level: A1
+  frequencyRank: 81
+  situation: food-dining
+  cardType: recognition
+  lemma: фрукти
+  target: фрукти
+  prompt: фрукти
+  answer: fruit
+  acceptedAnswers:
+    - fruits
+  reading: frúkty
+  sentence: Свіжі фрукти лежать у холодильнику.
+  sentenceTranslation: Fresh fruit is in the fridge.
+  explanation: Plural in Ukrainian where English uses a singular.
+  grammarTags:
+    - noun
+    - plural
+    - nominative
+- id: ukrainian-a1-082
+  level: A1
+  frequencyRank: 82
+  situation: work-study
+  cardType: recognition
+  lemma: ручка
+  target: ручка
+  prompt: ручка
+  answer: pen
+  acceptedAnswers:
+    - handle
+  reading: rúchka
+  sentence: Чия це синя ручка?
+  sentenceTranslation: Whose blue pen is this?
+  explanation: Also means door handle or a little hand.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-083
+  level: A1
+  frequencyRank: 83
+  situation: opinions
+  cardType: cloze
+  lemma: гарний
+  target: гарна
+  prompt: Яка ___ сьогодні погода!
+  answer: гарна
+  acceptedAnswers:
+    - чудова
+    - хороша
+    - прекрасна
+  hint: (nice, beautiful)
+  reading: hárna
+  sentence: Яка гарна сьогодні погода!
+  sentenceTranslation: What nice weather it is today!
+  explanation: Погода is feminine, so the adjective ends in -а.
+  grammarTags:
+    - adjective
+    - feminine
+    - nominative
+- id: ukrainian-a1-084
+  level: A1
+  frequencyRank: 84
+  situation: daily-routine
+  cardType: recognition
+  lemma: дім
+  target: дім
+  prompt: дім
+  answer: house; home
+  acceptedAnswers:
+    - house
+    - home
+  reading: dim
+  sentence: Наш дім стоїть біля річки.
+  sentenceTranslation: Our house stands by the river.
+  explanation: The vowel і becomes о in other forms, as in дому and доми.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-085
+  level: A1
+  frequencyRank: 85
+  situation: connectors
+  cardType: cloze
+  lemma: на
+  target: на
+  prompt: Твої окуляри лежать ___ столі.
+  answer: на
+  hint: (on)
+  reading: na
+  sentence: Твої окуляри лежать на столі.
+  sentenceTranslation: Your glasses are lying on the table.
+  explanation: With location it takes the locative case, so стіл becomes столі.
+  grammarTags:
+    - preposition
+    - locative
+- id: ukrainian-a1-086
+  level: A1
+  frequencyRank: 86
+  situation: shopping
+  cardType: recognition
+  lemma: новий
+  target: новий
+  prompt: новий
+  answer: new
+  reading: novýy
+  sentence: Мій новий телефон зовсім маленький.
+  sentenceTranslation: My new phone is really small.
+  explanation: The opposite is старий.
+  grammarTags:
+    - adjective
+    - masculine
+    - nominative
+- id: ukrainian-a1-087
+  level: A1
+  frequencyRank: 87
+  situation: health-help
+  cardType: cloze
+  lemma: могти
+  target: можу
+  prompt: Вибачте, я не ___ прийти завтра.
+  answer: можу
+  hint: (I can)
+  reading: mózhu
+  sentence: Вибачте, я не можу прийти завтра.
+  sentenceTranslation: Sorry, I can't come tomorrow.
+  explanation: Г changes to ж before the endings, as in можу and можеш.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+- id: ukrainian-a1-088
+  level: A1
+  frequencyRank: 88
+  situation: time-numbers
+  cardType: cloze
+  lemma: година
+  target: година
+  prompt: Скажіть, будь ласка, котра ___?
+  answer: година
+  hint: (hour, used to ask the time)
+  reading: hodýna
+  sentence: Скажіть, будь ласка, котра година?
+  sentenceTranslation: Please tell me, what time is it?
+  explanation: Котра година is the correct way to ask the time.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-089
+  level: A1
+  frequencyRank: 89
+  situation: food-dining
+  cardType: production
+  lemma: масло
+  target: масло
+  prompt: butter
+  answer: масло
+  reading: máslo
+  sentence: Свіже масло лежить у холодильнику.
+  sentenceTranslation: Fresh butter is in the fridge.
+  explanation: Cooking oil is олія, so keep the two apart.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+- id: ukrainian-a1-090
+  level: A1
+  frequencyRank: 90
+  situation: daily-routine
+  cardType: recognition
+  lemma: сестра
+  target: сестра
+  prompt: сестра
+  answer: sister
+  reading: sestrá
+  sentence: Моя старша сестра живе в Італії.
+  sentenceTranslation: My older sister lives in Italy.
+  explanation: The plural is сестри with the stress on the first syllable.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-091
+  level: A1
+  frequencyRank: 91
+  situation: travel
+  cardType: production
+  lemma: квиток
+  target: квиток
+  prompt: ticket
+  answer: квиток
+  acceptedAnswers:
+    - білет
+  hint: (for travel)
+  reading: kvytók
+  sentence: Це мій квиток на автобус.
+  sentenceTranslation: This is my bus ticket.
+  explanation: The о drops out in other forms, as in два квитки.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-092
+  level: A1
+  frequencyRank: 92
+  situation: work-study
+  cardType: cloze
+  lemma: офіс
+  target: офіс
+  prompt: Наш ___ на п'ятому поверсі.
+  answer: офіс
+  hint: (office)
+  reading: ófis
+  sentence: Наш офіс на п'ятому поверсі.
+  sentenceTranslation: Our office is on the fifth floor.
+  explanation: In the office is в офісі.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-093
+  level: A1
+  frequencyRank: 93
+  situation: opinions
+  cardType: production
+  lemma: думати
+  target: думаю
+  prompt: I think
+  answer: думаю
+  acceptedAnswers:
+    - я думаю
+    - вважаю
+    - гадаю
+  hint: (most common verb)
+  reading: dúmayu
+  sentence: Я думаю, що він має рацію.
+  sentenceTranslation: I think that he is right.
+  explanation: Put a comma and що after it to give an opinion.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+- id: ukrainian-a1-094
+  level: A1
+  frequencyRank: 94
+  situation: connectors
+  cardType: recognition
+  lemma: тут
+  target: тут
+  prompt: тут
+  answer: here
+  reading: tut
+  sentence: Моя подруга живе тут недалеко.
+  sentenceTranslation: My friend lives not far from here.
+  explanation: Used for location. Сюди means to here.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-095
+  level: A1
+  frequencyRank: 95
+  situation: travel
+  cardType: recognition
+  lemma: автобус
+  target: автобус
+  prompt: автобус
+  answer: bus
+  reading: avtóbus
+  sentence: Перший автобус їде о шостій.
+  sentenceTranslation: The first bus leaves at six.
+  explanation: By bus is автобусом, with no preposition.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-096
+  level: A1
+  frequencyRank: 96
+  situation: health-help
+  cardType: recognition
+  lemma: лікар
+  target: лікар
+  prompt: лікар
+  answer: doctor
+  acceptedAnswers:
+    - physician
+  reading: líkar
+  sentence: Наш лікар говорить англійською.
+  sentenceTranslation: Our doctor speaks English.
+  explanation: A female doctor is лікарка.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-097
+  level: A1
+  frequencyRank: 97
+  situation: food-dining
+  cardType: recognition
+  lemma: чай
+  target: чай
+  prompt: чай
+  answer: tea
+  reading: chay
+  sentence: Мій чай ще дуже гарячий.
+  sentenceTranslation: My tea is still very hot.
+  explanation: Masculine, so it is чорний чай or зелений чай.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-098
+  level: A1
+  frequencyRank: 98
+  situation: daily-routine
+  cardType: recognition
+  lemma: вставати
+  target: встаю
+  prompt: встаю
+  answer: I get up
+  acceptedAnswers:
+    - I'm getting up
+    - I wake up
+    - I stand up
+  reading: vstayú
+  sentence: Я встаю о сьомій ранку.
+  sentenceTranslation: I get up at seven in the morning.
+  explanation: Verbs in -авати lose -ва- in the present.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+- id: ukrainian-a1-099
+  level: A1
+  frequencyRank: 99
+  situation: time-numbers
+  cardType: recognition
+  lemma: чотири
+  target: чотири
+  prompt: чотири
+  answer: four
+  acceptedAnswers:
+    - "4"
+  reading: chotýry
+  sentence: У моєї тітки чотири коти.
+  sentenceTranslation: My aunt has four cats.
+  explanation: Takes the nominative plural, just like два and три.
+  grammarTags:
+    - numeral
+- id: ukrainian-a1-100
+  level: A1
+  frequencyRank: 100
+  situation: connectors
+  cardType: production
+  lemma: там
+  target: там
+  prompt: there (location)
+  answer: там
+  hint: (not direction)
+  reading: tam
+  sentence: Аптека там, біля банку.
+  sentenceTranslation: The pharmacy is there, near the bank.
+  explanation: The opposite of тут. For motion use туди.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-101
+  level: A1
+  frequencyRank: 101
+  situation: work-study
+  cardType: recognition
+  lemma: вивчати
+  target: вивчаємо
+  prompt: вивчаємо
+  answer: we learn; we study
+  acceptedAnswers:
+    - we are learning
+    - we study
+    - we learn
+    - we are studying
+  reading: vyvcháyemo
+  sentence: Ми вивчаємо нові слова щодня.
+  sentenceTranslation: We learn new words every day.
+  explanation: Takes a direct object, unlike вчитися.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - plural
+- id: ukrainian-a1-102
+  level: A1
+  frequencyRank: 102
+  situation: daily-routine
+  cardType: recognition
+  lemma: дитина
+  target: діти
+  prompt: діти
+  answer: children
+  acceptedAnswers:
+    - kids
+  reading: díty
+  sentence: Наші діти граються у дворі.
+  sentenceTranslation: Our children are playing in the yard.
+  explanation: An irregular plural. The singular is дитина.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - plural
+- id: ukrainian-a1-103
+  level: A1
+  frequencyRank: 103
+  situation: travel
+  cardType: cloze
+  lemma: зупинка
+  target: зупинка
+  prompt: Наступна ___ називається Оперний театр.
+  answer: зупинка
+  hint: (stop, for buses and trams)
+  reading: zupýnka
+  sentence: Наступна зупинка називається Оперний театр.
+  sentenceTranslation: The next stop is called Opera Theatre.
+  explanation: Announcements in transport use this exact phrase.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-104
+  level: A1
+  frequencyRank: 104
+  situation: shopping
+  cardType: production
+  lemma: магазин
+  target: магазин
+  prompt: shop
+  answer: магазин
+  acceptedAnswers:
+    - крамниця
+    - маркет
+  hint: (general word)
+  reading: mahazýn
+  sentence: Цей магазин відкритий до десятої.
+  sentenceTranslation: This shop is open until ten.
+  explanation: Крамниця is an older word that is popular again.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-105
+  level: A1
+  frequencyRank: 105
+  situation: health-help
+  cardType: recognition
+  lemma: голова
+  target: голова
+  prompt: голова
+  answer: head
+  reading: holová
+  sentence: У неї сильно болить голова.
+  sentenceTranslation: She has a bad headache.
+  explanation: To say my head hurts, use у мене болить голова.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-106
+  level: A1
+  frequencyRank: 106
+  situation: connectors
+  cardType: cloze
+  lemma: коли
+  target: коли
+  prompt: Мамо, ___ буде вечеря?
+  answer: коли
+  hint: (when)
+  reading: kolý
+  sentence: Мамо, коли буде вечеря?
+  sentenceTranslation: Mum, when will dinner be?
+  explanation: Works in questions and also joins two clauses.
+  grammarTags:
+    - adverb
+    - interrogative
+- id: ukrainian-a1-107
+  level: A1
+  frequencyRank: 107
+  situation: time-numbers
+  cardType: production
+  lemma: шість
+  target: шість
+  prompt: six
+  answer: шість
+  reading: shistʹ
+  sentence: Ці яблука коштують шість гривень.
+  sentenceTranslation: These apples cost six hryvnias.
+  explanation: The genitive plural follows it, as with every number from five to twenty.
+  grammarTags:
+    - numeral
+- id: ukrainian-a1-108
+  level: A1
+  frequencyRank: 108
+  situation: shopping
+  cardType: recognition
+  lemma: дорогий
+  target: дорогий
+  prompt: дорогий
+  answer: expensive; dear
+  acceptedAnswers:
+    - expensive
+    - dear
+  reading: dorohýy
+  sentence: Цей ресторан занадто дорогий для нас.
+  sentenceTranslation: This restaurant is too expensive for us.
+  explanation: Also used as dear in letters.
+  grammarTags:
+    - adjective
+    - masculine
+    - nominative
+- id: ukrainian-a1-109
+  level: A1
+  frequencyRank: 109
+  situation: connectors
+  cardType: production
+  lemma: чому
+  target: чому
+  prompt: why
+  answer: чому
+  acceptedAnswers:
+    - чого
+    - навіщо
+  hint: (asking for a reason)
+  reading: chomú
+  sentence: Скажи, чому ти сумний?
+  sentenceTranslation: Tell me, why are you sad?
+  explanation: Answers normally start with бо or тому що.
+  grammarTags:
+    - adverb
+    - interrogative
+- id: ukrainian-a1-110
+  level: A1
+  frequencyRank: 110
+  situation: food-dining
+  cardType: cloze
+  lemma: їсти
+  target: їмо
+  prompt: Удома ми ___ суп щодня.
+  answer: їмо
+  hint: (we eat)
+  reading: yimó
+  sentence: Удома ми їмо суп щодня.
+  sentenceTranslation: At home we eat soup every day.
+  explanation: An irregular verb. The forms are їм, їси, їсть, їмо, їсте, їдять.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - plural
+- id: ukrainian-a1-111
+  level: A1
+  frequencyRank: 111
+  situation: time-numbers
+  cardType: recognition
+  lemma: вчора
+  target: вчора
+  prompt: вчора
+  answer: yesterday
+  reading: vchóra
+  sentence: Ми вчора були на концерті.
+  sentenceTranslation: We were at a concert yesterday.
+  explanation: Also written учора after a consonant.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-112
+  level: A1
+  frequencyRank: 112
+  situation: connectors
+  cardType: recognition
+  lemma: зараз
+  target: зараз
+  prompt: зараз
+  answer: now; right now
+  acceptedAnswers:
+    - now
+    - right now
+  reading: záraz
+  sentence: Вибач, я зараз дуже зайнята.
+  sentenceTranslation: Sorry, I am very busy right now.
+  explanation: Can also mean in a moment when you promise to do something.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-113
+  level: A1
+  frequencyRank: 113
+  situation: opinions
+  cardType: recognition
+  lemma: подобатися
+  target: подобається
+  prompt: подобається
+  answer: is liked; (I) like
+  acceptedAnswers:
+    - like
+    - likes
+    - pleases
+  reading: podóbayetʹsya
+  sentence: Мені дуже подобається цей фільм.
+  sentenceTranslation: I really like this film.
+  explanation: The thing you like is the subject and the person is in the dative.
+  grammarTags:
+    - verb
+    - present
+    - third-person
+    - singular
+- id: ukrainian-a1-114
+  level: A1
+  frequencyRank: 114
+  situation: shopping
+  cardType: cloze
+  lemma: дешево
+  target: дешево
+  prompt: На ринку можна купити ___.
+  answer: дешево
+  acceptedAnswers:
+    - недорого
+  hint: (cheaply)
+  reading: déshevo
+  sentence: На ринку можна купити дешево.
+  sentenceTranslation: You can buy things cheaply at the market.
+  explanation: The comparative is дешевше, a good word for bargaining.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-115
+  level: A1
+  frequencyRank: 115
+  situation: food-dining
+  cardType: recognition
+  lemma: пити
+  target: п'ю
+  prompt: п'ю
+  answer: I drink
+  acceptedAnswers:
+    - I am drinking
+  reading: pyu
+  sentence: Я не п'ю каву ввечері.
+  sentenceTranslation: I don't drink coffee in the evening.
+  explanation: The apostrophe separates п from the following y sound.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+- id: ukrainian-a1-116
+  level: A1
+  frequencyRank: 116
+  situation: daily-routine
+  cardType: cloze
+  lemma: бути
+  target: була
+  prompt: Моя сестра ___ вдома вчора.
+  answer: була
+  hint: (was, about a woman)
+  reading: bulá
+  sentence: Моя сестра була вдома вчора.
+  sentenceTranslation: My sister was at home yesterday.
+  explanation: Past forms are був, була, було and були.
+  grammarTags:
+    - verb
+    - past
+    - feminine
+- id: ukrainian-a1-117
+  level: A1
+  frequencyRank: 117
+  situation: connectors
+  cardType: production
+  lemma: дуже
+  target: дуже
+  prompt: very
+  answer: дуже
+  reading: dúzhe
+  sentence: Мені тут дуже подобається.
+  sentenceTranslation: I like it here very much.
+  explanation: Goes with adjectives, adverbs and verbs of feeling.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-118
+  level: A1
+  frequencyRank: 118
+  situation: time-numbers
+  cardType: recognition
+  lemma: сім
+  target: сім
+  prompt: сім
+  answer: seven
+  acceptedAnswers:
+    - "7"
+  reading: sim
+  sentence: У тижні лише сім днів.
+  sentenceTranslation: There are only seven days in a week.
+  explanation: From this number the ordinal is сьомий.
+  grammarTags:
+    - numeral
+- id: ukrainian-a1-119
+  level: A1
+  frequencyRank: 119
+  situation: travel
+  cardType: cloze
+  lemma: куди
+  target: куди
+  prompt: Добрий ранок, ___ ви їдете?
+  answer: куди
+  hint: (where to)
+  reading: kudý
+  sentence: Добрий ранок, куди ви їдете?
+  sentenceTranslation: Good morning, where are you going?
+  explanation: Asks for direction. Де asks for location.
+  grammarTags:
+    - adverb
+    - interrogative
+- id: ukrainian-a1-120
+  level: A1
+  frequencyRank: 120
+  situation: daily-routine
+  cardType: recognition
+  lemma: бути
+  target: буде
+  prompt: буде
+  answer: will be
+  acceptedAnswers:
+    - will
+  reading: búde
+  sentence: Завтра буде теплий день.
+  sentenceTranslation: Tomorrow will be a warm day.
+  explanation: The future of бути. Add an infinitive to form the future of other verbs.
+  grammarTags:
+    - verb
+    - future
+    - third-person
+    - singular
+- id: ukrainian-a1-121
+  level: A1
+  frequencyRank: 121
+  situation: work-study
+  cardType: recognition
+  lemma: книга
+  target: книга
+  prompt: книга
+  answer: book
+  reading: knýha
+  sentence: Ця книга дуже цікава.
+  sentenceTranslation: This book is very interesting.
+  explanation: A smaller or friendlier form is книжка.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-122
+  level: A1
+  frequencyRank: 122
+  situation: daily-routine
+  cardType: production
+  lemma: день
+  target: день
+  prompt: day
+  answer: день
+  reading: denʹ
+  sentence: Сьогодні дуже гарний день.
+  sentenceTranslation: Today is a very nice day.
+  explanation: The е disappears in other forms, as in два дні.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-123
+  level: A1
+  frequencyRank: 123
+  situation: travel
+  cardType: recognition
+  lemma: далеко
+  target: далеко
+  prompt: далеко
+  answer: far
+  acceptedAnswers:
+    - far away
+  reading: daléko
+  sentence: Аеропорт дуже далеко від центру.
+  sentenceTranslation: The airport is very far from the centre.
+  explanation: The opposite is близько or недалеко.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-124
+  level: A1
+  frequencyRank: 124
+  situation: time-numbers
+  cardType: cloze
+  lemma: вісім
+  target: вісім
+  prompt: Моїй доньці вже ___ років.
+  answer: вісім
+  hint: (eight)
+  reading: vísim
+  sentence: Моїй доньці вже вісім років.
+  sentenceTranslation: My daughter is already eight years old.
+  explanation: The person whose age you give stands in the dative.
+  grammarTags:
+    - numeral
+- id: ukrainian-a1-125
+  level: A1
+  frequencyRank: 125
+  situation: daily-routine
+  cardType: recognition
+  lemma: ранок
+  target: ранок
+  prompt: ранок
+  answer: morning
+  reading: ránok
+  sentence: Сьогодні дуже холодний ранок.
+  sentenceTranslation: It is a very cold morning today.
+  explanation: In the morning is one adverb, вранці.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-126
+  level: A1
+  frequencyRank: 126
+  situation: work-study
+  cardType: cloze
+  lemma: читати
+  target: читає
+  prompt: Моя бабуся часто ___ газети.
+  answer: читає
+  hint: (reads)
+  reading: chytáye
+  sentence: Моя бабуся часто читає газети.
+  sentenceTranslation: My grandmother often reads newspapers.
+  explanation: A model regular verb with endings -ю, -єш, -є.
+  grammarTags:
+    - verb
+    - present
+    - third-person
+    - singular
+- id: ukrainian-a1-127
+  level: A1
+  frequencyRank: 127
+  situation: connectors
+  cardType: cloze
+  lemma: з
+  target: з
+  prompt: Моя подруга приїхала ___ Одеси.
+  answer: з
+  acceptedAnswers:
+    - із
+  hint: (from)
+  reading: z
+  sentence: Моя подруга приїхала з Одеси.
+  sentenceTranslation: My friend came from Odesa.
+  explanation: From takes the genitive. The same word with the instrumental means with.
+  grammarTags:
+    - preposition
+    - genitive
+- id: ukrainian-a1-128
+  level: A1
+  frequencyRank: 128
+  situation: health-help
+  cardType: recognition
+  lemma: погано
+  target: погано
+  prompt: погано
+  answer: badly; poorly
+  acceptedAnswers:
+    - badly
+    - bad
+    - poorly
+  reading: poháno
+  sentence: Вибачте, я погано чую вас.
+  sentenceTranslation: Sorry, I can't hear you well.
+  explanation: Мені погано means I feel unwell.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-129
+  level: A1
+  frequencyRank: 129
+  situation: daily-routine
+  cardType: cloze
+  lemma: вранці
+  target: вранці
+  prompt: Я п'ю чай щодня ___.
+  answer: вранці
+  acceptedAnswers:
+    - зранку
+    - уранці
+    - ранком
+  hint: (in the morning)
+  reading: vrántsi
+  sentence: Я п'ю чай щодня вранці.
+  sentenceTranslation: I drink tea every morning.
+  explanation: One word with no preposition, just like ввечері.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-130
+  level: A1
+  frequencyRank: 130
+  situation: travel
+  cardType: recognition
+  lemma: близько
+  target: близько
+  prompt: близько
+  answer: near; close
+  acceptedAnswers:
+    - near
+    - close
+    - nearby
+  reading: blýzʹko
+  sentence: Метро зовсім близько, ходімо пішки.
+  sentenceTranslation: The metro is very near, let's walk.
+  explanation: With a number it means about, as in близько години.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-131
+  level: A1
+  frequencyRank: 131
+  situation: daily-routine
+  cardType: recognition
+  lemma: ввечері
+  target: ввечері
+  prompt: ввечері
+  answer: in the evening
+  acceptedAnswers:
+    - tonight
+  reading: vvécheri
+  sentence: Ти вільна сьогодні ввечері?
+  sentenceTranslation: Are you free this evening?
+  explanation: Also spelled увечері after a consonant.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-132
+  level: A1
+  frequencyRank: 132
+  situation: connectors
+  cardType: production
+  lemma: без
+  target: без
+  prompt: without
+  answer: без
+  reading: bez
+  sentence: Мені чай без цукру, будь ласка.
+  sentenceTranslation: Tea without sugar for me, please.
+  explanation: Always followed by the genitive.
+  grammarTags:
+    - preposition
+    - genitive
+- id: ukrainian-a1-133
+  level: A1
+  frequencyRank: 133
+  situation: time-numbers
+  cardType: recognition
+  lemma: дев'ять
+  target: дев'ять
+  prompt: дев'ять
+  answer: nine
+  acceptedAnswers:
+    - "9"
+  reading: dévyatʹ
+  sentence: Ми живемо тут дев'ять місяців.
+  sentenceTranslation: We have been living here for nine months.
+  explanation: The apostrophe adds a clear y sound after в.
+  grammarTags:
+    - numeral
+- id: ukrainian-a1-134
+  level: A1
+  frequencyRank: 134
+  situation: work-study
+  cardType: production
+  lemma: школа
+  target: школа
+  prompt: school
+  answer: школа
+  reading: shkóla
+  sentence: Наша школа відкривається о восьмій.
+  sentenceTranslation: Our school opens at eight.
+  explanation: At school is у школі, with the locative ending -і.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-135
+  level: A1
+  frequencyRank: 135
+  situation: daily-routine
+  cardType: recognition
+  lemma: час
+  target: час
+  prompt: час
+  answer: time
+  reading: chas
+  sentence: У тебе є вільний час?
+  sentenceTranslation: Do you have free time?
+  explanation: The genitive часу appears after багато and немає.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-136
+  level: A1
+  frequencyRank: 136
+  situation: health-help
+  cardType: recognition
+  lemma: допомога
+  target: допомога
+  prompt: допомога
+  answer: help; assistance
+  acceptedAnswers:
+    - help
+    - assistance
+    - aid
+  reading: dopomóha
+  sentence: Мені потрібна ваша допомога.
+  sentenceTranslation: I need your help.
+  explanation: Швидка допомога is an ambulance.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-137
+  level: A1
+  frequencyRank: 137
+  situation: food-dining
+  cardType: cloze
+  lemma: молоко
+  target: молоком
+  prompt: Я п'ю каву тільки з ___.
+  answer: молоком
+  hint: (milk, after with)
+  reading: molokóm
+  sentence: Я п'ю каву тільки з молоком.
+  sentenceTranslation: I drink coffee only with milk.
+  explanation: З meaning with takes the instrumental ending -ом.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+- id: ukrainian-a1-138
+  level: A1
+  frequencyRank: 138
+  situation: shopping
+  cardType: recognition
+  lemma: платити
+  target: платимо
+  prompt: платимо
+  answer: we pay
+  acceptedAnswers:
+    - we are paying
+  reading: plátymo
+  sentence: Ми завжди платимо карткою.
+  sentenceTranslation: We always pay by card.
+  explanation: The means of payment stands in the instrumental.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - plural
+- id: ukrainian-a1-139
+  level: A1
+  frequencyRank: 139
+  situation: time-numbers
+  cardType: production
+  lemma: п'ять
+  target: п'ять
+  prompt: five
+  answer: п'ять
+  reading: pyatʹ
+  sentence: У групі тільки п'ять студентів.
+  sentenceTranslation: There are only five students in the group.
+  explanation: From five upward the noun goes into the genitive plural.
+  grammarTags:
+    - numeral
+- id: ukrainian-a1-140
+  level: A1
+  frequencyRank: 140
+  situation: connectors
+  cardType: cloze
+  lemma: мій
+  target: мій
+  prompt: Де ___ телефон і гаманець?
+  answer: мій
+  hint: (my, with a masculine noun)
+  reading: miy
+  sentence: Де мій телефон і гаманець?
+  sentenceTranslation: Where are my phone and wallet?
+  explanation: The feminine is моя, the neuter моє and the plural мої.
+  grammarTags:
+    - pronoun
+    - possessive
+    - masculine
+- id: ukrainian-a1-141
+  level: A1
+  frequencyRank: 141
+  situation: food-dining
+  cardType: production
+  lemma: яблуко
+  target: яблуко
+  prompt: apple
+  answer: яблуко
+  reading: yábluko
+  sentence: Це червоне яблуко дуже солодке.
+  sentenceTranslation: This red apple is very sweet.
+  explanation: Neuter, so the plural ends in -а, яблука.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+- id: ukrainian-a1-142
+  level: A1
+  frequencyRank: 142
+  situation: health-help
+  cardType: cloze
+  lemma: хворий
+  target: хвора
+  prompt: Моя дочка сьогодні ___.
+  answer: хвора
+  acceptedAnswers:
+    - нездорова
+  hint: (ill, about a girl)
+  reading: khvóra
+  sentence: Моя дочка сьогодні хвора.
+  sentenceTranslation: My daughter is ill today.
+  explanation: Agrees with the person, so a man says я хворий.
+  grammarTags:
+    - adjective
+    - feminine
+    - nominative
+- id: ukrainian-a1-143
+  level: A1
+  frequencyRank: 143
+  situation: time-numbers
+  cardType: production
+  lemma: двадцять
+  target: двадцять
+  prompt: twenty
+  answer: двадцять
+  reading: dvádtsyatʹ
+  sentence: У класі двадцять учнів.
+  sentenceTranslation: There are twenty pupils in the class.
+  explanation: Compound numbers just add the unit, as in двадцять один.
+  grammarTags:
+    - numeral
+- id: ukrainian-a1-144
+  level: A1
+  frequencyRank: 144
+  situation: shopping
+  cardType: cloze
+  lemma: ринок
+  target: ринку
+  prompt: Свіжу рибу продають на ___.
+  answer: ринку
+  acceptedAnswers:
+    - базарі
+  hint: (market, after at)
+  reading: rýnku
+  sentence: Свіжу рибу продають на ринку.
+  sentenceTranslation: Fresh fish is sold at the market.
+  explanation: Used with на, and the о drops out in this form.
+  grammarTags:
+    - noun
+    - masculine
+    - locative
+    - singular
+- id: ukrainian-a1-145
+  level: A1
+  frequencyRank: 145
+  situation: connectors
+  cardType: recognition
+  lemma: твій
+  target: твій
+  prompt: твій
+  answer: your (informal)
+  acceptedAnswers:
+    - your
+    - yours
+  reading: tviy
+  sentence: Це твій чай чи Оленин?
+  sentenceTranslation: Is this your tea or Olena's?
+  explanation: Matches the gender of the thing owned, not of the owner.
+  grammarTags:
+    - pronoun
+    - possessive
+    - masculine
+- id: ukrainian-a1-146
+  level: A1
+  frequencyRank: 146
+  situation: daily-routine
+  cardType: cloze
+  lemma: спати
+  target: сплю
+  prompt: Удень я ніколи не ___.
+  answer: сплю
+  hint: (I sleep)
+  reading: splyu
+  sentence: Удень я ніколи не сплю.
+  sentenceTranslation: I never sleep during the day.
+  explanation: An extra л appears in the я form, just as in люблю.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+- id: ukrainian-a1-147
+  level: A1
+  frequencyRank: 147
+  situation: food-dining
+  cardType: recognition
+  lemma: смачний
+  target: смачний
+  prompt: смачний
+  answer: tasty; delicious
+  acceptedAnswers:
+    - tasty
+    - delicious
+  reading: smachnýy
+  sentence: Який смачний борщ, дякую!
+  sentenceTranslation: What tasty borscht, thank you!
+  explanation: The adverb смачно is enough to praise a meal.
+  grammarTags:
+    - adjective
+    - masculine
+    - nominative
+- id: ukrainian-a1-148
+  level: A1
+  frequencyRank: 148
+  situation: daily-routine
+  cardType: recognition
+  lemma: стіл
+  target: стіл
+  prompt: стіл
+  answer: table
+  acceptedAnswers:
+    - desk
+  reading: stil
+  sentence: Наш кухонний стіл круглий.
+  sentenceTranslation: Our kitchen table is round.
+  explanation: І becomes о in other forms, as in на столі.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-149
+  level: A1
+  frequencyRank: 149
+  situation: time-numbers
+  cardType: recognition
+  lemma: десять
+  target: десять
+  prompt: десять
+  answer: ten
+  acceptedAnswers:
+    - "10"
+  reading: désyatʹ
+  sentence: Квиток коштує десять гривень.
+  sentenceTranslation: The ticket costs ten hryvnias.
+  explanation: Say гривень after five and up, but гривні after 2, 3 and 4.
+  grammarTags:
+    - numeral
+- id: ukrainian-a1-150
+  level: A1
+  frequencyRank: 150
+  situation: health-help
+  cardType: production
+  lemma: рука
+  target: рука
+  prompt: arm or hand
+  answer: рука
+  reading: ruká
+  sentence: У мене болить рука.
+  sentenceTranslation: My arm hurts.
+  explanation: One word covers both hand and arm.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-151
+  level: A1
+  frequencyRank: 151
+  situation: daily-routine
+  cardType: production
+  lemma: вікно
+  target: вікно
+  prompt: window
+  answer: вікно
+  reading: viknó
+  sentence: У кімнаті велике вікно.
+  sentenceTranslation: There is a big window in the room.
+  explanation: The plural is вікна, with the stress on the first syllable.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+- id: ukrainian-a1-152
+  level: A1
+  frequencyRank: 152
+  situation: travel
+  cardType: recognition
+  lemma: вулиця
+  target: вулиця
+  prompt: вулиця
+  answer: street
+  reading: vúlytsya
+  sentence: Наша вулиця тиха і зелена.
+  sentenceTranslation: Our street is quiet and green.
+  explanation: On maps it is shortened to вул.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-153
+  level: A1
+  frequencyRank: 153
+  situation: work-study
+  cardType: cloze
+  lemma: писати
+  target: пише
+  prompt: Наш учитель ___ на дошці.
+  answer: пише
+  hint: (writes)
+  reading: pýshe
+  sentence: Наш учитель пише на дошці.
+  sentenceTranslation: Our teacher is writing on the board.
+  explanation: С changes to ш in the present tense.
+  grammarTags:
+    - verb
+    - present
+    - third-person
+    - singular
+- id: ukrainian-a1-154
+  level: A1
+  frequencyRank: 154
+  situation: shopping
+  cardType: recognition
+  lemma: одяг
+  target: одяг
+  prompt: одяг
+  answer: clothes
+  acceptedAnswers:
+    - clothing
+  reading: ódyah
+  sentence: Теплий одяг лежить у шафі.
+  sentenceTranslation: The warm clothes are in the wardrobe.
+  explanation: Singular in Ukrainian, so the verb is singular too.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-155
+  level: A1
+  frequencyRank: 155
+  situation: daily-routine
+  cardType: recognition
+  lemma: двері
+  target: двері
+  prompt: двері
+  answer: door
+  acceptedAnswers:
+    - doors
+  reading: dvéri
+  sentence: Зачини, будь ласка, двері.
+  sentenceTranslation: Close the door, please.
+  explanation: Always plural in Ukrainian even when it is one door.
+  grammarTags:
+    - noun
+    - plural
+    - nominative
+- id: ukrainian-a1-156
+  level: A1
+  frequencyRank: 156
+  situation: health-help
+  cardType: recognition
+  lemma: нога
+  target: нога
+  prompt: нога
+  answer: leg; foot
+  acceptedAnswers:
+    - leg
+    - foot
+  reading: nohá
+  sentence: Його ліва нога ще болить.
+  sentenceTranslation: His left leg still hurts.
+  explanation: One word covers both leg and foot.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-157
+  level: A1
+  frequencyRank: 157
+  situation: time-numbers
+  cardType: recognition
+  lemma: місяць
+  target: місяць
+  prompt: місяць
+  answer: month; moon
+  acceptedAnswers:
+    - month
+    - moon
+  reading: mísyatsʹ
+  sentence: Наступний місяць буде дуже важкий.
+  sentenceTranslation: Next month will be very hard.
+  explanation: Context shows whether it means month or moon.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-158
+  level: A1
+  frequencyRank: 158
+  situation: travel
+  cardType: cloze
+  lemma: прямо
+  target: прямо
+  prompt: Ідіть ___, а потім праворуч.
+  answer: прямо
+  acceptedAnswers:
+    - просто
+  hint: (straight ahead)
+  reading: pryámo
+  sentence: Ідіть прямо, а потім праворуч.
+  sentenceTranslation: Go straight, and then right.
+  explanation: The essential word in directions, together with ліворуч and праворуч.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-159
+  level: A1
+  frequencyRank: 159
+  situation: daily-routine
+  cardType: cloze
+  lemma: кімната
+  target: кімнату
+  prompt: Ми шукаємо велику ___ в центрі.
+  answer: кімнату
+  hint: (room)
+  reading: kimnátu
+  sentence: Ми шукаємо велику кімнату в центрі.
+  sentenceTranslation: We are looking for a big room in the centre.
+  explanation: The object form of a feminine noun in -а ends in -у.
+  grammarTags:
+    - noun
+    - feminine
+    - accusative
+    - singular
+- id: ukrainian-a1-160
+  level: A1
+  frequencyRank: 160
+  situation: connectors
+  cardType: cloze
+  lemma: немає
+  target: немає
+  prompt: На жаль, у мене ___ часу.
+  answer: немає
+  acceptedAnswers:
+    - нема
+  hint: (there is no)
+  reading: nemáye
+  sentence: На жаль, у мене немає часу.
+  sentenceTranslation: Unfortunately, I have no time.
+  explanation: The missing thing goes into the genitive.
+  grammarTags:
+    - particle
+- id: ukrainian-a1-161
+  level: A1
+  frequencyRank: 161
+  situation: opinions
+  cardType: recognition
+  lemma: цікавий
+  target: цікавий
+  prompt: цікавий
+  answer: interesting
+  reading: tsikávyy
+  sentence: Це дуже цікавий музей.
+  sentenceTranslation: This is a very interesting museum.
+  explanation: The verb цікавитися means to be interested in something.
+  grammarTags:
+    - adjective
+    - masculine
+    - nominative
+- id: ukrainian-a1-162
+  level: A1
+  frequencyRank: 162
+  situation: work-study
+  cardType: recognition
+  lemma: знати
+  target: знаю
+  prompt: знаю
+  answer: I know
+  reading: znáyu
+  sentence: Я добре знаю це місто.
+  sentenceTranslation: I know this city well.
+  explanation: Used for facts, people and places.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+- id: ukrainian-a1-163
+  level: A1
+  frequencyRank: 163
+  situation: daily-routine
+  cardType: recognition
+  lemma: ліжко
+  target: ліжко
+  prompt: ліжко
+  answer: bed
+  reading: lízhko
+  sentence: Це ліжко дуже зручне.
+  sentenceTranslation: This bed is very comfortable.
+  explanation: The final о makes it neuter.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+- id: ukrainian-a1-164
+  level: A1
+  frequencyRank: 164
+  situation: connectors
+  cardType: production
+  lemma: або
+  target: або
+  prompt: or (in statements)
+  answer: або
+  acceptedAnswers:
+    - чи
+  hint: (not the question word)
+  reading: abó
+  sentence: Візьми яблуко або банан.
+  sentenceTranslation: Take an apple or a banana.
+  explanation: In choice questions use чи instead.
+  grammarTags:
+    - conjunction
+- id: ukrainian-a1-165
+  level: A1
+  frequencyRank: 165
+  situation: food-dining
+  cardType: cloze
+  lemma: хотіти
+  target: хочу
+  prompt: Дякую, я не ___ їсти.
+  answer: хочу
+  hint: (I want)
+  reading: khóchu
+  sentence: Дякую, я не хочу їсти.
+  sentenceTranslation: Thanks, I don't want to eat.
+  explanation: Т changes to ч in all present forms.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+- id: ukrainian-a1-166
+  level: A1
+  frequencyRank: 166
+  situation: shopping
+  cardType: production
+  lemma: взуття
+  target: взуття
+  prompt: footwear; shoes (collective)
+  answer: взуття
+  hint: (a collective noun)
+  reading: vzuttyá
+  sentence: Це зимове взуття дуже тепле.
+  sentenceTranslation: This winter footwear is very warm.
+  explanation: Always singular and neuter. It covers all kinds of shoes.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+- id: ukrainian-a1-167
+  level: A1
+  frequencyRank: 167
+  situation: travel
+  cardType: production
+  lemma: ліворуч
+  target: ліворуч
+  prompt: on the left
+  answer: ліворуч
+  acceptedAnswers:
+    - зліва
+    - наліво
+    - ліворуч від
+  hint: (one word, contains руч)
+  reading: livóruch
+  sentence: Музей буде ліворуч від парку.
+  sentenceTranslation: The museum will be to the left of the park.
+  explanation: Built from the words for left and hand.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-168
+  level: A1
+  frequencyRank: 168
+  situation: time-numbers
+  cardType: cloze
+  lemma: рано
+  target: рано
+  prompt: Ми сьогодні прокинулися дуже ___.
+  answer: рано
+  hint: (early)
+  reading: ráno
+  sentence: Ми сьогодні прокинулися дуже рано.
+  sentenceTranslation: We woke up very early today.
+  explanation: The comparative earlier is раніше.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-169
+  level: A1
+  frequencyRank: 169
+  situation: connectors
+  cardType: recognition
+  lemma: чи
+  target: чи
+  prompt: чи
+  answer: or; whether
+  acceptedAnswers:
+    - or
+    - whether
+    - if
+  reading: chy
+  sentence: Ти хочеш каву чи чай?
+  sentenceTranslation: Do you want coffee or tea?
+  explanation: Placed first, it also turns a statement into a yes or no question.
+  grammarTags:
+    - conjunction
+- id: ukrainian-a1-170
+  level: A1
+  frequencyRank: 170
+  situation: work-study
+  cardType: production
+  lemma: мова
+  target: мова
+  prompt: language
+  answer: мова
+  reading: móva
+  sentence: Українська мова дуже мелодійна.
+  sentenceTranslation: The Ukrainian language is very melodic.
+  explanation: Do not mix it up with язик, which is the tongue in your mouth.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-171
+  level: A1
+  frequencyRank: 171
+  situation: travel
+  cardType: recognition
+  lemma: праворуч
+  target: праворуч
+  prompt: праворуч
+  answer: on the right; to the right
+  acceptedAnswers:
+    - right
+    - on the right
+    - to the right
+  reading: pravóruch
+  sentence: Готель стоїть праворуч від церкви.
+  sentenceTranslation: The hotel is to the right of the church.
+  explanation: Built from the words for right and hand.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-172
+  level: A1
+  frequencyRank: 172
+  situation: opinions
+  cardType: cloze
+  lemma: правда
+  target: правда
+  prompt: Це ___, він живе в Лондоні.
+  answer: правда
+  hint: (true, the truth)
+  reading: právda
+  sentence: Це правда, він живе в Лондоні.
+  sentenceTranslation: It's true, he lives in London.
+  explanation: A noun meaning truth that also works as a tag question.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-173
+  level: A1
+  frequencyRank: 173
+  situation: shopping
+  cardType: recognition
+  lemma: старий
+  target: старий
+  prompt: старий
+  answer: old
+  reading: starýy
+  sentence: Наш старий диван дуже зручний.
+  sentenceTranslation: Our old sofa is very comfortable.
+  explanation: Used for people and for things.
+  grammarTags:
+    - adjective
+    - masculine
+    - nominative
+- id: ukrainian-a1-174
+  level: A1
+  frequencyRank: 174
+  situation: time-numbers
+  cardType: recognition
+  lemma: пізно
+  target: пізно
+  prompt: пізно
+  answer: (it is) late
+  acceptedAnswers:
+    - late
+    - it is late
+  reading: pízno
+  sentence: Вже пізно, час іти спати.
+  sentenceTranslation: It's already late, time to go to bed.
+  explanation: Being late for something is the verb запізнюватися.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-175
+  level: A1
+  frequencyRank: 175
+  situation: travel
+  cardType: cloze
+  lemma: центр
+  target: центрі
+  prompt: Наш готель розташований у ___.
+  answer: центрі
+  hint: (centre, after in)
+  reading: tséntri
+  sentence: Наш готель розташований у центрі.
+  sentenceTranslation: Our hotel is located in the centre.
+  explanation: Location after в needs the locative ending -і.
+  grammarTags:
+    - noun
+    - masculine
+    - locative
+    - singular
+- id: ukrainian-a1-176
+  level: A1
+  frequencyRank: 176
+  situation: work-study
+  cardType: recognition
+  lemma: слово
+  target: слово
+  prompt: слово
+  answer: word
+  reading: slóvo
+  sentence: Це дуже довге слово.
+  sentenceTranslation: This is a very long word.
+  explanation: The plural is слова, with the stress moved to the end.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+- id: ukrainian-a1-177
+  level: A1
+  frequencyRank: 177
+  situation: opinions
+  cardType: recognition
+  lemma: добрий
+  target: добрий
+  prompt: добрий
+  answer: kind; good
+  acceptedAnswers:
+    - kind
+    - good
+  reading: dóbryy
+  sentence: Твій брат дуже добрий.
+  sentenceTranslation: Your brother is very kind.
+  explanation: Describes a warm person. In greetings it simply means good.
+  grammarTags:
+    - adjective
+    - masculine
+    - nominative
+- id: ukrainian-a1-178
+  level: A1
+  frequencyRank: 178
+  situation: food-dining
+  cardType: recognition
+  lemma: м'ясо
+  target: м'ясо
+  prompt: м'ясо
+  answer: meat
+  reading: myáso
+  sentence: Це м'ясо дуже ніжне.
+  sentenceTranslation: This meat is very tender.
+  explanation: The apostrophe tells you to pronounce a clear y sound before а.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+- id: ukrainian-a1-179
+  level: A1
+  frequencyRank: 179
+  situation: travel
+  cardType: recognition
+  lemma: готель
+  target: готель
+  prompt: готель
+  answer: hotel
+  reading: hotélʹ
+  sentence: Наш готель має басейн.
+  sentenceTranslation: Our hotel has a swimming pool.
+  explanation: Masculine, although it ends in a soft sign.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-180
+  level: A1
+  frequencyRank: 180
+  situation: health-help
+  cardType: recognition
+  lemma: боятися
+  target: боюся
+  prompt: боюся
+  answer: I am afraid
+  acceptedAnswers:
+    - I'm afraid
+    - I fear
+  reading: boyúsya
+  sentence: Я дуже боюся собак.
+  sentenceTranslation: I'm very afraid of dogs.
+  explanation: The thing you fear stands in the genitive.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+- id: ukrainian-a1-181
+  level: A1
+  frequencyRank: 181
+  situation: food-dining
+  cardType: cloze
+  lemma: купувати
+  target: купуємо
+  prompt: Ми завжди ___ овочі на ринку.
+  answer: купуємо
+  hint: (we buy)
+  reading: kupúyemo
+  sentence: Ми завжди купуємо овочі на ринку.
+  sentenceTranslation: We always buy vegetables at the market.
+  explanation: The -ува- part becomes -у- in the present.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - plural
+- id: ukrainian-a1-182
+  level: A1
+  frequencyRank: 182
+  situation: daily-routine
+  cardType: cloze
+  lemma: дивитися
+  target: дивимося
+  prompt: Увечері ми ___ новини.
+  answer: дивимося
+  acceptedAnswers:
+    - дивимось
+  hint: (we watch)
+  reading: dývymosya
+  sentence: Увечері ми дивимося новини.
+  sentenceTranslation: In the evening we watch the news.
+  explanation: Дивитися на means to look at something.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - plural
+- id: ukrainian-a1-183
+  level: A1
+  frequencyRank: 183
+  situation: travel
+  cardType: production
+  lemma: машина
+  target: машина
+  prompt: car
+  answer: машина
+  acceptedAnswers:
+    - авто
+    - автомобіль
+    - автівка
+  hint: (feminine word)
+  reading: mashýna
+  sentence: Його машина стоїть біля дому.
+  sentenceTranslation: His car is parked near the house.
+  explanation: Авто is a common neuter synonym that never changes form.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-184
+  level: A1
+  frequencyRank: 184
+  situation: opinions
+  cardType: production
+  lemma: може
+  target: може
+  prompt: maybe
+  answer: може
+  acceptedAnswers:
+    - можливо
+    - мабуть
+  hint: (short everyday word)
+  reading: mózhe
+  sentence: Може, підемо в кіно?
+  sentenceTranslation: Maybe we could go to the cinema?
+  explanation: The same form is also he or she can.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-185
+  level: A1
+  frequencyRank: 185
+  situation: shopping
+  cardType: recognition
+  lemma: телефон
+  target: телефон
+  prompt: телефон
+  answer: phone
+  acceptedAnswers:
+    - telephone
+  reading: telefón
+  sentence: Мій телефон знову не працює.
+  sentenceTranslation: My phone isn't working again.
+  explanation: A mobile is also called мобільний or мобілка.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-186
+  level: A1
+  frequencyRank: 186
+  situation: daily-routine
+  cardType: recognition
+  lemma: брат
+  target: брат
+  prompt: брат
+  answer: brother
+  reading: brat
+  sentence: Мій молодший брат вчиться у школі.
+  sentenceTranslation: My younger brother goes to school.
+  explanation: Two brothers is два брати, with the stress on -и.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-187
+  level: A1
+  frequencyRank: 187
+  situation: food-dining
+  cardType: recognition
+  lemma: риба
+  target: риба
+  prompt: риба
+  answer: fish
+  reading: rýba
+  sentence: Свіжа риба сьогодні недорога.
+  sentenceTranslation: Fresh fish is inexpensive today.
+  explanation: Used for both the animal and the food.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-188
+  level: A1
+  frequencyRank: 188
+  situation: travel
+  cardType: cloze
+  lemma: пішки
+  target: пішки
+  prompt: До парку можна дійти ___.
+  answer: пішки
+  hint: (on foot)
+  reading: píshky
+  sentence: До парку можна дійти пішки.
+  sentenceTranslation: You can get to the park on foot.
+  explanation: A fixed adverb that never changes.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-189
+  level: A1
+  frequencyRank: 189
+  situation: health-help
+  cardType: cloze
+  lemma: обережно
+  target: обережно
+  prompt: Будь ласка, йдіть ___, тут слизько.
+  answer: обережно
+  acceptedAnswers:
+    - обачно
+  hint: (carefully)
+  reading: oberézhno
+  sentence: Будь ласка, йдіть обережно, тут слизько.
+  sentenceTranslation: Please walk carefully, it's slippery here.
+  explanation: On its own it is a warning, meaning watch out.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-190
+  level: A1
+  frequencyRank: 190
+  situation: daily-routine
+  cardType: recognition
+  lemma: дружина
+  target: дружина
+  prompt: дружина
+  answer: wife
+  reading: druzhýna
+  sentence: Його дружина працює в лікарні.
+  sentenceTranslation: His wife works at a hospital.
+  explanation: False friend for Russian speakers, since there it means a squad.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-191
+  level: A1
+  frequencyRank: 191
+  situation: shopping
+  cardType: recognition
+  lemma: картка
+  target: картка
+  prompt: картка
+  answer: card (bank card)
+  acceptedAnswers:
+    - card
+    - bank card
+  reading: kártka
+  sentence: Ця картка чомусь не працює.
+  sentenceTranslation: This card isn't working for some reason.
+  explanation: Pay with карткою for card or готівкою for cash.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-192
+  level: A1
+  frequencyRank: 192
+  situation: greetings
+  cardType: recognition
+  lemma: вибачити
+  target: вибач
+  prompt: вибач
+  answer: sorry (informal)
+  acceptedAnswers:
+    - sorry
+    - excuse me
+    - forgive me
+  reading: výbach
+  sentence: Вибач, я трохи запізнився.
+  sentenceTranslation: Sorry, I'm a little late.
+  explanation: The polite or plural form is вибачте.
+  grammarTags:
+    - verb
+    - imperative
+    - second-person
+    - singular
+- id: ukrainian-a1-193
+  level: A1
+  frequencyRank: 193
+  situation: daily-routine
+  cardType: cloze
+  lemma: чоловік
+  target: чоловік
+  prompt: Мій ___ готує краще за мене.
+  answer: чоловік
+  hint: (husband)
+  reading: cholovík
+  sentence: Мій чоловік готує краще за мене.
+  sentenceTranslation: My husband cooks better than I do.
+  explanation: The same word also means man.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-194
+  level: A1
+  frequencyRank: 194
+  situation: opinions
+  cardType: recognition
+  lemma: дивитися
+  target: дивись
+  prompt: дивись
+  answer: look! (informal)
+  acceptedAnswers:
+    - look
+  reading: dyvýsʹ
+  sentence: Дивись, яка гарна церква!
+  sentenceTranslation: Look, what a beautiful church!
+  explanation: The polite or plural form is дивіться.
+  grammarTags:
+    - verb
+    - imperative
+    - second-person
+    - singular
+- id: ukrainian-a1-195
+  level: A1
+  frequencyRank: 195
+  situation: food-dining
+  cardType: recognition
+  lemma: сніданок
+  target: сніданок
+  prompt: сніданок
+  answer: breakfast
+  reading: snidánok
+  sentence: Наш сніданок о восьмій годині.
+  sentenceTranslation: Our breakfast is at eight o'clock.
+  explanation: To have breakfast is the single verb снідати.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-196
+  level: A1
+  frequencyRank: 196
+  situation: daily-routine
+  cardType: production
+  lemma: сім'я
+  target: сім'я
+  prompt: family
+  answer: сім'я
+  acceptedAnswers:
+    - родина
+  hint: (close household)
+  reading: simyá
+  sentence: Моя сім'я живе в Полтаві.
+  sentenceTranslation: My family lives in Poltava.
+  explanation: Родина often includes wider relatives.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-197
+  level: A1
+  frequencyRank: 197
+  situation: travel
+  cardType: recognition
+  lemma: таксі
+  target: таксі
+  prompt: таксі
+  answer: taxi
+  acceptedAnswers:
+    - cab
+  reading: taksí
+  sentence: Наше таксі вже біля входу.
+  sentenceTranslation: Our taxi is already at the entrance.
+  explanation: A borrowed neuter noun that never changes its ending.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+- id: ukrainian-a1-198
+  level: A1
+  frequencyRank: 198
+  situation: daily-routine
+  cardType: cloze
+  lemma: грати
+  target: грає
+  prompt: Мій син добре ___ у футбол.
+  answer: грає
+  hint: (plays)
+  reading: hráye
+  sentence: Мій син добре грає у футбол.
+  sentenceTranslation: My son plays football well.
+  explanation: У for sports and games, на for musical instruments.
+  grammarTags:
+    - verb
+    - present
+    - third-person
+    - singular
+- id: ukrainian-a1-199
+  level: A1
+  frequencyRank: 199
+  situation: health-help
+  cardType: recognition
+  lemma: втомлений
+  target: втомлений
+  prompt: втомлений
+  answer: tired
+  reading: vtómlenyy
+  sentence: Він прийшов додому дуже втомлений.
+  sentenceTranslation: He came home very tired.
+  explanation: A woman says втомлена.
+  grammarTags:
+    - adjective
+    - masculine
+    - nominative
+- id: ukrainian-a1-200
+  level: A1
+  frequencyRank: 200
+  situation: shopping
+  cardType: cloze
+  lemma: сумка
+  target: сумці
+  prompt: Мій паспорт лежить у ___.
+  answer: сумці
+  hint: (bag, after in)
+  reading: súmtsi
+  sentence: Мій паспорт лежить у сумці.
+  sentenceTranslation: My passport is in the bag.
+  explanation: К changes to ц before the locative ending -і.
+  grammarTags:
+    - noun
+    - feminine
+    - locative
+    - singular
+- id: ukrainian-a1-201
+  level: A1
+  frequencyRank: 201
+  situation: food-dining
+  cardType: cloze
+  lemma: обід
+  target: обід
+  prompt: На ___ я їм салат.
+  answer: обід
+  hint: (lunch)
+  reading: obíd
+  sentence: На обід я їм салат.
+  sentenceTranslation: I eat a salad for lunch.
+  explanation: На plus the accusative means for a meal.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+- id: ukrainian-a1-202
+  level: A1
+  frequencyRank: 202
+  situation: daily-routine
+  cardType: recognition
+  lemma: син
+  target: син
+  prompt: син
+  answer: son
+  reading: syn
+  sentence: Їхній син уже ходить.
+  sentenceTranslation: Their son can already walk.
+  explanation: The vocative is сину.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-203
+  level: A1
+  frequencyRank: 203
+  situation: travel
+  cardType: cloze
+  lemma: дорога
+  target: дорога
+  prompt: Ця ___ веде до моря.
+  answer: дорога
+  acceptedAnswers:
+    - вулиця
+  hint: (road)
+  reading: doróha
+  sentence: Ця дорога веде до моря.
+  sentenceTranslation: This road leads to the sea.
+  explanation: It means both a road and a journey.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-204
+  level: A1
+  frequencyRank: 204
+  situation: daily-routine
+  cardType: cloze
+  lemma: дочка
+  target: дочка
+  prompt: Наша ___ любить малювати.
+  answer: дочка
+  acceptedAnswers:
+    - донька
+    - доня
+  hint: (daughter)
+  reading: dochká
+  sentence: Наша дочка любить малювати.
+  sentenceTranslation: Our daughter loves drawing.
+  explanation: Донька is an equally common variant.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-205
+  level: A1
+  frequencyRank: 205
+  situation: shopping
+  cardType: production
+  lemma: ціна
+  target: ціна
+  prompt: price
+  answer: ціна
+  reading: tsiná
+  sentence: Яка ціна цієї куртки?
+  sentenceTranslation: What is the price of this jacket?
+  explanation: The plural ціни is stressed on the first syllable.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-206
+  level: A1
+  frequencyRank: 206
+  situation: food-dining
+  cardType: production
+  lemma: вечеря
+  target: вечеря
+  prompt: dinner (evening meal)
+  answer: вечеря
+  reading: vechérya
+  sentence: Наша вечеря вже готова.
+  sentenceTranslation: Our dinner is already ready.
+  explanation: To have dinner is вечеряти.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-207
+  level: A1
+  frequencyRank: 207
+  situation: daily-routine
+  cardType: recognition
+  lemma: кіт
+  target: кіт
+  prompt: кіт
+  answer: cat (male)
+  acceptedAnswers:
+    - cat
+    - tomcat
+  reading: kit
+  sentence: Наш кіт спить на дивані.
+  sentenceTranslation: Our cat is sleeping on the sofa.
+  explanation: A female cat is кішка. The genitive is кота.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-208
+  level: A1
+  frequencyRank: 208
+  situation: food-dining
+  cardType: recognition
+  lemma: цукор
+  target: цукор
+  prompt: цукор
+  answer: sugar
+  reading: tsúkor
+  sentence: У каві є цукор?
+  sentenceTranslation: Is there sugar in the coffee?
+  explanation: Without sugar is без цукру, with the о dropped.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-209
+  level: A1
+  frequencyRank: 209
+  situation: daily-routine
+  cardType: production
+  lemma: собака
+  target: собака
+  prompt: dog
+  answer: собака
+  acceptedAnswers:
+    - пес
+    - песик
+  hint: (word ending in -а)
+  reading: sobáka
+  sentence: Їхній собака дуже розумний.
+  sentenceTranslation: Their dog is very clever.
+  explanation: Usually masculine in standard Ukrainian, despite the -а.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-210
+  level: A1
+  frequencyRank: 210
+  situation: travel
+  cardType: production
+  lemma: церква
+  target: церква
+  prompt: church
+  answer: церква
+  reading: tsérkva
+  sentence: Ця церква збудована триста років тому.
+  sentenceTranslation: This church was built three hundred years ago.
+  explanation: The genitive plural is церков.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-211
+  level: A1
+  frequencyRank: 211
+  situation: shopping
+  cardType: recognition
+  lemma: розмір
+  target: розмір
+  prompt: розмір
+  answer: size
+  reading: rózmir
+  sentence: Який у вас розмір?
+  sentenceTranslation: What size are you?
+  explanation: Used for both clothes and shoes.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-212
+  level: A1
+  frequencyRank: 212
+  situation: time-numbers
+  cardType: recognition
+  lemma: хвилина
+  target: хвилина
+  prompt: хвилина
+  answer: minute
+  reading: khvylýna
+  sentence: У нас залишилася одна хвилина.
+  sentenceTranslation: We have one minute left.
+  explanation: Хвилинку is a friendly way to say just a minute.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-213
+  level: A1
+  frequencyRank: 213
+  situation: daily-routine
+  cardType: recognition
+  lemma: кухня
+  target: кухня
+  prompt: кухня
+  answer: kitchen; cuisine
+  acceptedAnswers:
+    - kitchen
+    - cuisine
+  reading: kúkhnya
+  sentence: Наша кухня маленька, але світла.
+  sentenceTranslation: Our kitchen is small but bright.
+  explanation: Also means cuisine, as in українська кухня.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-214
+  level: A1
+  frequencyRank: 214
+  situation: greetings
+  cardType: cloze
+  lemma: вітати
+  target: вітає
+  prompt: Вся родина ___ тебе з днем народження!
+  answer: вітає
+  hint: (congratulates)
+  reading: vitáye
+  sentence: Вся родина вітає тебе з днем народження!
+  sentenceTranslation: The whole family wishes you a happy birthday!
+  explanation: The occasion follows з in the instrumental.
+  grammarTags:
+    - verb
+    - present
+    - third-person
+    - singular
+- id: ukrainian-a1-215
+  level: A1
+  frequencyRank: 215
+  situation: food-dining
+  cardType: cloze
+  lemma: сіль
+  target: сіль
+  prompt: Передай мені, будь ласка, ___.
+  answer: сіль
+  hint: (salt)
+  reading: silʹ
+  sentence: Передай мені, будь ласка, сіль.
+  sentenceTranslation: Pass me the salt, please.
+  explanation: Feminine despite the consonant ending. The genitive is солі.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-216
+  level: A1
+  frequencyRank: 216
+  situation: connectors
+  cardType: cloze
+  lemma: теж
+  target: теж
+  prompt: Я голодний, і мій брат ___.
+  answer: теж
+  acceptedAnswers:
+    - також
+  hint: (too, also)
+  reading: tezh
+  sentence: Я голодний, і мій брат теж.
+  sentenceTranslation: I'm hungry, and my brother is too.
+  explanation: Також is a slightly more formal synonym.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-217
+  level: A1
+  frequencyRank: 217
+  situation: time-numbers
+  cardType: cloze
+  lemma: потім
+  target: потім
+  prompt: Спочатку робота, а ___ відпочинок.
+  answer: потім
+  acceptedAnswers:
+    - тоді
+    - далі
+  hint: (then, afterwards)
+  reading: pótim
+  sentence: Спочатку робота, а потім відпочинок.
+  sentenceTranslation: First work, and then rest.
+  explanation: Pairs with спочатку to order events.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-218
+  level: A1
+  frequencyRank: 218
+  situation: shopping
+  cardType: cloze
+  lemma: червоний
+  target: червоний
+  prompt: Мені подобається цей ___ светр.
+  answer: червоний
+  hint: (red)
+  reading: chervónyy
+  sentence: Мені подобається цей червоний светр.
+  sentenceTranslation: I like this red sweater.
+  explanation: Colours are adjectives, so they agree with the noun.
+  grammarTags:
+    - adjective
+    - masculine
+    - nominative
+- id: ukrainian-a1-219
+  level: A1
+  frequencyRank: 219
+  situation: daily-routine
+  cardType: production
+  lemma: ніч
+  target: ніч
+  prompt: night
+  answer: ніч
+  reading: nich
+  sentence: Яка сьогодні тиха ніч!
+  sentenceTranslation: What a quiet night it is!
+  explanation: Feminine despite the consonant ending. At night is вночі.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-220
+  level: A1
+  frequencyRank: 220
+  situation: connectors
+  cardType: production
+  lemma: завжди
+  target: завжди
+  prompt: always
+  answer: завжди
+  reading: zavzhdý
+  sentence: Вона завжди приходить вчасно.
+  sentenceTranslation: She always arrives on time.
+  explanation: The opposite ніколи needs не before the verb.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-221
+  level: A1
+  frequencyRank: 221
+  situation: food-dining
+  cardType: recognition
+  lemma: яйце
+  target: яйце
+  prompt: яйце
+  answer: egg
+  reading: yaytsé
+  sentence: На сніданок у мене яйце.
+  sentenceTranslation: I have an egg for breakfast.
+  explanation: The plural is яйця and the genitive plural is яєць.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+- id: ukrainian-a1-222
+  level: A1
+  frequencyRank: 222
+  situation: time-numbers
+  cardType: recognition
+  lemma: тиждень
+  target: тиждень
+  prompt: тиждень
+  answer: week
+  reading: týzhdenʹ
+  sentence: Цей тиждень був дуже довгий.
+  sentenceTranslation: This week was very long.
+  explanation: The genitive is тижня and the plural is тижні.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-223
+  level: A1
+  frequencyRank: 223
+  situation: daily-routine
+  cardType: recognition
+  lemma: душ
+  target: душ
+  prompt: душ
+  answer: shower
+  reading: dush
+  sentence: Наш душ зламався вчора ввечері.
+  sentenceTranslation: Our shower broke last night.
+  explanation: To take a shower is приймати душ.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-224
+  level: A1
+  frequencyRank: 224
+  situation: connectors
+  cardType: recognition
+  lemma: ніколи
+  target: ніколи
+  prompt: ніколи
+  answer: never
+  reading: nikóly
+  sentence: Він ніколи не їсть м'яса.
+  sentenceTranslation: He never eats meat.
+  explanation: Ukrainian keeps the double negative, so не stays before the verb.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-225
+  level: A1
+  frequencyRank: 225
+  situation: work-study
+  cardType: cloze
+  lemma: країна
+  target: країні
+  prompt: У нашій ___ чотири пори року.
+  answer: країні
+  hint: (country, after in)
+  reading: krayíni
+  sentence: У нашій країні чотири пори року.
+  sentenceTranslation: There are four seasons in our country.
+  explanation: The accusative країну shows motion into it.
+  grammarTags:
+    - noun
+    - feminine
+    - locative
+    - singular
+- id: ukrainian-a1-226
+  level: A1
+  frequencyRank: 226
+  situation: shopping
+  cardType: recognition
+  lemma: білий
+  target: білий
+  prompt: білий
+  answer: white
+  reading: bílyy
+  sentence: У нас удома білий кіт.
+  sentenceTranslation: We have a white cat at home.
+  explanation: The feminine is біла and the neuter is біле.
+  grammarTags:
+    - adjective
+    - masculine
+    - nominative
+- id: ukrainian-a1-227
+  level: A1
+  frequencyRank: 227
+  situation: daily-routine
+  cardType: recognition
+  lemma: починатися
+  target: починається
+  prompt: починається
+  answer: starts; begins
+  acceptedAnswers:
+    - begins
+    - is starting
+    - starts
+  reading: pochynáyetʹsya
+  sentence: Фільм починається о сьомій.
+  sentenceTranslation: The film starts at seven.
+  explanation: Things begin with -ся. A person begins something with починає.
+  grammarTags:
+    - verb
+    - present
+    - third-person
+    - singular
+- id: ukrainian-a1-228
+  level: A1
+  frequencyRank: 228
+  situation: food-dining
+  cardType: production
+  lemma: сир
+  target: сир
+  prompt: cheese
+  answer: сир
+  reading: syr
+  sentence: Цей сир зовсім несолоний.
+  sentenceTranslation: This cheese isn't salty at all.
+  explanation: Also used for soft white curd cheese.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-229
+  level: A1
+  frequencyRank: 229
+  situation: connectors
+  cardType: cloze
+  lemma: вже
+  target: вже
+  prompt: Не поспішай, ми ___ приїхали.
+  answer: вже
+  acceptedAnswers:
+    - уже
+  hint: (already)
+  reading: vzhe
+  sentence: Не поспішай, ми вже приїхали.
+  sentenceTranslation: Don't hurry, we have already arrived.
+  explanation: The variant уже is used after consonants.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-230
+  level: A1
+  frequencyRank: 230
+  situation: time-numbers
+  cardType: recognition
+  lemma: рік
+  target: рік
+  prompt: рік
+  answer: year
+  reading: rik
+  sentence: Це був хороший рік.
+  sentenceTranslation: It was a good year.
+  explanation: One is рік, two to four are роки, five and up are років.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-231
+  level: A1
+  frequencyRank: 231
+  situation: connectors
+  cardType: production
+  lemma: часто
+  target: часто
+  prompt: often
+  answer: часто
+  reading: chásto
+  sentence: Ми часто ходимо в театр.
+  sentenceTranslation: We often go to the theatre.
+  explanation: The opposite is рідко.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-232
+  level: A1
+  frequencyRank: 232
+  situation: work-study
+  cardType: recognition
+  lemma: студент
+  target: студент
+  prompt: студент
+  answer: student (male)
+  acceptedAnswers:
+    - student
+    - university student
+  reading: studént
+  sentence: Цей студент вивчає історію.
+  sentenceTranslation: This student studies history.
+  explanation: A female student is студентка. School pupils are учні.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-233
+  level: A1
+  frequencyRank: 233
+  situation: daily-routine
+  cardType: cloze
+  lemma: снідати
+  target: снідаємо
+  prompt: Вранці ми ___ разом.
+  answer: снідаємо
+  hint: (we have breakfast)
+  reading: snídayemo
+  sentence: Вранці ми снідаємо разом.
+  sentenceTranslation: In the morning we have breakfast together.
+  explanation: One verb does the work of have plus breakfast.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - plural
+- id: ukrainian-a1-234
+  level: A1
+  frequencyRank: 234
+  situation: shopping
+  cardType: recognition
+  lemma: чорний
+  target: чорний
+  prompt: чорний
+  answer: black
+  reading: chórnyy
+  sentence: Він носить чорний капелюх.
+  sentenceTranslation: He wears a black hat.
+  explanation: Чорний чай is what English speakers call black tea.
+  grammarTags:
+    - adjective
+    - masculine
+    - nominative
+- id: ukrainian-a1-235
+  level: A1
+  frequencyRank: 235
+  situation: time-numbers
+  cardType: cloze
+  lemma: понеділок
+  target: понеділок
+  prompt: Ми зустрінемося в ___ о десятій.
+  answer: понеділок
+  hint: (Monday)
+  reading: ponedílok
+  sentence: Ми зустрінемося в понеділок о десятій.
+  sentenceTranslation: We will meet on Monday at ten.
+  explanation: В plus the accusative means on a day. Days are not capitalised.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+- id: ukrainian-a1-236
+  level: A1
+  frequencyRank: 236
+  situation: health-help
+  cardType: production
+  lemma: розуміти
+  target: розумію
+  prompt: I understand
+  answer: розумію
+  reading: rozumíyu
+  sentence: Тепер я розумію це правило.
+  sentenceTranslation: Now I understand this rule.
+  explanation: The perfective зрозуміти gives зрозуміло, meaning got it.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+  acceptedAnswers:
+    - я розумію
+- id: ukrainian-a1-237
+  level: A1
+  frequencyRank: 237
+  situation: food-dining
+  cardType: recognition
+  lemma: кафе
+  target: кафе
+  prompt: кафе
+  answer: cafe
+  acceptedAnswers:
+    - café
+    - coffee shop
+  reading: kafé
+  sentence: Це затишне кафе біля парку.
+  sentenceTranslation: This is a cosy cafe near the park.
+  explanation: A borrowed neuter noun that never changes its ending.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+- id: ukrainian-a1-238
+  level: A1
+  frequencyRank: 238
+  situation: connectors
+  cardType: recognition
+  lemma: ще
+  target: ще
+  prompt: ще
+  answer: still; yet; more
+  acceptedAnswers:
+    - still
+    - yet
+    - more
+    - another
+  reading: shche
+  sentence: Зачекай, я ще не готовий.
+  sentenceTranslation: Wait, I'm not ready yet.
+  explanation: Ще раз is once more and ще один is one more.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-239
+  level: A1
+  frequencyRank: 239
+  situation: travel
+  cardType: cloze
+  lemma: літак
+  target: літак
+  prompt: Наш ___ летить до Варшави.
+  answer: літак
+  hint: (plane)
+  reading: liták
+  sentence: Наш літак летить до Варшави.
+  sentenceTranslation: Our plane is flying to Warsaw.
+  explanation: From літати, to fly. By plane is літаком.
+  grammarTags:
+    - noun
+    - masculine
+    - accusative
+    - singular
+- id: ukrainian-a1-240
+  level: A1
+  frequencyRank: 240
+  situation: daily-routine
+  cardType: recognition
+  lemma: прокидатися
+  target: прокидається
+  prompt: прокидається
+  answer: wakes up
+  acceptedAnswers:
+    - is waking up
+    - wakes
+  reading: prokydáyetʹsya
+  sentence: Моє немовля прокидається о п'ятій.
+  sentenceTranslation: My baby wakes up at five.
+  explanation: The perfective, for one completed waking, is прокинутися.
+  grammarTags:
+    - verb
+    - present
+    - third-person
+    - singular
+- id: ukrainian-a1-241
+  level: A1
+  frequencyRank: 241
+  situation: greetings
+  cardType: recognition
+  lemma: гість
+  target: гість
+  prompt: гість
+  answer: guest
+  reading: histʹ
+  sentence: Проходьте, ви наш гість.
+  sentenceTranslation: Come in, you are our guest.
+  explanation: To visit someone is йти в гості.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-242
+  level: A1
+  frequencyRank: 242
+  situation: connectors
+  cardType: production
+  lemma: тільки
+  target: тільки
+  prompt: only
+  answer: тільки
+  acceptedAnswers:
+    - лише
+    - лиш
+  hint: (most common word)
+  reading: tílʹky
+  sentence: У мене тільки сто гривень.
+  sentenceTranslation: I only have a hundred hryvnias.
+  explanation: Лише means the same and sounds a bit more bookish.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-243
+  level: A1
+  frequencyRank: 243
+  situation: shopping
+  cardType: cloze
+  lemma: синій
+  target: синя
+  prompt: Твоя ___ сорочка дуже гарна.
+  answer: синя
+  hint: (dark blue)
+  reading: sýnya
+  sentence: Твоя синя сорочка дуже гарна.
+  sentenceTranslation: Your blue shirt is very nice.
+  explanation: A soft adjective, so it ends in -я and not -а.
+  grammarTags:
+    - adjective
+    - feminine
+    - nominative
+- id: ukrainian-a1-244
+  level: A1
+  frequencyRank: 244
+  situation: work-study
+  cardType: production
+  lemma: питання
+  target: питання
+  prompt: question
+  answer: питання
+  acceptedAnswers:
+    - запитання
+  reading: pytánnya
+  sentence: У мене одне питання.
+  sentenceTranslation: I have one question.
+  explanation: The plural looks exactly the same.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+- id: ukrainian-a1-245
+  level: A1
+  frequencyRank: 245
+  situation: time-numbers
+  cardType: production
+  lemma: субота
+  target: субота
+  prompt: Saturday
+  answer: субота
+  reading: subóta
+  sentence: Завтра субота, і я не працюю.
+  sentenceTranslation: Tomorrow is Saturday, and I'm not working.
+  explanation: On Saturday is в суботу.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-246
+  level: A1
+  frequencyRank: 246
+  situation: food-dining
+  cardType: cloze
+  lemma: пиво
+  target: пиво
+  prompt: Він замовив темне ___ і чипси.
+  answer: пиво
+  hint: (beer)
+  reading: pývo
+  sentence: Він замовив темне пиво і чипси.
+  sentenceTranslation: He ordered a dark beer and crisps.
+  explanation: Neuter nouns look the same as subject and as object.
+  grammarTags:
+    - noun
+    - neuter
+    - accusative
+    - singular
+- id: ukrainian-a1-247
+  level: A1
+  frequencyRank: 247
+  situation: opinions
+  cardType: recognition
+  lemma: важкий
+  target: важкий
+  prompt: важкий
+  answer: heavy; difficult
+  acceptedAnswers:
+    - heavy
+    - difficult
+    - hard
+  reading: vazhkýy
+  sentence: Цей пакет дуже важкий.
+  sentenceTranslation: This bag is very heavy.
+  explanation: The opposite is легкий, meaning light or easy.
+  grammarTags:
+    - adjective
+    - masculine
+    - nominative
+- id: ukrainian-a1-248
+  level: A1
+  frequencyRank: 248
+  situation: health-help
+  cardType: cloze
+  lemma: шукати
+  target: шукаю
+  prompt: Перепрошую, я ___ банкомат.
+  answer: шукаю
+  hint: (I am looking for)
+  reading: shukáyu
+  sentence: Перепрошую, я шукаю банкомат.
+  sentenceTranslation: Excuse me, I'm looking for a cash machine.
+  explanation: No preposition is needed for the thing you look for.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+- id: ukrainian-a1-249
+  level: A1
+  frequencyRank: 249
+  situation: connectors
+  cardType: recognition
+  lemma: разом
+  target: разом
+  prompt: разом
+  answer: together
+  reading: rázom
+  sentence: Ми разом вивчаємо українську.
+  sentenceTranslation: We are learning Ukrainian together.
+  explanation: At the till it asks if you are paying together.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-250
+  level: A1
+  frequencyRank: 250
+  situation: daily-routine
+  cardType: recognition
+  lemma: надворі
+  target: надворі
+  prompt: надворі
+  answer: outside; outdoors
+  acceptedAnswers:
+    - outside
+    - outdoors
+  reading: nadvóri
+  sentence: Діти весь день граються надворі.
+  sentenceTranslation: The children play outside all day.
+  explanation: Literally in the yard, now one adverb.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-251
+  level: A1
+  frequencyRank: 251
+  situation: travel
+  cardType: recognition
+  lemma: аеропорт
+  target: аеропорт
+  prompt: аеропорт
+  answer: airport
+  reading: aeropórt
+  sentence: Новий аеропорт дуже зручний.
+  sentenceTranslation: The new airport is very convenient.
+  explanation: At the airport is в аеропорту.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-252
+  level: A1
+  frequencyRank: 252
+  situation: time-numbers
+  cardType: recognition
+  lemma: неділя
+  target: неділя
+  prompt: неділя
+  answer: Sunday
+  reading: nedílya
+  sentence: Сьогодні неділя, тому банк зачинений.
+  sentenceTranslation: Today is Sunday, so the bank is closed.
+  explanation: False friend for Russian speakers, since there it means week.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-253
+  level: A1
+  frequencyRank: 253
+  situation: shopping
+  cardType: production
+  lemma: маленький
+  target: маленький
+  prompt: small (masculine)
+  answer: маленький
+  acceptedAnswers:
+    - малий
+    - невеликий
+  reading: malénʹkyy
+  sentence: У них маленький будинок у селі.
+  sentenceTranslation: They have a small house in the village.
+  explanation: The softer everyday alternative is невеликий.
+  grammarTags:
+    - adjective
+    - masculine
+    - nominative
+- id: ukrainian-a1-254
+  level: A1
+  frequencyRank: 254
+  situation: connectors
+  cardType: cloze
+  lemma: все
+  target: все
+  prompt: Дякую, це ___ на сьогодні.
+  answer: все
+  acceptedAnswers:
+    - усе
+  hint: (all, everything)
+  reading: vse
+  sentence: Дякую, це все на сьогодні.
+  sentenceTranslation: Thank you, that's all for today.
+  explanation: Все means everything, while всі means everyone.
+  grammarTags:
+    - pronoun
+    - indefinite
+- id: ukrainian-a1-255
+  level: A1
+  frequencyRank: 255
+  situation: work-study
+  cardType: recognition
+  lemma: комп'ютер
+  target: комп'ютер
+  prompt: комп'ютер
+  answer: computer
+  reading: kompyúter
+  sentence: Мій комп'ютер дуже старий.
+  sentenceTranslation: My computer is very old.
+  explanation: The apostrophe keeps м hard before the y sound.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-256
+  level: A1
+  frequencyRank: 256
+  situation: travel
+  cardType: recognition
+  lemma: паспорт
+  target: паспорт
+  prompt: паспорт
+  answer: passport
+  reading: pásport
+  sentence: Покажіть, будь ласка, ваш паспорт.
+  sentenceTranslation: Show your passport, please.
+  explanation: Ukrainians use this word for the ID card as well.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-257
+  level: A1
+  frequencyRank: 257
+  situation: health-help
+  cardType: recognition
+  lemma: поліція
+  target: поліцію
+  prompt: поліцію
+  answer: police (as an object)
+  acceptedAnswers:
+    - police
+    - the police
+  reading: polítsiyu
+  sentence: Викличте, будь ласка, поліцію.
+  sentenceTranslation: Please call the police.
+  explanation: The base form is поліція. The emergency number is 102.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-258
+  level: A1
+  frequencyRank: 258
+  situation: connectors
+  cardType: recognition
+  lemma: іноді
+  target: іноді
+  prompt: іноді
+  answer: sometimes
+  reading: ínodi
+  sentence: Я іноді працюю вдома.
+  sentenceTranslation: I sometimes work from home.
+  explanation: Інколи means exactly the same.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-259
+  level: A1
+  frequencyRank: 259
+  situation: time-numbers
+  cardType: cloze
+  lemma: перший
+  target: першій
+  prompt: Наш поїзд відходить о ___.
+  answer: першій
+  hint: (one o'clock, after at)
+  reading: pérshiy
+  sentence: Наш поїзд відходить о першій.
+  sentenceTranslation: Our train leaves at one.
+  explanation: Clock times use ordinal numbers, so this is literally at the first.
+  grammarTags:
+    - adjective
+    - feminine
+    - locative
+- id: ukrainian-a1-260
+  level: A1
+  frequencyRank: 260
+  situation: opinions
+  cardType: cloze
+  lemma: краще
+  target: краще
+  prompt: Сьогодні мені вже набагато ___.
+  answer: краще
+  acceptedAnswers:
+    - ліпше
+  hint: (better)
+  reading: kráshche
+  sentence: Сьогодні мені вже набагато краще.
+  sentenceTranslation: I feel much better today.
+  explanation: The comparative of добре.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-261
+  level: A1
+  frequencyRank: 261
+  situation: connectors
+  cardType: recognition
+  lemma: для
+  target: для
+  prompt: для
+  answer: for (someone)
+  acceptedAnswers:
+    - for
+  reading: dlya
+  sentence: Ця маленька квітка для тебе.
+  sentenceTranslation: This little flower is for you.
+  explanation: Followed by the genitive, as in для мене.
+  grammarTags:
+    - preposition
+    - genitive
+- id: ukrainian-a1-262
+  level: A1
+  frequencyRank: 262
+  situation: work-study
+  cardType: cloze
+  lemma: говорити
+  target: говорить
+  prompt: Мій дідусь голосно ___ по телефону.
+  answer: говорить
+  acceptedAnswers:
+    - розмовляє
+  hint: (talks)
+  reading: hovórytʹ
+  sentence: Мій дідусь голосно говорить по телефону.
+  sentenceTranslation: My grandfather talks loudly on the phone.
+  explanation: Говорити is about speaking. Сказати is about saying one thing.
+  grammarTags:
+    - verb
+    - present
+    - third-person
+    - singular
+- id: ukrainian-a1-263
+  level: A1
+  frequencyRank: 263
+  situation: health-help
+  cardType: cloze
+  lemma: лікарня
+  target: лікарні
+  prompt: Моя тітка працює в ___.
+  answer: лікарні
+  hint: (hospital, after at)
+  reading: likárni
+  sentence: Моя тітка працює в лікарні.
+  sentenceTranslation: My aunt works at a hospital.
+  explanation: Soft feminine nouns take -і after в.
+  grammarTags:
+    - noun
+    - feminine
+    - locative
+    - singular
+- id: ukrainian-a1-264
+  level: A1
+  frequencyRank: 264
+  situation: daily-routine
+  cardType: cloze
+  lemma: готувати
+  target: готувати
+  prompt: Моя тітка любить ___ борщ.
+  answer: готувати
+  acceptedAnswers:
+    - варити
+  hint: (to cook)
+  reading: hotuváty
+  sentence: Моя тітка любить готувати борщ.
+  sentenceTranslation: My aunt likes to cook borscht.
+  explanation: After любити the second verb stays in the infinitive.
+  grammarTags:
+    - verb
+    - infinitive
+- id: ukrainian-a1-265
+  level: A1
+  frequencyRank: 265
+  situation: time-numbers
+  cardType: recognition
+  lemma: сто
+  target: сто
+  prompt: сто
+  answer: one hundred
+  acceptedAnswers:
+    - hundred
+    - a hundred
+    - "100"
+  reading: sto
+  sentence: Ця кава коштує сто гривень.
+  sentenceTranslation: This coffee costs one hundred hryvnias.
+  explanation: Two hundred is двісті and five hundred is п'ятсот.
+  grammarTags:
+    - numeral
+- id: ukrainian-a1-266
+  level: A1
+  frequencyRank: 266
+  situation: health-help
+  cardType: recognition
+  lemma: температура
+  target: температура
+  prompt: температура
+  answer: temperature; fever
+  acceptedAnswers:
+    - temperature
+    - fever
+  reading: temperatúra
+  sentence: У дитини висока температура.
+  sentenceTranslation: The child has a high temperature.
+  explanation: Мати температуру means to have a fever.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-267
+  level: A1
+  frequencyRank: 267
+  situation: connectors
+  cardType: recognition
+  lemma: біля
+  target: біля
+  prompt: біля
+  answer: near; by
+  acceptedAnswers:
+    - near
+    - next to
+    - by
+    - beside
+  reading: bílya
+  sentence: Наша школа біля великого парку.
+  sentenceTranslation: Our school is near a big park.
+  explanation: Followed by the genitive.
+  grammarTags:
+    - preposition
+    - genitive
+- id: ukrainian-a1-268
+  level: A1
+  frequencyRank: 268
+  situation: daily-routine
+  cardType: recognition
+  lemma: чекати
+  target: чекаю
+  prompt: чекаю
+  answer: I am waiting
+  acceptedAnswers:
+    - I wait
+  reading: chekáyu
+  sentence: Я чекаю на тебе біля метро.
+  sentenceTranslation: I'm waiting for you by the metro.
+  explanation: To wait for someone is чекати на plus the accusative.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+- id: ukrainian-a1-269
+  level: A1
+  frequencyRank: 269
+  situation: connectors
+  cardType: cloze
+  lemma: бо
+  target: бо
+  prompt: Я п'ю воду, ___ дуже спекотно.
+  answer: бо
+  acceptedAnswers:
+    - тому що
+    - адже
+  hint: (because, short word)
+  reading: bo
+  sentence: Я п'ю воду, бо дуже спекотно.
+  sentenceTranslation: I'm drinking water because it's very hot.
+  explanation: Short and very common in speech. Тому що is the fuller form.
+  grammarTags:
+    - conjunction
+- id: ukrainian-a1-270
+  level: A1
+  frequencyRank: 270
+  situation: travel
+  cardType: production
+  lemma: метро
+  target: метро
+  prompt: metro
+  answer: метро
+  acceptedAnswers:
+    - метрополітен
+  hint: (short word)
+  reading: metró
+  sentence: Київське метро дуже глибоке.
+  sentenceTranslation: The Kyiv metro is very deep.
+  explanation: A neuter noun that never changes, so it is just на метро.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+- id: ukrainian-a1-271
+  level: A1
+  frequencyRank: 271
+  situation: opinions
+  cardType: cloze
+  lemma: який
+  target: який
+  prompt: Скажи, ___ колір тобі подобається?
+  answer: який
+  hint: (which, with a masculine noun)
+  reading: yakýy
+  sentence: Скажи, який колір тобі подобається?
+  sentenceTranslation: Tell me, which colour do you like?
+  explanation: Changes like an adjective, so яка, яке and які.
+  grammarTags:
+    - pronoun
+    - interrogative
+- id: ukrainian-a1-272
+  level: A1
+  frequencyRank: 272
+  situation: time-numbers
+  cardType: production
+  lemma: скільки
+  target: скільки
+  prompt: how many; how much
+  answer: скільки
+  reading: skílʹky
+  sentence: Скільки тобі зараз років?
+  sentenceTranslation: How old are you now?
+  explanation: Followed by the genitive, as in скільки часу.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-273
+  level: A1
+  frequencyRank: 273
+  situation: daily-routine
+  cardType: recognition
+  lemma: слухати
+  target: слухати
+  prompt: слухати
+  answer: to listen (to)
+  acceptedAnswers:
+    - listen
+    - listening
+    - to listen
+  reading: slúkhaty
+  sentence: Я люблю слухати радіо в машині.
+  sentenceTranslation: I like listening to the radio in the car.
+  explanation: Takes a direct object, with no word for to.
+  grammarTags:
+    - verb
+    - infinitive
+- id: ukrainian-a1-274
+  level: A1
+  frequencyRank: 274
+  situation: greetings
+  cardType: production
+  lemma: ім'я
+  target: ім'я
+  prompt: first name
+  answer: ім'я
+  hint: (given name)
+  reading: imyá
+  sentence: Яке в тебе гарне ім'я!
+  sentenceTranslation: What a beautiful name you have!
+  explanation: Surname is прізвище. The genitive is імені.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+- id: ukrainian-a1-275
+  level: A1
+  frequencyRank: 275
+  situation: work-study
+  cardType: recognition
+  lemma: урок
+  target: урок
+  prompt: урок
+  answer: lesson
+  acceptedAnswers:
+    - class
+  reading: urók
+  sentence: Перший урок починається о дев'ятій.
+  sentenceTranslation: The first lesson starts at nine.
+  explanation: The plural уроки can also mean homework.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-276
+  level: A1
+  frequencyRank: 276
+  situation: health-help
+  cardType: cloze
+  lemma: почуватися
+  target: почуваюся
+  prompt: Дякую, я вже ___ добре.
+  answer: почуваюся
+  acceptedAnswers:
+    - почуваюсь
+    - чуюся
+  hint: (I feel)
+  reading: pochuváyusya
+  sentence: Дякую, я вже почуваюся добре.
+  sentenceTranslation: Thanks, I already feel well.
+  explanation: Used with an adverb, such as добре or погано.
+  grammarTags:
+    - verb
+    - present
+    - first-person
+    - singular
+- id: ukrainian-a1-277
+  level: A1
+  frequencyRank: 277
+  situation: connectors
+  cardType: production
+  lemma: тому що
+  target: тому що
+  prompt: because (two words)
+  answer: тому що
+  acceptedAnswers:
+    - через те що
+    - бо
+  hint: (two-word conjunction)
+  reading: tomú shcho
+  sentence: Я вдома, тому що я хвора.
+  sentenceTranslation: I'm at home because I'm ill.
+  explanation: Two words that work as one conjunction. A comma comes before it.
+  grammarTags:
+    - conjunction
+- id: ukrainian-a1-278
+  level: A1
+  frequencyRank: 278
+  situation: travel
+  cardType: recognition
+  lemma: додому
+  target: додому
+  prompt: додому
+  answer: home (towards home)
+  acceptedAnswers:
+    - home
+    - homewards
+  reading: dodómu
+  sentence: Ходімо додому, уже пізно.
+  sentenceTranslation: Let's go home, it's already late.
+  explanation: Shows direction. Being at home is вдома.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-279
+  level: A1
+  frequencyRank: 279
+  situation: connectors
+  cardType: recognition
+  lemma: якщо
+  target: якщо
+  prompt: якщо
+  answer: if
+  reading: yakshchó
+  sentence: Телефонуй, якщо ти запізнюєшся.
+  sentenceTranslation: Call if you're running late.
+  explanation: For real conditions. Unreal ones use якби.
+  grammarTags:
+    - conjunction
+- id: ukrainian-a1-280
+  level: A1
+  frequencyRank: 280
+  situation: opinions
+  cardType: recognition
+  lemma: хороший
+  target: хороший
+  prompt: хороший
+  answer: good
+  acceptedAnswers:
+    - nice
+  reading: khoróshyy
+  sentence: Це справді хороший фільм.
+  sentenceTranslation: This is a really good film.
+  explanation: Гарний is another everyday word for good.
+  grammarTags:
+    - adjective
+    - masculine
+    - nominative
+- id: ukrainian-a1-281
+  level: A1
+  frequencyRank: 281
+  situation: daily-routine
+  cardType: recognition
+  lemma: холодно
+  target: холодно
+  prompt: холодно
+  answer: (it is) cold
+  acceptedAnswers:
+    - cold
+    - it is cold
+  reading: khólodno
+  sentence: Одягни шапку, надворі холодно.
+  sentenceTranslation: Put on a hat, it's cold outside.
+  explanation: Мені холодно means I am cold.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-282
+  level: A1
+  frequencyRank: 282
+  situation: work-study
+  cardType: recognition
+  lemma: вчителька
+  target: вчителька
+  prompt: вчителька
+  answer: teacher (female)
+  acceptedAnswers:
+    - teacher
+  reading: vchýtelʹka
+  sentence: Наша вчителька завжди весела.
+  sentenceTranslation: Our teacher is always cheerful.
+  explanation: A male teacher is вчитель.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
+- id: ukrainian-a1-283
+  level: A1
+  frequencyRank: 283
+  situation: health-help
+  cardType: production
+  lemma: здоровий
+  target: здоровий
+  prompt: healthy (masculine)
+  answer: здоровий
+  reading: zdoróvyy
+  sentence: Лікар каже, що я здоровий.
+  sentenceTranslation: The doctor says that I am healthy.
+  explanation: Будь здоровий is also said after a sneeze.
+  grammarTags:
+    - adjective
+    - masculine
+    - nominative
+- id: ukrainian-a1-284
+  level: A1
+  frequencyRank: 284
+  situation: connectors
+  cardType: cloze
+  lemma: як
+  target: як
+  prompt: Не знаю, ___ працює цей телефон.
+  answer: як
+  hint: (how)
+  reading: yak
+  sentence: Не знаю, як працює цей телефон.
+  sentenceTranslation: I don't know how this phone works.
+  explanation: Also means like in comparisons.
+  grammarTags:
+    - adverb
+    - interrogative
+- id: ukrainian-a1-285
+  level: A1
+  frequencyRank: 285
+  situation: daily-routine
+  cardType: production
+  lemma: тепло
+  target: тепло
+  prompt: (it is) warm
+  answer: тепло
+  reading: téplo
+  sentence: Сьогодні сонячно і тепло.
+  sentenceTranslation: It is sunny and warm today.
+  explanation: An adverb. The adjective is теплий.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-286
+  level: A1
+  frequencyRank: 286
+  situation: connectors
+  cardType: production
+  lemma: наш
+  target: наш
+  prompt: our (with a masculine noun)
+  answer: наш
+  reading: nash
+  sentence: Познайомтеся, це наш новий сусід.
+  sentenceTranslation: Meet our new neighbour.
+  explanation: The feminine is наша, the neuter наше, the plural наші.
+  grammarTags:
+    - pronoun
+    - possessive
+    - masculine
+- id: ukrainian-a1-287
+  level: A1
+  frequencyRank: 287
+  situation: daily-routine
+  cardType: recognition
+  lemma: дощ
+  target: дощ
+  prompt: дощ
+  answer: rain
+  reading: doshch
+  sentence: Надворі йде сильний дощ.
+  sentenceTranslation: It's raining heavily outside.
+  explanation: Rain goes in Ukrainian, so it is raining is йде дощ.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-288
+  level: A1
+  frequencyRank: 288
+  situation: opinions
+  cardType: recognition
+  lemma: можна
+  target: можна
+  prompt: можна
+  answer: (it is) allowed; one may
+  acceptedAnswers:
+    - may
+    - can
+    - allowed
+    - is it allowed
+    - it is possible
+  reading: mózhna
+  sentence: Вибачте, тут можна фотографувати?
+  sentenceTranslation: Excuse me, is it allowed to take photos here?
+  explanation: Не можна means it is forbidden.
+  grammarTags:
+    - adverb
+- id: ukrainian-a1-289
+  level: A1
+  frequencyRank: 289
+  situation: health-help
+  cardType: recognition
+  lemma: ліки
+  target: ліки
+  prompt: ліки
+  answer: medicine
+  acceptedAnswers:
+    - medication
+    - drugs
+  reading: líky
+  sentence: Ці ліки треба пити вранці.
+  sentenceTranslation: This medicine should be taken in the morning.
+  explanation: Always plural in Ukrainian. You drink medicine rather than take it.
+  grammarTags:
+    - noun
+    - plural
+    - nominative
+- id: ukrainian-a1-290
+  level: A1
+  frequencyRank: 290
+  situation: daily-routine
+  cardType: cloze
+  lemma: сніг
+  target: сніг
+  prompt: Дивіться, на вулиці йде ___!
+  answer: сніг
+  acceptedAnswers:
+    - сніжок
+  hint: (snow)
+  reading: snih
+  sentence: Дивіться, на вулиці йде сніг!
+  sentenceTranslation: Look, it's snowing outside!
+  explanation: Uses йти just like rain does.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-291
+  level: A1
+  frequencyRank: 291
+  situation: connectors
+  cardType: cloze
+  lemma: між
+  target: між
+  prompt: Кафе розташоване ___ банком і школою.
+  answer: між
+  acceptedAnswers:
+    - поміж
+  hint: (between)
+  reading: mizh
+  sentence: Кафе розташоване між банком і школою.
+  sentenceTranslation: The cafe is between the bank and the school.
+  explanation: Followed by the instrumental.
+  grammarTags:
+    - preposition
+    - instrumental
+- id: ukrainian-a1-292
+  level: A1
+  frequencyRank: 292
+  situation: daily-routine
+  cardType: recognition
+  lemma: сонце
+  target: сонце
+  prompt: сонце
+  answer: sun
+  acceptedAnswers:
+    - the sun
+  reading: sóntse
+  sentence: Сьогодні яскраво світить сонце.
+  sentenceTranslation: The sun is shining brightly today.
+  explanation: Neuter, as the final е shows. The adjective is сонячний.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+- id: ukrainian-a1-293
+  level: A1
+  frequencyRank: 293
+  situation: health-help
+  cardType: cloze
+  lemma: треба
+  target: треба
+  prompt: Мені ___ йти до лікаря.
+  answer: треба
+  acceptedAnswers:
+    - потрібно
+    - слід
+  hint: (need to, one must)
+  reading: tréba
+  sentence: Мені треба йти до лікаря.
+  sentenceTranslation: I need to go to the doctor.
+  explanation: The person is in the dative and the verb in the infinitive.
+  grammarTags:
+    - particle
+- id: ukrainian-a1-294
+  level: A1
+  frequencyRank: 294
+  situation: greetings
+  cardType: recognition
+  lemma: пан
+  target: пан
+  prompt: пан
+  answer: Mr; sir
+  acceptedAnswers:
+    - Mr
+    - mister
+    - sir
+    - gentleman
+  reading: pan
+  sentence: Добрий день, пан Шевченко вдома?
+  sentenceTranslation: Good day, is Mr Shevchenko at home?
+  explanation: To address him say пане in the vocative. A woman is пані.
+  grammarTags:
+    - noun
+    - masculine
+    - nominative
+    - singular
+- id: ukrainian-a1-295
+  level: A1
+  frequencyRank: 295
+  situation: daily-routine
+  cardType: recognition
+  lemma: море
+  target: море
+  prompt: море
+  answer: sea
+  reading: móre
+  sentence: Влітку Чорне море тепле.
+  sentenceTranslation: The Black Sea is warm in summer.
+  explanation: To the seaside is на море and at the seaside is на морі.
+  grammarTags:
+    - noun
+    - neuter
+    - nominative
+    - singular
+- id: ukrainian-a1-296
+  level: A1
+  frequencyRank: 296
+  situation: opinions
+  cardType: cloze
+  lemma: вміти
+  target: вмієш
+  prompt: Ти справді ___ співати!
+  answer: вмієш
+  acceptedAnswers:
+    - умієш
+  hint: (you can, you know how to)
+  reading: vmíyesh
+  sentence: Ти справді вмієш співати!
+  sentenceTranslation: You really can sing!
+  explanation: Вміти is a learned skill, while могти is being able right now.
+  grammarTags:
+    - verb
+    - present
+    - second-person
+    - singular
+- id: ukrainian-a1-297
+  level: A1
+  frequencyRank: 297
+  situation: connectors
+  cardType: production
+  lemma: після
+  target: після
+  prompt: after
+  answer: після
+  reading: píslya
+  sentence: Подзвони мені після роботи.
+  sentenceTranslation: Call me after work.
+  explanation: Followed by the genitive.
+  grammarTags:
+    - preposition
+    - genitive
+- id: ukrainian-a1-298
+  level: A1
+  frequencyRank: 298
+  situation: daily-routine
+  cardType: cloze
+  lemma: парк
+  target: парку
+  prompt: Діти бігають у ___.
+  answer: парку
+  hint: (park, after in)
+  reading: párku
+  sentence: Діти бігають у парку.
+  sentenceTranslation: The children are running in the park.
+  explanation: Many short masculine nouns take -у in the locative.
+  grammarTags:
+    - noun
+    - masculine
+    - locative
+    - singular
+- id: ukrainian-a1-299
+  level: A1
+  frequencyRank: 299
+  situation: opinions
+  cardType: production
+  lemma: улюблений
+  target: улюблений
+  prompt: favourite (masculine)
+  answer: улюблений
+  reading: ulyúblenyy
+  sentence: Це мій улюблений ресторан.
+  sentenceTranslation: This is my favourite restaurant.
+  explanation: Related to любити, to love.
+  grammarTags:
+    - adjective
+    - masculine
+    - nominative
+- id: ukrainian-a1-300
+  level: A1
+  frequencyRank: 300
+  situation: daily-routine
+  cardType: production
+  lemma: квартира
+  target: квартира
+  prompt: flat (apartment)
+  answer: квартира
+  acceptedAnswers:
+    - помешкання
+  reading: kvartýra
+  sentence: Наша квартира на третьому поверсі.
+  sentenceTranslation: Our flat is on the third floor.
+  explanation: A detached house is будинок.
+  grammarTags:
+    - noun
+    - feminine
+    - nominative
+    - singular
