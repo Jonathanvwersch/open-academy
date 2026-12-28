@@ -6,7 +6,7 @@ import { loadDecks } from '../../src/content/decks.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
 import { reviewItems } from '../../src/db/review-item-schema.js';
-import { reviewCards, users } from '../../src/db/schema.js';
+import { quizItems, quizRuns, reviewCards, users } from '../../src/db/schema.js';
 import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
@@ -24,8 +24,7 @@ const server = (catalog = decks) =>
     auth: google.auth,
     tutorProvider: null,
   });
-async function signed(app: ReturnType<typeof server>) {
-  const subject = crypto.randomUUID();
+async function signed(app: ReturnType<typeof server>, subject = crypto.randomUUID()) {
   subjects.push(subject);
   const cookie = await signInWithTestGoogle(app, google, subject);
   return (await connect(app, 'allow', cookie)).open();
@@ -203,6 +202,55 @@ test('custom cards persist details for grading and safe eight-column export', as
     expect(
       await data(client, 'submit_answer', { target: turn.target, answer: 'A WINDOW' }),
     ).toMatchObject({ correct: 1, correctAnswer: 'the window' });
+  } finally {
+    await client.close();
+  }
+});
+
+test('explicit review filters leave an active timed quiz available for unfiltered study', async () => {
+  const subject = crypto.randomUUID();
+  const client = await signed(server(), subject);
+  try {
+    const [user] = await db
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.googleSubject, subject));
+    const exercise = content.exercises.find((item) => item.type === 'mc');
+    if (exercise?.type !== 'mc') throw new Error('Missing quiz exercise');
+    const startedAt = new Date();
+    const [run] = await db
+      .insert(quizRuns)
+      .values({
+        userId: user.id,
+        seed: 0,
+        difficulty: 2,
+        plannedMinutes: 5,
+        startedAt,
+        deadline: new Date(+startedAt + 300_000),
+      })
+      .returning();
+    await db.insert(quizItems).values({
+      runId: run.id,
+      position: 0,
+      conceptId: exercise.concept,
+      question: { exercise, seed: 0, key: exercise.prompt },
+    });
+    await data(client, 'start_deck', { deckId, startLevel: 'B1' });
+    for (const filter of [{ deckId }, { level: 'B1' }, { situation: 'travel' }]) {
+      expect(await data(client, 'get_next_activity', filter)).toMatchObject({
+        stage: 'question',
+        kind: 'review',
+      });
+    }
+    expect(await data(client, 'get_next_activity', { deckId, level: 'A1' })).toEqual({
+      stage: 'no_due_cards',
+      next: 'list_decks',
+    });
+    expect(await data(client, 'get_next_activity')).toMatchObject({
+      stage: 'timed_quiz',
+      quizId: run.id,
+      quiz: { deadline: run.deadline.toISOString() },
+    });
   } finally {
     await client.close();
   }

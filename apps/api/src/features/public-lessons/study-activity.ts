@@ -150,8 +150,8 @@ export async function nextActivity(
   filter?: ReviewFilters,
 ): Promise<EngineResult> {
   const learner = access.learner();
-  const quizId = await access.activeQuiz();
-  if (quizId && !selectedSessionId) {
+  const quizId = selectedSessionId || filter ? undefined : await access.activeQuiz();
+  if (quizId) {
     const quiz = await presentQuiz(learner.timedQuiz({ quizId }));
     return quiz.status >= 400 ? quiz : ok({ stage: 'timed_quiz', quizId, quiz: quiz.body });
   }
