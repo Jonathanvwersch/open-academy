@@ -40,10 +40,12 @@ import { trackMcpRequest } from './features/public-lessons/mcp-telemetry.js';
 import {
   authorizePath,
   connectorOrigin,
+  logRegistrationRejection,
   metadataPath,
   rateLimit,
   registerConnectorConsent,
   registerConnectorDiscovery,
+  registrationPath,
 } from './features/public-lessons/oauth-routes.js';
 import type { TutorProvider } from './features/tutor/provider.js';
 import type { ApiEnv } from './http/context.js';
@@ -263,6 +265,9 @@ export function createApp(deps: {
           const body = await context.req.text();
           if (body.length > 0) await context.req.json();
         } catch {
+          if (context.req.method === 'POST' && path === registrationPath) {
+            logRegistrationRejection('invalid_json');
+          }
           return context.json({ error: 'Invalid JSON request body.' }, 400);
         }
       }

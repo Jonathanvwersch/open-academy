@@ -1,6 +1,6 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { inArray } from 'drizzle-orm';
-import { afterAll, expect, test } from 'vitest';
+import { afterAll, expect, test, vi } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { createDb } from '../../src/db/client.js';
@@ -159,3 +159,40 @@ function pkce() {
   const challenge = createHash('sha256').update(verifier).digest('base64url');
   return { verifier, challenge };
 }
+
+test.each([
+  ['{"client_name":"private"', true, 'Invalid JSON request body.'],
+  ['', true, 'invalid_client_metadata'],
+  ['null', false, 'invalid_client_metadata'],
+  [
+    JSON.stringify({
+      client_name: 'private',
+      redirect_uris: 'private@example.org',
+      token: 'secret',
+    }),
+    false,
+    'invalid_client_metadata',
+  ],
+] as const)(
+  'logs only safe registration rejection details for case %#',
+  async (body, invalidJson, error) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const response = await app.request('/api/mcp/oauth/register', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body,
+      });
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error });
+      expect(warn.mock.calls).toEqual([
+        [
+          'mcp oauth registration rejected',
+          { invalidJson, reason: invalidJson ? 'invalid_json' : 'invalid_type' },
+        ],
+      ]);
+    } finally {
+      warn.mockRestore();
+    }
+  },
+);

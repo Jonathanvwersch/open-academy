@@ -140,3 +140,27 @@ test('empty study search gives callable tutoring and authoring steps for an unpu
   expect(hint).toContain('save_course_draft with title “Swahili” and files');
   expect(hint).not.toMatch(/[:—]|study_topic/);
 });
+
+test('AI queries cover all three domains while narrower queries stay focused', () => {
+  for (const query of ['AI', 'artificial intelligence', 'AI engineering']) {
+    expect([...ids(query)], query).toEqual(
+      expect.arrayContaining(['what-is-ml', 'perceptron', 'kv-cache']),
+    );
+  }
+  expect(ids('DL')).toContain('perceptron');
+  expect(ids('ML')).toContain('what-is-ml');
+  expect(ids('large language models')).toContain('kv-cache');
+  expect(ids('LLM')).not.toContain('perceptron');
+  expect(searchLessons([lesson('trains', 'Air travel', 'Rail routes')], 'ai').matches).toEqual([]);
+});
+
+test('Python guidance applies only when training loops are the sole match', () => {
+  const result = searchLessons(catalog, 'Python');
+  expect(result.matches.map((row) => row.lessonId)).toEqual(['pytorch-basics']);
+  expect(result.hint).toMatch(/beginner Python.*Socratic session/);
+  expect(result.hint).not.toMatch(/[:—]/);
+  expect(
+    searchLessons([...catalog, lesson('variables', 'Python variables', '')], 'python').hint,
+  ).toBeUndefined();
+  expect(searchLessons(catalog, 'pytorch-basics').hint).toBeUndefined();
+});

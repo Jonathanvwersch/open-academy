@@ -205,7 +205,7 @@ export function createPublicLessonsMcp(
           outputSchema: lessonsOutput,
           _meta: security,
           description:
-            'Find a published lesson. Use when the learner wants to learn a topic. Search by title, description, unit or ID, or pass a case-insensitive courseId to browse in unit order. Pass nextOffset as offset for more results. Check hint if nothing matches. Returns lesson IDs, titles, units and nextOffset. Do not use when fetching text. Use read_lesson.' +
+            'Find a published lesson. Use when the learner wants to learn a topic. Search by title, description, unit or ID, or pass a case-insensitive courseId to browse in unit order. Pass nextOffset as offset for more results. Check the hint when available. Returns lesson IDs, titles, units and nextOffset. Do not use when fetching text. Use read_lesson.' +
             (study
               ? ' For published practice use the returned study_topic arguments. If no course matches, courseId can be your private series ID. Use open_draft with a private lessonId as id.'
               : ''),
@@ -278,7 +278,7 @@ export function createPublicLessonsMcp(
                 title,
               })),
             nextOffset: end < found.matches.length ? end : null,
-            ...(found.matches.length === 0 && found.hint ? { hint: found.hint } : {}),
+            ...(found.hint ? { hint: found.hint } : {}),
             ...(privateSeries
               ? first && { next: 'open_draft', arguments: { id: first.lessonId } }
               : listLessonsHandoff(first, Boolean(study))),
