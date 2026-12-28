@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
 import { resolveContentDirectory } from './load.js';
+import { recallKey } from './recall-key.js';
 
 export const level = z.enum(['A1', 'A2', 'B1']);
 export const situation = z.enum([
@@ -94,7 +95,15 @@ function validateCard(item: z.infer<typeof card>, deck: z.infer<typeof metadata>
     throw new Error(`${label} needs exactly one ___ blank`);
   const displayedPrompt = [item.prompt, item.hint].filter(Boolean).join(' ');
   if (
-    [item.answer, ...(item.acceptedAnswers ?? [])].some((answer) => leaks(displayedPrompt, answer))
+    [item.answer, ...(item.acceptedAnswers ?? [])].some((answer) => {
+      if (leaks(displayedPrompt, answer)) return true;
+      // Check new grading equivalents without rejecting existing cognates like café/cafe.
+      const needsRecallCheck = /[ıİ\p{Script=Greek}\p{Script=Hebrew}]|[iI]\u0307/u;
+      return (
+        (needsRecallCheck.test(item.prompt) || needsRecallCheck.test(answer)) &&
+        leaks(item.prompt, answer, recallKey)
+      );
+    })
   )
     throw new Error(`${label} reveals an answer in its prompt`);
   if (/^(ja|ko|zh|ar|ru|hi)(?:-|$)/i.test(deck.language) && !item.reading)

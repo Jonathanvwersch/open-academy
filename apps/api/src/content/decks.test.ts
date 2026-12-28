@@ -173,6 +173,11 @@ test.each([
   { prompt: 'A   janela' },
   { hint: '(a janela)' },
   { prompt: 'window', acceptedAnswers: ['Window'] },
+  { prompt: 'Say μιλατε.', answer: 'μιλάτε' },
+  { prompt: 'Say תּוֹדָה.', answer: 'תודה' },
+  { prompt: 'Say calisir.', answer: 'çalışır' },
+  { prompt: 'Say hayir.', answer: 'hayır' },
+  { prompt: 'Say nasilsin.', acceptedAnswers: ['nasılsın'] },
   { prompt: '打开窗户。', answer: '窗户' },
   { prompt: 'What is (a+b)?', answer: '(a+b)' },
 ])('rejects answer leaks %j', (overrides) => {
