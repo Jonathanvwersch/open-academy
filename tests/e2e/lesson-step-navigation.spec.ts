@@ -142,6 +142,12 @@ async function mockFailedQuizRun(page: Page, sessionId: string) {
         throw new Error('Expected the failed quiz problem in the run');
       practiceProblem = {
         ...problem,
+        // Match the mocked answer receipt regardless of which prior problem the run returns.
+        exercise: {
+          id: 'vectors-fixture-warmup',
+          type: 'numeric',
+          prompt: 'What is the first coordinate of (3, 4)?',
+        },
         knowledgePointId: requestBody.pointId,
         practiceOnly: true,
         result: undefined,
@@ -699,14 +705,8 @@ test('warm-up feedback stays visible after answering the question', async ({ pag
   await expect(page.getByTestId('lesson-quiz-results')).toBeVisible();
   await page.getByRole('button', { name: 'Retry', exact: true }).click();
   const warmup = page.getByTestId('lesson-quiz-warmup');
-  const answer = warmup.getByLabel('Your answer');
-  const choice = warmup.getByRole('radio').first();
-  await expect(answer.or(choice)).toBeVisible();
-  if (await answer.isVisible()) {
-    await answer.fill('0');
-  } else {
-    await choice.click();
-  }
+  await expect(warmup).toContainText('What is the first coordinate of (3, 4)?');
+  await warmup.getByLabel('Your answer').fill('0');
   const answerResponsePromise = page.waitForResponse(
     (response) => response.request().method() === 'POST' && response.url().includes('/run/answer'),
   );
