@@ -98,6 +98,7 @@ export const studyToolNames = [
   'enroll_published_course',
   'explain_lesson_problem',
   'export_course',
+  'export_deck_anki',
   'extend_course',
   'finish_quiz',
   'get_course_extension_context',
@@ -113,6 +114,7 @@ export const studyToolNames = [
   'get_study_progress',
   'hold_lesson_answer',
   'list_courses',
+  'list_decks',
   'list_drafts',
   'list_lessons',
   'open_draft',
@@ -140,6 +142,7 @@ export const studyToolNames = [
   'set_study_focus',
   'sign_up',
   'start_course',
+  'start_deck',
   'start_placement',
   'start_quiz',
   'start_quiz_followups',
@@ -167,5 +170,12 @@ const hidden = new Set([
 
 export const signedInToolNames = studyToolNames.filter((name) => !hidden.has(name));
 export const guestToolNames = signedInToolNames.filter(
-  (name) => !['extend_course', 'publish_course', 'submit_course_to_catalog'].includes(name),
+  (name) =>
+    ![
+      'start_deck',
+      'export_deck_anki',
+      'extend_course',
+      'publish_course',
+      'submit_course_to_catalog',
+    ].includes(name),
 );

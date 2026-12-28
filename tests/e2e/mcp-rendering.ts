@@ -1,5 +1,5 @@
 import { expect, type Locator, test } from '@playwright/test';
-import { mount, result } from './mcp-host';
+import { chat, mount, result } from './mcp-host';
 import { grade, question, quiz, review } from './mcp-widget-fixtures';
 
 async function expectReviewFont(heading: Locator) {
@@ -8,6 +8,18 @@ async function expectReviewFont(heading: Locator) {
 }
 
 export function renderingTests() {
+  test('an empty filtered review offers deck counts in chat', async ({ page }) => {
+    const { frame, button, calls } = await mount(page, 'review', {
+      stage: 'no_due_cards',
+      next: 'list_decks',
+    });
+    await expect(frame.getByRole('heading')).toHaveText('No cards are due for this selection.');
+    await button('Show decks').click();
+    await expect
+      .poll(calls)
+      .toEqual([chat('Show my flashcard decks and how many cards are due in each.')]);
+  });
+
   test('Review activity titles use the card font', async ({ page }) => {
     const { frame } = await mount(page, 'review', { stage: 'lesson', title: 'Addition' });
     await expectReviewFont(frame.getByRole('heading', { level: 2, name: 'Addition' }));

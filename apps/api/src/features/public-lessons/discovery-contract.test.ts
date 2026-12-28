@@ -78,7 +78,7 @@ test.each(['public', 'guest', 'signed-in'] as const)(
           ? [...publicToolNames, ...legacyPublicToolNames]
           : [...studyToolNames, ...legacyStudyToolNames];
       expect(registered).toEqual(new Set(expected));
-      expect(registered.size).toBe(access === 'public' ? 8 : 80);
+      expect(registered.size).toBe(access === 'public' ? 8 : 83);
     } finally {
       register.mockRestore();
     }
@@ -106,6 +106,8 @@ const widgets = new Map([
 
 // Keep the expected effects independent of the annotations used at registration.
 const reads = new Set([
+  'list_decks',
+  'export_deck_anki',
   ...publicToolNames.filter((name) => name !== 'send_feedback'),
   'get_review_status',
   'review_quiz',
@@ -126,6 +128,7 @@ const writes = new Set([
   'start_quiz_followups',
 ]);
 const repeatableWrites = new Set([
+  'start_deck',
   'hold_lesson_answer',
   'get_placement_question',
   'read_paper',
@@ -282,15 +285,15 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       registry.list.tools.filter((tool) => tool.name !== 'list_lessons');
     expect(withoutSearch(signedIn)).toEqual(withoutSearch(full));
     expect(signedIn.instructions).toEqual(full.instructions);
-    expect(full.list.tools).toHaveLength(63);
+    expect(full.list.tools).toHaveLength(66);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 375_354 : 375_499,
-      tools: 375_344,
+      result: mode === 'legacy' ? 381_875 : 382_020,
+      tools: 381_865,
       instructions: 5_999,
     });
     for (const [access, names, count, bytes] of [
-      ['guest', guestToolNames, 51, 338_757],
-      ['signed-in', signedInToolNames, 54, 348_927],
+      ['guest', guestToolNames, 52, 342_405],
+      ['signed-in', signedInToolNames, 57, 355_448],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);

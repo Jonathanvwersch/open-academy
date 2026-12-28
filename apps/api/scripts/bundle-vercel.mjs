@@ -7,13 +7,17 @@ import { build } from 'esbuild';
 const apiRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outputDirectory = resolve(apiRoot, 'dist-vercel');
 const { loadContent } = await import(pathToFileURL(resolve(apiRoot, 'src/content/load.ts')).href);
+const { loadDecks } = await import(pathToFileURL(resolve(apiRoot, 'src/content/decks.ts')).href);
 
 await rm(outputDirectory, { recursive: true, force: true });
 await mkdir(outputDirectory, { recursive: true });
 
 // Validate and index authored YAML at build time instead of on every function cold start.
 // V8 serialization preserves the Maps and shared object references in ContentIndex.
-await writeFile(resolve(outputDirectory, 'content.bin'), serialize(await loadContent()));
+await writeFile(
+  resolve(outputDirectory, 'content.bin'),
+  serialize({ content: await loadContent(), decks: loadDecks() }),
+);
 
 await build({
   entryPoints: [resolve(apiRoot, 'src/vercel.ts')],

@@ -4,6 +4,7 @@ import { onScreenOptions, optionText, screenChoices } from '@open-academy/engine
 import { z } from 'zod';
 import { withAppUi } from '../mcp-apps/resources.js';
 import type { read } from '../mcp-tool-annotations.js';
+import { deckOutputs } from './decks.js';
 import { activityOutputs } from './outputs/activities.js';
 import { assessmentOutputs } from './outputs/assessments.js';
 import { courseworkOutputs } from './outputs/coursework.js';
@@ -14,7 +15,12 @@ import type { StudyAccess } from './study-activity.js';
 import { cardReply, chatChoices, guidedResult } from './tutoring.js';
 
 const outputs = {
-  save_review_items: z.object({ saved: z.number(), dueAt: z.string() }),
+  ...deckOutputs,
+  save_review_items: z.object({
+    deckId: z.string().optional(),
+    saved: z.number(),
+    dueAt: z.string(),
+  }),
   start_quiz: z.union([lessonOutputs.start_lesson_quiz, assessmentOutputs.start_timed_quiz]),
   get_quiz_status: z.union([lessonOutputs.start_lesson_quiz, assessmentOutputs.timed_quiz_status]),
   finish_quiz: z.union([lessonOutputs.finish_lesson_quiz, assessmentOutputs.finish_timed_quiz]),

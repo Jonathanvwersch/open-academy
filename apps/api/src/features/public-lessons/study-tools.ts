@@ -5,6 +5,8 @@ import { z } from 'zod';
 import { idempotentUpdate, idempotentWrite, read, update, write } from '../mcp-tool-annotations.js';
 import { registerCourseworkTools } from './coursework-tools.js';
 import { currentLesson } from './current-lesson.js';
+import { registerDeckTools } from './deck-tools.js';
+import { filters } from './decks.js';
 import { applyEmptyReviewsGuidance } from './empty-reviews.js';
 import { chooseActiveCourse, courseSelectionResult } from './next-lesson-handoff.js';
 import { answerPlacementTurn, presentPlacement } from './placement-turn.js';
@@ -44,6 +46,7 @@ function withAdvanceNext(result: EngineResult): EngineResult {
 export function registerStudyTools(server: McpServer, access: StudyAccess) {
   const tool = studyTool(server, access);
   registerQuizTools(tool);
+  registerDeckTools(tool, access);
   tool(
     'save_review_items',
     'Save review items',
@@ -233,6 +236,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
         .describe(
           'Session ID from get_next_activity or study_topic. Omit to use the active session.',
         ),
+      ...filters,
       lessonMode,
       reviewNow: z
         .literal(true)
@@ -243,7 +247,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
         .describe('With reviewNow, open this due topic from the review handoff.'),
     }),
     update,
-    async (l, { sessionId, lessonMode, reviewNow, reviewTopicId }) => {
+    async (l, { sessionId, lessonMode, reviewNow, reviewTopicId, ...filter }) => {
       if (reviewTopicId && !reviewNow)
         return { status: 400, body: { error: 'Set reviewNow to review a specific topic.' } };
       const turn = await nextActivity(
@@ -252,6 +256,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess) {
         lessonMode,
         reviewNow,
         reviewTopicId,
+        filter.deckId || filter.level || filter.situation ? filter : undefined,
       );
       if (
         !sessionId &&

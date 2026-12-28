@@ -47,6 +47,7 @@ export function getStartedScript(connected: boolean, suggestion?: string) {
     learningRoutes(connected),
     ...(connected
       ? [
+          'Browse flashcards with list_decks. Sign in to start_deck, add cards with deckId or deckTitle, or use export_deck_anki.',
           'Use save_review_items for concrete phrases, vocabulary, formulas or facts instead of handoff notes.',
         ]
       : []),

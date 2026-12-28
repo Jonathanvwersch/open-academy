@@ -6,7 +6,7 @@ import type {
   TeachingMode,
 } from '@open-academy/engine/api';
 import { lessonQuizTurn } from './lesson-quiz-turn.js';
-import type { learnerReviewItems } from './review-items.js';
+import type { learnerReviewItems, ReviewFilters } from './review-items.js';
 import { sessionQuestionTurn } from './session-question-turn.js';
 import { teachingGuidance } from './skill-map-mcp.js';
 import type { learnerTopicInterests } from './topic-interests.js';
@@ -147,16 +147,23 @@ export async function nextActivity(
   lessonMode: 'teach' | 'check' = 'teach',
   reviewNow = false,
   reviewTopicId?: string,
+  filter?: ReviewFilters,
 ): Promise<EngineResult> {
   const learner = access.learner();
-  const quizId = await access.activeQuiz();
-  if (quizId && !selectedSessionId) {
+  const quizId = selectedSessionId || filter ? undefined : await access.activeQuiz();
+  if (quizId) {
     const quiz = await presentQuiz(learner.timedQuiz({ quizId }));
     return quiz.status >= 400 ? quiz : ok({ stage: 'timed_quiz', quizId, quiz: quiz.body });
   }
-  if (reviewNow || selectedSessionId) {
-    const saved = await access.reviewItems?.next(selectedSessionId, reviewTopicId, reviewNow);
+  if (reviewNow || selectedSessionId || filter) {
+    const saved = await access.reviewItems?.next(
+      selectedSessionId,
+      reviewTopicId,
+      reviewNow,
+      filter,
+    );
     if (saved) return saved;
+    if (filter) return ok({ stage: 'no_due_cards', next: 'list_decks' });
   }
   const started = reviewNow
     ? await learner.createSession({

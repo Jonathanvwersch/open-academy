@@ -270,6 +270,13 @@ listen(
       const activity = classify(data);
       if (activity.type === 'review') return restore(activity.turn);
       current = undefined;
+      if (activity.stage === 'no_due_cards') {
+        card.replaceChildren(
+          element('h2', 'No cards are due for this selection.'),
+          chat('Show decks', 'Show my flashcard decks and how many cards are due in each.'),
+        );
+        return;
+      }
       card.replaceChildren(element('span', stageLabel(activity.stage)));
       if (activity.title) card.append(rich('h2', activity.title));
       card.append(chat(ui.continueChat, ui.resume));

@@ -79,6 +79,9 @@ async function expectOnboarding(client: Client, connected: boolean) {
     (started.structuredContent as { script?: string } | undefined)?.script ??
     (started.content as { text: string }[])[0]?.text ??
     '';
+  for (const name of ['list_decks', 'start_deck', 'export_deck_anki']) {
+    expect(script.includes(name)).toBe(connected);
+  }
   expect(script).toContain('Ask one question at a time');
   expect(script).toContain('built-in choice controls');
   expect(script).toContain('skip the starter menu');
