@@ -110,6 +110,8 @@ function diagnosticIssueText(issue: z.ZodIssue): string {
   if (parts.includes('topic')) {
     return 'topic is required. Send a topic name of 1 to 160 characters.';
   }
+  if (path === 'starterAnswer.help')
+    return 'starterAnswer.help is required. Use none or explanation.';
   if (parts.includes('help')) {
     return `${namedPath(parts, 'help')} is required. Use none, hint, or explanation.`;
   }

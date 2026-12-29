@@ -14,7 +14,7 @@ import { learnerCourseExtensions } from '../features/drafts/course-extensions.js
 import { learnerReleaseContent } from '../features/drafts/release-content.js';
 import { registerDraftRoutes } from '../features/drafts/routes.js';
 import { registerExercisesRoutes } from '../features/exercises/routes.js';
-import { registerLessonsRoutes } from '../features/lessons/review-routes.js';
+import { registerLessonsRoutes, rememberLessonView } from '../features/lessons/review-routes.js';
 import { registerLessonRunRoutes } from '../features/lessons/run-routes.js';
 import type { PaperPdfLoader } from '../features/papers/pdf-loader.js';
 import { registerPaperRoutes } from '../features/papers/routes.js';
@@ -161,6 +161,7 @@ export function createApiRoutes(deps: {
       ...(judgeExplanation ? { judgeExplanation } : {}),
     });
   const services = { db, content, withRepo, tutor, requestNow, learner, tutorProvider };
+  api.use('*', rememberLessonView);
   registerLessonRunRoutes(api, {
     ...services,
   });

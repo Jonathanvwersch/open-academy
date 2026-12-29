@@ -36,3 +36,25 @@ test('unknowns are rejected before dispatch to any other grading operation', asy
     });
   }
 });
+
+test('the last check of a starter step resumes its standalone session', async () => {
+  const learner = {
+    answerLessonProblem: async () => ({ status: 200, body: { correct: 1, state: null } }),
+  } as unknown as EngineLearner;
+  const result = await submit(
+    learner,
+    {
+      kind: 'lesson',
+      sessionId: 'standalone',
+      conceptId: 'vectors',
+      activityId: 'activity',
+      problemId: 'last',
+    },
+    'a',
+  );
+  expect(result.body).toMatchObject({
+    next: 'get_next_activity',
+    sessionId: 'standalone',
+    arguments: { sessionId: 'standalone' },
+  });
+});

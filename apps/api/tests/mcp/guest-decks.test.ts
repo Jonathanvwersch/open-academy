@@ -319,6 +319,10 @@ test('public onboarding previews lessons and deck aliases without creating a gue
       status: 'graded',
       hint: expect.stringContaining('session cookie'),
     });
+    expect(await start('sample language')).toMatchObject({
+      next: 'get_next_activity',
+      arguments: { deckId },
+    });
     expect(guest.cookie()).toContain('academy_demo=');
     expect(
       (await call(guest.client, 'submit_answer', { target: card.target, answer: 'Here' })).isError,
@@ -327,3 +331,22 @@ test('public onboarding previews lessons and deck aliases without creating a gue
     await guest.client.close();
   }
 });
+
+test.each([{ startLevel: 'A2' }, { situation: 'travel' }])(
+  'onboarding resumes a saved deck selection %o',
+  async (selection) => {
+    const { client } = await browser();
+    try {
+      await data(client, 'start_deck', { deckId, ...selection });
+      const result = await call(client, 'get_started', { topic: 'sample language' });
+      expect(result.structuredContent).toMatchObject({
+        next: 'get_next_activity',
+        arguments: { deckId },
+      });
+      expect(result.structuredContent).not.toHaveProperty('target');
+      expect((await data(client, 'list_decks')).decks).toMatchObject([{ ...selection }]);
+    } finally {
+      await client.close();
+    }
+  },
+);

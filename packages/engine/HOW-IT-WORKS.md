@@ -296,6 +296,7 @@ A _withdrawn_ grant gives no credit.
 
 A quick session can gauge 4 to 10 sub-skills and usually takes 3 to 5 questions. The scale is 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help, 4 can do independently, and 5 can teach it or handle an edge case. **[Ours]**
 
+- The first answer after a short lesson counts as level 1 practice. The engine uses the saved map for the same topic and keeps any unfinished diagnostic open. The skill ID must be on that map. If no map exists, the engine creates a map ready for practice. The answer records whether the learner got an explanation. **[Ours]**
 - The diagnostic places a starting level in one sitting. A later rise needs two correct answers at the new level or higher. At least one of those is unaided and either from a later local day or from spaced review. An omitted day uses the learner's local calendar day. A hint caps an award at 3. An explanation caps an award at 2. **[Ours]**
 - Same-day practice that has not yet raised a level is banked as `pendingLevel` on that sub-skill. It is the highest earned practice award still above the current level. By default, `teachFirst` lists sub-skills without banked practice before those waiting on a later-day or spaced review check. **[Ours]**
 - A resumed diagnostic keeps all saved answers in order. If a chat changes or omits a saved answer in its list, the engine rejects the list. Read the latest map before adding an answer. **[Ours]**

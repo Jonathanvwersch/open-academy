@@ -183,6 +183,29 @@ export async function saveSkillDiagnostic(
   if (!input.success) throw await explainSkillRejection(store, userId, input.error, body);
   return store.transaction(async (tx) => {
     await tx.lockLearner(userId, 'update');
+    const starter = input.data.starterAnswer;
+    if (
+      starter &&
+      (input.data.diagnosticId || input.data.probes || input.data.complete !== undefined)
+    )
+      throw skillFailure('Omit diagnosticId, probes and complete for a starter answer.');
+    const first =
+      starter &&
+      skillProbeSchema.parse({
+        phase: 'practice',
+        skillIds: [starter.skillId],
+        demonstrates: 1,
+        help: starter.help,
+        result: starter.result,
+        on: localDateKey(now, timeZone),
+      });
+    if (first) {
+      const match = await findTopicDiagnostic(tx, userId, input.data.topic);
+      if (match) {
+        const state = await loadOwned(tx, userId, match.id);
+        return recordPractice(tx, userId, now, match.id, state, [first]);
+      }
+    }
     const existing = input.data.diagnosticId
       ? await loadOwned(tx, userId, input.data.diagnosticId)
       : undefined;
@@ -206,18 +229,8 @@ export async function saveSkillDiagnostic(
     const later = existing?.probes.filter((probe) => probe.phase !== 'diagnostic') ?? [];
     const diagnosticProbes = input.data.probes ? probes : previous;
     assertDiagnosticProbes(input.data.topic, skills, diagnosticProbes);
-    const starter = input.data.starterAnswer;
-    if (
-      starter &&
-      (existing ||
-        input.data.probes ||
-        input.data.complete !== undefined ||
-        !skills.some((skill) => skill.id === starter.skillId))
-    ) {
-      throw skillFailure(
-        'Send a new skill map with the starter skill and omit probes and complete.',
-      );
-    }
+    if (starter && !skills.some((skill) => skill.id === starter.skillId))
+      throw skillFailure('Use a skill ID from the starter map.');
     const beginner = readyForTeaching(diagnosticProbes);
     const complete = Boolean(beginner || input.data.complete || diagnosticProbes.length >= 5);
     if (complete && !beginner && diagnosticProbes.length < 3) {
@@ -252,15 +265,7 @@ export async function saveSkillDiagnostic(
     }
     const savedProbes = [...previous, ...diagnosticProbes.slice(previous.length), ...later];
     // A taught example is practice evidence. It must never count as unaided placement.
-    if (starter)
-      savedProbes.push({
-        phase: 'practice',
-        skillIds: [starter.skillId],
-        demonstrates: 1,
-        help: starter.help,
-        result: starter.result,
-        on: localDateKey(now, timeZone),
-      });
+    if (first) savedProbes.push(first);
     const state: SkillDiagnosticState = {
       topic: input.data.topic,
       courseId:
@@ -320,26 +325,37 @@ export async function updateSkillEvidence(
     const incoming = input.data.probes.map((probe) =>
       skillProbeSchema.parse(stampEvidenceProbe(probe, today)),
     );
-    const ids = new Set(state.skills.map((skill) => skill.id));
-    if (incoming.some((probe) => probe.skillIds.some((id) => !ids.has(id)))) {
-      throw skillFailure('Each answer must name sub-skills from this diagnostic.', state);
-    }
-    const previous = gaugeSkills(state.skills, state.probes);
-    const next: SkillDiagnosticState = {
-      ...state,
-      skills: applyEvidenceLevels(state.skills, state.probes, incoming),
-      ...retainEvidence(state, [...state.probes, ...incoming]),
-    };
-    const payload = view(input.data.diagnosticId, next, previous);
-    next.lastChanges = payload.changes;
-    await tx.patchDiagnosticRun(userId, input.data.diagnosticId, {
-      state: next,
-      summary: payload,
-      status: 'completed',
-      completedAt: now,
-    });
-    return payload;
+    return recordPractice(tx, userId, now, input.data.diagnosticId, state, incoming);
   });
+}
+
+async function recordPractice(
+  tx: PlacementReviewStore,
+  userId: string,
+  now: Date,
+  id: string,
+  state: SkillDiagnosticState,
+  incoming: SkillDiagnosticState['probes'],
+) {
+  const ids = new Set(state.skills.map((skill) => skill.id));
+  if (incoming.some((probe) => probe.skillIds.some((id) => !ids.has(id)))) {
+    throw skillFailure('Each answer must name sub-skills from this diagnostic.', state);
+  }
+  const previous = gaugeSkills(state.skills, state.probes);
+  const next: SkillDiagnosticState = {
+    ...state,
+    skills: applyEvidenceLevels(state.skills, state.probes, incoming),
+    ...retainEvidence(state, [...state.probes, ...incoming]),
+  };
+  const payload = view(id, next, previous);
+  next.lastChanges = payload.changes;
+  await tx.patchDiagnosticRun(userId, id, {
+    state: next,
+    summary: payload,
+    status: state.complete ? 'completed' : 'active',
+    completedAt: state.complete ? now : null,
+  });
+  return payload;
 }
 
 export async function readSkillMap(

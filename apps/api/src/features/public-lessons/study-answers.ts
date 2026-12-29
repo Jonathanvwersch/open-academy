@@ -31,7 +31,12 @@ const practiceMode = z
   .describe('Use the mode returned in the target.');
 export const target = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('starter_lesson'), conceptId: id, exerciseId: id }),
-  z.strictObject({ kind: z.literal('lesson'), ...lesson, problemId: rowId }),
+  z.strictObject({
+    kind: z.literal('lesson'),
+    ...lesson,
+    problemId: rowId,
+    sessionId: rowId.optional(),
+  }),
   z.strictObject({
     kind: z.literal('lesson_quiz'),
     ...lesson,
@@ -127,7 +132,8 @@ export async function submit(
     case 'starter_lesson': {
       const session = await learner.createSession({ body: { standaloneTopic: to.conceptId } });
       if (session.status >= 400) return session;
-      const turn = await sessionTurn(learner, (session.body as { id: string }).id, {
+      const sessionId = (session.body as { id: string }).id;
+      const turn = await sessionTurn(learner, sessionId, {
         lessonMode: 'check',
       });
       if (turn.status >= 400) return turn;
@@ -152,16 +158,19 @@ export async function submit(
             error: 'The lesson has moved on. Resume with get_next_activity before answering.',
           },
         };
-      return submit(learner, pending.data, answer);
+      return submit(learner, { ...pending.data, sessionId }, answer);
     }
-    case 'lesson':
+    case 'lesson': {
+      const { sessionId, ...key } = to;
       return savedLessonAnswer(
-        await updateLessonAnswer(learner, to, {
+        await updateLessonAnswer(learner, key, {
           answer,
           mcpSubmission: confirmed ? 'confirmed' : 'submit',
         }),
-        to,
+        key,
+        sessionId,
       );
+    }
     case 'lesson_quiz':
       return presentLessonQuiz(
         learner.answerLessonQuiz({
@@ -265,6 +274,7 @@ async function submitExplanation(
 function savedLessonAnswer(
   result: EngineResult,
   target: z.infer<typeof lessonProblem>,
+  sessionId?: string,
 ): EngineResult {
   if (result.status >= 400) return resumeAfterSavedAnswer(result);
   const { state, ...feedback } = result.body as LessonRunAnswerPayload;
@@ -279,15 +289,19 @@ function savedLessonAnswer(
     question &&
     !question.mcpSubmissionHeld &&
     question.knowledgePointId === last.knowledgePointId;
+  const check = sameStep && lessonCheckTurn(state, question, target);
   return {
     ...result,
     body: {
       ...feedback,
+      ...(sessionId && { sessionId }),
       ...(last?.id === target.problemId
         ? { correctAnswer: last.result.correctAnswer, answerOptions: last.result.answerOptions }
         : {}),
       progress: state && { points: state.points, xpEarned: state.xpEarned },
-      ...(sameStep ? lessonCheckTurn(state, question, target) : { next: 'get_next_activity' }),
+      ...(check
+        ? { ...check, target: { ...check.target, ...(sessionId && { sessionId }) } }
+        : { next: 'get_next_activity', ...(sessionId && { arguments: { sessionId } }) }),
     },
   };
 }

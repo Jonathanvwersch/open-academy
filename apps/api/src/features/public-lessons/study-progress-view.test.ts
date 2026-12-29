@@ -432,6 +432,16 @@ test('progress view tells a learner with no courses how to start', async () => {
       }),
   } as unknown as EngineLearner;
   const continued = await presentStudyProgress(started, 'progress');
+  const failedLookup = await presentStudyProgress(
+    {
+      ...started,
+      activeSession: async () => {
+        throw new Error('unavailable');
+      },
+    },
+    'progress',
+  );
+  expect(failedLookup).toEqual(continued);
   expect(continued.body).toMatchObject({
     nextStep: 'Continue the course with the least progress.',
   });

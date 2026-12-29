@@ -222,7 +222,8 @@ export async function chooseActiveCourse(
 }
 
 export async function activeStudyHandoff(learner: EngineLearner) {
-  const active = await learner.activeSession();
+  const active = await learner.activeSession().catch(() => undefined);
+  if (!active) return;
   const session = active.body as ActiveSessionPayload | null;
   if (active.status >= 400 || !session?.id) return;
   return {

@@ -397,7 +397,29 @@ export function learnerDecks(
       },
     };
   }
-  return { lockLearner, start, list, exportAnki, advance, lookup, custom, notStarted };
+  async function canPreview(deckId: string, cardId: string) {
+    const deck = await lookup(db, deckId);
+    if (!deck) return true;
+    if (deck.situation || deck.startLevel !== find(deckId)?.levels[0]) return false;
+    const [row] = await db
+      .select({ card: reviewCards })
+      .from(reviewItems)
+      .innerJoin(reviewCards, eq(reviewCards.id, reviewItems.cardId))
+      .where(
+        and(
+          eq(reviewItems.deckId, deck.id),
+          eq(reviewItems.catalogCardId, cardId),
+          eq(reviewCards.userId, userId),
+        ),
+      );
+    return Boolean(
+      row &&
+        !row.card.reps &&
+        !row.card.suspendedAt &&
+        row.card.dueAt < startOfNextCalendarDay(clock(), timeZone),
+    );
+  }
+  return { canPreview, lockLearner, start, list, exportAnki, advance, lookup, custom, notStarted };
 }
 
 export function catalogListing(catalog: CatalogDeck[]) {

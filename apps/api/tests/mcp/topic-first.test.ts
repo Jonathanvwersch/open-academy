@@ -61,6 +61,9 @@ test.each([true, false])(
       expect(browse.lessons).toEqual(search.lessons);
       expect(browse.courses).toEqual(search.courses);
       expect(search.learning).toContain('get_started');
+      expect(await started({ topic: 'reinforcement-learning' })).toMatchObject({
+        conceptId: 'mdp',
+      });
       const first = await started({ topic: 'backpropagation' });
       expect(first).toMatchObject({
         explanation: expect.stringContaining('Backpropagation'),
@@ -68,9 +71,10 @@ test.each([true, false])(
         target: { kind: 'starter_lesson', conceptId: 'backpropagation' },
       });
       expect(JSON.stringify(first)).not.toContain('"correct"');
-      expect(
-        await data(client, 'submit_answer', { target: first.target, answer: 'a' }),
-      ).toMatchObject({ correct: 1 });
+      const grade = await data(client, 'submit_answer', { target: first.target, answer: 'a' });
+      expect(grade).toMatchObject({ correct: 1, sessionId: expect.any(String) });
+      if (grade.next === 'submit_answer') expect(grade.target.sessionId).toBe(grade.sessionId);
+      else expect(grade.arguments).toEqual({ sessionId: grade.sessionId });
       expect(
         (await call(client, 'submit_answer', { target: first.target, answer: 'a' })).isError,
       ).toBe(true);
@@ -78,7 +82,7 @@ test.each([true, false])(
       expect(resumed).toMatchObject({
         nextStep: expect.stringContaining('Resume'),
         next: 'get_next_activity',
-        arguments: { sessionId: expect.any(String) },
+        arguments: { sessionId: grade.sessionId },
       });
       const skills = ['nodes', 'topics', 'messages', 'services'].map((id) => ({ id, label: id }));
       expect(
@@ -101,6 +105,10 @@ test.each([true, false])(
       expect(deck).not.toHaveProperty('explanation');
       expect(deck).toMatchObject({ target: { kind: 'starter_card' } });
       await data(client, 'submit_answer', { target: deck.target, answer: 'hola' });
+      expect(await started({ topic: 'Spanish' })).toMatchObject({
+        next: 'get_next_activity',
+        arguments: { deckId: expect.any(String) },
+      });
       if (!signedIn) {
         const account = await connect(app, 'allow', await login(session.browser));
         const returning = await account.open();

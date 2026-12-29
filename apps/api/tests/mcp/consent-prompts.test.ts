@@ -78,7 +78,14 @@ test('the OAuth consent page shows a clean approval screen without inline script
     .find((value) => value.startsWith('academy_demo='))
     ?.split('=')[1];
   if (userId) userIds.push(userId);
-  const lesson = await app.request(`${origin}/api/lessons/vectors/review`, {
+  for (const referer of [`${origin}/courses/math`, 'https://other.example/lessons/vectors']) {
+    const hover = await app.request(`${origin}/api/lessons/vectors/review`, {
+      headers: { cookie: `academy_demo=${userId}`, referer },
+    });
+    expect(hover.status).toBe(200);
+    expect(hover.headers.getSetCookie().join(' ')).not.toContain('academy_starter_topic');
+  }
+  const lesson = await app.request(`${origin}/api/lessons/vectors/run`, {
     headers: { cookie: `academy_demo=${userId}`, referer: `${origin}/lessons/vectors` },
   });
   const topicCookie = lesson.headers

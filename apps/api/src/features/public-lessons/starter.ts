@@ -7,6 +7,7 @@ import type { TopicSearch } from './topic-search.js';
 
 export type StarterAccess = {
   search: TopicSearch;
+  canPreview: (deckId: string, cardId: string) => Promise<boolean>;
   load: () => Promise<ContentIndex>;
   decks: () => CatalogDeck[];
   userId?: string | null;
@@ -54,10 +55,21 @@ export async function starter(access: StarterAccess, topic?: string, intent = 'l
   const exact = page.lessons.find((row) =>
     [row.title, row.lessonId].some((name) => topicKey(name) === key),
   );
+  const exactCourse = page.courses.find((row) =>
+    [row.title, row.courseId].some((name) => topicKey(name) === key),
+  );
   const deckId = page.decks[0]?.deckId;
-  if (deckId && !exact) {
+  if (deckId && !exact && !exactCourse) {
     const deck = access.decks().find((row) => row.id === deckId);
     const card = deck?.cards[0];
+    if (card && !(await access.canPreview(deckId, card.id)))
+      return {
+        topic,
+        next: 'get_next_activity',
+        arguments: { deckId },
+        script:
+          'Resume the saved deck now with get_next_activity and this deckId. Keep the saved level and situation.',
+      };
     if (card && deck)
       return {
         topic,
@@ -70,13 +82,11 @@ export async function starter(access: StarterAccess, topic?: string, intent = 'l
   }
   if (!page.lessons.length && !page.courses.length) return chat(topic, quiz, access.connected);
   const index = await access.load();
-  const course =
-    page.courses.find((row) => [row.title, row.courseId].some((name) => topicKey(name) === key)) ??
-    page.courses[0];
+  const firstInCourse = publicCourseRows(index).find(
+    (row) => row.courseId === (exactCourse ?? page.courses[0])?.courseId,
+  )?.firstLessonId;
   const conceptId =
-    exact?.lessonId ??
-    page.lessons[0]?.lessonId ??
-    publicCourseRows(index).find((row) => row.courseId === course?.courseId)?.firstLessonId;
+    exact?.lessonId ?? (exactCourse && firstInCourse) ?? page.lessons[0]?.lessonId ?? firstInCourse;
   if (!conceptId) return chat(topic, quiz, access.connected);
   const question = firstLessonQuestion(index, conceptId, access.userId ?? undefined);
   const point = index.lessonsByConcept.get(conceptId)?.knowledge_points?.[0];
