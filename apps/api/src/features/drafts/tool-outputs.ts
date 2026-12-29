@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { creationStep, reviewFields } from '../review-output.js';
 
 // Drizzle returns Dates before the SDK serializes structuredContent to JSON.
 const timestamp = z.preprocess(
@@ -36,13 +37,14 @@ const entrySkills = z.array(
   z.object({ skill: z.string(), topicId: z.string().optional(), courseId: z.string().optional() }),
 );
 const grade = {
+  ...reviewFields,
   title: z.string(),
   ...version,
   correctAnswer: z.string().optional(),
   retry: z.boolean().optional(),
   correct: z.boolean(),
   feedback: z.string(),
-  dueAt: timestamp,
+  dueAt: timestamp.nullable(),
 };
 const nextStep = z.string().describe('How to continue from this result.');
 export const draftOutputs = {
@@ -214,6 +216,7 @@ export const draftOutputs = {
     }),
     z.object({
       published: z.literal(true),
+      ...creationStep,
       id: z.uuid().describe('Release ID for enrollment and catalog review.'),
       version: z.int().positive().describe('Published draft revision.'),
       url: z.url().describe('Public course page with downloadable source files.'),

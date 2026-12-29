@@ -23,7 +23,10 @@ export async function readDueReviewCount(
     const concept = content.conceptsById.get(id);
     return concept && concept.status !== 'stub';
   }).length;
-  return { dueNow, ...(reviews.practiced ? { skillReviews: reviews } : {}) };
+  return {
+    dueNow,
+    ...(reviews.practiced || reviews.queue.length ? { skillReviews: reviews } : {}),
+  };
 }
 
 export async function readReviews(

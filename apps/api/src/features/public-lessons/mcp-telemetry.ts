@@ -66,7 +66,10 @@ export async function trackMcpRequest(
   db: Database,
   request: Request,
   endpoint: McpEndpoint,
-  handle: (request: Request) => Promise<{ response: Response; actor?: McpRequestActor }>,
+  handle: (
+    request: Request,
+    discovery: () => Promise<boolean>,
+  ) => Promise<{ response: Response; actor?: McpRequestActor }>,
   options: { timeoutMs?: number; noise?: McpNoise } = {},
 ): Promise<Response> {
   const started = performance.now();
@@ -74,7 +77,13 @@ export async function trackMcpRequest(
   const userAgent = clip(request.headers.get('user-agent'), limits.agent);
   const timeoutMs = options.timeoutMs ?? mcpRequestTimeoutMs;
   const deadline = bindMcpDeadline(request, timeoutMs);
-  const pending = handle(deadline.request);
+  let parsed: Promise<McpCall[]> | undefined;
+  const callsForRequest = () => (parsed ??= settledBody(body).then(parseMcpCalls));
+  const pending = handle(deadline.request, async () =>
+    (await callsForRequest()).some(
+      ({ rpcMethod }) => rpcMethod === 'initialize' || rpcMethod === 'server/discover',
+    ),
+  );
   pending.catch(() => {});
   function skip(calls: McpCall[], status: number) {
     // Preserve mixed batches and public tools even with a spoofed monitor header.
@@ -103,7 +112,7 @@ export async function trackMcpRequest(
       options.noise?.record('unauthorized401s');
       return response;
     }
-    const calls = parseMcpCalls(await settledBody(body));
+    const calls = await callsForRequest();
     if (!actor && skip(calls, response.status)) return response;
     const captured = await captureBody(deadline.request, response);
     await insertEvents(
@@ -112,7 +121,7 @@ export async function trackMcpRequest(
     );
     return captured.response;
   } catch (error) {
-    const calls = parseMcpCalls(await settledBody(body));
+    const calls = await callsForRequest();
     if (error instanceof McpDeadlineError || deadline.signal.aborted) {
       const kind =
         error instanceof McpDeadlineError

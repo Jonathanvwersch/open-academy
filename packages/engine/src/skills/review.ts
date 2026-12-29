@@ -108,6 +108,7 @@ export async function applySpacedReview(
         ...parsed.data,
         skills,
         ...retained,
+        reviewQueue: parsed.data.reviewQueue?.filter((item) => !skillIds.includes(item.skillId)),
         ...(lastChanges.length > 0 ? { lastChanges } : {}),
       },
       summary: { changes: lastChanges, teachingMode: teachingMode(after[0]?.level ?? null) },

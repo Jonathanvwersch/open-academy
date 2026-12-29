@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { localDateKey } from '@open-academy/engine';
-import { and, eq, getTableColumns, gte, isNull, lt, not, or, sql } from 'drizzle-orm';
+import { and, getTableColumns, isNull, lt, not, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
-import { hasStudyAccess } from '../../db/guest-retention.js';
+import { activeGuest, hasStudyAccess } from '../../db/guest-retention.js';
 import { hasCourseExtensions, publishedCourseIds } from '../../db/learner-content-state.js';
 import { requestBudget } from '../../db/request-budget.js';
 import { users } from '../../db/schema.js';
@@ -25,14 +25,7 @@ export function createDemoLearnerResolver(db: Database, ttlHours: number) {
       const [user] = await db
         .select({ ...getTableColumns(users), publishedCourseIds, hasCourseExtensions })
         .from(users)
-        .where(
-          and(
-            isNull(users.googleSubject),
-            eq(users.id, parsedCookie.data),
-            or(gte(users.createdAt, cutoff), hasStudyAccess(input.now)),
-            sql`${users.prefs}->>'demo' = 'true'`,
-          ),
-        );
+        .where(activeGuest(parsedCookie.data, cutoff, input.now));
       if (user) return { user, created: false };
     }
     if (!input.allowCreate) return null;

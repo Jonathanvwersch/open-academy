@@ -5,6 +5,7 @@ import { skillMap } from './skills.js';
 const settings = z.object({
   dailyMinutes: z.record(z.string(), z.number()),
   tutorEnabled: z.boolean(),
+  reviewsEnabled: z.boolean().optional(),
   quizTimeMultiplier: z.number(),
 });
 const continuation = {

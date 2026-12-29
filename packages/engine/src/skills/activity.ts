@@ -1,5 +1,5 @@
 import { localDateKey, shiftLocalDate } from '../progress/xp.js';
-import type { DiagnosticRun } from '../store/placement-review-store.js';
+import type { DiagnosticRun, PlacementReviewStore } from '../store/placement-review-store.js';
 import { type SkillDiagnosticState, skillDiagnosticStateSchema } from './schema.js';
 
 type Probes = SkillDiagnosticState['probes'];
@@ -72,6 +72,8 @@ export function skillReviews(runs: SkillRuns, today: string) {
         if (review || dueOn) completed++;
         dueOn = review ? undefined : shiftLocalDate(day.on, 1);
       }
+      if (state.reviewQueue)
+        dueOn = state.reviewQueue.find((item) => item.skillId === skill.id)?.dueOn;
       if (dueOn) {
         queue.push({
           diagnosticId: id,
@@ -85,4 +87,26 @@ export function skillReviews(runs: SkillRuns, today: string) {
   }
   queue.sort((a, b) => a.dueOn.localeCompare(b.dueOn));
   return { practiced, completed, dueNow: queue.filter((s) => s.due).length, queue };
+}
+
+// Materialize just the due dates alongside the evidence so reconnects never load probe history.
+export async function scheduleSkillReviews(
+  store: PlacementReviewStore,
+  userId: string,
+  state: SkillDiagnosticState,
+  today: string,
+) {
+  if (!state.probes.length) return;
+  if ((await store.getSettings(userId))?.prefs.reviewsEnabled === false) {
+    state.reviewQueue = [];
+    return;
+  }
+  const { queue } = skillReviews(
+    [{ id: '', startedAt: new Date(today), state: { ...state, reviewQueue: undefined } }],
+    today,
+  );
+  state.reviewQueue = queue.map(({ skillId, dueOn }) => ({ skillId, dueOn }));
+  const last = state.probes.at(-1);
+  if (!queue.length && last?.on)
+    state.reviewQueue.push({ skillId: last.skillIds[0], dueOn: shiftLocalDate(last.on, 1) });
 }

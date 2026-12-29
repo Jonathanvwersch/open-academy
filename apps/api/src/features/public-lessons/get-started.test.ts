@@ -263,8 +263,8 @@ async function expectOnboarding(client: Client, connected: boolean) {
   expect(resume.messages[0]?.content).toMatchObject({
     text: expect.stringMatching(
       connected
-        ? /^Call get_study_progress.*get_course_progress.*read_skill_map.*resume my last/
-        : /^Call sign_up.*check my progress.*resume my last/,
+        ? /^Call get_study_progress.*get_course_progress.*read_skill_map.*Offer due reviews first.*resume unfinished work/
+        : /^Call sign_up.*check my progress.*Offer due reviews first.*resume unfinished work/,
     ),
   });
   const prompt = await client.getPrompt({ name: 'get_started' });

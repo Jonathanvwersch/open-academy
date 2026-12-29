@@ -217,7 +217,7 @@ test('a due batch takes precedence over a diagnostic and pauses between cards', 
     now = new Date('2026-06-01T23:01:00Z');
     const plan = await data(client, 'get_study_progress', { view: 'plan' });
     expect(plan).toMatchObject({
-      dueReviews: 2,
+      dueReviews: 3, // Two recall cards and the diagnostic follow-up.
       next: 'get_next_activity',
       arguments: { reviewNow: true },
     });

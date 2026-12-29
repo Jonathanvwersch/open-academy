@@ -8,6 +8,7 @@ import { respond } from './types.js';
 
 const settingsBody = z
   .object({
+    reviewsEnabled: z.boolean().optional(),
     dailyMinutes: z
       .partialRecord(z.enum(studyDays), z.number().int().min(5).max(600))
       .refine((days) => Object.keys(days).length > 0)
@@ -21,6 +22,7 @@ const settingsBody = z
   })
   .refine(
     (value) =>
+      value.reviewsEnabled !== undefined ||
       value.dailyMinutes !== undefined ||
       value.scheduleMinutes !== undefined ||
       value.quizTimeMultiplier !== undefined,
@@ -30,6 +32,9 @@ function settingsView(settings: Settings | undefined, tutorEnabled: boolean) {
   return {
     dailyMinutes: dailyStudyMinutes((settings?.prefs ?? {}) as SessionPreferences),
     tutorEnabled,
+    ...(settings?.prefs.reviewsEnabled !== undefined
+      ? { reviewsEnabled: settings.prefs.reviewsEnabled }
+      : {}),
     quizTimeMultiplier: quizAccommodation(settings?.prefs),
   };
 }

@@ -2,7 +2,8 @@ import type { McpServer } from '@modelcontextprotocol/server';
 import type { EngineResult } from '@open-academy/engine';
 import { z } from 'zod';
 import { reviewChecklist, reviewDraft } from '../authoring-review.js';
-import { idempotentWrite, read, update, write } from '../mcp-tool-annotations.js';
+import { idempotentUpdate, idempotentWrite, read, update, write } from '../mcp-tool-annotations.js';
+import { deckTrial } from '../review-output.js';
 import { deckId, deckOutputs, filters, startDeck, starterCard } from './decks.js';
 import { guestDeckHint, missingGuestSession } from './guest-deck-guidance.js';
 import { type learnerReviewItems, saveReviewItems } from './review-items.js';
@@ -10,7 +11,10 @@ import { type learnerReviewItems, saveReviewItems } from './review-items.js';
 type Reviews = ReturnType<typeof learnerReviewItems>;
 export type GuestReviews = (
   create: boolean,
-) => Promise<{ reviews: Reviews; created: boolean } | undefined>;
+) => Promise<
+  | { reviews: Reviews; created: boolean; service?: import('../review-summary.js').ReviewService }
+  | undefined
+>;
 
 export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews) {
   function tool<T extends z.ZodObject>(
@@ -21,7 +25,11 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
     outputSchema: z.ZodObject,
     annotations: typeof read,
     create: boolean | ((args: z.output<T>) => boolean),
-    run: (reviews: Reviews, args: z.output<T>) => Promise<EngineResult>,
+    run: (
+      reviews: Reviews,
+      args: z.output<T>,
+      service?: import('../review-summary.js').ReviewService,
+    ) => Promise<EngineResult>,
   ) {
     server.registerTool(
       name,
@@ -44,10 +52,14 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
                 ? `Guest storage is unavailable. ${missingGuestSession}`
                 : missingGuestSession,
             );
-          const result = await run(guest.reviews, input);
+          const raw = await run(guest.reviews, input, guest.service);
+          const result = guest.service ? await guest.service.finish(name, args, raw) : raw;
           const body = result.body as Record<string, unknown>;
           const response = guest.created ? { ...body, hint: guestDeckHint } : body;
-          const content = [{ type: 'text' as const, text: JSON.stringify(response) }];
+          const content = [
+            { type: 'text' as const, text: JSON.stringify(response) },
+            ...deckTrial(name, result),
+          ];
           return result.status >= 400
             ? { content, isError: true }
             : { content, structuredContent: response };
@@ -57,6 +69,31 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
       },
     );
   }
+  for (const name of ['end_session', 'get_study_progress']) {
+    tool(
+      name,
+      name === 'end_session' ? 'End deck study' : 'View deck progress',
+      'Use when finishing deck study or returning to it. Returns a review summary. Do not use when grading a card.',
+      z.strictObject({}),
+      z.looseObject({ status: z.string() }),
+      name === 'end_session' ? idempotentUpdate : read,
+      false,
+      async () => ({ status: 200, body: { status: name === 'end_session' ? 'ended' : 'saved' } }),
+    );
+  }
+  tool(
+    'update_study_settings',
+    'Pause or resume deck reviews',
+    'Use when the learner says stop reviews or asks to resume. Returns the saved choice. Do not use when browsing decks.',
+    z.strictObject({
+      reviewsEnabled: z.boolean().describe('Set false to pause reviews or true to resume.'),
+    }),
+    z.object({ reviewsEnabled: z.boolean() }),
+    idempotentUpdate,
+    true,
+    async (_, args, service) =>
+      service?.setEnabled(args.reviewsEnabled) ?? { status: 404, body: {} },
+  );
   tool(
     'start_deck',
     'Start a flashcard deck',

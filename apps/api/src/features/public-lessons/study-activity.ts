@@ -41,6 +41,7 @@ export type OpenPrivateLesson = {
 };
 
 export type StudyAccess = {
+  reviews?: import('../review-summary.js').ReviewService;
   hasHistory?: () => Promise<boolean>;
   timeZone?: string;
   resolveCourse?: (id: string) => Promise<{ courseId: string } | EngineResult>;

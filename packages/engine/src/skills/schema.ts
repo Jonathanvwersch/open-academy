@@ -57,6 +57,7 @@ export const skillDiagnosticStateSchema = z.strictObject({
       }),
     )
     .optional(),
+  reviewQueue: z.array(z.object({ skillId, dueOn: z.iso.date() })).optional(),
   complete: z.boolean(),
   topicLinks: z.array(topicLinkSchema).max(20).optional(),
   lastChanges: z

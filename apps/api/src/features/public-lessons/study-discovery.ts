@@ -105,3 +105,36 @@ export function filterStudyDiscovery(server: McpServer, signedIn: boolean, filte
     },
   };
 }
+
+const alwaysLoad = new Set([
+  'get_started',
+  'read_tutoring_memory',
+  'read_skill_map',
+  'save_skill_diagnostic',
+  'update_skill_evidence',
+  'get_study_progress',
+  'get_current_lesson',
+  'get_next_activity',
+  'submit_answer',
+]);
+
+export function configureToolDiscovery(
+  server: McpServer,
+  names: string[],
+  study: boolean,
+  visible?: (name: string) => boolean,
+) {
+  const register = server.registerTool.bind(server);
+  server.registerTool = ((...args: Parameters<McpServer['registerTool']>) => {
+    const name = args[0];
+    if (!names.includes(name) && (!visible || visible(name))) names.push(name);
+    const alias =
+      study || name === 'read_course_authoring_guide' ? legacyNames.get(name) : undefined;
+    if (alias) register(alias, args[1], args[2]);
+    if (alwaysLoad.has(name) && (study || name === 'get_started')) {
+      const config = args[1];
+      args[1] = { ...config, _meta: { ...config._meta, 'anthropic/alwaysLoad': true } };
+    }
+    return register(...args);
+  }) as McpServer['registerTool'];
+}

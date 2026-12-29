@@ -88,16 +88,15 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       );
       const { tools } = await client.listTools();
       expect(tools.map((tool) => tool.name).sort()).toEqual(publicToolNames);
-      expect(
-        tools
-          .filter(
-            (tool) =>
-              !['start_deck', 'save_review_items', 'submit_answer', 'send_feedback'].includes(
-                tool.name,
-              ),
-          )
-          .every((tool) => tool.annotations?.readOnlyHint),
-      ).toBe(true);
+      const writes = new Set([
+        'end_session',
+        'update_study_settings',
+        'start_deck',
+        'save_review_items',
+        'submit_answer',
+        'send_feedback',
+      ]);
+      for (const tool of tools) expect(tool.annotations?.readOnlyHint).toBe(!writes.has(tool.name));
       expect(tools.find((tool) => tool.name === 'send_feedback')?.annotations).toMatchObject({
         readOnlyHint: false,
         destructiveHint: false,

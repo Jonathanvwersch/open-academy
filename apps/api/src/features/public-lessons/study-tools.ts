@@ -108,14 +108,16 @@ export function registerStudyTools(server: McpServer, access: StudyAccess, searc
   tool(
     'update_study_settings',
     'Update study settings',
-    'Use when saving recurring study minutes for one or more weekdays, a quizTimeMultiplier from 1 to 5 for future timed quizzes, or both. Returns the updated settings. Other days and running quiz deadlines stay unchanged. Do not use when adjusting only today’s work. Use replan_session.',
+    'Use reviewsEnabled false to stop reviews or true to resume. Use when saving recurring study minutes for one or more weekdays, a quizTimeMultiplier from 1 to 5 for future timed quizzes, or both. Returns the updated settings. Other days and running quiz deadlines stay unchanged. Do not use when adjusting only today’s work. Use replan_session.',
     z.strictObject({
+      reviewsEnabled: z
+        .boolean()
+        .optional()
+        .describe('Set false to pause all reviews until resumed.'),
       dailyMinutes: z
         .partialRecord(z.enum(studyDays), z.int().min(5).max(600))
         .optional()
-        .describe(
-          'Weekday minutes to change. Omitted days keep their settings. Supply this or quizTimeMultiplier.',
-        ),
+        .describe('Weekday minutes to change. Omitted days keep their settings.'),
       quizTimeMultiplier: z
         .number()
         .min(1)
@@ -440,10 +442,11 @@ export function registerStudyTools(server: McpServer, access: StudyAccess, searc
   tool(
     'end_session',
     'End this study session',
-    'Use when the learner is done for now. Returns the closed session and elapsed time. Completed work is preserved. The closed session cannot resume. Use get_next_activity without that ID for later study. Do not use when grading a timed quiz. Use finish_quiz.',
-    z.strictObject({ sessionId }),
+    'Use when the learner is done for now. Pass sessionId for a course or standalone lesson. Omit it for chat topics, private lessons or decks. Returns a review summary and closes the supplied session. Completed work is preserved. The closed session cannot resume. Use get_next_activity without that ID for later study. Do not use when grading a timed quiz. Use finish_quiz.',
+    z.strictObject({ sessionId: sessionId.optional() }),
     idempotentUpdate,
-    (l, a) => l.endSession(a),
+    async (l, { sessionId }) =>
+      sessionId ? l.endSession({ sessionId }) : { status: 200, body: { status: 'ended' } },
   );
   tool(
     'start_course',

@@ -443,6 +443,8 @@ test('a signed-in author can build via MCP and publish from the browser preview'
           .where(eq(sessionActivities.id, activityId));
         expect(await data(resumed, 'get_next_activity', { sessionId })).toMatchObject({
           stage: 'lesson_completed',
+          reviewSummary: { count: 1 },
+          reviewInstruction: expect.stringContaining('Tell the learner'),
           activityCompleted: true,
         });
         const replayed = await data(resumed, 'finish_quiz', { quiz: { kind: 'lesson', ...quiz } });

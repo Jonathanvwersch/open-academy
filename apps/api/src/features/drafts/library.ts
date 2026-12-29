@@ -47,6 +47,8 @@ function checkPackSize(files: Record<string, string>) {
 }
 
 export type DraftAccess = {
+  enabled?: boolean;
+  reviews?: import('../review-summary.js').ReviewService;
   db: Database;
   userId: string;
   author: boolean;
@@ -88,6 +90,7 @@ export function draftLibrary({
   now,
   origin,
   learner,
+  enabled = true,
   timeZone = 'UTC',
 }: DraftAccess) {
   const own = (id: string) => and(eq(courseDrafts.id, id), eq(courseDrafts.userId, userId));
@@ -277,8 +280,9 @@ export function draftLibrary({
       const finished = advances && attempt % lesson.questions.length === 0;
       // A retry can recover a wrong option. A forgotten answer advances without recovery.
       const passHadLapse = draft.passHadLapse || dontRemember;
-      const dueAt =
-        draft.passHadLapse && draft.dueAt
+      const dueAt = !enabled
+        ? draft.dueAt
+        : draft.passHadLapse && draft.dueAt
           ? draft.dueAt
           : privateLessonDueAt({ correct, now: now(), timeZone });
       const changed = await db
@@ -323,7 +327,9 @@ export function draftLibrary({
         study?.reviews().catch(() => undefined),
         study?.dueReviewCount().catch(() => undefined),
       ]);
-      const review = earliestReview(reviews?.body, lessons, skillReviewFields(due, {}), timeZone);
+      const review = enabled
+        ? earliestReview(reviews?.body, lessons, skillReviewFields(due, {}), timeZone)
+        : undefined;
       const seriesLessons =
         !review && lesson.series
           ? await loadSeriesLessons(db, userId, lesson.series.id).catch(() => undefined)
