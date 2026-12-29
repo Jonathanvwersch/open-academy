@@ -4,6 +4,7 @@ import { loadContentFromDirectory } from '../course/load.js';
 import { loadAuthoredContentFixture } from '../course/tests/authored-content.js';
 import { applyMastery } from '../memory/mastery-service.js';
 import { memoryStore } from '../store/memory-store.js';
+import { canStartLesson } from './first-question.js';
 import { answerLessonProblem, startLessonRun } from './run-commands.js';
 import { readLessonState } from './run-state.js';
 import type { LessonCommand } from './run-types.js';
@@ -154,4 +155,24 @@ test('a procedural step resumes its application after tutor help and passes on a
   expect(next.applicationCheck).toBe(true);
   expect(next.id).not.toBe(first.id);
   expect((await snapshot())?.derived.points[0]).toMatchObject({ streak: 2, status: 'passed' });
+});
+
+test('starter eligibility reads the pending problem without repairing a held or stale check', async () => {
+  const { store, command, runtime } = await fixture();
+  const result = await startLessonRun(store, runtime, command);
+  if (result.kind !== 'ready') throw new Error('Lesson did not start');
+  const { userId, conceptId, resolved } = command;
+  const { run } = result;
+  const [problem] = await store.listLessonProblems(userId, run.id);
+  const eligible = () =>
+    canStartLesson(store, userId, resolved.index, conceptId, problem.exerciseId);
+  expect(await eligible()).toBe(true);
+  for (const patch of [
+    { mcpSubmissionHeld: true },
+    { mcpSubmissionHeld: false, exerciseId: 'stale' },
+  ]) {
+    await store.patchLessonProblem(userId, run.id, problem.id, patch);
+    expect(await eligible()).toBe(false);
+    expect(await store.listLessonProblems(userId, run.id)).toEqual([{ ...problem, ...patch }]);
+  }
 });

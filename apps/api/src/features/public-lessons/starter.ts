@@ -1,4 +1,9 @@
-import { type ContentIndex, firstLessonQuestion, sanitizePageContent } from '@open-academy/engine';
+import {
+  type ContentIndex,
+  type EngineLearner,
+  firstLessonQuestion,
+  sanitizePageContent,
+} from '@open-academy/engine';
 import { type CatalogDeck, topicKey } from '../../content/decks.js';
 import { publicCourseRows } from './lesson-search.js';
 import { firstStep } from './starter-guidance.js';
@@ -7,6 +12,7 @@ import type { TopicSearch } from './topic-search.js';
 
 export type StarterAccess = {
   search: TopicSearch;
+  learner?: () => EngineLearner;
   canPreview: (deckId: string, cardId: string) => Promise<boolean>;
   load: () => Promise<ContentIndex>;
   decks: () => CatalogDeck[];
@@ -81,6 +87,14 @@ export async function starter(access: StarterAccess, topic?: string, intent = 'l
       };
   }
   if (!page.lessons.length && !page.courses.length) return chat(topic, quiz, access.connected);
+  if (page.hint && page.lessons.length && !deckId && !exact && !exactCourse) {
+    const intro = chat(topic, quiz, access.connected);
+    return {
+      ...intro,
+      hint: page.hint,
+      script: `${intro.script} ${page.hint} Use the easy question to check that prerequisite before moving to the catalog lesson.`,
+    };
+  }
   const index = await access.load();
   const firstInCourse = publicCourseRows(index).find(
     (row) => row.courseId === (exactCourse ?? page.courses[0])?.courseId,
@@ -91,6 +105,18 @@ export async function starter(access: StarterAccess, topic?: string, intent = 'l
   const question = firstLessonQuestion(index, conceptId, access.userId ?? undefined);
   const point = index.lessonsByConcept.get(conceptId)?.knowledge_points?.[0];
   if (!question || !point) return { ...chat(topic, quiz, access.connected), conceptId };
+  if (access.learner) {
+    const preview = await access.learner().lessonStarter({ conceptId, exerciseId: question.id });
+    if (preview.status !== 200)
+      return {
+        topic,
+        conceptId,
+        next: 'study_topic',
+        arguments: { topicId: conceptId },
+        script:
+          'Resume the saved lesson now with study_topic and this topicId. Keep the returned sessionId.',
+      };
+  }
   const choices =
     'options' in question && Array.isArray(question.options)
       ? labeledChoices(question.options, question.id)

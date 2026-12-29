@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { inArray } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 import { afterAll, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
-import { users } from '../../src/db/schema.js';
+import { studySessions, users } from '../../src/db/schema.js';
 import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
@@ -64,6 +64,9 @@ test.each([true, false])(
       expect(await started({ topic: 'reinforcement-learning' })).toMatchObject({
         conceptId: 'mdp',
       });
+      const python = await started({ topic: 'Python' });
+      expect(python.script).toContain('basic Python');
+      expect(python).not.toHaveProperty('target');
       const first = await started({ topic: 'backpropagation' });
       expect(first).toMatchObject({
         explanation: expect.stringContaining('Backpropagation'),
@@ -71,13 +74,22 @@ test.each([true, false])(
         target: { kind: 'starter_lesson', conceptId: 'backpropagation' },
       });
       expect(JSON.stringify(first)).not.toContain('"correct"');
+      const starter = first.target as Record<string, string>;
+      const rejectPreview = async (target: unknown) => {
+        expect((await call(client, 'submit_answer', { target, answer: 'a' })).isError).toBe(true);
+      };
+      await rejectPreview({ ...starter, exerciseId: 'stale' });
       const grade = await data(client, 'submit_answer', { target: first.target, answer: 'a' });
       expect(grade).toMatchObject({ correct: 1, sessionId: expect.any(String) });
       if (grade.next === 'submit_answer') expect(grade.target.sessionId).toBe(grade.sessionId);
       else expect(grade.arguments).toEqual({ sessionId: grade.sessionId });
-      expect(
-        (await call(client, 'submit_answer', { target: first.target, answer: 'a' })).isError,
-      ).toBe(true);
+      const resume = await started({ topic: 'backpropagation' });
+      expect(resume).toMatchObject({
+        next: 'study_topic',
+        arguments: { topicId: 'backpropagation' },
+      });
+      expect(resume).not.toHaveProperty('target');
+      await rejectPreview(starter);
       const resumed = await data(client, 'get_study_progress');
       expect(resumed).toMatchObject({
         nextStep: expect.stringContaining('Resume'),
@@ -109,6 +121,28 @@ test.each([true, false])(
         next: 'get_next_activity',
         arguments: { deckId: expect.any(String) },
       });
+      if (signedIn) {
+        await data(client, 'end_session', { sessionId: grade.sessionId });
+        const other = await data(client, 'study_topic', { topicId: 'mdp' });
+        const [row] = await db
+          .select()
+          .from(studySessions)
+          .where(eq(studySessions.id, grade.sessionId));
+        const sessions = () =>
+          db
+            .select()
+            .from(studySessions)
+            .where(eq(studySessions.userId, row.userId))
+            .orderBy(studySessions.id);
+        const before = await sessions();
+        expect(before).toHaveLength(2);
+        expect(before).toContainEqual(
+          expect.objectContaining({ id: other.sessionId, status: 'active' }),
+        );
+        expect(await started({ topic: 'backpropagation' })).toEqual(resume);
+        await rejectPreview(starter);
+        expect(await sessions()).toEqual(before);
+      }
       if (!signedIn) {
         const account = await connect(app, 'allow', await login(session.browser));
         const returning = await account.open();

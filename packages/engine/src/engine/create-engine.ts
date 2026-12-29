@@ -149,6 +149,7 @@ export function createEngine(options: CreateEngineOptions) {
         hint: (input) => call({ kind: 'hint', ...input }),
         tutorContext: (input) => call({ kind: 'tutorContext', ...input }),
         activeSession: () => call({ kind: 'activeSession' }),
+        lessonStarter: (input) => call({ kind: 'lessonStarter', ...input }),
         lessonRun: (input) => call({ kind: 'lessonRun', ...input }),
         lessonQuizReview: (input) => call({ kind: 'lessonQuizReview', ...input }),
         startPlacement: (input) => call({ kind: 'startPlacement', ...input }),

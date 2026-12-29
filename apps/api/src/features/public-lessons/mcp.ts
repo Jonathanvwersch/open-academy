@@ -145,6 +145,7 @@ export function createPublicLessonsMcp(
       };
       registerGetStarted(server, {
         connected: Boolean(study),
+        learner: study?.learner,
         search,
         canPreview: async (deckId, cardId) => {
           const reviews = study?.reviewItems ?? (await guestReviews?.(false))?.reviews;

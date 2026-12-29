@@ -130,6 +130,11 @@ export async function submit(
   }
   switch (to.kind) {
     case 'starter_lesson': {
+      const preview = await learner.lessonStarter({
+        conceptId: to.conceptId,
+        exerciseId: to.exerciseId,
+      });
+      if (preview.status !== 200) return preview;
       const session = await learner.createSession({ body: { standaloneTopic: to.conceptId } });
       if (session.status >= 400) return session;
       const sessionId = (session.body as { id: string }).id;

@@ -11,6 +11,7 @@ import { readExercise } from '../course/exercise-reads.js';
 import { getLearnHome } from '../course/learn-home.js';
 import { conceptDetail, planWeek, studyMap } from '../course/learning-reads.js';
 import { restartTopic, updateLearningFocus } from '../course/progress-commands.js';
+import { canStartLesson } from '../lessons/first-question.js';
 import type { GradeResult } from '../lessons/grading/types.js';
 import {
   readLesson,
@@ -158,6 +159,19 @@ export async function runEngineOperation(
       return tutorContextOperation(request, operation);
     case 'activeSession':
       return activeSession(request);
+    case 'lessonStarter':
+      return (await canStartLesson(
+        store,
+        userId,
+        content,
+        operation.conceptId,
+        operation.exerciseId,
+      ))
+        ? respond({ eligible: true })
+        : respond(
+            { error: 'Resume this lesson with study_topic using its conceptId as topicId.' },
+            409,
+          );
     case 'lessonRun':
       return readLessonRun(request, operation.conceptId, operation.activityId);
     case 'lessonQuizReview':
