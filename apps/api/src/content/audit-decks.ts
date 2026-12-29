@@ -1,10 +1,16 @@
 import { anki, deckOutputs } from '../features/public-lessons/decks.js';
-import { clues, gradesCorrectly } from '../features/public-lessons/recall-answer.js';
-import { type CatalogDeck, leaks } from './decks.js';
-import { type LanguagePolicy, policies } from './language-policies.js';
+import { clues, gradesCorrectly, recallGrader } from '../features/public-lessons/recall-answer.js';
+import {
+  type AuthoredCard,
+  type CatalogDeck,
+  type DeckMetadata,
+  leaks,
+  validateCard,
+} from './decks.js';
+import { type LanguagePolicy, languagePolicy, policies, validTarget } from './language-policies.js';
 import { recallKey } from './recall-key.js';
 
-type Card = CatalogDeck['cards'][number];
+type Card = AuthoredCard & { id: string };
 
 function check(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -60,7 +66,7 @@ function auditExport(deck: CatalogDeck) {
 }
 
 function auditGrades(c: Card, policy: LanguagePolicy) {
-  const grade = (input: string) => gradesCorrectly(c, input, policy.id);
+  const grade = recallGrader(c, policy.id);
   for (const answer of [c.answer, ...(c.acceptedAnswers ?? [])]) {
     const decorated = `  「${answer.normalize('NFD').replace(/\s+/gu, '   ').replaceAll("'", '’')}！」  `;
     check(grade(answer) && grade(decorated), `${c.id} rejected ${answer}`);
@@ -86,18 +92,21 @@ function auditGrades(c: Card, policy: LanguagePolicy) {
 }
 
 function auditCard(c: Card, policy: LanguagePolicy) {
-  check(c.target && c.sentence && c.sentenceTranslation, `${c.id} missing target or example`);
   const key = (value: string) => recallKey(value, policy.id);
   if (c.cardType === 'cloze') {
     check(
-      key(c.target) === key(c.answer) && !/[{}]|::/u.test([c.prompt, c.answer, c.hint].join(' ')),
+      (!c.target || key(c.target) === key(c.answer)) &&
+        !/[{}]|::/u.test([c.prompt, c.answer, c.hint].join(' ')),
       `${c.id} invalid cloze`,
     );
   }
   const { hint, reading } = clues(c, policy.id);
   if (reading !== undefined) {
     check(
-      c.cardType === 'recognition' && leaks(c.prompt, c.target) && !/[|]| · /u.test(reading),
+      c.cardType === 'recognition' &&
+        c.target &&
+        leaks(c.prompt, c.target) &&
+        !/[|]| · /u.test(reading),
       `${c.id} exposed reading`,
     );
   }
@@ -106,6 +115,47 @@ function auditCard(c: Card, policy: LanguagePolicy) {
     check(!leaks(shown, answer, key), `${c.id} reveals ${answer}`);
   }
   auditGrades(c, policy);
+}
+
+// Only inspect the incoming batch. Learner cards may omit catalog examples and targets.
+export function learnerCardIssues(items: AuthoredCard[], name: string, metadata?: DeckMetadata) {
+  // Match language names at the start of custom titles, but avoid treating
+  // ordinary words like "It" in "It works" as language codes.
+  const slug = name.normalize('NFKC').toLowerCase().replace(/\s+/gu, '-');
+  const policy =
+    languagePolicy(metadata?.language) ??
+    policies.find((p) => slug === p.id || slug.startsWith(`${p.id}-`)) ??
+    (/^[a-z]{2}(-[a-z]{2})?$/u.test(slug) ? languagePolicy(slug) : undefined);
+  if (!policy) return [];
+  const variant = metadata?.variant ?? (policy.id === 'brazilian-portuguese' ? 'pt-br' : undefined);
+  const pairs = new Set<string>();
+  const issues: string[] = [];
+  for (const [index, item] of items.entries()) {
+    const id = `Card ${index + 1}`;
+    const cardType =
+      item.cardType ??
+      (validTarget(item.prompt, policy) && !validTarget(item.answer, policy)
+        ? 'recognition'
+        : 'production');
+    const card = { ...item, id, cardType };
+    try {
+      validateCard(card, { language: policy.language, variant }, id);
+      const pair = JSON.stringify([
+        recallKey(card.prompt, policy.id),
+        recallKey(card.answer, policy.id),
+      ]);
+      check(!pairs.has(pair), `${id} duplicate prompt and answer`);
+      pairs.add(pair);
+      auditCard(card, policy);
+    } catch (error) {
+      issues.push(
+        error instanceof Error
+          ? error.message.replace(/[:—–]/g, ' ')
+          : `${id} could not be checked`,
+      );
+    }
+  }
+  return issues;
 }
 
 // loadDecks has already checked schemas, scripts, IDs, prompts, blanks and readings.
@@ -132,6 +182,7 @@ export function auditDecks(decks: CatalogDeck[]) {
       const pair = JSON.stringify([recallKey(c.prompt, deck.id), recallKey(c.answer, deck.id)]);
       check(!pairs.has(pair), `${c.id} duplicate prompt and answer`);
       pairs.add(pair);
+      check(c.target && c.sentence && c.sentenceTranslation, `${c.id} missing target or example`);
       auditCard(c, policy);
       count++;
     }

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { auditDecks } from './audit-decks.js';
+import { auditDecks, learnerCardIssues } from './audit-decks.js';
 import { loadDecks } from './decks.js';
 import { languagePolicy, validTarget } from './language-policies.js';
 
@@ -23,4 +23,20 @@ test.each([
   const policy = languagePolicy(language);
   if (!policy) throw new Error(language);
   for (const letter of letters) expect(validTarget(letter, policy)).toBe(false);
+});
+
+test('learner audits check alternate answers, clozes and duplicate pairs within the batch', () => {
+  const card = { prompt: 'Say hello', answer: 'hola' };
+  expect(learnerCardIssues([card], 'Spanish basics')).toEqual([]);
+  expect(learnerCardIssues([card, card], 'es')).toEqual(['Card 2 duplicate prompt and answer']);
+  expect(learnerCardIssues([{ ...card, acceptedAnswers: ['hello'] }], 'Spanish')).toEqual([
+    expect.stringContaining('reveals'),
+  ]);
+  expect(
+    learnerCardIssues(
+      [{ ...card, cardType: 'cloze', prompt: '___ amigo', target: 'adiós' }],
+      'Spanish',
+    ),
+  ).toEqual(['Card 1 invalid cloze']);
+  expect(learnerCardIssues([{ ...card, hint: 'Hola!' }], 'It works')).toEqual([]);
 });

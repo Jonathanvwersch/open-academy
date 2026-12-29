@@ -2,6 +2,7 @@ import type { McpServer } from '@modelcontextprotocol/server';
 import type { EngineResult } from '@open-academy/engine';
 import { studyDays } from '@open-academy/engine/api';
 import { z } from 'zod';
+import { reviewChecklist, reviewDraft } from '../authoring-review.js';
 import { idempotentUpdate, idempotentWrite, read, update, write } from '../mcp-tool-annotations.js';
 import { registerCourseworkTools } from './coursework-tools.js';
 import { currentLesson } from './current-lesson.js';
@@ -51,7 +52,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess, searc
   tool(
     'save_review_items',
     'Save review items',
-    'Use when saving phrases, vocabulary, formulas or facts for spaced review. Returns the number saved and first due date. Deck cards are due immediately and standalone cards tomorrow. Do not use when saving tutoring notes.',
+    `Use when saving phrases, vocabulary, formulas or facts for spaced review. Returns the number saved and first due date. Deck cards are due immediately and standalone cards tomorrow. Do not use when saving tutoring notes. ${reviewDraft} ${reviewChecklist}`,
     saveReviewItems,
     write,
     async (_, args) =>
