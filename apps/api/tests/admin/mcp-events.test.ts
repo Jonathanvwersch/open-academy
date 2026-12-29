@@ -225,11 +225,11 @@ test('events timeline filters payloads and stats includes recent tool activity',
   });
 });
 
-test('public and study sessions store initialize and tool payloads, and 401 scanners do not', async () => {
+test('stores public tools and authenticated study payloads but skips anonymous probes', async () => {
   process.env.STATS_TOKEN = statsToken;
   const content = await loadContent('tests/fixtures/content');
   const app = createApp({ db, content, demo: { ttlHours: 24 }, tutorProvider: null });
-  const agent = `oa-events-${randomUUID()}`;
+  const agent = `HostedMCPBot/oa-events-${randomUUID()}`;
   const scanner = `${agent}-scanner`;
   const secret = 'ghp_abcdefghijklmnopqrstuvwxyz';
   const client = new Client({ name: 'Cursor', version: '1.0' });
@@ -269,12 +269,7 @@ test('public and study sessions store initialize and tool payloads, and 401 scan
   const publicRows = await db.select().from(mcpEvents).where(eq(mcpEvents.userAgent, agent));
   const initialize = publicRows.find((row) => row.rpcMethod === 'initialize');
   const tool = publicRows.find((row) => row.toolName === 'read_lesson');
-  expect(initialize).toMatchObject({ endpoint: 'public', status: 200 });
-  expect(initialize?.requestParams).toMatchObject({
-    clientInfo: { name: 'Cursor' },
-    protocolVersion: expect.any(String),
-  });
-  expect(initialize?.responseBody).toMatchObject({ result: expect.any(Object) });
+  expect(initialize).toBeUndefined();
   expect(tool).toMatchObject({
     endpoint: 'public',
     rpcMethod: 'tools/call',
@@ -299,9 +294,7 @@ test('public and study sessions store initialize and tool payloads, and 401 scan
   });
   expect(studyTool?.responseBody).toMatchObject({ result: expect.any(Object) });
   const scanned = await db.select().from(mcpEvents).where(eq(mcpEvents.userAgent, scanner));
-  expect(scanned).toMatchObject([
-    { endpoint: 'study', status: 401, requestParams: null, responseBody: null },
-  ]);
+  expect(scanned).toEqual([]);
   expect(JSON.stringify(scanned)).not.toContain(secret);
 
   await db.delete(mcpEvents).where(eq(mcpEvents.userAgent, agent));

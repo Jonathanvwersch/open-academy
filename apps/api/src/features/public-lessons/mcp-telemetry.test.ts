@@ -149,7 +149,7 @@ test('prefers the initialize client name and falls back to the OAuth client', as
   );
   await trackMcpRequest(
     db,
-    request({ jsonrpc: '2.0', id: 2, method: 'tools/list' }),
+    request({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, { 'user-agent': 'HostedMCPBot' }),
     'study',
     async () => ({
       actor: { id: 'user-1', grant: 'grant-1', clientName: 'oauth-client' },
@@ -161,7 +161,7 @@ test('prefers the initialize client name and falls back to the OAuth client', as
   expect(inserted[1]?.[0]).toMatchObject({ rpcMethod: 'tools/list', clientName: 'oauth-client' });
 });
 
-test('records unauthorized requests, unlabeled RPC errors, and caps large batches', async () => {
+test('skips unauthorized requests, records unlabeled RPC errors, and caps large batches', async () => {
   const { db, inserted } = recordingDb();
   const denied = await trackMcpRequest(
     db,
@@ -174,19 +174,7 @@ test('records unauthorized requests, unlabeled RPC errors, and caps large batche
     }),
   );
   expect(denied.status).toBe(401);
-  expect(inserted[0]).toMatchObject([
-    {
-      endpoint: 'study',
-      rpcMethod: null,
-      userAgent: 'python-requests/2',
-      status: 401,
-      isError: true,
-      errorMessage: 'Connect your learner to study.',
-      method: 'GET',
-      requestParams: null,
-      responseBody: null,
-    },
-  ]);
+  expect(inserted).toHaveLength(0);
 
   await trackMcpRequest(db, request('not-json'), 'public', async () => ({
     response: Response.json(
@@ -194,7 +182,7 @@ test('records unauthorized requests, unlabeled RPC errors, and caps large batche
       { status: 400 },
     ),
   }));
-  expect(inserted[1]?.[0]).toMatchObject({
+  expect(inserted[0]?.[0]).toMatchObject({
     rpcMethod: null,
     status: 400,
     isError: true,
@@ -214,12 +202,12 @@ test('records unauthorized requests, unlabeled RPC errors, and caps large batche
       error: { code: -32600, message: 'Invalid' },
     }),
   }));
-  expect(inserted[2]).toHaveLength(32);
-  expect(inserted[2]?.every((row) => row.isError === true && row.errorMessage === 'Invalid')).toBe(
+  expect(inserted[1]).toHaveLength(32);
+  expect(inserted[1]?.every((row) => row.isError === true && row.errorMessage === 'Invalid')).toBe(
     true,
   );
-  expect(inserted[2]?.[0]).toMatchObject({ toolName: 'tool-0' });
-  expect(inserted[2]?.[31]).toMatchObject({ toolName: 'tool-31' });
+  expect(inserted[1]?.[0]).toMatchObject({ toolName: 'tool-0' });
+  expect(inserted[1]?.[31]).toMatchObject({ toolName: 'tool-31' });
 });
 
 test('a telemetry insert failure is logged and does not change the MCP response', async () => {
@@ -232,7 +220,7 @@ test('a telemetry insert failure is logged and does not change the MCP response'
     } as unknown as Database;
     const failed = await trackMcpRequest(
       throwing,
-      request({ method: 'tools/list' }),
+      request({ method: 'tools/call' }),
       'public',
       async () => ({
         response: Response.json({ ok: true }),
@@ -246,7 +234,7 @@ test('a telemetry insert failure is logged and does not change the MCP response'
     } as unknown as Database;
     const rejected = await trackMcpRequest(
       rejecting,
-      request({ method: 'tools/list' }),
+      request({ method: 'tools/call' }),
       'public',
       async () => ({
         response: new Response('still here', { status: 202 }),
@@ -254,9 +242,9 @@ test('a telemetry insert failure is logged and does not change the MCP response'
     );
     expect(rejected.status).toBe(202);
     expect(await rejected.text()).toBe('still here');
-    expect(spy.mock.calls.map((call) => call.slice(0, 2))).toEqual([
-      ['mcp telemetry insert failed', 'database unavailable'],
-      ['mcp telemetry insert failed', 'insert failed'],
+    expect(spy.mock.calls).toEqual([
+      ['mcp telemetry insert failed'],
+      ['mcp telemetry insert failed'],
     ]);
   } finally {
     spy.mockRestore();
@@ -388,7 +376,7 @@ test('missing storage is ignored so a fake database cannot fail the request', as
   try {
     const response = await trackMcpRequest(
       {} as Database,
-      request({ method: 'ping' }),
+      request({ method: 'tools/call' }),
       'public',
       async () => ({
         response: new Response(null, { status: 202 }),

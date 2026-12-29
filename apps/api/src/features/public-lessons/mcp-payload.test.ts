@@ -89,7 +89,7 @@ test('truncates huge strings and keeps the serialized payload under 32 KB', () =
   expect(encoded).not.toContain('n'.repeat(3_000));
 });
 
-test('stores full params and responses for every non-scanner call on both endpoints', async () => {
+test('stores full params and responses for retained calls on both endpoints', async () => {
   const { db, inserted } = recordingDb();
   const methods = [
     {
@@ -118,11 +118,15 @@ test('stores full params and responses for every non-scanner call on both endpoi
       );
     }
   }
-  expect(inserted).toHaveLength(methods.length * 2);
+  const retainedPublic = methods.filter(
+    ({ method }) => !['initialize', 'tools/list'].includes(method),
+  );
+  const retained = [...retainedPublic, ...methods];
+  expect(inserted).toHaveLength(retained.length);
   for (const [index, row] of inserted.entries()) {
-    const call = methods[index % methods.length];
+    const call = retained[index];
     expect(row[0]).toMatchObject({
-      endpoint: index < methods.length ? 'public' : 'study',
+      endpoint: index < retainedPublic.length ? 'public' : 'study',
       rpcMethod: call?.method,
       requestParams: call?.params,
       responseBody: { jsonrpc: '2.0', result: { ok: call?.method } },
@@ -148,10 +152,10 @@ test('skips payload storage for unauthenticated 401 and 405 scanner noise', asyn
     actor: { id: 'user-1', grant: 'grant-1', clientName: 'Cursor' },
     response: Response.json({ error: 'expired', token: secret }, { status: 401 }),
   }));
-  expect(inserted[0]?.[0]).toMatchObject({ status: 401, requestParams: null, responseBody: null });
-  expect(inserted[1]?.[0]).toMatchObject({ status: 405, requestParams: null, responseBody: null });
+  expect(inserted).toHaveLength(2);
+  expect(inserted[0]?.[0]).toMatchObject({ status: 405, requestParams: null, responseBody: null });
   expect(JSON.stringify(inserted)).not.toContain(secret);
-  expect(inserted[2]?.[0]).toMatchObject({
+  expect(inserted[1]?.[0]).toMatchObject({
     status: 401,
     requestParams: {
       name: 'read_lesson',

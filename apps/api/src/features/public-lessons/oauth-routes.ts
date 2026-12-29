@@ -65,6 +65,22 @@ export function registerConnectorDiscovery(
   app: Hono<ApiEnv>,
   deps: Dependencies & { logRegistrationRejection: ReturnType<typeof createRegistrationLogger> },
 ) {
+  // Reject malformed consent probes before session lookup or guest creation.
+  app.on(['GET', 'POST'], authorizePath, async (c, next) => {
+    c.header('Referrer-Policy', 'no-referrer');
+    c.header('X-Frame-Options', 'DENY');
+    const origin = connectorOrigin(c, deps.origin);
+    const parsed = authorizationRequest.safeParse(c.req.query());
+    if (
+      !origin ||
+      !parsed.success ||
+      (parsed.data.resource !== undefined && parsed.data.resource !== origin + studyPath)
+    )
+      return c.text('Invalid authorization request. Reconnect from your AI app.', 400);
+    const request = { ...parsed.data, resource: origin + studyPath };
+    c.set('connectorConsent', { origin, request });
+    return next();
+  });
   const registrationLimit = rateLimit(30, 3600_000);
   const tokenLimit = rateLimit(120, 60_000);
   const resourceMetadata = (c: Context) => {
@@ -212,17 +228,7 @@ export function registerConnectorConsent(
   deps: Dependencies & { googleSignIn: boolean },
 ) {
   app.on(['GET', 'POST'], authorizePath, async (c) => {
-    c.header('Referrer-Policy', 'no-referrer');
-    c.header('X-Frame-Options', 'DENY');
-    const origin = connectorOrigin(c, deps.origin);
-    const parsed = authorizationRequest.safeParse(c.req.query());
-    if (
-      !origin ||
-      !parsed.success ||
-      (parsed.data.resource !== undefined && parsed.data.resource !== origin + studyPath)
-    )
-      return c.text('Invalid authorization request. Reconnect from your AI app.', 400);
-    const request = { ...parsed.data, resource: origin + studyPath };
+    const { origin, request } = c.get('connectorConsent');
     const [client] = await deps.db
       .select()
       .from(mcpClients)

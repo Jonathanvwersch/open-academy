@@ -1,5 +1,6 @@
 import type { Database } from '../../db/client.js';
 import { mcpEvents } from '../../db/schema.js';
+import type { McpNoise } from '../mcp-noise.js';
 import { captureBody } from './mcp-capture.js';
 import {
   bindMcpDeadline,
@@ -13,6 +14,17 @@ import {
 } from './mcp-deadline.js';
 import { sanitizeMcpPayload } from './mcp-payload.js';
 import { redactMcpText, sanitizeMcpText } from './mcp-text.js';
+
+const probes = ['mcpbeat', 'hostedmcpbot', 'uptimerobot', 'better uptime bot'];
+const protocol = new Set([
+  'initialize',
+  'server/discover',
+  'ping',
+  'tools/list',
+  'prompts/list',
+  'resources/list',
+  'resources/templates/list',
+]);
 
 const maxBatch = 32;
 const limits = { method: 120, tool: 160, client: 200, agent: 512, error: 300, httpMethod: 16 };
@@ -55,7 +67,7 @@ export async function trackMcpRequest(
   request: Request,
   endpoint: McpEndpoint,
   handle: (request: Request) => Promise<{ response: Response; actor?: McpRequestActor }>,
-  options: { timeoutMs?: number } = {},
+  options: { timeoutMs?: number; noise?: McpNoise } = {},
 ): Promise<Response> {
   const started = performance.now();
   const body = readBody(request);
@@ -64,24 +76,43 @@ export async function trackMcpRequest(
   const deadline = bindMcpDeadline(request, timeoutMs);
   const pending = handle(deadline.request);
   pending.catch(() => {});
+  function skip(calls: McpCall[], status: number) {
+    // Preserve mixed batches and public tools even with a spoofed monitor header.
+    if (calls.some((call) => call.rpcMethod === 'tools/call')) return false;
+    const agent = request.headers.get('user-agent')?.toLowerCase();
+    if (probes.some((probe) => agent?.includes(probe))) {
+      options.noise?.record('livenessBots');
+      return true;
+    }
+    if (
+      endpoint === 'public' &&
+      (status === 405 ||
+        calls.every(
+          ({ rpcMethod }) =>
+            rpcMethod && (protocol.has(rpcMethod) || rpcMethod.startsWith('notifications/')),
+        ))
+    ) {
+      options.noise?.record('protocolNoise');
+      return true;
+    }
+    return false;
+  }
   try {
-    const outcome = await raceMcpDeadline(pending, deadline.signal, deadline.timeout);
-    const captured = await captureBody(deadline.request, outcome.response);
+    const { response, actor } = await raceMcpDeadline(pending, deadline.signal, deadline.timeout);
+    if (!actor && response.status === 401) {
+      options.noise?.record('unauthorized401s');
+      return response;
+    }
+    const calls = parseMcpCalls(await settledBody(body));
+    if (!actor && skip(calls, response.status)) return response;
+    const captured = await captureBody(deadline.request, response);
     await insertEvents(
       db,
-      rows(
-        endpoint,
-        await settledBody(body),
-        userAgent,
-        outcome.actor,
-        captured,
-        elapsed(started),
-        request.method,
-      ),
+      rows(endpoint, calls, userAgent, actor, captured, elapsed(started), request.method),
     );
     return captured.response;
   } catch (error) {
-    const requestBody = await settledBody(body);
+    const calls = parseMcpCalls(await settledBody(body));
     if (error instanceof McpDeadlineError || deadline.signal.aborted) {
       const kind =
         error instanceof McpDeadlineError
@@ -89,14 +120,19 @@ export async function trackMcpRequest(
           : deadline.timeout.aborted
             ? 'timeout'
             : 'abort';
-      const response = mcpDeadlineResponse(requestId(requestBody), kind);
+      const response = mcpDeadlineResponse(
+        calls.length === 1 ? (calls[0]?.id ?? null) : null,
+        kind,
+      );
+      if (skip(calls, response.status)) return response;
       const payload = kind === 'timeout' ? await response.clone().text() : null;
-      logMcpDeadline(kind, endpoint, firstCall(requestBody), elapsed(started));
+      const { rpcMethod, toolName } = calls[0] ?? { rpcMethod: null, toolName: null };
+      logMcpDeadline(kind, endpoint, { rpcMethod, toolName }, elapsed(started));
       await insertEvents(
         db,
         rows(
           endpoint,
-          requestBody,
+          calls,
           userAgent,
           undefined,
           { status: response.status, body: payload, contentType: 'application/json' },
@@ -106,11 +142,12 @@ export async function trackMcpRequest(
       );
       return response;
     }
+    if (skip(calls, 500)) throw error;
     await insertEvents(
       db,
       rows(
         endpoint,
-        requestBody,
+        calls,
         userAgent,
         undefined,
         { status: 500, body: null, contentType: '' },
@@ -154,7 +191,7 @@ function elapsed(started: number) {
 
 function rows(
   endpoint: McpEndpoint,
-  body: string,
+  calls: McpCall[],
   userAgent: string | null,
   actor: McpRequestActor | undefined,
   response: {
@@ -166,11 +203,10 @@ function rows(
   durationMs: number,
   httpMethod: string,
 ): McpEventInsert[] {
-  const calls = parseMcpCalls(body);
   const messages = responseMessages(response.body, response.contentType);
   const failures = response.body === null ? 'none' : responseFailures(messages);
   const httpError = response.status >= 400;
-  const keepPayloads = actor !== undefined || (response.status !== 401 && response.status !== 405);
+  const keepPayloads = actor !== undefined || response.status !== 405;
   return calls.map((call) => {
     const reason = failureFor(failures, call.id);
     const failed = httpError || reason !== undefined;
@@ -400,22 +436,10 @@ async function insertEvents(db: Database, events: McpEventInsert[]) {
     } finally {
       if (timer) clearTimeout(timer);
     }
-  } catch (error) {
-    console.error(
-      'mcp telemetry insert failed',
-      error instanceof Error ? error.message : 'unknown error',
-    );
+  } catch {
+    // Driver error messages can include SQL parameters containing request data.
+    console.error('mcp telemetry insert failed');
   }
-}
-
-function requestId(body: string) {
-  const calls = parseMcpCalls(body);
-  return calls.length === 1 ? (calls[0]?.id ?? null) : null;
-}
-
-function firstCall(body: string) {
-  const call = parseMcpCalls(body)[0];
-  return { rpcMethod: call?.rpcMethod ?? null, toolName: call?.toolName ?? null };
 }
 
 function clip(value: string | null, max: number) {
