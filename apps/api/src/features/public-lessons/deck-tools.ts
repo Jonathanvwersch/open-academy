@@ -3,6 +3,7 @@ import { z } from 'zod';
 import type { CatalogDeck } from '../../content/decks.js';
 import { idempotentWrite, read } from '../mcp-tool-annotations.js';
 import { catalogListing, deckId, deckOutputs, startDeck } from './decks.js';
+import { guestDeckHint } from './guest-deck-guidance.js';
 import { type GuestReviews, registerGuestDeckTools } from './guest-deck-tools.js';
 import type { StudyAccess } from './study-activity.js';
 import type { studyTool } from './study-tool-registry.js';
@@ -61,8 +62,7 @@ export function registerPublicDecks(
     'list_decks',
     {
       title: 'List flashcard decks',
-      description:
-        'Use when browsing public flashcards. Returns available decks, levels and card counts. With a query, returns matching public courses, lessons and decks. Guests can use start_deck. Do not use when opening a card.',
+      description: `Use when browsing public flashcards. Returns available decks, levels and card counts. With a query, returns matching public courses, lessons and decks. Guests can use start_deck. Do not use when opening a card. ${guestDeckHint}`,
       inputSchema: topicInput,
       outputSchema: topicOutput
         .partial()
@@ -72,12 +72,12 @@ export function registerPublicDecks(
     },
     async ({ query, offset }) => {
       try {
-        const reviews = query ? undefined : await resolve?.(false);
+        const guest = query ? undefined : await resolve?.(false);
         const result = query
           ? await search(query, offset)
-          : reviews
-            ? deckOutputs.list_decks.parse((await reviews.decks.list()).body)
-            : { decks: catalogListing(catalog()) };
+          : guest
+            ? deckOutputs.list_decks.parse((await guest.reviews.decks.list()).body)
+            : { decks: catalogListing(catalog()), hint: guestDeckHint };
         return {
           content: [{ type: 'text', text: JSON.stringify(result) }],
           structuredContent: result,

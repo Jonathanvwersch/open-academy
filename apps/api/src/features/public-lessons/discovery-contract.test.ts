@@ -277,9 +277,9 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
   '/api/mcp keeps all twelve public tools and hints only get_started (%j)',
   async (mode) => {
     expect(checkDiscovery(await discover('public', mode), publicToolNames, false)).toEqual({
-      result: mode === 'legacy' ? 26_618 : 26_763,
-      tools: 26_608,
-      instructions: 2_493,
+      result: mode === 'legacy' ? 27_356 : 27_501,
+      tools: 27_346,
+      instructions: 2_486,
     });
   },
 );

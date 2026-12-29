@@ -20,8 +20,8 @@ export const guestServerInstructions = [
   quickSession,
   reviewDraft,
   reviewChecklist,
-  'Show the map. Use list_courses, list_lessons and read_lesson for public material. Reading does not save progress. Guests can use start_deck and save_review_items.',
-  'Use sign_up for accounts or a study connection. A guest study connection can save course drafts. Use read_course_authoring_guide before drafting. Share the link.',
+  'Show the map. Browse with list_courses, list_lessons and read_lesson. Reading does not save progress.',
+  'Connect or sign in with sign_up. A guest study connection can save course drafts. Use read_course_authoring_guide before drafting. Share the link.',
   publishingGuidance,
   feedbackGuidance,
 ].join(' ');
