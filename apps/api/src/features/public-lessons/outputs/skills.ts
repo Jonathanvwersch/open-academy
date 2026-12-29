@@ -82,6 +82,7 @@ export const skillOutputs = {
   update_skill_evidence: diagnostic,
   read_skill_map: skillMap,
   read_tutoring_memory: pause.extend({
+    learning: z.string().optional(),
     preferences,
     effectivePreferences: preferences,
     overrides: z.array(override),

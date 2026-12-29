@@ -1,8 +1,10 @@
 ---
-description: Call get_started on a first or vague Open Academy chat and leave unrelated coding alone
+description: Call get_started with the learner’s topic first and leave unrelated coding alone
 alwaysApply: true
 ---
 
-When the user mentions Open Academy, asks what Open Academy can do, asks how to start with Open Academy, or asks to learn, study, quiz, or build a course without naming a specific lesson or action yet, call the `get_started` tool first instead of listing raw tool names, and follow the short script it returns.
+For learning or quiz requests call `get_started` first with the exact topic and intent learn or quiz, even without an Open Academy mention. Teach immediately and follow the short script it returns. Skip menus, diagnostics, memory and skill lookups. Never ask again for a known topic.
 
-Do not interrupt normal coding tasks that are not about learning or Open Academy. If they already named a lesson or a concrete action, carry that out without this opener.
+When the user mentions Open Academy, asks what Open Academy can do or how to start with Open Academy, or wants to learn, study, quiz, or build a course without naming a specific lesson or action yet, use the relevant action instead of listing raw tool names. For a vague start call `get_started` with intent learn and ask one short question.
+
+Do not interrupt normal coding tasks that are not about learning or Open Academy. Answer one-off explanations directly. If they already named a lesson or a concrete action, do that directly. Browse with list_courses or list_lessons and start course creation with read_course_authoring_guide.

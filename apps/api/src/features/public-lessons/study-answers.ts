@@ -30,6 +30,7 @@ const practiceMode = z
   .enum(['practice', 'review', 'assessment'])
   .describe('Use the mode returned in the target.');
 export const target = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('starter_lesson'), conceptId: id, exerciseId: id }),
   z.strictObject({ kind: z.literal('lesson'), ...lesson, problemId: rowId }),
   z.strictObject({
     kind: z.literal('lesson_quiz'),
@@ -123,6 +124,36 @@ export async function submit(
     });
   }
   switch (to.kind) {
+    case 'starter_lesson': {
+      const session = await learner.createSession({ body: { standaloneTopic: to.conceptId } });
+      if (session.status >= 400) return session;
+      const turn = await sessionTurn(learner, (session.body as { id: string }).id, {
+        lessonMode: 'check',
+      });
+      if (turn.status >= 400) return turn;
+      const current = turn.body as {
+        target?: unknown;
+        question?: { id: string };
+        submissionHeld?: boolean;
+        questionNumber?: number;
+      };
+      const pending = target.safeParse(current.target);
+      if (
+        !pending.success ||
+        pending.data.kind !== 'lesson' ||
+        pending.data.conceptId !== to.conceptId ||
+        current.question?.id !== to.exerciseId ||
+        current.questionNumber !== 1 ||
+        current.submissionHeld
+      )
+        return {
+          status: 409,
+          body: {
+            error: 'The lesson has moved on. Resume with get_next_activity before answering.',
+          },
+        };
+      return submit(learner, pending.data, answer);
+    }
     case 'lesson':
       return savedLessonAnswer(
         await updateLessonAnswer(learner, to, {

@@ -3,6 +3,7 @@ import type { EngineLearner } from '@open-academy/engine';
 import { expect, test } from 'vitest';
 import { loadContent } from '../../content/load.js';
 import { createPublicLessonsMcp } from './mcp.js';
+import { firstStep } from './starter-guidance.js';
 import type { StudyAccess } from './study-activity.js';
 import { presentStudyProgress } from './study-progress-view.js';
 
@@ -28,8 +29,7 @@ test('skills view returns an empty map and a start next step when nothing is sav
   expect(presented.body).toMatchObject({
     kind: 'empty',
     skills: [],
-    nextStep:
-      'No skill map yet. Ask what the learner wants to study. Search for courses, lessons and decks with list_lessons before offering a skill diagnostic.',
+    nextStep: firstStep,
   });
   expect(String((presented.body as { nextStep: string }).nextStep)).not.toMatch(/[:—–]/);
 
@@ -44,8 +44,7 @@ test('skills view returns an empty map and a start next step when nothing is sav
     expect(skills).toMatchObject({
       kind: 'empty',
       skills: [],
-      nextStep:
-        'No skill map yet. Ask what the learner wants to study. Search for courses, lessons and decks with list_lessons before offering a skill diagnostic.',
+      nextStep: firstStep,
     });
     expect(skills.nextStep).not.toContain('Practice the weakest skill on this map.');
   } finally {

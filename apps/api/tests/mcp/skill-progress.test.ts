@@ -5,6 +5,7 @@ import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
 import { xpEvents } from '../../src/db/schema.js';
+import { firstStep } from '../../src/features/public-lessons/starter-guidance.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
@@ -39,8 +40,7 @@ test('get_study_progress skills returns an empty map or the latest diagnostic wh
     expect(await data(client, 'get_study_progress', { view: 'skills' })).toMatchObject({
       kind: 'empty',
       skills: [],
-      nextStep:
-        'No skill map yet. Ask what the learner wants to study. Search for courses, lessons and decks with list_lessons before offering a skill diagnostic.',
+      nextStep: firstStep,
     });
     const emptyHttp = await app.request('/api/skills/map', {
       headers: { cookie: learner.browser },

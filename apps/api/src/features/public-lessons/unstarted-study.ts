@@ -1,6 +1,37 @@
 import type { EngineLearner, EngineResult } from '@open-academy/engine';
+import { and, eq, exists, or } from 'drizzle-orm';
+import type { Database } from '../../db/client.js';
+import {
+  courseDrafts,
+  courseEnrollments,
+  diagnosticRuns,
+  reviewCards,
+  studySessions,
+  users,
+} from '../../db/schema.js';
+import { firstStep } from './starter-guidance.js';
 import type { ListedStudyDraft, StudyAccess } from './study-activity.js';
 import { presentStudyProgress, readCatalog } from './study-progress-view.js';
+
+// A blank course summary can also belong to a returning standalone learner.
+// Check for saved rows before loading full drafts, skill maps and the review queue.
+export async function hasStudyHistory(db: Database, userId: string) {
+  const [row] = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(
+      and(
+        eq(users.id, userId),
+        or(
+          ...[courseDrafts, courseEnrollments, diagnosticRuns, reviewCards, studySessions].map(
+            (table) =>
+              exists(db.select({ id: table.userId }).from(table).where(eq(table.userId, userId))),
+          ),
+        ),
+      ),
+    );
+  return Boolean(row);
+}
 
 export type UnstartedDraft = {
   id: string;
@@ -27,14 +58,15 @@ export async function applyUnstartedStudy(
   result: EngineResult,
   access: Pick<
     StudyAccess,
-    'listDrafts' | 'interests' | 'reviewItems' | 'duePrivateLessons' | 'timeZone'
+    'hasHistory' | 'listDrafts' | 'interests' | 'reviewItems' | 'duePrivateLessons' | 'timeZone'
   > = {},
 ): Promise<EngineResult> {
   if (result.status >= 400 || !isRecord(result.body)) return result;
   const summary =
     view === 'progress' && Array.isArray(result.body.subjects) && !result.body.subjects.length;
   const remembered = summary ? await access.interests?.suggestion() : undefined;
-  if (remembered) {
+  if (summary && !remembered && access.hasHistory && !(await access.hasHistory())) return result;
+  if (summary) {
     // The summary omits active sessions and reviews. Use the same queue as today's plan.
     const plan = await presentStudyProgress(learner, 'plan', access);
     if (plan.status >= 400 || !isRecord(plan.body)) return result;
@@ -121,7 +153,7 @@ export function unstartedNextStep(work: UnstartedWork): string {
     return `Open the saved private lesson ${lesson.title} with id ${lesson.id} using open_draft.`;
   }
   if (work.suggestion) return work.suggestion;
-  return 'Ask what the learner wants to study. Search for courses, lessons and decks with list_lessons before offering a skill diagnostic.';
+  return firstStep;
 }
 
 async function loadUnstartedWork(

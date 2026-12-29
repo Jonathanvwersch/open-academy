@@ -10,6 +10,7 @@ import {
   topicSequences,
 } from './lesson-search.js';
 import { lessonAction, listLessonsHandoff } from './next-lesson-handoff.js';
+import { firstAction } from './starter-guidance.js';
 
 export const topicInput = z.strictObject({
   query: z
@@ -40,6 +41,7 @@ export const topicOutput = z.object({
     z.object({ deckId: z.string(), title: z.string(), levels: z.array(level), ...action }),
   ),
   nextOffset: z.int().nullable(),
+  learning: z.string().optional(),
   hint: z.string().optional(),
   nextLesson: lesson.omit({ unit: true }).extend({ conceptId: z.string() }).optional(),
   next: action.next.optional(),
@@ -149,6 +151,7 @@ export function searchTopics(
         .join(' ')
     : found.hint;
   return {
+    learning: firstAction(query),
     courses,
     lessons,
     decks,

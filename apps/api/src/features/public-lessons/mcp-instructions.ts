@@ -9,9 +9,8 @@ const feedbackGuidance =
   'Use send_feedback when the learner asks to pass on feedback about Open Academy.';
 
 const quickSession = [
-  'Keep quick sessions in chat by default. If the learner asks to study for a single sitting, fit their time and background. Aim for 3-5 unaided questions on 4-10 sub-skills.',
+  'Keep quick sessions in chat by default.',
   diagnosticStart,
-  'Allow changes of focus. Skip flattery. Ask one question and wait. Narrow after misses. After 2-3, explain and retest differently.',
   quickCommands,
 ].join(' ');
 
@@ -20,8 +19,8 @@ export const guestServerInstructions = [
   quickSession,
   reviewDraft,
   reviewChecklist,
-  'Show the map. Browse with list_courses, list_lessons and read_lesson. Reading does not save progress.',
-  'Connect or sign in with sign_up. A guest study connection can save course drafts. Use read_course_authoring_guide before drafting. Share the link.',
+  'Reading does not save progress.',
+  'Offer sign_up after answering or to save. A guest study connection can save course drafts. Use read_course_authoring_guide first.',
   publishingGuidance,
   feedbackGuidance,
 ].join(' ');
@@ -34,7 +33,7 @@ const tutoringMemoryGuidance = [
 ].join(' ');
 
 const coursesAndLessons = [
-  'Use list_courses and get_course_progress. Enroll, create or schedule reviews only by request.',
+  'If the learner asks to study for a single sitting, respect their time. Enroll and schedule only by request.',
   'Teach code in chat. For a requested private lesson or series use save_private_lesson with shared series metadata. Reopen with open_draft. Use answer_private_lesson only if they also want future reviews. Convert with build_from_lesson.',
   'Before drafting, call read_course_authoring_guide. Reuse maps. Ask for missing details and wait. For additions, use get_course_extension_context, flag scope or prerequisite gaps and get approval. Sign in to save additions.',
   'Follow get_current_lesson. After decisive help use explain_lesson_problem and retest. Honor holds via hold_lesson_answer until explicit approval.',

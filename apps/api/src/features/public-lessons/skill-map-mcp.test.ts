@@ -67,7 +67,8 @@ test('an empty skill map keeps the start guidance and does not look like a diagn
   }) as { kind: string; guidance: string; skills: unknown[] };
   expect(presented.kind).toBe('empty');
   expect(presented.skills).toEqual([]);
-  expect(presented.guidance).toContain('start a skill diagnostic');
+  expect(presented.guidance).toContain('get_started');
+  expect(presented.guidance).not.toContain('start a skill diagnostic');
   expect(presented.guidance).not.toContain('Do not teach');
   expect(presented.guidance).not.toMatch(/[:—–]/);
 });

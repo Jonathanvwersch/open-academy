@@ -4,7 +4,7 @@ import { expect, test } from 'vitest';
 test('starter prompts are short copyable lines without colons or em dashes', () => {
   expect(starterPrompts).toHaveLength(3);
   expect(starterPrompts).toEqual([
-    'Teach me how a language model predicts the next word',
+    'Teach me backpropagation with Open Academy',
     'Turn this codebase into an interactive lesson',
     'Quiz me on Spanish greetings',
   ]);

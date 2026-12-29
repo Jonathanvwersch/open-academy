@@ -206,6 +206,18 @@ export async function saveSkillDiagnostic(
     const later = existing?.probes.filter((probe) => probe.phase !== 'diagnostic') ?? [];
     const diagnosticProbes = input.data.probes ? probes : previous;
     assertDiagnosticProbes(input.data.topic, skills, diagnosticProbes);
+    const starter = input.data.starterAnswer;
+    if (
+      starter &&
+      (existing ||
+        input.data.probes ||
+        input.data.complete !== undefined ||
+        !skills.some((skill) => skill.id === starter.skillId))
+    ) {
+      throw skillFailure(
+        'Send a new skill map with the starter skill and omit probes and complete.',
+      );
+    }
     const beginner = readyForTeaching(diagnosticProbes);
     const complete = Boolean(beginner || input.data.complete || diagnosticProbes.length >= 5);
     if (complete && !beginner && diagnosticProbes.length < 3) {
@@ -239,6 +251,16 @@ export async function saveSkillDiagnostic(
       }
     }
     const savedProbes = [...previous, ...diagnosticProbes.slice(previous.length), ...later];
+    // A taught example is practice evidence. It must never count as unaided placement.
+    if (starter)
+      savedProbes.push({
+        phase: 'practice',
+        skillIds: [starter.skillId],
+        demonstrates: 1,
+        help: starter.help,
+        result: starter.result,
+        on: localDateKey(now, timeZone),
+      });
     const state: SkillDiagnosticState = {
       topic: input.data.topic,
       courseId:
@@ -246,7 +268,7 @@ export async function saveSkillDiagnostic(
       skills: stampSkillLevels(skills, savedProbes),
       probes: savedProbes,
       ...(existing?.archive ? { archive: existing.archive } : {}),
-      complete: existing?.complete || complete,
+      complete: Boolean(starter) || existing?.complete || complete,
       ...(existing?.topicLinks ? { topicLinks: existing.topicLinks } : {}),
       ...(existing?.lastChanges ? { lastChanges: existing.lastChanges } : {}),
     };

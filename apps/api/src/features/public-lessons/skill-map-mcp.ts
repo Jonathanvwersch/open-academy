@@ -6,6 +6,7 @@ import {
   startingSkill,
   teachingLoop,
 } from './socratic-guidance.js';
+import { firstAction } from './starter-guidance.js';
 
 export const teachingGuidance = {
   explain:
@@ -105,7 +106,10 @@ function presentSkill(skill: SkillRow): SkillRow {
 
 function mcpGuidance(body: SkillMapBody, moment: 'save' | 'practice' | 'read') {
   if (body.kind === 'empty') {
-    return 'No skill map is saved yet. Ask what the learner wants to study, then start a skill diagnostic with save_skill_diagnostic or use save_private_lesson if they ask to save a lesson.';
+    return (
+      firstAction(body.topic === 'No skill map yet' ? undefined : body.topic) +
+      ' Save a chat answer afterwards with save_skill_diagnostic and starterAnswer.'
+    );
   }
   if (body.kind === 'course') return courseGuidance;
   if (body.teachNowSkillId && !body.complete) {

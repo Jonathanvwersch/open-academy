@@ -9,6 +9,11 @@ import { reviewItems, userDecks } from '../../db/review-item-schema.js';
 import { reviewCards, users } from '../../db/schema.js';
 
 export const deckId = z.string().trim().min(1).describe('Deck ID from list_decks.');
+export const starterCard = z.strictObject({
+  kind: z.literal('starter_card'),
+  deckId,
+  cardId: z.string().min(1).max(256),
+});
 export const filters = {
   deckId: deckId.optional().describe('Only due cards in this deck from list_decks.'),
   level: level.optional().describe('Only due cards at this level.'),

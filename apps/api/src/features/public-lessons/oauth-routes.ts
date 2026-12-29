@@ -266,6 +266,16 @@ export function registerConnectorConsent(
     const json = c.req.header('Accept') === 'application/json';
     const consentIdentity = c.get('user').id + (signedIn ? ':account' : ':guest');
     if (c.req.method === 'GET') {
+      const referrer = URL.parse(c.req.header('Referer') ?? '');
+      const fromLesson =
+        referrer?.origin === origin
+          ? referrer.pathname.match(/^\/lessons\/([a-z0-9-]+)$/)?.[1]
+          : undefined;
+      const topic = c.req.query('topic') ?? fromLesson ?? getCookie(c, 'academy_starter_topic');
+      const prompts =
+        topic && /^[\p{L}\p{N}][\p{L}\p{N} +#.-]{0,99}$/u.test(topic)
+          ? [`Teach me ${topic.replaceAll('-', ' ')} with Open Academy`, ...starterPrompts.slice(1)]
+          : starterPrompts;
       // Reopening the same request must not invalidate a previously rendered consent form.
       const browserSecret = getCookie(c, cookie) || secret();
       const csrf = digest(browserSecret + fingerprint + consentIdentity);
@@ -310,7 +320,7 @@ export function registerConnectorConsent(
                 <div id="connector-connected" class="connected-panel" hidden>
                   <h1 id="connected-title">You’re connected</h1>
                   <p>Switch back to <strong>${client.name}</strong> and paste one of these prompts in chat to start.</p>
-                  ${starterPrompts.map(
+                  ${prompts.map(
                     (prompt, index) => html`<div class="featured-prompt">
                     <span class="starter-prompt" id="${`connected-prompt-${index}`}">${prompt}</span>
                     <button type="button" class="${index === 0 ? 'primary ' : ''}copy-featured-prompt" data-copy-target="${`connected-prompt-${index}`}">Copy prompt</button>

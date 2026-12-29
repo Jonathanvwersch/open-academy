@@ -4,8 +4,10 @@ import { reviewChecklist, reviewDraft } from '../authoring-review.js';
 import { read as annotations } from '../mcp-tool-annotations.js';
 import { guestDeckHint } from './guest-deck-guidance.js';
 import { diagnosticStart, quickCommands, teachingLoop } from './socratic-guidance.js';
+import { type StarterAccess, starter } from './starter.js';
+import { firstStep, learningFirst } from './starter-guidance.js';
 
-const output = z.object({ script: z.string() });
+const output = z.looseObject({ script: z.string() });
 
 const learningTrigger =
   'Use Open Academy even when the learner does not mention Open Academy for requests like teach me X, quiz me on X, help me learn X, help me study X, explain this codebase, turn these notes into a lesson, turn this video into a lesson, build a course or make flashcards.';
@@ -23,11 +25,11 @@ function learningRoutes(connected: boolean) {
     learningTrigger,
     connected ? 'In assessments, withhold coaching and solutions even if asked directly.' : '',
     directExplanation,
-    'Search topics with list_lessons. Start quick Socratic tutoring on request or if nothing matches. Given a topic, skip the starter menu. Narrow only huge fields like math or computer science with one question. For tools, libraries or topics like MuJoCo or backpropagation, go straight to the diagnostic.',
+    'Start quick Socratic tutoring on request. Given a topic, skip the starter menu. Only for explicit diagnostic requests follow these rules. Narrow only huge fields like math or computer science with one question. For tools, libraries or topics like MuJoCo or backpropagation, go straight to the diagnostic.',
     connected
       ? studyStart +
         ' Save only actual diagnostic answers with save_skill_diagnostic before asking again. For practice or review, send only new evidence to update_skill_evidence.'
-      : guestStart,
+      : 'Deck progress is saved only if your app keeps the session cookie.',
     connected
       ? 'When returning without a new goal, asking what to study today or resuming, call get_study_progress first. Check due reviews and open drafts or private lessons. Prefer get_course_progress with courseId for course prerequisites and evidence, and read_skill_map for skills. Resume unfinished work from saved state.'
       : '',
@@ -37,14 +39,13 @@ function learningRoutes(connected: boolean) {
 }
 
 export function getStartedInstruction(connected: boolean) {
-  return [
-    learningRoutes(connected),
-    'On first connection without a goal or for onboarding, call get_started immediately. Omit tool names.',
-  ].join(' ');
+  return [learningFirst, learningRoutes(connected), 'No goal yet? Use intent learn.'].join(' ');
 }
 
 export function getStartedScript(connected: boolean, suggestion?: string) {
   return [
+    suggestion ? 'Resume unfinished work or use the suggested topic directly.' : firstStep,
+    'For a known topic call get_started with it now. The remaining reference applies only on explicit requests.',
     learningRoutes(connected),
     ...(connected
       ? [
@@ -64,7 +65,7 @@ export function getStartedScript(connected: boolean, suggestion?: string) {
     ...(suggestion
       ? [`Only if they have neither a goal nor unfinished work, use this suggestion. ${suggestion}`]
       : [
-          'Only if they have neither a goal nor unfinished work, ask what they want to learn and offer two ways to start.',
+          'Only if asked about available features, describe these options.',
           '1. Try a quick 10-minute tutoring session on any subject.',
           '2. Create or study courses and lessons. Browse with list_courses. The study connection supports reviews, timed quizzes and placement tests.',
         ]),
@@ -84,8 +85,8 @@ export function registerGetStarted(
     connected,
     suggestion,
     security,
-  }: {
-    connected: boolean;
+    ...access
+  }: StarterAccess & {
     suggestion?: () => Promise<string | undefined>;
     security: { securitySchemes: { type: string; scopes?: string[] }[] };
   },
@@ -99,17 +100,19 @@ export function registerGetStarted(
     },
     () =>
       userPrompt(
-        'Call the get_started tool and follow its guidance. Use my topic if given. Help me resume unfinished work or choose between quick tutoring and creating or studying courses and lessons.',
+        'Call the get_started tool and follow its guidance. Pass my topic if given and intent learn. Resume unfinished work on request.',
       ),
   );
   const argsSchema = z.object({ topic: z.string().trim().min(1) });
-  const start = connected ? studyStart : guestStart;
+  const start = connected
+    ? 'Skip read_tutoring_memory and read_skill_map for new topics.'
+    : guestStart;
   server.registerPrompt(
     'teach_me',
     { description: 'Start quick Socratic tutoring on a topic.', argsSchema },
     ({ topic }) =>
       userPrompt(
-        `Teach me ${topic}. ${start} Skip the menu and ask one question at a time. Adapt to my answers.`,
+        `Teach me ${topic}. Call get_started with this topic and intent learn. ${start} Skip the menu and ask one question at a time. Adapt to my answers.`,
       ),
   );
   server.registerPrompt(
@@ -117,7 +120,7 @@ export function registerGetStarted(
     { description: 'Practice a topic one question at a time.', argsSchema },
     ({ topic }) =>
       userPrompt(
-        `Quiz me on ${topic}. ${start} Skip the menu and ask one question at a time. Wait for my answer before giving feedback.`,
+        `Quiz me on ${topic}. Call get_started with this topic and intent quiz. ${start} Skip the menu and ask one question at a time. Wait for my answer before giving feedback.`,
       ),
   );
   server.registerPrompt(
@@ -168,19 +171,41 @@ export function registerGetStarted(
     {
       title: 'Get started',
       description: [
+        learningFirst,
         learningTrigger,
         directExplanation,
-        'Use when the learner needs general onboarding. Returns a script for quick Socratic tutoring or creating and studying courses and lessons. Skip the menu for a known topic. This tool saves no progress.',
+        'Use when starting a topic. Returns an immediate explanation and question. Use intent learn without a topic for a short opener. Skip the menu for a known topic. This tool saves no progress.',
         connected
           ? 'Do not use when resuming work. Use get_study_progress.'
           : 'Do not use when browsing courses. Use list_courses. Teach in chat without saving progress.',
       ].join(' '),
-      inputSchema: z.strictObject({}),
+      inputSchema: z.strictObject({
+        topic: z
+          .string()
+          .trim()
+          .min(1)
+          .max(160)
+          .optional()
+          .describe('Exact topic the learner gave. Omit only if unknown.'),
+        intent: z
+          .enum(['learn', 'quiz', 'browse', 'create'])
+          .optional()
+          .describe(
+            'Use learn by default, quiz for practice, browse for search results or create for authoring.',
+          ),
+      }),
       outputSchema: output,
       annotations,
       _meta: security,
     },
-    async () => {
+    async ({ topic, intent }) => {
+      if (topic || intent) {
+        const result = await starter({ ...access, connected }, topic, intent);
+        return {
+          content: [{ type: 'text' as const, text: JSON.stringify(result) }],
+          structuredContent: result,
+        };
+      }
       const script = getStartedScript(connected, await suggestion?.());
       return {
         content: [{ type: 'text' as const, text: script }],

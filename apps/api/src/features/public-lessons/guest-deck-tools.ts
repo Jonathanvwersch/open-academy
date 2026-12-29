@@ -3,7 +3,7 @@ import type { EngineResult } from '@open-academy/engine';
 import { z } from 'zod';
 import { reviewChecklist, reviewDraft } from '../authoring-review.js';
 import { idempotentWrite, read, update, write } from '../mcp-tool-annotations.js';
-import { deckId, deckOutputs, filters, startDeck } from './decks.js';
+import { deckId, deckOutputs, filters, startDeck, starterCard } from './decks.js';
 import { guestDeckHint, missingGuestSession } from './guest-deck-guidance.js';
 import { type learnerReviewItems, saveReviewItems } from './review-items.js';
 
@@ -115,6 +115,7 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
           exerciseId: z.string(),
           expectedAttempt: z.int().positive(),
         })
+        .or(starterCard)
         .describe('Copy the exact target from the card.'),
       answer: z
         .union([z.string().max(8000), z.number()])
@@ -127,7 +128,7 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
     }),
     z.looseObject({ status: z.string() }),
     update,
-    false,
+    ({ target }) => target.kind === 'starter_card',
     (reviews, args) => reviews.submit(args.target, args.answer, args.dontRemember),
   );
 }

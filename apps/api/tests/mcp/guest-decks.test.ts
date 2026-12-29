@@ -289,3 +289,41 @@ test('public guest deck creation reports language issues before saving', async (
     await client.close();
   }
 });
+
+test('public onboarding previews lessons and deck aliases without creating a guest until a card is answered', async () => {
+  const guest = await browser();
+  const start = async (topic: string, intent = 'learn') => {
+    const result = await call(guest.client, 'get_started', { topic, intent });
+    expect(result.isError).not.toBe(true);
+    return result.structuredContent as Record<string, unknown>;
+  };
+  try {
+    expect(await start('vectors')).toMatchObject({
+      explanation: expect.stringContaining('ordered list'),
+      question: expect.objectContaining({ prompt: expect.any(String) }),
+      script: expect.stringContaining('not saved'),
+    });
+    expect(await start('ROS 2')).toMatchObject({
+      script: expect.stringMatching(/one easy question.*ROS 2.*not saved/),
+    });
+    const browse = await start('sample language', 'browse');
+    expect(browse.decks).toMatchObject([{ deckId }]);
+    expect(browse).not.toHaveProperty('target');
+    const card = await start('sample language');
+    expect(card.target).toMatchObject({ kind: 'starter_card', deckId });
+    expect(guest.cookie()).toBe('');
+    expect(
+      await data(guest.client, 'submit_answer', { target: card.target, answer: 'Here' }),
+    ).toMatchObject({
+      saved: true,
+      status: 'graded',
+      hint: expect.stringContaining('session cookie'),
+    });
+    expect(guest.cookie()).toContain('academy_demo=');
+    expect(
+      (await call(guest.client, 'submit_answer', { target: card.target, answer: 'Here' })).isError,
+    ).toBe(true);
+  } finally {
+    await guest.client.close();
+  }
+});

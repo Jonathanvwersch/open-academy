@@ -5,13 +5,19 @@ import { eq, inArray } from 'drizzle-orm';
 import { afterAll, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
+import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
 import { mcpClients, users } from '../../src/db/schema.js';
 import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const origin = 'http://localhost';
-const app = createApp({ db, demo: { ttlHours: 24 }, tutorProvider: null });
+const app = createApp({
+  db,
+  content: await loadContent('tests/fixtures/content'),
+  demo: { ttlHours: 24 },
+  tutorProvider: null,
+});
 const userIds: string[] = [];
 const clientIds: string[] = [];
 
@@ -72,6 +78,17 @@ test('the OAuth consent page shows a clean approval screen without inline script
     .find((value) => value.startsWith('academy_demo='))
     ?.split('=')[1];
   if (userId) userIds.push(userId);
+  const lesson = await app.request(`${origin}/api/lessons/vectors/review`, {
+    headers: { cookie: `academy_demo=${userId}`, referer: `${origin}/lessons/vectors` },
+  });
+  const topicCookie = lesson.headers
+    .getSetCookie()
+    .find((value) => value.startsWith('academy_starter_topic='));
+  expect(topicCookie).toContain('Path=/api/mcp/oauth/authorize');
+  const contextual = await app.request(`${origin}/api/mcp/oauth/authorize?${params}`, {
+    headers: { cookie: `academy_demo=${userId}; ${topicCookie?.split(';')[0]}` },
+  });
+  expect(connectedSection(await contextual.text())).toContain('Teach me vectors with Open Academy');
   const page = await consent.text();
   const approval = approvalSection(page);
   expect(approval).toContain('Connect your<br>study progress?');

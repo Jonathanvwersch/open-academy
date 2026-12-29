@@ -28,9 +28,10 @@ import {
 import { closePostedMcpStream } from './mcp-deadline.js';
 import { guestServerInstructions, studyServerInstructions } from './mcp-instructions.js';
 import { listLessonsHandoff } from './next-lesson-handoff.js';
-import { readPublicLesson } from './read-public-lesson.js';
+import { lessonOutput, readPublicLesson } from './read-public-lesson.js';
 import { registerSignUpTool } from './sign-up.js';
 import { registerSkillTools } from './skill-tools.js';
+import { firstAction } from './starter-guidance.js';
 import type { StudyAccess } from './study-activity.js';
 import { filterStudyDiscovery, legacyNames } from './study-discovery.js';
 import { registerTutoringMemoryTools } from './study-memory-tools.js';
@@ -48,20 +49,6 @@ import {
 
 const id = z.string().min(1).max(160);
 const lessonIdInput = z.string().trim().max(160).nullish();
-
-const lessonOutput = z.object({
-  lessonId: id,
-  courseId: id.nullable(),
-  kind: z.literal('private').optional(),
-  draftId: z.uuid().optional(),
-  revision: z.int().positive().optional(),
-  title: z.string(),
-  markdown: z.string(),
-  step: z.int().positive().nullable(),
-  totalSteps: z.int().nonnegative(),
-  nextStep: z.int().positive().nullable(),
-  nextLessonId: id.optional(),
-});
 
 function textResult(text: string, isError = false) {
   return { content: [{ type: 'text' as const, text }], ...(isError ? { isError: true } : {}) };
@@ -158,6 +145,10 @@ export function createPublicLessonsMcp(
       };
       registerGetStarted(server, {
         connected: Boolean(study),
+        search,
+        load: loadLibrary,
+        decks: decks ?? defaultDecks,
+        userId,
         security,
         suggestion: study?.interests?.suggestion,
       });
@@ -205,7 +196,7 @@ export function createPublicLessonsMcp(
             .extend({ courses: z.union([topicOutput.shape.courses, courseOutput.shape.courses]) }),
           _meta: security,
           description:
-            'Browse the public catalog in suggested study order. Use when the learner wants to learn a topic from a ready-made course. Returns ordered course IDs, entry skills, outcomes, lesson counts and firstLessonId. With a query, returns matching public courses, lessons and flashcard decks. Do not use when fetching lesson text. Use read_lesson.',
+            'Browse the public catalog in suggested study order. Use when browsing courses. To learn a topic from a ready-made course use get_started with the topic first. Returns ordered course IDs, entry skills, outcomes, lesson counts and firstLessonId. With a query, returns matching public courses, lessons and flashcard decks. Do not use when fetching lesson text. Use read_lesson.',
           inputSchema: topicInput,
           annotations,
         },
@@ -215,7 +206,13 @@ export function createPublicLessonsMcp(
             return { ...textResult(JSON.stringify(page)), structuredContent: page };
           }
           const courses = publicCourseRows(await loadLibrary());
-          return { ...textResult(JSON.stringify(courses)), structuredContent: { courses } };
+          return {
+            content: [
+              ...textResult(JSON.stringify(courses)).content,
+              ...textResult(firstAction()).content,
+            ],
+            structuredContent: { courses, learning: firstAction() },
+          };
         },
       );
       server.registerTool(
@@ -225,7 +222,7 @@ export function createPublicLessonsMcp(
           outputSchema: lessonsOutput,
           _meta: security,
           description:
-            'Find public courses, lessons and flashcard decks by topic or language. Use when the learner wants to learn a topic. Search by title, description, unit or ID, or pass a case-insensitive courseId to browse in unit order. Pass nextOffset as offset for more results. Check the hint when available. Returns lesson IDs, titles, units and nextOffset. Do not use when fetching text. Use read_lesson.' +
+            'Find public courses, lessons and flashcard decks by topic or language. Use when browsing lessons. To learn a topic use get_started first. Search by title, description, unit or ID, or pass a case-insensitive courseId to browse in unit order. Pass nextOffset as offset for more results. Check the hint when available. Returns lesson IDs, titles, units and nextOffset. Do not use when fetching text. Use read_lesson.' +
             (study?.interests ? ' Unmatched searches are saved as study interests.' : '') +
             (study
               ? ' For published practice use the returned study_topic arguments. If no course matches, courseId can be your private series ID. Use open_draft with a private lessonId as id.'
@@ -281,6 +278,7 @@ export function createPublicLessonsMcp(
           const end = offset + pageSize;
           const first = found.matches[offset];
           const page = {
+            ...(!privateSeries && { learning: firstAction(query ?? courseId) }),
             lessons: found.matches
               .slice(offset, end)
               .map(({ courseId: listedCourseId, unit, lessonId, title }) => ({

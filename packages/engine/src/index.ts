@@ -40,6 +40,7 @@ export type {
   EngineTutorPaper,
 } from './engine/create-engine.js';
 export { createEngine } from './engine/create-engine.js';
+export { firstLessonQuestion } from './lessons/first-question.js';
 export { gradeExercise } from './lessons/grading/index.js';
 export { ACTIVITY_XP_SCALE, localDateDifference, localDateKey } from './progress/xp.js';
 export { presentSkillDiagnostic, relinkSkillDiagnostic } from './skills/commands.js';

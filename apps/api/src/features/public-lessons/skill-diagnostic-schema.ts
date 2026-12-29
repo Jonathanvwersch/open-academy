@@ -36,6 +36,14 @@ const skill = z.strictObject({
 });
 
 export const saveSkillDiagnosticSchema = z.strictObject({
+  starterAnswer: z
+    .strictObject({
+      skillId,
+      result: diagnosticProbe.shape.result,
+      help: z.enum(['none', 'explanation']),
+    })
+    .optional()
+    .describe('First easy chat answer only. Include skills and omit probes and diagnosticId.'),
   topic: z.string().trim().min(1).max(160).describe('Name of the topic being assessed.'),
   diagnosticId: z
     .uuid()
