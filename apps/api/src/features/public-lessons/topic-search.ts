@@ -1,6 +1,7 @@
 import type { ContentIndex } from '@open-academy/engine';
 import { z } from 'zod';
 import { type DeckMetadata, deckNames, level, topicKey } from '../../content/decks.js';
+import { guestDeckHint } from './guest-deck-guidance.js';
 import {
   matchesTopic,
   publicCourseRows,
@@ -134,10 +135,18 @@ export function searchTopics(
   const handoff =
     listLessonsHandoff(found.matches[offset], study) ??
     (first && { next: first.next, arguments: first.arguments });
+  const guidance = !study
+    ? guestDeckHint
+    : signedIn
+      ? ''
+      : 'Sign in to keep deck progress across devices.';
   const hint = decks.length
-    ? signedIn
-      ? 'Use start_deck with the chosen deckId and optionally a listed level as startLevel.'
-      : 'Use start_deck with the chosen deckId and optionally a listed level as startLevel. Sign in to keep deck progress across devices.'
+    ? [
+        'Use start_deck with the chosen deckId and optionally a listed level as startLevel.',
+        guidance,
+      ]
+        .filter(Boolean)
+        .join(' ')
     : found.hint;
   return {
     courses,

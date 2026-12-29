@@ -129,9 +129,12 @@ export async function signInAccount(
         (await firstCompletedLesson(tx, learnerId)) !== input.lessonId
       )
         return { status: 'guest_missing' } as const;
-      if (existing && guest) return { status: 'existing' } as const;
     }
-    if (existing && guest) await mergeGuestDecks(tx, guest.id, existing.id);
+    if (existing && guest) {
+      // Keep the challenge live until the learner explicitly retries with signin.
+      if (input.intent === 'save') return { status: 'existing' } as const;
+      await mergeGuestDecks(tx, guest.id, existing.id);
+    }
     let account: { id: string } | undefined = existing;
     if (existing && input.identity.email && input.identity.email !== existing.email) {
       await tx.update(users).set({ email: input.identity.email }).where(eq(users.id, existing.id));

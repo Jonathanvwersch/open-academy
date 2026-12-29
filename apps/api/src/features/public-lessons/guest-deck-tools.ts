@@ -4,10 +4,13 @@ import { z } from 'zod';
 import { reviewChecklist, reviewDraft } from '../authoring-review.js';
 import { idempotentWrite, read, update, write } from '../mcp-tool-annotations.js';
 import { deckId, deckOutputs, filters, startDeck } from './decks.js';
+import { guestDeckHint, missingGuestSession } from './guest-deck-guidance.js';
 import { type learnerReviewItems, saveReviewItems } from './review-items.js';
 
 type Reviews = ReturnType<typeof learnerReviewItems>;
-export type GuestReviews = (create: boolean) => Promise<Reviews | undefined>;
+export type GuestReviews = (
+  create: boolean,
+) => Promise<{ reviews: Reviews; created: boolean } | undefined>;
 
 export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews) {
   function tool<T extends z.ZodObject>(
@@ -17,33 +20,37 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
     inputSchema: T,
     outputSchema: z.ZodObject,
     annotations: typeof read,
-    create: boolean,
+    create: boolean | ((args: z.output<T>) => boolean),
     run: (reviews: Reviews, args: z.output<T>) => Promise<EngineResult>,
   ) {
     server.registerTool(
       name,
       {
         title,
-        description,
+        description: `${description} ${guestDeckHint}`,
         inputSchema: inputSchema as z.ZodObject,
-        outputSchema,
+        outputSchema: outputSchema.extend({ hint: z.string().optional() }),
         annotations,
         _meta: { securitySchemes: [{ type: 'noauth' }] },
       },
       async (args) => {
         try {
-          const reviews = await resolve?.(create);
-          if (!reviews)
+          const input = args as z.output<T>;
+          const allowCreate = typeof create === 'function' ? create(input) : create;
+          const guest = await resolve?.(allowCreate);
+          if (!guest)
             return error(
-              create
-                ? 'Guest storage is unavailable. Try again later.'
-                : 'Use start_deck first. If your client does not keep cookies, connect to the study server as a guest.',
+              allowCreate
+                ? `Guest storage is unavailable. ${missingGuestSession}`
+                : missingGuestSession,
             );
-          const result = await run(reviews, args as z.output<T>);
-          const content = [{ type: 'text' as const, text: JSON.stringify(result.body) }];
+          const result = await run(guest.reviews, input);
+          const body = result.body as Record<string, unknown>;
+          const response = guest.created ? { ...body, hint: guestDeckHint } : body;
+          const content = [{ type: 'text' as const, text: JSON.stringify(response) }];
           return result.status >= 400
             ? { content, isError: true }
-            : { content, structuredContent: result.body as Record<string, unknown> };
+            : { content, structuredContent: response };
         } catch {
           return error('Guest deck storage is unavailable. Try again later.');
         }
@@ -53,7 +60,7 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
   tool(
     'start_deck',
     'Start a flashcard deck',
-    'Use when a guest chooses a catalog deck. Returns the saved level and unlocked count. Do not use when creating a custom deck. Use save_review_items with deckTitle after independent review.',
+    'Use when a guest chooses a catalog deck. Returns the starting level and unlocked count. Do not use when creating a custom deck. Use save_review_items with deckTitle after independent review.',
     startDeck,
     deckOutputs.start_deck,
     idempotentWrite,
@@ -67,7 +74,7 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
     saveReviewItems,
     z.object({ deckId: z.string(), saved: z.number(), dueAt: z.string() }),
     write,
-    true,
+    ({ deckTitle, deckId }) => Boolean(deckTitle && !deckId),
     async (reviews, args) =>
       args.deckId || args.deckTitle
         ? reviews.save(args)

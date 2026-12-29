@@ -118,7 +118,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
       expect(copy).toContain('Save only actual diagnostic answers with save_skill_diagnostic');
       expect(copy).toContain('send only new evidence to update_skill_evidence');
     } else {
-      expect(copy).toContain('Only deck progress is saved here');
+      expect(copy).toContain('Deck progress is saved only if your app keeps the session cookie');
       expect(copy).not.toMatch(
         /read_tutoring_memory|read_skill_map|save_skill_diagnostic|update_skill_evidence|save_private_lesson/,
       );
@@ -223,7 +223,9 @@ async function expectOnboarding(client: Client, connected: boolean) {
   });
   expect(notesPrompt.messages[0]?.content).toMatchObject({
     text: expect.stringContaining(
-      connected ? 'Use save_private_lesson only if I agree' : 'Only deck progress is saved here',
+      connected
+        ? 'Use save_private_lesson only if I agree'
+        : 'Deck progress is saved only if your app keeps the session cookie',
     ),
   });
   for (const [name, action] of [
@@ -247,7 +249,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
         ? 'read_course_authoring_guide'
         : connected
           ? 'read_tutoring_memory'
-          : 'Only deck progress is saved here',
+          : 'Deck progress is saved only if your app keeps the session cookie',
     ]) {
       expect(message.text).toContain(part);
     }

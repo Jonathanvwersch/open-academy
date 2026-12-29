@@ -2,6 +2,7 @@ import type { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { reviewChecklist, reviewDraft } from '../authoring-review.js';
 import { read as annotations } from '../mcp-tool-annotations.js';
+import { guestDeckHint } from './guest-deck-guidance.js';
 import { diagnosticStart, quickCommands, teachingLoop } from './socratic-guidance.js';
 
 const output = z.object({ script: z.string() });
@@ -15,8 +16,7 @@ const directExplanation =
 const studyStart =
   'Call read_tutoring_memory with the topic, then read_skill_map by topic. Resume the saved map if present. If the map is empty, start a short diagnostic.';
 
-const guestStart =
-  'Teach in chat using what the learner has shared. Only deck progress is saved here.';
+const guestStart = `Teach from chat context. ${guestDeckHint}`;
 
 function learningRoutes(connected: boolean) {
   return [
@@ -52,7 +52,7 @@ export function getStartedScript(connected: boolean, suggestion?: string) {
           'Use save_review_items for concrete phrases, vocabulary, formulas or facts instead of handoff notes.',
         ]
       : [
-          'Browse flashcards with list_decks. Guests can use start_deck and save_review_items with deckId or deckTitle. Keep cookies enabled or use a guest study connection. Sign in to keep progress across devices.',
+          'Browse flashcards with list_decks. Guests can use start_deck and save_review_items with deckId or deckTitle.',
         ]),
     reviewDraft,
     reviewChecklist,

@@ -70,7 +70,9 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(client.getInstructions()).toContain('Keep quick sessions in chat by default');
       expect(client.getInstructions()).toContain('guest study connection can save course drafts');
       expect(client.getInstructions()).toContain('Reading does not save progress');
-      expect(client.getInstructions()).toContain('Only deck progress is saved here');
+      expect(client.getInstructions()).toContain(
+        'Deck progress is saved only if your app keeps the session cookie',
+      );
       expect(client.getInstructions()).toContain('explain this codebase');
       expect(client.getInstructions()).toContain('turn these notes into a lesson');
       expect(client.getInstructions()).toContain('turn this video into a lesson');

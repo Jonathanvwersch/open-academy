@@ -6,7 +6,8 @@ import { env } from '../../src/config.js';
 import { loadDecks } from '../../src/content/decks.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
-import { reviewCards, reviewLogs, users } from '../../src/db/schema.js';
+import { reviewItems } from '../../src/db/review-item-schema.js';
+import { lessonRuns, reviewCards, reviewLogs, users } from '../../src/db/schema.js';
 import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
@@ -20,7 +21,7 @@ const app = createApp({
   auth: google.auth,
   tutorProvider: null,
 });
-const subjects = [crypto.randomUUID(), crypto.randomUUID()];
+const subjects = Array.from({ length: 3 }, () => crypto.randomUUID());
 const guests: string[] = [];
 const deckId = 'example';
 const items = [{ prompt: 'Hi', answer: 'Hello', level: 'A1' }];
@@ -51,7 +52,13 @@ async function browser() {
     }),
   );
   await client.listTools();
-  return { client, cookie: () => cookie };
+  return {
+    client,
+    cookie: () => cookie,
+    setCookie: (value: string) => {
+      cookie = value;
+    },
+  };
 }
 
 test('public guests study only their own decks and first Google sign-in preserves the same cards', async () => {
@@ -105,62 +112,168 @@ test('public guests study only their own decks and first Google sign-in preserve
   }
 });
 
-test('existing Google account keeps its selection and FSRS on duplicate cards and receives guest logs and custom decks', async () => {
-  const subject = subjects[1];
-  const cookie = await signInWithTestGoogle(app, google, subject);
-  const account = await (await connect(app, 'allow', cookie)).open();
-  const connection = await connect(app);
-  const guest = await connection.open();
+test('public deck hints distinguish new sessions from returning cookies and reject lost sessions', async () => {
+  const a = await browser();
+  const hint =
+    'Deck progress is saved only if your app keeps the session cookie. To keep it reliably, connect to the study server or sign in.';
   try {
-    const selection = { deckId, startLevel: 'B1' };
-    await data(account, 'start_deck', { ...selection, situation: 'travel' });
-    await data(guest, 'start_deck', { deckId, startLevel: 'A2', situation: 'travel' });
-    const mine = await data(account, 'save_review_items', { deckTitle: 'Mine', items });
-    await data(guest, 'save_review_items', { deckTitle: 'mine', items });
-    const other = await data(guest, 'save_review_items', { deckTitle: 'Other', items });
-    const unique = await data(guest, 'get_next_activity', { deckId: other.deckId });
-    await data(guest, 'submit_answer', { target: unique.target, answer: 'Hello' });
-    const { target } = await data(account, 'get_next_activity', { deckId });
-    await data(account, 'submit_answer', { target, answer: 'Here' });
-    // The guest finishes ten unique A2 cards and the three shared B1 cards.
-    for (let i = 0; i < 13; i++) {
-      const turn = await data(guest, 'get_next_activity', { deckId });
-      await data(guest, 'submit_answer', { target: turn.target, answer: 'Wrong' });
+    expect((await data(a.client, 'list_decks')).hint).toBe(hint);
+    expect((await data(a.client, 'list_decks', { query: 'example' })).hint).toContain(hint);
+    expect(a.cookie()).toBe('');
+    const started = await call(a.client, 'start_deck', { deckId });
+    expect(started.structuredContent).toMatchObject({ hint, unlocked: 10 });
+    expect(JSON.stringify(started.content)).toContain(hint);
+    const cookie = a.cookie();
+    expect(await data(a.client, 'start_deck', { deckId })).not.toHaveProperty('hint');
+    const { target } = await data(a.client, 'get_next_activity', { deckId });
+    for (const lost of ['', 'academy_demo=invalid', `academy_demo=${crypto.randomUUID()}`]) {
+      a.setCookie(lost);
+      for (const [name, args] of [
+        ['get_next_activity', { deckId }],
+        ['submit_answer', { target, answer: 'Here' }],
+        ['save_review_items', { deckId, items }],
+      ] as const) {
+        const failed = await call(a.client, name, args);
+        expect(failed.isError).toBe(true);
+        expect(failed.content).toEqual([
+          {
+            type: 'text',
+            text: 'No guest session was found. Progress won’t be saved on this connection. Connect to the study server or sign in to keep it.',
+          },
+        ]);
+        expect(failed.structuredContent).toBeUndefined();
+        expect(a.cookie()).toBe(lost);
+      }
     }
-    const card = async (id: string) =>
-      (await db.select().from(reviewCards).where(eq(reviewCards.id, id)))[0];
-    const before = await card(target.activityId);
-    const custom = await card(unique.target.activityId);
-    await signInWithTestGoogle(app, google, subject, connection.browser);
-    expect(await card(target.activityId)).toEqual(before);
-    expect(await card(custom.id)).toEqual({ ...custom, userId: before.userId });
     expect(
       await db.select().from(reviewLogs).where(eq(reviewLogs.cardId, target.activityId)),
-    ).toHaveLength(2);
-    expect(await db.select().from(reviewLogs).where(eq(reviewLogs.cardId, custom.id))).toHaveLength(
-      1,
-    );
-    expect((await data(account, 'list_decks')).decks).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({
-          deckId,
-          unlocked: 13,
-          startLevel: 'B1',
-          situation: 'travel',
-          mastered: 1,
-        }),
-        expect.objectContaining({ deckId: mine.deckId, unlocked: 2 }),
-        expect.objectContaining({ deckId: other.deckId, unlocked: 1 }),
-      ]),
-    );
-    expect((await data(guest, 'list_decks')).decks).toMatchObject([{ started: false }]);
-    expect((await call(guest, 'save_review_items', { deckId: other.deckId, items })).isError).toBe(
-      true,
-    );
+    ).toHaveLength(0);
+    expect(await data(a.client, 'start_deck', { deckId })).toMatchObject({ hint });
+    expect(a.cookie()).not.toBe(cookie);
+    a.setCookie(cookie);
+    expect((await data(a.client, 'get_next_activity', { deckId })).target).toEqual(target);
+    expect(await data(a.client, 'submit_answer', { target, answer: 'Here' })).toMatchObject({
+      saved: true,
+    });
   } finally {
-    await Promise.all([account.close(), guest.close()]);
+    await a.client.close();
   }
 });
+
+test.each(['signin', 'explicit switch'])(
+  '%s keeps account selection and FSRS on duplicate cards and receives guest logs and custom decks',
+  async (mode) => {
+    const subject = subjects[mode === 'signin' ? 1 : 2];
+    const cookie = await signInWithTestGoogle(app, google, subject);
+    const account = await (await connect(app, 'allow', cookie)).open();
+    const connection = await connect(app);
+    const guest = await connection.open();
+    try {
+      const selection = { deckId, startLevel: 'B1' };
+      await data(account, 'start_deck', { ...selection, situation: 'travel' });
+      await data(guest, 'start_deck', { deckId, startLevel: 'A2', situation: 'travel' });
+      const mine = await data(account, 'save_review_items', { deckTitle: 'Mine', items });
+      await data(guest, 'save_review_items', { deckTitle: 'mine', items });
+      const { diagnosticId } = await data(guest, 'save_skill_diagnostic', {
+        topic: 'Greetings',
+        skills: ['greet', 'ask', 'reply', 'thank'].map((id) => ({ id, label: id })),
+        probes: [{ skillIds: ['greet'], demonstrates: 1, result: 'unknown', help: 'none' }],
+      });
+      const other = await data(guest, 'save_review_items', {
+        deckTitle: 'Other',
+        items: [{ ...items[0], topic: 'Greetings', diagnosticId, skillId: 'greet' }],
+      });
+      const unique = await data(guest, 'get_next_activity', { deckId: other.deckId });
+      await data(guest, 'submit_answer', { target: unique.target, answer: 'Hello' });
+      const { target } = await data(account, 'get_next_activity', { deckId });
+      await data(account, 'submit_answer', { target, answer: 'Here' });
+      // The guest finishes ten unique A2 cards and the three shared B1 cards.
+      for (let i = 0; i < 13; i++) {
+        const turn = await data(guest, 'get_next_activity', { deckId });
+        await data(guest, 'submit_answer', { target: turn.target, answer: 'Wrong' });
+      }
+      const card = async (id: string) =>
+        (await db.select().from(reviewCards).where(eq(reviewCards.id, id)))[0];
+      const before = await card(target.activityId);
+      const custom = await card(unique.target.activityId);
+      const diagnostic = async () =>
+        (await db.select().from(reviewItems).where(eq(reviewItems.cardId, custom.id)))[0];
+      expect(await diagnostic()).toMatchObject({ diagnosticId, skillId: 'greet' });
+      if (mode === 'signin') {
+        await signInWithTestGoogle(app, google, subject, connection.browser);
+      } else {
+        const [lesson] = await db
+          .insert(lessonRuns)
+          .values({
+            userId: custom.userId,
+            conceptId: 'what-is-ml',
+            status: 'completed',
+            completedAt: new Date(),
+          })
+          .returning();
+        const challenge = await app.request('/api/auth/google/challenge', { method: 'POST' });
+        const { nonce } = await challenge.json();
+        const credential = await google.token(nonce, subject);
+        const submit = (intent: 'save' | 'signin') =>
+          app.request('/api/auth/google', {
+            method: 'POST',
+            headers: {
+              cookie: [challenge.headers.getSetCookie()[0].split(';')[0], connection.browser].join(
+                '; ',
+              ),
+              'content-type': 'application/json',
+            },
+            body: JSON.stringify({
+              nonce,
+              credential,
+              intent,
+              lessonId: intent === 'save' ? lesson.id : undefined,
+            }),
+          });
+        const conflict = await submit('save');
+        expect(conflict.status).toBe(409);
+        expect(await conflict.json()).toMatchObject({ code: 'existing_account' });
+        expect(await card(custom.id)).toEqual(custom);
+        expect(
+          await db.select().from(reviewLogs).where(eq(reviewLogs.cardId, target.activityId)),
+        ).toHaveLength(1);
+        const switched = await submit('signin');
+        expect(await switched.json()).toEqual({ ok: true, switchedLearner: true });
+        expect(
+          (await db.select().from(lessonRuns).where(eq(lessonRuns.id, lesson.id)))[0].userId,
+        ).toBe(custom.userId);
+      }
+      expect(await diagnostic()).toMatchObject({ diagnosticId: null, skillId: null });
+      expect(await card(target.activityId)).toEqual(before);
+      expect(await card(custom.id)).toEqual({ ...custom, userId: before.userId });
+      expect(
+        await db.select().from(reviewLogs).where(eq(reviewLogs.cardId, target.activityId)),
+      ).toHaveLength(2);
+      expect(
+        await db.select().from(reviewLogs).where(eq(reviewLogs.cardId, custom.id)),
+      ).toHaveLength(1);
+      expect((await data(account, 'list_decks')).decks).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            deckId,
+            unlocked: 13,
+            startLevel: 'B1',
+            situation: 'travel',
+            mastered: 1,
+          }),
+          expect.objectContaining({ deckId: mine.deckId, unlocked: 2 }),
+          expect.objectContaining({ deckId: other.deckId, unlocked: 1 }),
+        ]),
+      );
+      expect((await data(guest, 'list_decks')).decks).toMatchObject([{ started: false }]);
+      expect(
+        (await call(guest, 'save_review_items', { deckId: other.deckId, items })).isError,
+      ).toBe(true);
+    } finally {
+      await Promise.all([account.close(), guest.close()]);
+    }
+  },
+);
 
 test('public guest deck creation reports language issues before saving', async () => {
   const { client } = await browser();

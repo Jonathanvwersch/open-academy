@@ -118,7 +118,7 @@ export function createApp(deps: {
         secure: isSecureRequest(context),
         maxAge: demo.ttlHours * 3600,
       });
-    return guest?.user;
+    return guest;
   }
   const noise = createMcpNoise();
   const mcpPath = '/api/mcp';
@@ -181,16 +181,19 @@ export function createApp(deps: {
                     if (!allowCreate && !getCookie(context, 'academy_demo')) return;
                     const guest = await demoLearner(context, allowCreate);
                     if (!guest) return;
-                    return learnerReviewItems(
-                      deps.db,
-                      guest.id,
-                      clock,
-                      guest.timezone,
-                      decks,
-                      false,
-                      true,
-                      deps.decks ? decks : undefined,
-                    );
+                    return {
+                      created: guest.created,
+                      reviews: learnerReviewItems(
+                        deps.db,
+                        guest.user.id,
+                        clock,
+                        guest.user.timezone,
+                        decks,
+                        false,
+                        true,
+                        deps.decks ? decks : undefined,
+                      ),
+                    };
                   },
                   decks: deps.decks ? decks : undefined,
                   rateLimitKey: requestIp(context),
@@ -390,7 +393,7 @@ export function createApp(deps: {
         if (path === '/api/auth/me') return next();
         return context.json({ error: 'unauthenticated' }, 401);
       }
-      context.set('user', result);
+      context.set('user', result.user);
       await next();
     });
   }
