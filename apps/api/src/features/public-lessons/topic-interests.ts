@@ -34,7 +34,7 @@ export function learnerTopicInterests(db: Database, userId: string) {
         .orderBy(desc(topicInterests.searchedAt))
         .limit(1);
       if (!interest) return;
-      return `The learner searched for ${JSON.stringify(interest.topic)}. Ask if they’d like to try a quick Socratic chat on that topic, then start with one question about what they already know.`;
+      return `The learner searched for ${JSON.stringify(interest.topic)}. Check list_lessons for current matches. Only if nothing matches, offer a quick Socratic chat on that topic.`;
     },
   };
 }

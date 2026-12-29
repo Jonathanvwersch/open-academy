@@ -131,7 +131,7 @@ function lesson(lessonId: string, title: string, description: string): PublicLes
 }
 
 test('empty study search offers three ways to learn an unpublished topic', () => {
-  const { matches, hint } = searchLessons(catalog, 'Swahili');
+  const { matches, hint } = searchLessons(catalog, 'Icelandic');
   expect(matches).toEqual([]);
   expect(hint).toMatch(
     /no ready-made course[^.]*quick Socratic chat[^.]*custom course[^.]*flashcards[^.]*save_review_items/,
@@ -155,7 +155,7 @@ test('AI queries cover all three domains while narrower queries stay focused', (
 test('Python guidance applies only when training loops are the sole match', () => {
   const result = searchLessons(catalog, 'Python');
   expect(result.matches.map((row) => row.lessonId)).toEqual(['pytorch-basics']);
-  expect(result.hint).toMatch(/beginner Python.*Socratic session/);
+  expect(result.hint).toMatch(/basic Python/);
   expect(result.hint).not.toMatch(/[:—]/);
   expect(
     searchLessons([...catalog, lesson('variables', 'Python variables', '')], 'python').hint,

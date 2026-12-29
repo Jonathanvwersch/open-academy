@@ -17,7 +17,7 @@ export function planNextStep(plan: TodayPayload, privateCount = 0) {
     return `You have ${plan.dueReviews} ${reviews} due. Start with today's plan.`;
   }
   if (plan.needsCourseChoice || plan.studyCourses.length === 0) {
-    return 'Build a private lesson on any topic with save_private_lesson, or pick a course and start its first lesson.';
+    return 'Ask what the learner wants to study, then use list_lessons to find courses, lessons and decks.';
   }
   const course =
     plan.studyCourses.find((item) => item.title === plan.courseTitle) ?? plan.studyCourses[0];

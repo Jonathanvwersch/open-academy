@@ -41,6 +41,7 @@ test('empty catalogs and signed-in boundaries', async () => {
   const client = await (await connect(server([]))).open();
   try {
     expect(await data(client, 'list_decks')).toEqual({ decks: [] });
+    expect((await data(client, 'list_lessons', { query: 'Chinese' })).decks).toEqual([]);
     expect((await call(client, 'save_review_items', { deckTitle: 'Mine', items })).isError).toBe(
       true,
     );
@@ -63,6 +64,8 @@ test('one filtered subscription unlocks ten cards then advances on the final rev
   const client = await signed(app);
   const other = await signed(app);
   try {
+    const discovery = await data(client, 'list_lessons', { query: 'sample language' });
+    expect(discovery.decks).toMatchObject([{ deckId, next: 'start_deck', arguments: { deckId } }]);
     const list = async () => (await data(client, 'list_decks')).decks;
     expect(await list()).toMatchObject([{ deckId, variant: 'en-US', total: 18, started: false }]);
     expect(JSON.stringify(await call(client, 'get_next_activity', { deckId }))).toContain(

@@ -415,7 +415,7 @@ test('progress view tells a learner with no courses how to start', async () => {
     subjects: [],
     topicsTotal: 0,
     nextStep:
-      'No courses are started yet. Ask what the learner wants to study. Build a private lesson on any topic with save_private_lesson, call list_courses, or start a skill diagnostic.',
+      'No courses are started yet. Ask what the learner wants to study. Search for courses, lessons and decks with list_lessons before offering a skill diagnostic.',
   });
   expect(String((presented.body as { nextStep: string }).nextStep)).not.toContain(
     'Continue the course with the least progress.',

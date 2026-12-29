@@ -447,7 +447,7 @@ function progressNextStep(result: EngineResult) {
   const subjects = result.body.subjects;
   const topicsTotal = numberField(result.body, 'topicsTotal');
   if ((Array.isArray(subjects) && subjects.length === 0) || topicsTotal === 0) {
-    return 'No courses are started yet. Ask what the learner wants to study. Build a private lesson on any topic with save_private_lesson, call list_courses, or start a skill diagnostic.';
+    return 'No courses are started yet. Ask what the learner wants to study. Search for courses, lessons and decks with list_lessons before offering a skill diagnostic.';
   }
   const current = (result.body as unknown as ProgressPayload).subjects
     ?.flatMap((subject) => subject.courses)
@@ -472,7 +472,7 @@ function skillsNextStep(result: EngineResult) {
       !result.body.courseId &&
       !result.body.diagnosticId)
   ) {
-    return 'No skill map yet. Ask what the learner wants to study. Build a private lesson on any topic with save_private_lesson, call list_courses, or start a skill diagnostic.';
+    return 'No skill map yet. Ask what the learner wants to study. Search for courses, lessons and decks with list_lessons before offering a skill diagnostic.';
   }
   if (result.body.teachNowSkillId && typeof result.body.guidance === 'string')
     return result.body.guidance;

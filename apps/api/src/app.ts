@@ -155,7 +155,7 @@ export function createApp(deps: {
                   origin: connectorOrigin(context, connector.origin),
                   db: deps.db,
                   endpoint: 'public',
-                  decks,
+                  decks: deps.decks ? decks : undefined,
                   rateLimitKey: requestIp(context),
                 }).fetch(request),
               };
@@ -218,6 +218,7 @@ export function createApp(deps: {
             const study = createPublicLessonsMcp(content, {
               origin,
               signedIn: identity.author,
+              decks: deps.decks ? decks : undefined,
               db: deps.db,
               endpoint: 'study',
               rateLimitKey: identity.id,

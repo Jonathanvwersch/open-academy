@@ -138,13 +138,13 @@ test('brand-new learners still get the default course choice plan', async () => 
     expect(plan.courseTitle).toBe('Machine Learning Foundations');
     expect(plan.unitTitle).toBe('ML fundamentals');
     expect(plan.nextStep).toBe(
-      'Build a private lesson on any topic with save_private_lesson, or pick a course and start its first lesson.',
+      'Ask what the learner wants to study, then use list_lessons to find courses, lessons and decks.',
     );
     expect(plan.drafts).toBeUndefined();
     expect(plan.diagnostic).toBeUndefined();
     const progress = await data(client, 'get_study_progress', { view: 'progress' });
     expect(progress.nextStep).toBe(
-      'No courses are started yet. Ask what the learner wants to study. Build a private lesson on any topic with save_private_lesson, call list_courses, or start a skill diagnostic.',
+      'No courses are started yet. Ask what the learner wants to study. Search for courses, lessons and decks with list_lessons before offering a skill diagnostic.',
     );
   } finally {
     await client.close();
@@ -158,7 +158,7 @@ test('published course drafts do not replace the default plan', async () => {
   try {
     const plan = await data(client, 'get_study_progress', { view: 'plan' });
     expect(plan.nextStep).toBe(
-      'Build a private lesson on any topic with save_private_lesson, or pick a course and start its first lesson.',
+      'Ask what the learner wants to study, then use list_lessons to find courses, lessons and decks.',
     );
     expect(plan.courseTitle).toBe('Machine Learning Foundations');
   } finally {

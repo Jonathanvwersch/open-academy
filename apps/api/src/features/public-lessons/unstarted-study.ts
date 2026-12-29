@@ -79,7 +79,7 @@ export async function applyUnstartedStudy(
           ...result.body,
           units: [],
           nextStep:
-            'Build a private lesson on any topic with save_private_lesson, or choose a course with list_courses before planning the week.',
+            'Search for courses, lessons and decks with list_courses before planning the week.',
         },
       };
     }
@@ -89,7 +89,7 @@ export async function applyUnstartedStudy(
         body: {
           ...result.body,
           nextStep:
-            'Nothing is due for review. Build a private lesson on any topic with save_private_lesson, or call list_courses to choose a course.',
+            'Nothing is due for review. Use list_courses with a topic to find courses, lessons and decks.',
         },
       };
     }
@@ -121,7 +121,7 @@ export function unstartedNextStep(work: UnstartedWork): string {
     return `Open the saved private lesson ${lesson.title} with id ${lesson.id} using open_draft.`;
   }
   if (work.suggestion) return work.suggestion;
-  return 'Ask what the learner wants to study. Build a private lesson on any topic with save_private_lesson, call list_courses, or start a skill diagnostic.';
+  return 'Ask what the learner wants to study. Search for courses, lessons and decks with list_lessons before offering a skill diagnostic.';
 }
 
 async function loadUnstartedWork(

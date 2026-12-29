@@ -223,7 +223,7 @@ export async function sessionTurn(
       sessionId,
       next: 'get_next_activity',
       instructions:
-        'The remaining reviews are paused. Offer to study another topic or stop here. Set reviewNow only if the learner asks to review now.',
+        'The remaining reviews are paused. Offer to search for another topic with list_lessons or stop here. Set reviewNow only if the learner asks to review now.',
     });
   if (!activity)
     return ok({ stage: 'session_complete', sessionId, xp: session.xp, next: 'end_session' });

@@ -78,7 +78,7 @@ export function planStudyHandoff(nextLesson: NextLesson): NextLessonHandoff {
 export function listLessonsHandoff(
   lesson: { lessonId: string; title: string; courseId: string } | undefined,
   study: boolean,
-): NextLessonHandoff | undefined {
+) {
   if (!lesson) return;
   const nextLesson = {
     lessonId: lesson.lessonId,
@@ -86,13 +86,13 @@ export function listLessonsHandoff(
     title: lesson.title,
     courseId: lesson.courseId,
   };
+  return { nextLesson, ...lessonAction(lesson, study) };
+}
+
+export function lessonAction(lesson: { lessonId: string; courseId: string }, study: boolean) {
   return study
-    ? { nextLesson, next: 'study_topic', arguments: { topicId: lesson.lessonId } }
-    : {
-        nextLesson,
-        next: 'read_lesson',
-        arguments: { lessonId: lesson.lessonId, courseId: lesson.courseId },
-      };
+    ? { next: 'study_topic', arguments: { topicId: lesson.lessonId } }
+    : { next: 'read_lesson', arguments: { lessonId: lesson.lessonId, courseId: lesson.courseId } };
 }
 
 export function recommendedCatalogCourse<T extends CatalogCourse>(courses: readonly T[]) {

@@ -24,6 +24,7 @@ const text = z.string().trim().min(1);
 const metadata = z.strictObject({
   id: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).refine((id) => !z.uuid().safeParse(id).success),
   title: text.max(200),
+  aliases: z.array(text.max(160).refine((alias) => /[\p{L}\p{N}]/u.test(topicKey(alias)))).min(1),
   language: text,
   variant: text.optional(),
   sourceLanguage: text,
@@ -58,7 +59,8 @@ const card = z.strictObject({
   explanation: text.max(2000),
   ...cardDetails,
 });
-export type CatalogDeck = z.infer<typeof metadata> & { cards: z.infer<typeof card>[] };
+export type DeckMetadata = z.infer<typeof metadata>;
+export type CatalogDeck = DeckMetadata & { cards: z.infer<typeof card>[] };
 function read<T>(path: string, schema: z.ZodType<T>): T {
   try {
     return schema.parse(parse(readFileSync(path, 'utf8')));
@@ -148,11 +150,38 @@ function validateCard(item: z.infer<typeof card>, deck: z.infer<typeof metadata>
   }
 }
 
-export function loadDecks(directory?: string): CatalogDeck[] {
+// Discovery folds accents independently of the language-specific grading rules.
+export function topicKey(value: string) {
+  return (
+    key(value)
+      .normalize('NFD')
+      // Keep vowel signs in scripts such as Devanagari.
+      .replace(
+        /([\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{Script=Arabic}\p{Script=Hebrew}])\p{M}+/gu,
+        '$1',
+      )
+      .normalize('NFC')
+      .replaceAll('ı', 'i')
+      .replaceAll('đ', 'd')
+      .replaceAll('ς', 'σ')
+      // These scripts commonly omit spaces between words. Segment names and queries alike.
+      .replace(/[\p{Script=Thai}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]+/gu, (run) =>
+        Array.from(words.segment(run), (part) => part.segment).join(' '),
+      )
+      .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
+      .trim()
+  );
+}
+
+export function deckNames(deck: DeckMetadata) {
+  return new Set([deck.id, deck.title, ...deck.aliases].map(topicKey).filter(Boolean));
+}
+
+export function loadDeckMetadata(directory?: string): DeckMetadata[] {
   const root = join(resolveContentDirectory(directory), 'decks');
   if (!existsSync(root)) return [];
   const languages = new Set<string>();
-  const ids = new Set<string>();
+  const names = new Set<string>();
   return readdirSync(root)
     .sort()
     .map((slug) => {
@@ -160,33 +189,43 @@ export function loadDecks(directory?: string): CatalogDeck[] {
       const info = read(join(dir, 'deck.yaml'), metadata);
       if (info.id !== slug) throw new Error(`${dir} must match deck id`);
       unique(languages, key(info.language), dir);
-      const files = new Set(readdirSync(dir));
-      files.delete('deck.yaml');
-      const stems = new Set<string>();
-      const cards = info.levels.sort().flatMap((expected) => {
-        const name = `${expected.toLowerCase()}.yaml`;
-        const file = join(dir, name);
-        if (!files.delete(name)) throw new Error(`${file} missing or repeated level`);
-        const batch = read(file, z.array(card).min(1));
-        const lemmas = new Set<string>();
-        for (const item of batch) {
-          validateCard(item, info, file);
-          if (item.lemma) unique(lemmas, JSON.stringify([key(item.lemma), item.cardType]), file);
-          if (item.level !== expected) throw new Error(`${file} has wrong level for ${item.id}`);
-          unique(ids, item.id, file);
-          unique(stems, key(item.prompt), file);
-        }
-        if (batch.length >= 3 && new Set(batch.map((item) => item.cardType)).size < 3)
-          throw new Error(`${file} needs recognition, cloze and production cards`);
-        return batch.sort((a, b) => a.frequencyRank - b.frequencyRank);
-      });
-      if (files.size) throw new Error(`${dir} contains undeclared files ${[...files].join(', ')}`);
-      return { ...info, cards };
+      for (const name of deckNames(info)) unique(names, name, dir);
+      info.levels.sort();
+      return info;
     });
 }
 
-export function lazyDecks(load: () => CatalogDeck[] = loadDecks) {
-  let catalog: CatalogDeck[] | undefined;
+export function loadDecks(directory?: string): CatalogDeck[] {
+  const ids = new Set<string>();
+  return loadDeckMetadata(directory).map((info) => {
+    const dir = join(resolveContentDirectory(directory), 'decks', info.id);
+    const files = new Set(readdirSync(dir));
+    files.delete('deck.yaml');
+    const stems = new Set<string>();
+    const cards = info.levels.flatMap((expected) => {
+      const name = `${expected.toLowerCase()}.yaml`;
+      const file = join(dir, name);
+      if (!files.delete(name)) throw new Error(`${file} missing or repeated level`);
+      const batch = read(file, z.array(card).min(1));
+      const lemmas = new Set<string>();
+      for (const item of batch) {
+        validateCard(item, info, file);
+        if (item.lemma) unique(lemmas, JSON.stringify([key(item.lemma), item.cardType]), file);
+        if (item.level !== expected) throw new Error(`${file} has wrong level for ${item.id}`);
+        unique(ids, item.id, file);
+        unique(stems, key(item.prompt), file);
+      }
+      if (batch.length >= 3 && new Set(batch.map((item) => item.cardType)).size < 3)
+        throw new Error(`${file} needs recognition, cloze and production cards`);
+      return batch.sort((a, b) => a.frequencyRank - b.frequencyRank);
+    });
+    if (files.size) throw new Error(`${dir} contains undeclared files ${[...files].join(', ')}`);
+    return { ...info, cards };
+  });
+}
+
+function lazyCatalog<T>(load: () => T[]) {
+  let catalog: T[] | undefined;
   let retryAfter = 0;
   return () => {
     if (catalog) return catalog;
@@ -202,4 +241,9 @@ export function lazyDecks(load: () => CatalogDeck[] = loadDecks) {
   };
 }
 
+export function lazyDecks(load: () => CatalogDeck[] = loadDecks) {
+  return lazyCatalog(load);
+}
+
 export const defaultDecks = lazyDecks();
+export const defaultDeckMetadata = lazyCatalog(loadDeckMetadata);
