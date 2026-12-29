@@ -8,7 +8,7 @@ const feedbackGuidance =
   'Use send_feedback when the learner asks to pass on feedback about Open Academy.';
 
 const quickSession = [
-  'Keep quick sessions in chat by default. Adapt to their time and background. Aim for 3-5 unaided questions on 4-10 sub-skills.',
+  'Keep quick sessions in chat by default. If a learner asks to study for a single sitting, fit their time and background. Aim for 3-5 unaided questions on 4-10 sub-skills.',
   diagnosticStart,
   'Let them change focus. Skip flattery. Ask one question and stop. Ask more narrowly after a miss. After 2-3 misses, explain briefly and retest differently.',
   quickCommands,
@@ -31,7 +31,7 @@ const tutoringMemoryGuidance = [
 ].join(' ');
 
 const coursesAndLessons = [
-  'Browse with list_courses. Check courses with get_course_progress. Only enroll, create or schedule reviews when chosen.',
+  'Use list_courses and get_course_progress. Only enroll, create or schedule reviews when chosen.',
   'Teach code from the chat. For a requested private lesson or series use save_private_lesson with shared series metadata when relevant. Reopen with open_draft. Use answer_private_lesson only if they also want future reviews. Use build_from_lesson for course drafts.',
   'Before drafting, call read_course_authoring_guide. Use existing skill maps. Ask only for missing details and wait. For additions, check get_course_extension_context, flag scope or prerequisite gaps and get plan approval. Saving additions requires sign-in.',
   'Follow get_current_lesson. After decisive help use explain_lesson_problem and a fresh check. On hold requests use hold_lesson_answer until explicit approval.',

@@ -273,7 +273,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     expect(checkDiscovery(await discover('public', mode), publicToolNames, false)).toEqual({
       result: mode === 'legacy' ? 18_693 : 18_838,
       tools: 18_683,
-      instructions: 2_405,
+      instructions: 2_449,
     });
   },
 );
@@ -291,7 +291,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
       result: mode === 'legacy' ? 387_706 : 387_851,
       tools: 387_696,
-      instructions: 5_975,
+      instructions: 5_995,
     });
     for (const [access, names, count, bytes] of [
       ['guest', guestToolNames, 52, 348_236],
@@ -308,7 +308,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(checkDiscovery(filtered, names, true, access === 'signed-in')).toEqual({
         result: bytes + (mode === 'legacy' ? 10 : 155),
         tools: bytes,
-        instructions: 5_975,
+        instructions: 5_995,
       });
     }
   },
