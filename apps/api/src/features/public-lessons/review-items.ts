@@ -8,10 +8,13 @@ import {
 import { and, eq, inArray, isNotNull, isNull, lt } from 'drizzle-orm';
 import type { Card } from 'ts-fsrs';
 import { z } from 'zod';
+import { learnerCardIssues } from '../../content/audit-decks.js';
 import {
   type CatalogDeck,
   cardDetails,
   cardType,
+  type DeckMetadata,
+  defaultDeckMetadata,
   hasOneBlank,
   level,
   situation,
@@ -129,6 +132,7 @@ export function learnerReviewItems(
   catalog: () => CatalogDeck[],
   signedIn: boolean,
   decksOnly = false,
+  metadata: () => DeckMetadata[] = defaultDeckMetadata,
 ) {
   const decks = learnerDecks(db, userId, clock, timeZone, catalog, signedIn);
   const owned = and(eq(reviewCards.userId, userId), isNull(reviewCards.suspendedAt));
@@ -222,6 +226,13 @@ export function learnerReviewItems(
         if (deckId || deckTitle) await decks.lockLearner(tx);
         let deck = deckId ? await decks.lookup(tx, deckId) : undefined;
         if (deckId && !deck) return missingDeck;
+        const name = deck?.catalogId ?? deck?.title ?? deckTitle;
+        if (name) {
+          const info = deck?.catalogId ? metadata().find((d) => d.id === name) : undefined;
+          const issues = learnerCardIssues(items, name, info);
+          if (issues.length)
+            return { status: 400, body: { error: 'Fix these cards and try again.', issues } };
+        }
         let savedAt = dueAt;
         let replay = false;
         if (creationId) {

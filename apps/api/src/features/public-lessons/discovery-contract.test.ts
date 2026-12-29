@@ -277,9 +277,9 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
   '/api/mcp keeps all twelve public tools and hints only get_started (%j)',
   async (mode) => {
     expect(checkDiscovery(await discover('public', mode), publicToolNames, false)).toEqual({
-      result: mode === 'legacy' ? 26_053 : 26_198,
-      tools: 26_043,
-      instructions: 2_444,
+      result: mode === 'legacy' ? 26_618 : 26_763,
+      tools: 26_608,
+      instructions: 2_493,
     });
   },
 );
@@ -295,13 +295,13 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     expect(signedIn.instructions).toEqual(full.instructions);
     expect(full.list.tools).toHaveLength(66);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 387_745 : 387_890,
-      tools: 387_735,
-      instructions: 5_999,
+      result: mode === 'legacy' ? 388_868 : 389_013,
+      tools: 388_858,
+      instructions: 5_986,
     });
     for (const [access, names, count, bytes] of [
-      ['guest', guestToolNames, 53, 350_002],
-      ['signed-in', signedInToolNames, 57, 361_318],
+      ['guest', guestToolNames, 53, 350_974],
+      ['signed-in', signedInToolNames, 57, 362_441],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);
@@ -314,7 +314,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(checkDiscovery(filtered, names, true, access === 'signed-in')).toEqual({
         result: bytes + (mode === 'legacy' ? 10 : 155),
         tools: bytes,
-        instructions: 5_999,
+        instructions: 5_986,
       });
     }
   },

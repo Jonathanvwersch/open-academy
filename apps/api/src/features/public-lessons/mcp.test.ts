@@ -124,6 +124,9 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
         guideTool,
       );
       expect(guideTool.isError).not.toBe(true);
+      expect(JSON.stringify(guideTool.content)).toContain(
+        'independent review before saving or previewing',
+      );
       expect(JSON.stringify(guideTool.structuredContent)).toContain(
         'academy://guides/build-a-course',
       );

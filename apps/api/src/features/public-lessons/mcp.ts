@@ -5,6 +5,7 @@ import { env } from '../../config.js';
 import { type CatalogDeck, defaultDeckMetadata, defaultDecks } from '../../content/decks.js';
 import { unknownPublicCourseMessage } from '../../content/messages.js';
 import type { Database } from '../../db/client.js';
+import { reviewChecklist, reviewDraft } from '../authoring-review.js';
 import { registerAppResources } from '../mcp-apps/resources.js';
 import { read as annotations, write } from '../mcp-tool-annotations.js';
 import { courseAuthoringGuideUri, readCourseAuthoringGuide } from './course-authoring-guide.js';
@@ -185,8 +186,7 @@ export function createPublicLessonsMcp(
           title: 'Read the course authoring guide',
           outputSchema: z.object({ uri: z.string(), markdown: z.string() }),
           _meta: security,
-          description:
-            'Returns the Markdown authoring guide and resource URI. Use when the client cannot read MCP resources or the learner wants to turn notes, a video, or a codebase into a course. Reading the guide creates no draft. Do not use when choosing existing material. Use list_courses.',
+          description: `Returns the Markdown authoring guide and resource URI. Use when the client cannot read MCP resources or the learner wants to turn notes, a video, or a codebase into a course. Reading the guide creates no draft. Do not use when choosing existing material. Use list_courses. ${reviewDraft} ${reviewChecklist}`,
           inputSchema: z.strictObject({}),
           annotations,
         },

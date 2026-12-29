@@ -1,5 +1,6 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
+import { reviewChecklist, reviewDraft } from '../authoring-review.js';
 import { read as annotations } from '../mcp-tool-annotations.js';
 import { diagnosticStart, quickCommands, teachingLoop } from './socratic-guidance.js';
 
@@ -38,7 +39,7 @@ function learningRoutes(connected: boolean) {
 export function getStartedInstruction(connected: boolean) {
   return [
     learningRoutes(connected),
-    'On first connection without a goal or when asked about Open Academy or how to start, call get_started immediately. Omit tool names.',
+    'On first connection without a goal or for onboarding, call get_started immediately. Omit tool names.',
   ].join(' ');
 }
 
@@ -53,6 +54,8 @@ export function getStartedScript(connected: boolean, suggestion?: string) {
       : [
           'Browse flashcards with list_decks. Guests can use start_deck and save_review_items with deckId or deckTitle. Keep cookies enabled or use a guest study connection. Sign in to keep progress across devices.',
         ]),
+    reviewDraft,
+    reviewChecklist,
     diagnosticStart,
     'Show the initial map and let the learner change the proposed starting skill. Use built-in choice controls when available.',
     teachingLoop,

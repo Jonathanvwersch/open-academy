@@ -92,8 +92,16 @@ export function leaks(prompt: string, answer: string, normalize = key) {
 
 const portugueseForms =
   /(?<!\p{L})(?:comboio|autocarro|telemóvel|pequeno-almoço|estou a(?: (?!(?:par|favor)(?!\p{L}))\p{L}+(?:ar|er|ir|or|ôr)|(?=[.!?…]*$)))(?!\p{L})/u;
-function validateCard(item: z.infer<typeof card>, deck: z.infer<typeof metadata>, file: string) {
-  const label = `${file} card ${item.id}`;
+export type AuthoredCard = Pick<CatalogDeck['cards'][number], 'prompt' | 'answer'> &
+  Partial<
+    Pick<CatalogDeck['cards'][number], keyof typeof cardDetails | 'cardType' | 'explanation'>
+  >;
+
+export function validateCard(
+  item: AuthoredCard,
+  deck: Pick<DeckMetadata, 'language' | 'variant'>,
+  label: string,
+) {
   if (item.cardType === 'cloze' && !hasOneBlank(item.prompt))
     throw new Error(`${label} needs exactly one ___ blank`);
   const displayedPrompt = [item.prompt, item.hint].filter(Boolean).join(' ');
@@ -104,7 +112,7 @@ function validateCard(item: z.infer<typeof card>, deck: z.infer<typeof metadata>
     if (!/[\p{L}\p{N}]/u.test(normalize(answer)))
       throw new Error(`${label} needs a gradable answer`);
     if (leaks(displayedPrompt, answer) || leaks(displayedPrompt, answer, normalize))
-      throw new Error(`${label} reveals an answer in its prompt`);
+      throw new Error(`${label} reveals an answer in its prompt or hint`);
   }
   if (new Set(answers).size !== answers.length) throw new Error(`${label} has duplicate answers`);
   if (policy && !policy.scripts.includes('Latin') && !item.reading)
@@ -209,7 +217,7 @@ export function loadDecks(directory?: string): CatalogDeck[] {
       const batch = read(file, z.array(card).min(1));
       const lemmas = new Set<string>();
       for (const item of batch) {
-        validateCard(item, info, file);
+        validateCard(item, info, `${file} card ${item.id}`);
         if (item.lemma) unique(lemmas, JSON.stringify([key(item.lemma), item.cardType]), file);
         if (item.level !== expected) throw new Error(`${file} has wrong level for ${item.id}`);
         unique(ids, item.id, file);

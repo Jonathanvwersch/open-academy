@@ -189,6 +189,7 @@ export function createApp(deps: {
                       decks,
                       false,
                       true,
+                      deps.decks ? decks : undefined,
                     );
                   },
                   decks: deps.decks ? decks : undefined,
@@ -291,6 +292,8 @@ export function createApp(deps: {
                   identity.timeZone,
                   decks,
                   identity.author,
+                  false,
+                  deps.decks ? decks : undefined,
                 ),
                 activeQuiz: async () =>
                   (

@@ -37,6 +37,11 @@ async function expectOnboarding(client: Client, connected: boolean) {
   expect(instructions).toContain('Level 1 conceptual question without API jargon');
   expect(instructions).not.toMatch(/[:—–]/);
   const { tools } = await client.listTools();
+  for (const name of ['read_course_authoring_guide', 'save_review_items']) {
+    const description = tools.find((tool) => tool.name === name)?.description;
+    expect(description, name).toContain('reviewer subagent if available');
+    expect(description, name).toContain('separate review yourself');
+  }
   const startedTool = tools.find((tool) => tool.name === 'get_started');
   const triggers = [
     'explain how X works',
@@ -87,6 +92,9 @@ async function expectOnboarding(client: Client, connected: boolean) {
   expect(script).toContain('skip the starter menu');
   for (const phrase of triggers) expect(script).toContain(phrase);
   for (const copy of [instructions, script]) {
+    expect(copy).toContain('reviewer subagent if available');
+    expect(copy).toContain('separate review yourself');
+    expect(copy).toContain('every correct and accepted answer');
     expect(copy).toContain('Start quick Socratic tutoring');
     expect(copy).toContain(
       'Narrow only huge fields like math or computer science with one question.',

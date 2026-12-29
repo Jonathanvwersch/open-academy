@@ -8,7 +8,12 @@ import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js';
 import { earliestReview, skillReviewFields } from '../mcp-review-handoff.js';
 import { boundGeneratedFile, courseFromLesson, courseFromLessons } from './course-from-lesson.js';
-import { courseDraftIssues, courseDraftNextStep, formatValidationIssues } from './course-issues.js';
+import {
+  courseDraftIssues,
+  courseDraftNextStep,
+  formatValidationIssues,
+  savedCourseIssues,
+} from './course-issues.js';
 import { checkPosition, DraftError, seriesForBuild } from './draft-conflicts.js';
 import { listDrafts } from './draft-list.js';
 import { guestPublishMessage } from './guest-access.js';
@@ -382,7 +387,7 @@ export function draftLibrary({
       }
       checkPackSize(files);
       const saved = await save('course', name, { title: name, files }, id, revision);
-      const issues = courseDraftIssues(files).slice(0, 12);
+      const issues = await savedCourseIssues(files);
       return { ...saved, issues, nextStep: courseDraftNextStep(issues, author) };
     },
     async previewCourse(id: string, topicId?: string) {

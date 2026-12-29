@@ -35,7 +35,7 @@ export function registerDeckTools(
   tool(
     'start_deck',
     'Start a flashcard deck',
-    'Use when a learner chooses a catalog deck, including as a guest. Returns the saved starting level and situation, current level and unlocked count. A different selection returns a conflict with the saved settings. Do not use when creating a custom deck. Use save_review_items with deckTitle.',
+    'Use when a learner chooses a catalog deck, including as a guest. Returns the saved starting level and situation, current level and unlocked count. A different selection returns a conflict with the saved settings. Do not use when creating a custom deck. Use save_review_items with deckTitle after independent review.',
     startDeck,
     idempotentWrite,
     async (_, args) => decks?.start(args) ?? unavailable,

@@ -1,6 +1,7 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import type { EngineResult } from '@open-academy/engine';
 import { z } from 'zod';
+import { reviewChecklist, reviewDraft } from '../authoring-review.js';
 import { idempotentWrite, read, update, write } from '../mcp-tool-annotations.js';
 import { deckId, deckOutputs, filters, startDeck } from './decks.js';
 import { type learnerReviewItems, saveReviewItems } from './review-items.js';
@@ -52,7 +53,7 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
   tool(
     'start_deck',
     'Start a flashcard deck',
-    'Use when a guest chooses a catalog deck. Returns the saved level and unlocked count. Do not use when creating a custom deck. Use save_review_items with deckTitle.',
+    'Use when a guest chooses a catalog deck. Returns the saved level and unlocked count. Do not use when creating a custom deck. Use save_review_items with deckTitle after independent review.',
     startDeck,
     deckOutputs.start_deck,
     idempotentWrite,
@@ -62,7 +63,7 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
   tool(
     'save_review_items',
     'Save flashcards',
-    'Use when adding cards with deckId or creating a custom deck with deckTitle. Returns the deck ID, count and due date. Do not use when saving notes.',
+    `Use when adding cards with deckId or creating a custom deck with deckTitle. Returns the deck ID, count and due date. Do not use when saving notes. ${reviewDraft} ${reviewChecklist}`,
     saveReviewItems,
     z.object({ deckId: z.string(), saved: z.number(), dueAt: z.string() }),
     write,

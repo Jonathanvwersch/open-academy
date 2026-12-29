@@ -2,6 +2,7 @@ import type { McpServer } from '@modelcontextprotocol/server';
 import type { ContentIndex } from '@open-academy/engine/node';
 import { z } from 'zod';
 import { unknownPublicCourseMessage } from '../../content/messages.js';
+import { reviewDraft } from '../authoring-review.js';
 import { publishingGuidance } from '../mcp-publishing.js';
 import { idempotentUpdate, idempotentWrite, read, update } from '../mcp-tool-annotations.js';
 import { lessonOption, publishOption } from '../mcp-web-option.js';
@@ -180,7 +181,8 @@ export function registerDraftTools(
   tool(
     'save_private_lesson',
     'Save a private lesson',
-    'Build a private lesson or series on any topic. Use when the learner asks to save it. Returns the lesson id and revision. Do not use when saving course YAML. Use save_course_draft. Send the objective, explanation, worked example and questions. Use Markdown and dollar-delimited LaTeX. Pass existing with the current id and revision to replace a lesson while keeping its answer count and review date. For a series reuse the series ID and title, number positions from 1 and put any final assessment last. Use the returned id with open_draft. Saving alone schedules no reviews. Use build_from_lesson to turn saved lessons into a course. Character limits are 160 for title, series ID and series title, 2000 for objective, 24000 for explanation and 6000 for workedExample. Include 1 to 20 questions with 2 to 8 options each. Each prompt, option and feedback allows 2000 characters. Diagnostic IDs allow 200 characters. The skill map allows 8000 characters, a 160 character topic and up to 10 skills with 80 characters per ID, label or topic ID.',
+    'Build a private lesson or series on any topic. Use when the learner asks to save it. Returns the lesson id and revision. Do not use when saving course YAML. Use save_course_draft. Use Markdown and dollar-delimited LaTeX. Pass existing with id and revision to keep answer count and review date. Reuse series ID and title. Start at 1 and put any final assessment last. Reopen with open_draft. Saving schedules no reviews. Convert with build_from_lesson. Character limits are 160 for title, series ID and series title, 2000 for objective, 24000 for explanation and 6000 for workedExample. Include 1 to 20 questions with 2 to 8 options each. Each prompt, option and feedback allows 2000 characters. Diagnostic IDs allow 200 characters. The skill map allows 8000 characters, a 160 character topic and up to 10 skills with 80 characters per ID, label or topic ID. ' +
+      reviewDraft,
     z.strictObject({
       ...edit,
       lesson: privateLesson.describe(
@@ -216,7 +218,8 @@ export function registerDraftTools(
   tool(
     'build_from_lesson',
     'Build a course from a lesson or series',
-    'Use when converting saved lessons into a new private course with practice, review and assessment. Returns the draft ID and revision. Do not use when editing an existing course. Use save_course_draft. Pass lessonId, a seriesId for all current lessons in order, or the id and revision from save_private_lesson. A single lesson can link its skill diagnostic to the new course. Each call creates a draft. Use its id and revision with export_course or save_course_draft.',
+    'Use when converting saved lessons into a new private course with practice, review and assessment. Returns the draft ID and revision. Do not use when editing an existing course. Use save_course_draft. Pass lessonId, a seriesId for all current lessons in order, or the id and revision from save_private_lesson. A single lesson can link its skill diagnostic to the new course. Each call creates a draft. Use its id and revision with export_course or save_course_draft. ' +
+      reviewDraft,
     z.object({
       lessonId: z
         .uuid()
@@ -292,6 +295,7 @@ export function registerDraftTools(
     'Extend a course with new lessons',
     [
       'Use when adding approved lessons directly to a signed-in learner’s course. Do not use when editing an unpublished draft. Use save_course_draft.',
+      reviewDraft,
       'First inspect get_course_extension_context and call read_course_authoring_guide for extension rules.',
       'Compare the request with existing lesson topics and descriptions. If it is already taught, point to the lesson and offer a follow-up that adds something new. For a one-off explanation and quiz, teach in chat and leave the course alone. Saved additions use spaced review.',
       'If the request seems unrelated to the course, explain the mismatch and ask whether to keep it here or study it separately. If a required prerequisite is missing or thinly covered, ask whether the learner already knows it or wants it included. Reuse any answers they already gave.',
@@ -311,7 +315,9 @@ export function registerDraftTools(
   tool(
     'save_course_draft',
     'Edit a private course',
-    'Use when saving a private course as content pack YAML for a guest or signed-in learner. Returns the draft ID, revision, issues and next step. Do not use when saving one lesson or a series. Use save_private_lesson. To convert saved lessons use build_from_lesson. First call read_course_authoring_guide and agree on the goal, prior knowledge, study time, finish date and review preferences. Reuse diagnostic levels and topic IDs to avoid retesting. Send files by relative path. Pass existing with the current id and revision to edit. Supplied files replace their previous contents and null deletes a file. For large courses send smaller batches using each returned revision. Check issues and nextStep before preview_course. ' +
+    'Use when saving a private YAML course for guests or signed-in learners. Returns the draft ID, revision, issues and next step. Do not use when saving one lesson or a series. Use save_private_lesson. To convert saved lessons use build_from_lesson. First call read_course_authoring_guide and agree on the goal, prior knowledge, study time, finish date and review preferences. Reuse diagnostic levels and topic IDs to avoid retesting. Send files by relative path. Pass existing with the current id and revision to edit. Supplied files replace their previous contents and null deletes a file. For large courses send smaller batches using each returned revision. Check issues and nextStep before preview_course. ' +
+      reviewDraft +
+      ' ' +
       publishingGuidance,
     z.strictObject({
       ...edit,
@@ -332,6 +338,8 @@ export function registerDraftTools(
     'preview_course',
     'Preview course lessons',
     'Use when previewing the latest saved course draft. Returns the current revision and outline or lesson preview. Do not use when exact revision validation is required. Use export_course. Omit topicId for the units and prerequisites or supply it for one lesson and its questions. Check the returned revision even if you supplied one. Use open_draft for private lessons. ' +
+      reviewDraft +
+      ' ' +
       publishingGuidance,
     z.object({
       id: versionShape.id,

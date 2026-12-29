@@ -5,19 +5,23 @@ import type { reviewItems } from '../../db/review-item-schema.js';
 export { recallKey };
 
 type Item = Omit<typeof reviewItems.$inferInsert, 'cardId' | 'sessionId'>;
-export function gradesCorrectly(
-  item: Pick<Item, 'answer' | 'acceptedAnswers'>,
-  answer: string,
-  deck?: string | null,
-) {
-  const submitted = recallKey(answer, deck);
-  return (
-    /[\p{L}\p{N}]/u.test(submitted) &&
-    [item.answer, ...(item.acceptedAnswers ?? [])].some(
-      (value) => recallKey(value, deck) === submitted,
-    )
+type Answers = Pick<Item, 'answer' | 'acceptedAnswers'>;
+
+// The save audit tries several inputs per answer. Normalize the accepted set once.
+export function recallGrader(item: Answers, deck?: string | null) {
+  const keys = new Set(
+    [item.answer, ...(item.acceptedAnswers ?? [])].map((value) => recallKey(value, deck)),
   );
+  return (answer: string) => {
+    const submitted = recallKey(answer, deck);
+    return /[\p{L}\p{N}]/u.test(submitted) && keys.has(submitted);
+  };
 }
+
+export function gradesCorrectly(item: Answers, answer: string, deck?: string | null) {
+  return recallGrader(item, deck)(answer);
+}
+
 export function clues(item: Item, deck?: string | null) {
   const normalize = (value: string) => recallKey(value, deck);
 

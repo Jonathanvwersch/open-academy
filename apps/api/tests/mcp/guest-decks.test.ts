@@ -161,3 +161,18 @@ test('existing Google account keeps its selection and FSRS on duplicate cards an
     await Promise.all([account.close(), guest.close()]);
   }
 });
+
+test('public guest deck creation reports language issues before saving', async () => {
+  const { client } = await browser();
+  try {
+    const result = await call(client, 'save_review_items', {
+      deckTitle: 'Japanese',
+      items: [{ prompt: 'Cat', answer: '猫' }],
+    });
+    expect(result.isError).toBe(true);
+    expect(JSON.stringify(result.content)).toContain('Card 1 requires reading');
+    expect((await data(client, 'list_decks')).decks).toHaveLength(1);
+  } finally {
+    await client.close();
+  }
+});
