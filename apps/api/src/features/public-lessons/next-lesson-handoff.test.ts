@@ -423,3 +423,32 @@ test('locked units defer to an available foundation with its own course ID', () 
     arguments: { courseId: 'deep-learning' },
   });
 });
+
+test('study list_decks reports catalog failures without exposing internals or suggesting session recovery', async () => {
+  const client = await openClient(
+    createPublicLessonsMcp(() => fixture, {
+      origin: 'https://academy.example',
+      decks: () => {
+        throw new Error('/private/decks/secret.yaml');
+      },
+      study: {
+        learner: progressLearner,
+        activeQuiz: async () => undefined,
+        readPaperPage: async () => {
+          throw new Error('unused');
+        },
+      },
+    }),
+    'https://academy.example/api/mcp/study',
+  );
+  try {
+    const result = await client.callTool({ name: 'list_decks', arguments: { query: 'thai' } });
+    expect(result.isError).toBe(true);
+    expect(JSON.stringify(result.content)).toContain('catalog is temporarily unavailable');
+    expect(JSON.stringify(result.content)).not.toMatch(
+      /private|secret|saved study state|current activity/,
+    );
+  } finally {
+    await client.close();
+  }
+});

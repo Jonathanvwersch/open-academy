@@ -164,6 +164,10 @@ export function topicKey(value: string) {
       .replaceAll('ı', 'i')
       .replaceAll('đ', 'd')
       .replaceAll('ς', 'σ')
+      // These scripts commonly omit spaces between words. Segment names and queries alike.
+      .replace(/[\p{Script=Thai}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]+/gu, (run) =>
+        Array.from(words.segment(run), (part) => part.segment).join(' '),
+      )
       .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
       .trim()
   );

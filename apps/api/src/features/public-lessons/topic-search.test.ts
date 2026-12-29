@@ -65,3 +65,16 @@ test('folds accents and whitespace and requires whole language names', () => {
     'german',
   ]);
 });
+
+test.each([
+  ['เรียนภาษาไทย', 'thai'],
+  ['อยากเรียนภาษาไทยครับ', 'thai'],
+  ['学习中文', 'mandarin-chinese'],
+  ['日本語を学ぶ', 'japanese'],
+])('recognizes language names without surrounding spaces in %s', (query, deckId) => {
+  expect(search(query).decks.map((deck) => deck.deckId)).toEqual([deckId]);
+});
+
+test('does not infer Thai from the country name', () => {
+  expect(search('ประเทศไทย').decks).toEqual([]);
+});

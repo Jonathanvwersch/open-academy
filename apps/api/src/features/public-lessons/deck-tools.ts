@@ -7,6 +7,8 @@ import type { StudyAccess } from './study-activity.js';
 import type { studyTool } from './study-tool-registry.js';
 import { type TopicSearch, topicInput, topicOutput } from './topic-search.js';
 
+const catalogUnavailable = 'The flashcard catalog is temporarily unavailable. Try again later.';
+
 export function registerDeckTools(
   tool: ReturnType<typeof studyTool>,
   access: StudyAccess,
@@ -20,8 +22,14 @@ export function registerDeckTools(
     'Use when browsing decks or checking due and mastered counts. Returns available and started decks. With a query, returns matching public courses, lessons and decks. Do not use when opening a card. Use get_next_activity with deckId.',
     topicInput,
     read,
-    async (_, { query, offset }) =>
-      query ? { status: 200, body: await search(query, offset) } : (decks?.list() ?? unavailable),
+    async (_, { query, offset }) => {
+      if (!query) return decks?.list() ?? unavailable;
+      try {
+        return { status: 200, body: await search(query, offset) };
+      } catch {
+        return { status: 409, body: { error: catalogUnavailable } };
+      }
+    },
   );
   tool(
     'start_deck',
@@ -72,7 +80,7 @@ export function registerPublicDecks(
           content: [
             {
               type: 'text',
-              text: 'The flashcard catalog is temporarily unavailable. Try again later.',
+              text: catalogUnavailable,
             },
           ],
         };
