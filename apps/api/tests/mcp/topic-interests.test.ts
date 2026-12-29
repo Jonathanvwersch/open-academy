@@ -60,16 +60,19 @@ test('a returning learner gets their latest missing topic until they start a cou
     await data(client, 'list_lessons', { query: 'vectors', offset: 9999 });
     for (const query of ['!!!', '1234', 'test']) await data(client, 'list_lessons', { query });
     expect(await interests(learner.userId)).toEqual([]);
-    const result = await data(client, 'list_lessons', { query: 'swahili' });
+    const match = await data(client, 'list_lessons', { query: 'Swahili' });
+    expect(match.decks).toMatchObject([{ deckId: 'swahili' }]);
+    expect(await interests(learner.userId)).toEqual([]);
+    const result = await data(client, 'list_lessons', { query: 'icelandic' });
     expect(result.lessons).toEqual([]);
     expect(result.hint).toMatch(
       /no ready-made course.*Socratic chat.*custom course.*flashcards.*save_review_items/,
     );
     await data(client, 'list_lessons', { query: 'Finnish grammar' });
-    await data(client, 'list_lessons', { query: ' Swahili ' });
+    await data(client, 'list_lessons', { query: ' Icelandic ' });
     expect((await interests(learner.userId)).map((row) => row.topic).sort()).toEqual([
       'Finnish grammar',
-      'Swahili',
+      'Icelandic',
     ]);
   } finally {
     await client.close();
@@ -79,7 +82,7 @@ test('a returning learner gets their latest missing topic until they start a cou
   try {
     for (const view of ['progress', 'plan']) {
       const progress = await data(returning, 'get_study_progress', { view });
-      expect(progress.nextStep).toMatch(/Swahili.*Socratic chat/);
+      expect(progress.nextStep).toMatch(/Icelandic.*list_lessons.*Socratic chat/);
       expect(progress.nextStep).not.toContain('Ask what the learner wants');
       if (view === 'plan') {
         expect(progress.courseTitle).toBe('');
@@ -87,12 +90,12 @@ test('a returning learner gets their latest missing topic until they start a cou
         expect(progress.next).toBeUndefined();
       }
     }
-    expect(await script(returning)).toMatch(/Swahili.*Socratic chat/);
-    expect(await script(other)).not.toContain('Swahili');
-    expect((await data(other, 'get_study_progress')).nextStep).not.toContain('Swahili');
+    expect(await script(returning)).toMatch(/Icelandic.*list_lessons.*Socratic chat/);
+    expect(await script(other)).not.toContain('Icelandic');
+    expect((await data(other, 'get_study_progress')).nextStep).not.toContain('Icelandic');
     await data(returning, 'start_course', { courseId: 'ml-foundations' });
-    expect(await script(returning)).not.toContain('Swahili');
-    expect((await data(returning, 'get_study_progress')).nextStep).not.toContain('Swahili');
+    expect(await script(returning)).not.toContain('Icelandic');
+    expect((await data(returning, 'get_study_progress')).nextStep).not.toContain('Icelandic');
   } finally {
     await returning.close();
     await other.close();
@@ -103,9 +106,9 @@ test('a connected guest can search without saving interests', async () => {
   const guest = await connection(false);
   const client = await guest.open();
   try {
-    await data(client, 'list_lessons', { query: 'Swahili' });
+    await data(client, 'list_lessons', { query: 'Icelandic' });
     expect(await interests(guest.userId)).toEqual([]);
-    expect(await script(client)).not.toContain('Swahili');
+    expect(await script(client)).not.toContain('Icelandic');
   } finally {
     await client.close();
   }
@@ -115,20 +118,20 @@ test('default progress prioritizes due flashcards over a missing topic', async (
   const learner = await connection();
   const client = await learner.open();
   try {
-    await data(client, 'list_lessons', { query: 'Swahili' });
+    await data(client, 'list_lessons', { query: 'Icelandic' });
     const card = {
       prompt: 'How do you say thank you?',
       answer: 'Asante',
       explanation: 'A polite expression of thanks.',
     };
     await data(client, 'save_review_items', { items: [card] });
-    expect((await data(client, 'get_study_progress')).nextStep).toContain('Swahili');
+    expect((await data(client, 'get_study_progress')).nextStep).toContain('Icelandic');
     await db
       .update(reviewCards)
       .set({ dueAt: new Date(0) })
       .where(eq(reviewCards.userId, learner.userId));
     const progress = await data(client, 'get_study_progress');
-    expect(progress.nextStep).not.toContain('Swahili');
+    expect(progress.nextStep).not.toContain('Icelandic');
     expect(progress).toMatchObject({
       nextStep: expect.stringContaining('saved review'),
       next: 'get_next_activity',

@@ -12,10 +12,12 @@ import { lessonOutputs } from './outputs/lessons.js';
 import { progressOutputs } from './outputs/progress.js';
 import { skillOutputs } from './outputs/skills.js';
 import type { StudyAccess } from './study-activity.js';
+import { topicOutput } from './topic-search.js';
 import { cardReply, chatChoices, guidedResult } from './tutoring.js';
 
 const outputs = {
   ...deckOutputs,
+  list_decks: z.union([topicOutput, deckOutputs.list_decks]),
   save_review_items: z.object({
     deckId: z.string().optional(),
     saved: z.number(),

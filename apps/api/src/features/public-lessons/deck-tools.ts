@@ -5,16 +5,23 @@ import { idempotentWrite, read } from '../mcp-tool-annotations.js';
 import { catalogListing, deckId, deckOutputs, startDeck } from './decks.js';
 import type { StudyAccess } from './study-activity.js';
 import type { studyTool } from './study-tool-registry.js';
-export function registerDeckTools(tool: ReturnType<typeof studyTool>, access: StudyAccess) {
+import { type TopicSearch, topicInput, topicOutput } from './topic-search.js';
+
+export function registerDeckTools(
+  tool: ReturnType<typeof studyTool>,
+  access: StudyAccess,
+  search: TopicSearch,
+) {
   const unavailable = { status: 409 as const, body: { error: 'Deck storage is unavailable.' } };
   const decks = access.reviewItems?.decks;
   tool(
     'list_decks',
     'List flashcard decks',
-    'Use when browsing decks or checking due and mastered counts. Returns available and started decks. Do not use when opening a card. Use get_next_activity with deckId.',
-    z.strictObject({}),
+    'Use when browsing decks or checking due and mastered counts. Returns available and started decks. With a query, returns matching public courses, lessons and decks. Do not use when opening a card. Use get_next_activity with deckId.',
+    topicInput,
     read,
-    async () => decks?.list() ?? unavailable,
+    async (_, { query, offset }) =>
+      query ? { status: 200, body: await search(query, offset) } : (decks?.list() ?? unavailable),
   );
   tool(
     'start_deck',
@@ -34,21 +41,27 @@ export function registerDeckTools(tool: ReturnType<typeof studyTool>, access: St
   );
 }
 
-export function registerPublicDecks(server: McpServer, catalog: () => CatalogDeck[]) {
+export function registerPublicDecks(
+  server: McpServer,
+  catalog: () => CatalogDeck[],
+  search: TopicSearch,
+) {
   server.registerTool(
     'list_decks',
     {
       title: 'List flashcard decks',
       description:
-        'Use when browsing public flashcards. Returns available decks, levels and card counts. Do not use when checking personal progress.',
-      inputSchema: z.strictObject({}),
-      outputSchema: deckOutputs.list_decks,
+        'Use when browsing public flashcards. Returns available decks, levels and card counts. With a query, returns matching public courses, lessons and decks. Do not use when checking personal progress.',
+      inputSchema: topicInput,
+      outputSchema: topicOutput
+        .partial()
+        .extend({ decks: z.union([topicOutput.shape.decks, deckOutputs.list_decks.shape.decks]) }),
       annotations: read,
       _meta: { securitySchemes: [{ type: 'noauth' }] },
     },
-    async () => {
+    async ({ query, offset }) => {
       try {
-        const result = { decks: catalogListing(catalog()) };
+        const result = query ? await search(query, offset) : { decks: catalogListing(catalog()) };
         return {
           content: [{ type: 'text', text: JSON.stringify(result) }],
           structuredContent: result,

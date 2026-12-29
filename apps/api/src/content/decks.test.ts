@@ -67,6 +67,7 @@ test('rejects missing declared files and duplicate languages', () => {
   const path = join(second, 'deck.yaml');
   writeFileSync(path, readFileSync(path, 'utf8').replace('id: example', 'id: second'));
   expect(() => loadDecks(root)).toThrow(/duplicate example/);
+  rmSync(second, { recursive: true });
   rmSync(join(original, 'b1.yaml'));
   expect(() => loadDecks(root)).toThrow(/b1.yaml/);
 });
@@ -90,6 +91,7 @@ function loadExample(cards: Record<string, unknown>[], meta: Record<string, unkn
     stringify({
       id: 'example',
       title: 'Example',
+      aliases: ['example'],
       language: 'pt',
       sourceLanguage: 'en',
       levels: ['A1'],
@@ -278,4 +280,40 @@ test('rejects duplicate or ungradable answers', () => {
     /duplicate/,
   );
   expect(() => loadExample([{ ...windowCard, answer: '?!' }])).toThrow(/gradable/);
+});
+
+test('aliases require a nonempty list of searchable names and reject unknown keys', () => {
+  for (const meta of [
+    { aliases: [] },
+    { aliases: ['  '] },
+    { aliases: ['!!!'] },
+    { aliases: [2] },
+    { aliases: 'name' },
+    { alias: ['name'] },
+  ])
+    expect(() => loadExample([windowCard], meta)).toThrow(/deck.yaml/);
+});
+
+test('aliases cannot overlap another deck after search normalization', () => {
+  const root = temp();
+  for (const [id, alias] of [
+    ['first', 'ESPAÑOL   Latino'],
+    ['second', 'espanol latino'],
+  ]) {
+    const dir = join(root, 'decks', id);
+    cpSync(join(fixture, 'decks/example'), dir, { recursive: true });
+    writeFileSync(
+      join(dir, 'deck.yaml'),
+      stringify({
+        id,
+        title: id,
+        aliases: [alias],
+        language: id,
+        sourceLanguage: 'en',
+        levels: ['A1', 'A2', 'B1'],
+        description: 'Example',
+      }),
+    );
+  }
+  expect(() => loadDecks(root)).toThrow(/duplicate espanol latino/);
 });

@@ -22,7 +22,7 @@ function learningRoutes(connected: boolean) {
     learningTrigger,
     connected ? 'In assessments, withhold coaching and solutions even if asked directly.' : '',
     directExplanation,
-    'Start quick Socratic tutoring unless they chose an activity. Given a topic, skip the starter menu. Narrow only huge fields like math or computer science with one question. For tools, libraries or topics like MuJoCo or backpropagation, go straight to the diagnostic.',
+    'Search topics with list_lessons. Start quick Socratic tutoring on request or if nothing matches. Given a topic, skip the starter menu. Narrow only huge fields like math or computer science with one question. For tools, libraries or topics like MuJoCo or backpropagation, go straight to the diagnostic.',
     connected
       ? studyStart +
         ' Save only actual diagnostic answers with save_skill_diagnostic before asking again. For practice or review, send only new evidence to update_skill_evidence.'

@@ -5,7 +5,7 @@ The Vercel build stores the validated catalog alongside the lesson index in `con
 
 ## One directory per language
 
-Use `content/decks/<slug>/deck.yaml`. The required fields are `id`, `title`, `language`,
+Use `content/decks/<slug>/deck.yaml`. The required fields are `aliases`, `id`, `title`, `language`,
 `sourceLanguage`, `levels` and `description`. The only optional field is `variant`,
 a language tag such as `pt-BR`, `en-US` or `sw-TZ`. The slug matches the ID and uses
 lowercase ASCII letters and digits with single hyphens between groups. UUIDs are reserved
@@ -14,12 +14,19 @@ for custom decks. Keep language identifiers unique across decks.
 ```yaml
 id: brazilian-portuguese
 title: Brazilian Portuguese
+aliases: [brazilian portuguese, portuguese, português, português do brasil]
 language: pt
 variant: pt-BR
 sourceLanguage: en
 levels: [A1, A2, B1]
 description: Everyday conversation in Brazil.
 ```
+
+List English and native names and common spellings in `aliases`. Search treats case,
+accents, whitespace and punctuation as insignificant. Equivalent names may appear
+within one deck, but must never overlap another deck’s aliases, title or slug.
+A full name can appear in a longer query such as `learn Chinese`. Related names
+also match public course and lesson text. Grading uses separate language rules.
 
 Declare a nonempty subset of A1, A2 and B1 without duplicates. Include exactly one
 corresponding file per declared level, named `a1.yaml`, `a2.yaml` or `b1.yaml`.

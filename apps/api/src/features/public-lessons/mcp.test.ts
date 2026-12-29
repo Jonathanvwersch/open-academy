@@ -487,10 +487,13 @@ test('public catalog failures never disclose file paths or card text', async () 
         fetch: (input, init) => server.fetch(new Request(input, init)),
       }),
     );
-    const result = await client.callTool({ name: 'list_decks', arguments: {} });
-    expect(result.isError).toBe(true);
-    expect(JSON.stringify(result)).toContain('temporarily unavailable');
-    expect(JSON.stringify(result)).not.toMatch(/private|yaml|secret prompt/);
+    for (const name of ['list_decks', 'list_courses', 'list_lessons']) {
+      const args = name === 'list_decks' ? {} : { query: 'chinese' };
+      const result = await client.callTool({ name, arguments: args });
+      expect(result.isError).toBe(true);
+      expect(JSON.stringify(result)).toContain('temporarily unavailable');
+      expect(JSON.stringify(result)).not.toMatch(/private|yaml|secret prompt/);
+    }
   } finally {
     await client.close();
   }

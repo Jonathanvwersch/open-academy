@@ -22,6 +22,7 @@ import {
   presentStudyProgress,
 } from './study-progress-view.js';
 import { studyTool } from './study-tool-registry.js';
+import type { TopicSearch } from './topic-search.js';
 import { explainGuidance } from './tutoring.js';
 import { applyUnstartedStudy } from './unstarted-study.js';
 
@@ -43,10 +44,10 @@ function withAdvanceNext(result: EngineResult): EngineResult {
   if ('next' in result.body) return result;
   return { ...result, body: { ...result.body, next: 'get_next_activity' } };
 }
-export function registerStudyTools(server: McpServer, access: StudyAccess) {
+export function registerStudyTools(server: McpServer, access: StudyAccess, search: TopicSearch) {
   const tool = studyTool(server, access);
   registerQuizTools(tool);
-  registerDeckTools(tool, access);
+  registerDeckTools(tool, access, search);
   tool(
     'save_review_items',
     'Save review items',

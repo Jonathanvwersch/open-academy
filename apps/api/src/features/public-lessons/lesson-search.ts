@@ -1,4 +1,5 @@
 import type { ContentIndex } from '@open-academy/engine';
+import { topicKey } from '../../content/decks.js';
 
 export type PublicLesson = {
   courseId: string;
@@ -72,13 +73,12 @@ export function searchLessons(
   query?: string,
   scope?: { allRows: readonly PublicLesson[]; courseId: string },
   guest = false,
+  topic?: { sequences: string[][]; otherMatches: boolean },
 ) {
   const trimmed = query?.trim();
   if (!trimmed) return { matches: [...rows] };
-  const sequences = querySequences(trimmed);
-  const matches = sequences.length
-    ? rows.filter((row) => sequences.some((sequence) => rowMatches(row, sequence)))
-    : [];
+  const sequences = topic?.sequences ?? querySequences(trimmed);
+  const matches = sequences.length ? rows.filter((row) => rowMatches(row, sequences)) : [];
   if (
     normalizeText(trimmed) === 'python' &&
     matches.length === 1 &&
@@ -86,10 +86,10 @@ export function searchLessons(
   ) {
     return {
       matches,
-      hint: 'This lesson assumes Python experience and covers training loops. For beginner Python, offer a 10-minute Socratic session in chat. Start by asking what a simple variable assignment does.',
+      hint: 'This lesson assumes Python experience and covers training loops. Check whether the learner knows basic Python before starting.',
     };
   }
-  if (matches.length) return { matches };
+  if (matches.length || topic?.otherMatches) return { matches };
   const otherCourses =
     scope && sequences.length
       ? matchingCourseIds(
@@ -114,7 +114,7 @@ function matchingCourseIds(rows: readonly PublicLesson[], sequences: readonly st
   const courseIds: string[] = [];
   for (const row of rows) {
     if (seen.has(row.courseId)) continue;
-    if (sequences.some((sequence) => rowMatches(row, sequence))) {
+    if (rowMatches(row, sequences)) {
       seen.add(row.courseId);
       courseIds.push(row.courseId);
     }
@@ -130,9 +130,7 @@ function searchHint(
   guest = false,
 ) {
   const topic = `“${query}”`;
-  const intro = otherCourses.length
-    ? 'Offer'
-    : 'There’s no ready-made course for this topic yet, so offer';
+  const intro = 'There’s no ready-made course for this topic yet, so offer';
   const offer = guest
     ? `${intro} a 10-minute Socratic session, a custom course, or flashcards in chat. Call sign_up to connect before saving.`
     : `${intro} a quick Socratic chat, a custom course, or flashcards via save_review_items.`;
@@ -140,13 +138,12 @@ function searchHint(
   const elsewhere = otherCourses.length
     ? ` Matching lessons appear in ${joinList(otherCourses)}.`
     : '';
-  if (!close.length) return `No lessons matched ${topic}${inCourse}.${elsewhere} ${offer}`;
+  if (elsewhere)
+    return `No lessons matched ${topic}${inCourse}.${elsewhere} Use list_lessons with the matching course ID.`;
+  if (!close.length) return `No lessons matched ${topic}${inCourse}. ${offer}`;
   const names = close
     .map((lesson) => `${lesson.title} (${lesson.lessonId}, ${lesson.unit})`)
     .join(', ');
-  if (elsewhere) {
-    return `No lessons matched ${topic}${inCourse}.${elsewhere} Close matches in ${courseId} are ${names}. ${offer}`;
-  }
   return `No lessons matched ${topic}${inCourse}. Close matches include ${names}. ${offer}`;
 }
 
@@ -156,7 +153,7 @@ function joinList(items: readonly string[]) {
   return `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
 }
 
-function rowMatches(row: PublicLesson, sequence: readonly string[]) {
+function rowMatches(row: PublicLesson, sequences: readonly string[][]) {
   const fields = [
     row.title,
     row.lessonId,
@@ -165,7 +162,7 @@ function rowMatches(row: PublicLesson, sequence: readonly string[]) {
     row.courseTitle,
     row.courseId,
   ];
-  return fields.some((field) => containsSequence(tokenize(field), sequence));
+  return matchesTopic(fields, sequences);
 }
 
 function containsSequence(haystack: readonly string[], sequence: readonly string[]) {
@@ -256,6 +253,17 @@ function near(left: string, right: string) {
 
 const maxSequences = 32;
 
+export function topicSequences(query: string, aliases: readonly string[]) {
+  return [...querySequences(query), ...aliases.map(tokenize)];
+}
+
+export function matchesTopic(fields: string[], sequences: readonly string[][]) {
+  return fields.some((field) => {
+    const tokens = tokenize(field);
+    return sequences.some((sequence) => containsSequence(tokens, sequence));
+  });
+}
+
 function querySequences(query: string) {
   const normalized = normalizeText(query);
   const sequences = new Map<string, string[]>();
@@ -317,12 +325,7 @@ function tokenize(value: string) {
 }
 
 function normalizeText(value: string) {
-  return value
-    .toLowerCase()
-    .replace(/['’]/g, '')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return topicKey(value.replace(/['’]/g, ''));
 }
 
 function canon(word: string) {
@@ -382,8 +385,7 @@ function editDistance(left: string, right: string) {
   return distance > 1 ? 2 : distance;
 }
 
-export function publicCourseRows(index: ContentIndex) {
-  const lessons = publicLessonRows(index);
+export function publicCourseRows(index: ContentIndex, lessons = publicLessonRows(index)) {
   return index.courses.map((course, position) => {
     const courseLessons = lessons.filter((lesson) => lesson.courseId === course.id);
     return {

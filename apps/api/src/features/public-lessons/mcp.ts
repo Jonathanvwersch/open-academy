@@ -2,7 +2,7 @@ import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import type { ContentIndex } from '@open-academy/engine';
 import { z } from 'zod';
 import { env } from '../../config.js';
-import { type CatalogDeck, defaultDecks } from '../../content/decks.js';
+import { type CatalogDeck, defaultDeckMetadata, defaultDecks } from '../../content/decks.js';
 import { unknownPublicCourseMessage } from '../../content/messages.js';
 import type { Database } from '../../db/client.js';
 import { registerAppResources } from '../mcp-apps/resources.js';
@@ -34,41 +34,19 @@ import { filterStudyDiscovery, legacyNames } from './study-discovery.js';
 import { registerTutoringMemoryTools } from './study-memory-tools.js';
 import { registerStudyTools } from './study-tools.js';
 import { enrichUnknownToolResponse } from './tool-not-found.js';
+import {
+  courseOutput,
+  lessonsOutput,
+  pageSize,
+  searchTopics,
+  type TopicSearch,
+  topicInput,
+  topicOutput,
+} from './topic-search.js';
 
 const id = z.string().min(1).max(160);
 const lessonIdInput = z.string().trim().max(160).nullish();
-const pageSize = 40;
-const courseOutput = z.object({
-  courses: z.array(
-    z.object({
-      courseId: id,
-      title: z.string(),
-      description: z.string().optional(),
-      entrySkills: z
-        .array(z.object({ skill: z.string(), topicId: id.optional(), courseId: id.optional() }))
-        .optional(),
-      outcomes: z.array(z.string()).optional(),
-      lessonCount: z.int().nonnegative(),
-      firstLessonId: id.nullable(),
-      order: z.int().positive(),
-    }),
-  ),
-});
-const lessonsOutput = z.object({
-  lessons: z.array(z.object({ courseId: id, unit: z.string(), lessonId: id, title: z.string() })),
-  nextOffset: z.int().nullable(),
-  hint: z.string().optional(),
-  nextLesson: z
-    .object({
-      lessonId: id,
-      conceptId: id,
-      title: z.string(),
-      courseId: id,
-    })
-    .optional(),
-  next: z.string().optional(),
-  arguments: z.record(z.string(), z.unknown()).optional(),
-});
+
 const lessonOutput = z.object({
   lessonId: id,
   courseId: id.nullable(),
@@ -94,7 +72,7 @@ export function createPublicLessonsMcp(
     extend,
     origin,
     signedIn = false,
-    decks = defaultDecks,
+    decks,
     db,
     endpoint,
     rateLimitKey,
@@ -122,6 +100,25 @@ export function createPublicLessonsMcp(
       throw new Error('The course library is temporarily unavailable. Try again in a moment.');
     }
   }
+  function discover(index: ContentIndex, query: string, offset = 0, courseId?: string) {
+    try {
+      return searchTopics(
+        index,
+        (decks ?? defaultDeckMetadata)(),
+        query,
+        offset,
+        Boolean(study),
+        signedIn,
+        courseId,
+      );
+    } catch {
+      throw new Error('The public catalog is temporarily unavailable. Try again later.');
+    }
+  }
+  const search: TopicSearch = async (query, offset) => {
+    const { matched: _, ...page } = discover(await loadLibrary(), query, offset);
+    return page;
+  };
   const toolNames: string[] = [];
   const handler = createMcpHandler(
     () => {
@@ -200,14 +197,20 @@ export function createPublicLessonsMcp(
         'list_courses',
         {
           title: 'List public courses',
-          outputSchema: courseOutput,
+          outputSchema: topicOutput
+            .partial()
+            .extend({ courses: z.union([topicOutput.shape.courses, courseOutput.shape.courses]) }),
           _meta: security,
           description:
-            'Browse the public catalog in suggested study order. Use when the learner wants to learn a topic from a ready-made course. Returns ordered course IDs, entry skills, outcomes, lesson counts and firstLessonId. Do not use when looking for individual lessons. Use list_lessons.',
-          inputSchema: z.strictObject({}),
+            'Browse the public catalog in suggested study order. Use when the learner wants to learn a topic from a ready-made course. Returns ordered course IDs, entry skills, outcomes, lesson counts and firstLessonId. With a query, returns matching public courses, lessons and flashcard decks. Do not use when fetching lesson text. Use read_lesson.',
+          inputSchema: topicInput,
           annotations,
         },
-        async () => {
+        async ({ query, offset }) => {
+          if (query) {
+            const page = await search(query, offset);
+            return { ...textResult(JSON.stringify(page)), structuredContent: page };
+          }
           const courses = publicCourseRows(await loadLibrary());
           return { ...textResult(JSON.stringify(courses)), structuredContent: { courses } };
         },
@@ -219,7 +222,7 @@ export function createPublicLessonsMcp(
           outputSchema: lessonsOutput,
           _meta: security,
           description:
-            'Find a published lesson. Use when the learner wants to learn a topic. Search by title, description, unit or ID, or pass a case-insensitive courseId to browse in unit order. Pass nextOffset as offset for more results. Check the hint when available. Returns lesson IDs, titles, units and nextOffset. Do not use when fetching text. Use read_lesson.' +
+            'Find public courses, lessons and flashcard decks by topic or language. Use when the learner wants to learn a topic. Search by title, description, unit or ID, or pass a case-insensitive courseId to browse in unit order. Pass nextOffset as offset for more results. Check the hint when available. Returns lesson IDs, titles, units and nextOffset. Do not use when fetching text. Use read_lesson.' +
             (study?.interests ? ' Unmatched searches are saved as study interests.' : '') +
             (study
               ? ' For published practice use the returned study_topic arguments. If no course matches, courseId can be your private series ID. Use open_draft with a private lessonId as id.'
@@ -232,29 +235,20 @@ export function createPublicLessonsMcp(
                   ? 'Course ID from list_courses or private series ID from list_drafts. Omit for all published lessons.'
                   : 'Case-insensitive ID from list_courses. Omit to search all public courses.',
               ),
-            query: z
-              .string()
-              .trim()
-              .min(1)
-              .max(160)
-              .optional()
-              .describe('Case-insensitive search text. Omit to browse in order.'),
-            offset: z
-              .number()
-              .int()
-              .nonnegative()
-              .optional()
-              .describe(
-                'Zero-based nextOffset from the previous page. Defaults to zero. Pages contain up to 40 lessons.',
-              ),
+            ...topicInput.shape,
           }),
           annotations: study?.interests ? write : annotations,
         },
         async ({ courseId, query, offset = 0 }) => {
           const index = await loadLibrary();
-          const rows = publicLessonRows(index);
           const resolved = courseId ? resolveCourseId(index.courses, courseId) : undefined;
           const privateSeries = courseId && !resolved;
+          if (query && !privateSeries) {
+            const { matched, ...page } = discover(index, query, offset, resolved);
+            if (!matched && !resolved) await study?.interests?.remember(query);
+            return { ...textResult(JSON.stringify(page)), structuredContent: page };
+          }
+          const rows = publicLessonRows(index);
           let candidates = resolved ? rows.filter((row) => row.courseId === resolved) : rows;
           if (privateSeries) {
             const seriesId = courseId.trim().toLowerCase();
@@ -281,7 +275,6 @@ export function createPublicLessonsMcp(
             courseId ? { allRows: rows, courseId: resolved ?? courseId } : undefined,
             !study,
           );
-          if (query && !found.matches.length) await study?.interests?.remember(query);
           const end = offset + pageSize;
           const first = found.matches[offset];
           const page = {
@@ -345,9 +338,9 @@ export function createPublicLessonsMcp(
             );
           }
           const index = await loadLibrary();
-          const rows = publicLessonRows(index);
           const resolved = courseId ? resolveCourseId(index.courses, courseId) : undefined;
           if (courseId && !resolved) return textResult(unknownPublicCourseMessage, true);
+          const rows = publicLessonRows(index);
           const matches = rows.filter(
             (row) =>
               row.lessonId.toLowerCase() === normalizedLessonId &&
@@ -434,11 +427,11 @@ export function createPublicLessonsMcp(
         clientName,
         security,
       });
-      if (!study) registerPublicDecks(server, decks);
+      if (!study) registerPublicDecks(server, decks ?? defaultDecks, search);
       extend?.(server);
       if (study) {
         registerAppResources(server);
-        registerStudyTools(server, study);
+        registerStudyTools(server, study, search);
         registerSkillTools(server, study);
         registerTutoringMemoryTools(server, study);
       }

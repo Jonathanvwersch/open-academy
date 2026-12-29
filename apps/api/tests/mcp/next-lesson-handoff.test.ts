@@ -136,7 +136,7 @@ test('list_lessons finds AI topics and guides Python beginners before study', as
     }
     const python = await data(client, 'list_lessons', { query: 'python' });
     expect(python.lessons).toMatchObject([{ lessonId: 'pytorch-basics' }]);
-    expect(python.hint).toMatch(/beginner Python.*Socratic session/);
+    expect(python.hint).toMatch(/basic Python/);
     expect(python.hint).not.toMatch(/[:—]/);
   } finally {
     await client.close();

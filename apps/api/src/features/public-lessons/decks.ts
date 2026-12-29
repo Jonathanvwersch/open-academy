@@ -390,7 +390,7 @@ export function learnerDecks(
 }
 
 export function catalogListing(catalog: CatalogDeck[]) {
-  return catalog.map(({ cards, id, ...meta }) => ({
+  return catalog.map(({ cards, id, aliases: _aliases, ...meta }) => ({
     ...meta,
     deckId: id,
     source: 'catalog',
