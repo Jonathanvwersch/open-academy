@@ -1,5 +1,5 @@
 const closestDistance = 3;
-const maxListedTools = 12;
+const maxListedTools = 15;
 
 export function closestToolNames(name: string, tools: readonly string[], limit = 3) {
   const folded = fold(name);

@@ -31,6 +31,7 @@ async function discover(
   const app = createApp({ db: {} as Database, demo: { ttlHours: 24 }, tutorProvider: null });
   // Only the identity lookup needs PostgreSQL. Let the route assemble the whole registry.
   const identity = vi.spyOn(authorization, 'studyIdentity').mockResolvedValue({
+    enabled: true,
     id: 'learner',
     timeZone: 'UTC',
     author: access === 'signed-in',
@@ -78,7 +79,7 @@ test.each(['public', 'guest', 'signed-in'] as const)(
           ? [...publicToolNames, ...legacyPublicToolNames]
           : [...studyToolNames, ...legacyStudyToolNames];
       expect(registered).toEqual(new Set(expected));
-      expect(registered.size).toBe(access === 'public' ? 13 : 83);
+      expect(registered.size).toBe(access === 'public' ? 16 : 83);
     } finally {
       register.mockRestore();
     }
@@ -161,7 +162,8 @@ const repeatableUpdates = new Set([
 function expectedAnnotations(name: string, signedIn: boolean, study: boolean) {
   const savesInterest = signedIn && name === 'list_lessons';
   const readOnlyHint =
-    (reads.has(name) && !savesInterest) || (!study && name === 'get_next_activity');
+    (reads.has(name) && !savesInterest) ||
+    (!study && ['get_next_activity', 'get_study_progress'].includes(name));
   return {
     readOnlyHint,
     destructiveHint:
@@ -274,12 +276,12 @@ function checkDiscovery(
 }
 
 test.each(['legacy', { pin: '2026-07-28' }] as const)(
-  '/api/mcp keeps all twelve public tools and hints only get_started (%j)',
+  '/api/mcp keeps all public tools and hints only get_started (%j)',
   async (mode) => {
     expect(checkDiscovery(await discover('public', mode), publicToolNames, false)).toEqual({
-      result: mode === 'legacy' ? 28_372 : 28_517,
-      tools: 28_362,
-      instructions: 2_269,
+      result: mode === 'legacy' ? 31_081 : 31_226,
+      tools: 31_071,
+      instructions: 2_366,
     });
   },
 );
@@ -295,13 +297,13 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     expect(signedIn.instructions).toEqual(full.instructions);
     expect(full.list.tools).toHaveLength(66);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 391_604 : 391_749,
-      tools: 391_594,
-      instructions: 5_637,
+      result: mode === 'legacy' ? 410_589 : 410_734,
+      tools: 410_579,
+      instructions: 5_745,
     });
     for (const [access, names, count, bytes] of [
-      ['guest', guestToolNames, 53, 353_710],
-      ['signed-in', signedInToolNames, 57, 365_177],
+      ['guest', guestToolNames, 53, 372_489],
+      ['signed-in', signedInToolNames, 57, 384_126],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);
@@ -314,7 +316,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(checkDiscovery(filtered, names, true, access === 'signed-in')).toEqual({
         result: bytes + (mode === 'legacy' ? 10 : 155),
         tools: bytes,
-        instructions: 5_637,
+        instructions: 5_745,
       });
     }
   },

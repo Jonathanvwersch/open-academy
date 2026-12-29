@@ -236,20 +236,23 @@ export const activityOutputs = {
     z.object({ activityCompleted: z.boolean(), next }),
   ]),
   replan_session: z.object({ activities: z.array(storedActivity) }),
-  end_session: z.looseObject({
-    id: z.string(),
-    kind: z.string(),
-    plannedMinutes: z.number(),
-    startedAt: z.string().nullable(),
-    endedAt: z.string().nullable(),
-    status: z.string(),
-    activeSeconds: z.number(),
-    plan: z
-      .looseObject({
-        standaloneTopic: z.string().optional(),
-        quizFollowUp: z.string().optional(),
-        requestedReviews: z.boolean().optional(),
-      })
-      .nullable(),
-  }),
+  end_session: z.union([
+    z.looseObject({ status: z.literal('ended') }),
+    z.looseObject({
+      id: z.string(),
+      kind: z.string(),
+      plannedMinutes: z.number(),
+      startedAt: z.string().nullable(),
+      endedAt: z.string().nullable(),
+      status: z.string(),
+      activeSeconds: z.number(),
+      plan: z
+        .looseObject({
+          standaloneTopic: z.string().optional(),
+          quizFollowUp: z.string().optional(),
+          requestedReviews: z.boolean().optional(),
+        })
+        .nullable(),
+    }),
+  ]),
 };

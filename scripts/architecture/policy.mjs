@@ -101,8 +101,9 @@ export const sourceLineAllowlist = {
     reason: 'Simulator invariant and setup coverage share the same fixtures.',
   },
   'apps/api/tests/lessons/lesson-runs.test.ts': {
-    max: 2427,
-    reason: 'Large lesson-run integration tests remain untouched for PR C.',
+    max: 2401,
+    reason:
+      'Lesson progression and quiz integration tests share database fixtures and run helpers.',
   },
   'apps/api/tests/lessons/lesson-runner.test.ts': {
     max: 646,

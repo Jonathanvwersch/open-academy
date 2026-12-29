@@ -4,6 +4,7 @@ import { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { publishedCourseIds } from '../../db/learner-content-state.js';
 import { mcpClients, mcpCodes, mcpGrants, users } from '../../db/schema.js';
+import { reviewSnapshot } from '../review-summary.js';
 
 export const studyPath = '/api/mcp/study';
 export const studyScope = 'study';
@@ -183,6 +184,7 @@ export async function studyIdentity(
   authorization: string | undefined,
   resource: string,
   now: Date,
+  discovery = false,
 ) {
   const match = /^Bearer ([\w-]{43})$/i.exec(authorization ?? '');
   if (!match) return;
@@ -194,6 +196,8 @@ export async function studyIdentity(
       author: sql<boolean>`${users.googleSubject} is not null`,
       clientName: mcpClients.name,
       publishedCourseIds,
+      ...(discovery ? { snapshot: reviewSnapshot(now) } : {}),
+      enabled: sql<boolean>`coalesce(${users.prefs}->>'reviewsEnabled','true') != 'false'`,
     })
     .from(mcpGrants)
     .innerJoin(users, eq(users.id, mcpGrants.userId))

@@ -1,5 +1,5 @@
 import { localDateKey, shiftLocalDate } from '../progress/xp.js';
-import type { DiagnosticRun } from '../store/placement-review-store.js';
+import type { DiagnosticRun, PlacementReviewStore } from '../store/placement-review-store.js';
 import { type SkillDiagnosticState, skillDiagnosticStateSchema } from './schema.js';
 
 type Probes = SkillDiagnosticState['probes'];
@@ -72,6 +72,8 @@ export function skillReviews(runs: SkillRuns, today: string) {
         if (review || dueOn) completed++;
         dueOn = review ? undefined : shiftLocalDate(day.on, 1);
       }
+      if (state.reviewQueue)
+        dueOn = state.reviewQueue.find((item) => item.skillId === skill.id)?.dueOn;
       if (dueOn) {
         queue.push({
           diagnosticId: id,
@@ -85,4 +87,31 @@ export function skillReviews(runs: SkillRuns, today: string) {
   }
   queue.sort((a, b) => a.dueOn.localeCompare(b.dueOn));
   return { practiced, completed, dueNow: queue.filter((s) => s.due).length, queue };
+}
+
+// Materialize just the due dates alongside the evidence so reconnects never load probe history.
+export async function scheduleSkillReviews(
+  store: PlacementReviewStore,
+  userId: string,
+  state: SkillDiagnosticState,
+  today: string,
+  incoming: Probes,
+  previous?: SkillDiagnosticState,
+) {
+  function dates(source: SkillDiagnosticState) {
+    return skillReviews([{ id: '', startedAt: new Date(today), state: source }], today).queue.map(
+      ({ skillId, dueOn }) => ({ skillId, dueOn }),
+    );
+  }
+  const pending = previous?.reviewQueue ?? (previous ? dates(previous) : []);
+  state.reviewQueue = pending;
+  if (!incoming.length || (await store.getSettings(userId))?.prefs.reviewsEnabled === false) return;
+  const touched = new Set(incoming.flatMap((probe) => probe.skillIds));
+  const updated = dates({ ...state, reviewQueue: undefined }).filter((item) =>
+    touched.has(item.skillId),
+  );
+  const last = incoming.at(-1);
+  if (!updated.length && last?.on)
+    updated.push({ skillId: last.skillIds[0], dueOn: shiftLocalDate(last.on, 1) });
+  state.reviewQueue = [...pending.filter((item) => !touched.has(item.skillId)), ...updated];
 }

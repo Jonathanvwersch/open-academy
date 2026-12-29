@@ -263,8 +263,8 @@ async function expectOnboarding(client: Client, connected: boolean) {
   expect(resume.messages[0]?.content).toMatchObject({
     text: expect.stringMatching(
       connected
-        ? /^Call get_study_progress.*get_course_progress.*read_skill_map.*resume my last/
-        : /^Call sign_up.*check my progress.*resume my last/,
+        ? /^Call get_study_progress.*get_course_progress.*read_skill_map.*Offer due reviews first.*resume unfinished work/
+        : /^Call sign_up.*check my progress.*Offer due reviews first.*resume unfinished work/,
     ),
   });
   const prompt = await client.getPrompt({ name: 'get_started' });
@@ -298,6 +298,33 @@ test('get_started and its prompt are available on /api/mcp/study', async () => {
   );
   try {
     await expectOnboarding(client, true);
+  } finally {
+    await client.close();
+  }
+});
+
+test('a failed optional guest review read still allows onboarding and browsing', async () => {
+  const origin = 'https://academy.example';
+  let reads = 0;
+  const server = createPublicLessonsMcp(() => fixture, {
+    origin,
+    guestReviews: async () => {
+      reads++;
+      throw new Error('Review storage unavailable');
+    },
+  });
+  const client = await openClient(`${origin}/api/mcp`, async (input, init) =>
+    server.fetch(new Request(input, init)),
+  );
+  try {
+    for (const name of ['get_started', 'list_courses']) {
+      const result = await client.callTool({ name, arguments: {} });
+      expect(result.isError).not.toBe(true);
+      expect(result.structuredContent).toHaveProperty(
+        name === 'get_started' ? 'script' : 'courses',
+      );
+    }
+    expect(reads).toBe(2);
   } finally {
     await client.close();
   }

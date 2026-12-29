@@ -78,8 +78,10 @@ export const legacyStudyToolNames = [
 ] as const;
 
 export const publicToolNames = [
+  'end_session',
   'get_next_activity',
   'get_started',
+  'get_study_progress',
   'list_courses',
   'list_decks',
   'list_lessons',
@@ -90,6 +92,7 @@ export const publicToolNames = [
   'sign_up',
   'start_deck',
   'submit_answer',
+  'update_study_settings',
 ] as const;
 
 export const studyToolNames = [

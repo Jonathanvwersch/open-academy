@@ -211,7 +211,8 @@ export async function ensureReviewCard(
   },
 ) {
   const existingCard = await store.getReviewCard(input.learnerId, input.conceptId, input.dimension);
-  if (existingCard) return;
+  if (existingCard || (await store.getSettings(input.learnerId))?.prefs.reviewsEnabled === false)
+    return;
 
   const card = newReviewCard(input.now);
   const rating = mapReviewRating({

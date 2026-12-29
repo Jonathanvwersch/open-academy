@@ -38,6 +38,12 @@ import {
   apiRequestBodyLimit,
   mcpRequestTooLargeResponse,
 } from './features/public-lessons/mcp-body-limit.js';
+import {
+  canonicalMcpPath,
+  mcpCorsHeaders,
+  mcpRequest,
+  withMcpCors,
+} from './features/public-lessons/mcp-http.js';
 import { trackMcpRequest } from './features/public-lessons/mcp-telemetry.js';
 import {
   authorizePath,
@@ -52,6 +58,7 @@ import {
 import { learnerReviewItems } from './features/public-lessons/review-items.js';
 import { learnerTopicInterests } from './features/public-lessons/topic-interests.js';
 import { hasStudyHistory } from './features/public-lessons/unstarted-study.js';
+import { guestSummary, reviewService, summarize } from './features/review-summary.js';
 import type { TutorProvider } from './features/tutor/provider.js';
 import type { ApiEnv } from './http/context.js';
 import { createApiEngine } from './http/engine.js';
@@ -163,7 +170,7 @@ export function createApp(deps: {
           deps.db,
           request,
           path === mcpPath ? 'public' : 'study',
-          async (request) => {
+          async (request, discovery) => {
             if (path === mcpPath) {
               if (!publicLimit(requestIp(context), +clock())) {
                 return {
@@ -177,6 +184,17 @@ export function createApp(deps: {
                   origin: connectorOrigin(context, connector.origin),
                   db: deps.db,
                   endpoint: 'public',
+                  initial:
+                    getCookie(context, 'academy_demo') &&
+                    !originRejection(context) &&
+                    (await discovery())
+                      ? await guestSummary(
+                          deps.db,
+                          getCookie(context, 'academy_demo'),
+                          clock(),
+                          demo.ttlHours,
+                        )
+                      : undefined,
                   guestReviews: async (allowCreate) => {
                     if (originRejection(context)) return;
                     if (!allowCreate && !getCookie(context, 'academy_demo')) return;
@@ -184,6 +202,7 @@ export function createApp(deps: {
                     if (!guest) return;
                     return {
                       created: guest.created,
+                      service: reviewService(deps.db, guest.user.id, clock, guest.user.timezone),
                       reviews: learnerReviewItems(
                         deps.db,
                         guest.user.id,
@@ -215,6 +234,7 @@ export function createApp(deps: {
               context.req.header('Authorization'),
               origin + studyPath,
               clock(),
+              await discovery(),
             );
             if (!identity) {
               return {
@@ -233,8 +253,11 @@ export function createApp(deps: {
             }
             const studyBase = async () =>
               learnerReleaseContent(deps.db, identity.publishedCourseIds, await content());
-            const studyContent = async () =>
-              learnerCourseExtensions(deps.db, identity.id, await studyBase());
+            let loaded: Promise<ContentIndex> | undefined;
+            const studyContent = () =>
+              (loaded ??= studyBase().then((base) =>
+                learnerCourseExtensions(deps.db, identity.id, base),
+              ));
             const studyEngine = createApiEngine({
               channel: 'mcp',
               db: deps.db,
@@ -248,7 +271,16 @@ export function createApp(deps: {
                 now: clock,
                 random: Math.random,
               });
+            const reviews = reviewService(
+              deps.db,
+              identity.id,
+              clock,
+              identity.timeZone,
+              studyContent,
+            );
             const drafts = {
+              reviews,
+              enabled: identity.enabled,
               learner,
               db: deps.db,
               userId: identity.id,
@@ -262,11 +294,15 @@ export function createApp(deps: {
               decks: deps.decks ? decks : undefined,
               db: deps.db,
               endpoint: 'study',
+              initial: identity.snapshot
+                ? summarize(identity.snapshot, clock(), identity.timeZone)
+                : undefined,
               rateLimitKey: identity.id,
               userId: identity.id,
               grantId: identity.grant,
               clientName: identity.clientName,
               study: {
+                reviews,
                 hasHistory: () => hasStudyHistory(deps.db, identity.id),
                 resolveCourse: async (id) =>
                   (await content()).coursesById.has(id)
@@ -436,50 +472,6 @@ export function createApp(deps: {
   );
 
   return app;
-}
-
-function canonicalMcpPath(path: string) {
-  if (path === '/api/mcp/' || path === '/api/mcp/study/') return path.slice(0, -1);
-  return path;
-}
-
-function mcpRequest(request: Request, path: string) {
-  const url = new URL(request.url);
-  if (url.pathname === path) return request;
-  url.pathname = path;
-  return new Request(url, request);
-}
-
-const mcpCorsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers':
-    'Content-Type, Accept, Authorization, MCP-Protocol-Version, Mcp-Session-Id, Last-Event-ID',
-  'Access-Control-Expose-Headers': 'Mcp-Session-Id, MCP-Protocol-Version, WWW-Authenticate',
-} as const;
-
-function corsMethods(allow: string) {
-  const methods = allow
-    .split(',')
-    .map((method) => method.trim())
-    .filter(Boolean);
-  if (!methods.some((method) => method.toUpperCase() === 'OPTIONS')) methods.push('OPTIONS');
-  return methods.join(', ');
-}
-
-function withMcpCors(response: Response) {
-  const headers = new Headers(response.headers);
-  for (const [key, value] of Object.entries(mcpCorsHeaders)) {
-    headers.set(key, value);
-  }
-  const allow = headers.get('Allow');
-  if (allow) headers.set('Access-Control-Allow-Methods', corsMethods(allow));
-  headers.delete('Access-Control-Allow-Credentials');
-  return new Response(response.body, {
-    status: response.status,
-    statusText: response.statusText,
-    headers,
-  });
 }
 
 function originRejection(context: Context<ApiEnv>) {

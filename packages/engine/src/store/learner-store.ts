@@ -54,7 +54,16 @@ export interface OpenRemediationFlag {
   targetPrereqId: string | null;
 }
 
+export type Settings = {
+  activeCourseId: string | null;
+  studySetInitializedAt: Date | null;
+  startDate: string;
+  timeZone: string;
+  prefs: Record<string, unknown>;
+};
+
 export interface LearnerStore {
+  getSettings(learnerId: string): Promise<Settings | undefined>;
   /** Sorted by conceptId, then dimension. */
   listMastery(learnerId: string): Promise<MasteryRecord[]>;
   getMastery(

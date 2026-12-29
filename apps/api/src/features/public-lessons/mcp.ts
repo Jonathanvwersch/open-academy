@@ -8,6 +8,7 @@ import type { Database } from '../../db/client.js';
 import { reviewChecklist, reviewDraft } from '../authoring-review.js';
 import { registerAppResources } from '../mcp-apps/resources.js';
 import { read as annotations, write } from '../mcp-tool-annotations.js';
+import { opener, type summarize } from '../review-summary.js';
 import { courseAuthoringGuideUri, readCourseAuthoringGuide } from './course-authoring-guide.js';
 import { registerPublicDecks } from './deck-tools.js';
 import { registerFeedbackTool } from './feedback-tool.js';
@@ -33,7 +34,7 @@ import { registerSignUpTool } from './sign-up.js';
 import { registerSkillTools } from './skill-tools.js';
 import { firstAction } from './starter-guidance.js';
 import type { StudyAccess } from './study-activity.js';
-import { filterStudyDiscovery, legacyNames } from './study-discovery.js';
+import { configureToolDiscovery, filterStudyDiscovery } from './study-discovery.js';
 import { registerTutoringMemoryTools } from './study-memory-tools.js';
 import { registerStudyTools } from './study-tools.js';
 import { enrichUnknownToolResponse } from './tool-not-found.js';
@@ -59,6 +60,7 @@ export function createPublicLessonsMcp(
   {
     study,
     guestReviews,
+    initial,
     extend,
     origin,
     signedIn = false,
@@ -72,6 +74,7 @@ export function createPublicLessonsMcp(
   }: {
     study?: StudyAccess;
     guestReviews?: GuestReviews;
+    initial?: ReturnType<typeof summarize>;
     decks?: () => CatalogDeck[];
     extend?: (server: McpServer) => void;
     origin?: string;
@@ -130,7 +133,9 @@ export function createPublicLessonsMcp(
             : undefined,
         },
         {
-          instructions: study ? studyServerInstructions : guestServerInstructions,
+          instructions: [study ? studyServerInstructions : guestServerInstructions, opener(initial)]
+            .filter(Boolean)
+            .join(' '),
           // With no push notifications, the SDK acknowledges an empty filter and closes the stream.
           capabilities: {
             resources: { listChanged: false, subscribe: false },
@@ -143,7 +148,21 @@ export function createPublicLessonsMcp(
       const security = {
         securitySchemes: study ? [{ type: 'oauth2', scopes: ['study'] }] : [{ type: 'noauth' }],
       };
+      const returning = async () => {
+        try {
+          const reviewSummary = study
+            ? await study.reviews?.read()
+            : await (await guestReviews?.(false))?.service?.read();
+          const script = opener(reviewSummary);
+          if (!script || !reviewSummary) return;
+          const action = reviewSummary.due ? reviewSummary : reviewSummary.resume;
+          return { reviewSummary, script, next: action?.next, arguments: action?.arguments };
+        } catch {
+          return undefined;
+        }
+      };
       registerGetStarted(server, {
+        returning,
         connected: Boolean(study),
         learner: study?.learner,
         search,
@@ -196,9 +215,11 @@ export function createPublicLessonsMcp(
         'list_courses',
         {
           title: 'List public courses',
-          outputSchema: topicOutput
-            .partial()
-            .extend({ courses: z.union([topicOutput.shape.courses, courseOutput.shape.courses]) }),
+          outputSchema: topicOutput.partial().extend({
+            script: z.string().optional(),
+            reviewSummary: z.looseObject({ count: z.number() }).optional(),
+            courses: z.union([topicOutput.shape.courses, courseOutput.shape.courses]),
+          }),
           _meta: security,
           description:
             'Browse the public catalog in suggested study order. Use when browsing courses. To learn a topic from a ready-made course use get_started with the topic first. Returns ordered course IDs, entry skills, outcomes, lesson counts and firstLessonId. With a query, returns matching public courses, lessons and flashcard decks. Do not use when fetching lesson text. Use read_lesson.',
@@ -211,12 +232,13 @@ export function createPublicLessonsMcp(
             return { ...textResult(JSON.stringify(page)), structuredContent: page };
           }
           const courses = publicCourseRows(await loadLibrary());
+          const review = offset ? undefined : await returning();
           return {
             content: [
               ...textResult(JSON.stringify(courses)).content,
-              ...textResult(firstAction()).content,
+              ...textResult(review?.script ?? firstAction()).content,
             ],
-            structuredContent: { courses, learning: firstAction() },
+            structuredContent: { courses, learning: review?.script ?? firstAction(), ...review },
           };
         },
       );
@@ -460,36 +482,4 @@ export function createPublicLessonsMcp(
         Boolean(study),
       ),
   };
-}
-
-const alwaysLoad = new Set([
-  'get_started',
-  'read_tutoring_memory',
-  'read_skill_map',
-  'save_skill_diagnostic',
-  'update_skill_evidence',
-  'get_study_progress',
-  'get_current_lesson',
-  'get_next_activity',
-  'submit_answer',
-]);
-
-function configureToolDiscovery(
-  server: McpServer,
-  names: string[],
-  study: boolean,
-  visible?: (name: string) => boolean,
-) {
-  const register = server.registerTool.bind(server);
-  server.registerTool = ((...args: Parameters<McpServer['registerTool']>) => {
-    const name = args[0];
-    if (!names.includes(name) && (!visible || visible(name))) names.push(name);
-    const alias = study || name !== 'get_next_activity' ? legacyNames.get(name) : undefined;
-    if (alias) register(alias, args[1], args[2]);
-    if (alwaysLoad.has(name) && (study || name === 'get_started')) {
-      const config = args[1];
-      args[1] = { ...config, _meta: { ...config._meta, 'anthropic/alwaysLoad': true } };
-    }
-    return register(...args);
-  }) as McpServer['registerTool'];
 }

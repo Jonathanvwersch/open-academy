@@ -159,7 +159,10 @@ test('skill answers contribute local days and follow-up reviews only for their l
         practiced: 2,
         completed: 1,
         dueNow: 1,
-        queue: [{ diagnosticId, skillId: 'name', title: 'Name the idea', dueOn: today, due: true }],
+        queue: [
+          { diagnosticId, skillId: 'name', title: 'Name the idea', dueOn: today, due: true },
+          { diagnosticId, skillId: 'apply', dueOn: day(1), due: false },
+        ],
       },
     });
     expect(await data(other, 'get_study_progress', { view: 'progress' })).toMatchObject({
@@ -235,5 +238,35 @@ test('resuming a topic in two chats cannot replace an acknowledged diagnostic an
     expect(resumed.probes).toEqual([...accepted, next]);
   } finally {
     await Promise.all([first.close(), second.close()]);
+  }
+});
+
+test('paused evidence preserves existing dates and does not create new skill reviews', async () => {
+  const client = await (await connect(await server())).open();
+  const probe = { skillIds: ['name'], demonstrates: 1, result: 'correct', help: 'none' };
+  const reviews = () => data(client, 'get_study_progress', { view: 'reviews' });
+  try {
+    const { diagnosticId } = await data(client, 'save_skill_diagnostic', {
+      topic: 'Vectors',
+      skills,
+      complete: true,
+      probes: skills.slice(0, 3).map(({ id }) => ({ ...probe, skillIds: [id] })),
+    });
+    const pending = (await reviews()).skillReviews.queue;
+    expect(pending).toMatchObject([{ skillId: 'apply' }]);
+    await data(client, 'update_study_settings', { reviewsEnabled: false });
+    await data(client, 'update_skill_evidence', { diagnosticId, probes: [probe] });
+    expect((await reviews()).skillReviews).toBeUndefined();
+    await data(client, 'update_study_settings', { reviewsEnabled: true });
+    expect((await reviews()).skillReviews.queue).toEqual(pending);
+    await data(client, 'update_skill_evidence', {
+      diagnosticId,
+      probes: [{ ...probe, skillIds: ['edge'] }],
+    });
+    expect(
+      (await reviews()).skillReviews.queue.map((item: { skillId: string }) => item.skillId).sort(),
+    ).toEqual(['apply', 'edge']);
+  } finally {
+    await client.close();
   }
 });

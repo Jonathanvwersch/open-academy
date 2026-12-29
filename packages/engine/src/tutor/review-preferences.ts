@@ -34,6 +34,7 @@ export function reviewScheduleStatus(
   now: Date,
   timeZone: string,
 ) {
+  if (prefs?.reviewsEnabled === false) return true;
   const preferences = readTutoringPreferences(prefs);
   return preferences.reviewQuietHours || until
     ? reviewsArePaused(preferences, until, now, timeZone)

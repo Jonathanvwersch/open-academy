@@ -338,6 +338,7 @@ export async function submitLessonQuiz(
           completedAt: now,
           updatedAt: now,
         });
+        const reviewsEnabled = (await tx.getSettings(userId))?.prefs.reviewsEnabled !== false;
         await tx.setReviewCardSuspension(userId, [conceptId], null);
         const inserted = await tx.insertXpEventOnce(userId, {
           kind: 'quiz',
@@ -349,7 +350,7 @@ export async function submitLessonQuiz(
         });
         if (inserted) xpAwarded = items.length;
         const itemsByDimension = new Map<Dimension, (typeof items)[number][]>();
-        for (const item of submittedItems) {
+        for (const item of reviewsEnabled ? submittedItems : []) {
           const exercise =
             item.evidence?.exercise ?? resolved.index.exercisesById.get(item.exerciseId);
           if (!exercise) continue;

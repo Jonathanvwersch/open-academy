@@ -1,4 +1,4 @@
-import type { LearnerStore } from './learner-store.js';
+import type { LearnerStore, Settings } from './learner-store.js';
 import type { TutoringMemoryStore } from './tutoring-memory-store.js';
 
 export type Id = string;
@@ -78,13 +78,7 @@ export type HintEventInput = {
 
 export type HintEventReceipt = { id: Id };
 
-export type Settings = {
-  activeCourseId: Id | null;
-  studySetInitializedAt: Date | null;
-  startDate: DayKey;
-  timeZone: string;
-  prefs: Record<string, unknown>;
-};
+export type { Settings } from './learner-store.js';
 
 export type Enrollment = {
   courseId: Id;
@@ -122,7 +116,6 @@ export interface CoreStore extends LearnerStore, TutoringMemoryStore {
   insertHintEvent(learnerId: Id, event: HintEventInput): Promise<HintEventReceipt>;
   listXpEvents(learnerId: Id, query: XpQuery): Promise<XpEvent[]>;
   insertXpEventOnce(learnerId: Id, event: NewXpEvent): Promise<boolean>;
-  getSettings(learnerId: Id): Promise<Settings | undefined>;
   patchSettings(learnerId: Id, patch: Partial<Settings>): Promise<void>;
   listEnrollments(learnerId: Id): Promise<Enrollment[]>;
   writeEnrollments(learnerId: Id, change: EnrollmentWrite): Promise<void>;

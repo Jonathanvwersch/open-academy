@@ -4,6 +4,7 @@ import { onScreenOptions, optionText, screenChoices } from '@open-academy/engine
 import { z } from 'zod';
 import { withAppUi } from '../mcp-apps/resources.js';
 import type { read } from '../mcp-tool-annotations.js';
+import { deckTrial, withReviewFields } from '../review-output.js';
 import { deckOutputs } from './decks.js';
 import { activityOutputs } from './outputs/activities.js';
 import { assessmentOutputs } from './outputs/assessments.js';
@@ -106,13 +107,33 @@ export function studyTool(server: McpServer, access: StudyAccess) {
         title,
         description,
         inputSchema: schema as z.ZodObject,
-        outputSchema: z.object({ data: outputs[name] }) as z.ZodObject,
+        outputSchema: z.object({
+          data: [
+            'save_skill_diagnostic',
+            'update_skill_evidence',
+            'submit_answer',
+            'finish_quiz',
+            'finish_lesson_quiz',
+            'advance_activity',
+            'get_study_progress',
+            'get_next_activity',
+            'study_topic',
+            'end_session',
+          ].includes(name)
+            ? withReviewFields(outputs[name])
+            : outputs[name],
+        }) as z.ZodObject,
         annotations,
         _meta: resourceUri ? withAppUi(meta, resourceUri) : meta,
       },
       async (args) => {
         try {
-          return toolResult(await run(access.learner(), args as z.output<T>));
+          const result = await run(access.learner(), args as z.output<T>);
+          const response = toolResult(
+            access.reviews ? await access.reviews.finish(name, args, result) : result,
+          );
+          response.content.push(...deckTrial(name, result));
+          return response;
         } catch {
           console.error('Academy study tool unavailable', name);
           return {

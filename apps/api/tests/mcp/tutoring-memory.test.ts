@@ -430,7 +430,11 @@ test('a handoff from a closed session points to live lesson progress without reo
       next: 'study_topic',
       arguments: { topicId },
     });
-    expect(await data(client, 'get_next_activity', { sessionId })).toEqual(advice);
+    expect(await data(client, 'get_next_activity', { sessionId })).toEqual({
+      ...advice,
+      reviewSummary: expect.objectContaining({ count: 0, due: false, paused: false }),
+      reviewInstruction: expect.stringContaining('Tell the learner'),
+    });
     const sessions = () =>
       db
         .select({ id: studySessions.id })

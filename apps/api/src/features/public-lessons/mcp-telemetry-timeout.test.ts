@@ -266,3 +266,26 @@ test.each(['application/json', 'text/event-stream'])(
     });
   },
 );
+
+test('slow discovery uses the request deadline and preserves the telemetry method', async () => {
+  const { db, inserted } = recordingDb();
+  const stream = new ReadableStream({
+    async start(controller) {
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      controller.enqueue(
+        new TextEncoder().encode(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize' })),
+      );
+      controller.close();
+    },
+  });
+  const slow = new Request('http://localhost/api/mcp/study', {
+    method: 'POST',
+    body: stream,
+    duplex: 'half',
+  } as RequestInit);
+  const response = await trackMcpRequest(db, slow, 'study', async (_, discovery) => ({
+    response: Response.json({ discovery: await discovery() }),
+  }));
+  expect(await response.json()).toEqual({ discovery: true });
+  expect(inserted[0][0]).toMatchObject({ rpcMethod: 'initialize' });
+});

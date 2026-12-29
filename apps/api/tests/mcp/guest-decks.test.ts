@@ -32,8 +32,7 @@ afterAll(async () => {
   await db.$client.end();
 });
 
-async function browser() {
-  let cookie = '';
+async function browser(cookie = '') {
   const client = new Client({ name: 'guest-decks', version: '1' });
   await client.connect(
     new StreamableHTTPClientTransport(new URL('http://localhost/api/mcp'), {
@@ -83,12 +82,29 @@ test('public guests study only their own decks and first Google sign-in preserve
     expect((await call(b.client, 'get_next_activity', { deckId: custom.deckId })).isError).toBe(
       true,
     );
-    expect(await data(a.client, 'submit_answer', { target, answer: 'Here' })).toMatchObject({
+    const grade = await data(a.client, 'submit_answer', { target, answer: 'Here' });
+    expect(grade).toMatchObject({
       saved: true,
+      reviewDisclosure: expect.stringContaining('stop reviews'),
+      reviewSummary: { dueAt: grade.nextReviewAt, count: 1 },
     });
+    expect(await data(a.client, 'end_session')).toMatchObject({
+      reviewSummary: grade.reviewSummary,
+      reviewInstruction: expect.stringContaining('Tell the learner'),
+    });
+    const returning = await browser(a.cookie());
+    try {
+      expect(returning.client.getInstructions()).toContain(grade.reviewSummary.message);
+      expect((await data(returning.client, 'get_study_progress')).reviewSummary).toEqual(
+        grade.reviewSummary,
+      );
+    } finally {
+      await returning.client.close();
+    }
     const cookie = await signInWithTestGoogle(app, google, subjects[0], a.cookie());
     const account = await (await connect(app, 'allow', cookie)).open();
     try {
+      expect((await data(account, 'end_session')).reviewSummary).toEqual(grade.reviewSummary);
       expect((await data(account, 'list_decks')).decks).toEqual(
         expect.arrayContaining([
           expect.objectContaining({ deckId, unlocked: 11 }),
@@ -152,8 +168,15 @@ test('public deck hints distinguish new sessions from returning cookies and reje
     expect(a.cookie()).not.toBe(cookie);
     a.setCookie(cookie);
     expect((await data(a.client, 'get_next_activity', { deckId })).target).toEqual(target);
-    expect(await data(a.client, 'submit_answer', { target, answer: 'Here' })).toMatchObject({
+    const grade = await data(a.client, 'submit_answer', { target, answer: 'Here' });
+    expect(grade).toMatchObject({
       saved: true,
+      reviewDisclosure: expect.stringContaining('stop reviews'),
+      reviewSummary: { dueAt: grade.nextReviewAt, count: 1 },
+    });
+    expect(await data(a.client, 'end_session')).toMatchObject({
+      reviewSummary: grade.reviewSummary,
+      reviewInstruction: expect.stringContaining('Tell the learner'),
     });
   } finally {
     await a.client.close();

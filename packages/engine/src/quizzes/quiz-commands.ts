@@ -233,6 +233,7 @@ async function applyQuizReview(
 ) {
   const { learnerId, now, timeZone, enableFsrsFuzz } = context;
   const speed = await getTopicSpeed(store, learnerId, exercise.concept);
+  if ((await store.getSettings(learnerId))?.prefs.reviewsEnabled === false) return;
   return store.recordReview(learnerId, exercise.concept, exercise.dimension, (current) => {
     const scheduled = scheduleReviewWithDetails(
       current?.fsrs ?? newReviewCard(now),

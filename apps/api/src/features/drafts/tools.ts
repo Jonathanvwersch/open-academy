@@ -6,6 +6,7 @@ import { reviewDraft } from '../authoring-review.js';
 import { publishingGuidance } from '../mcp-publishing.js';
 import { idempotentUpdate, idempotentWrite, read, update } from '../mcp-tool-annotations.js';
 import { lessonOption, publishOption } from '../mcp-web-option.js';
+import { creationStep } from '../review-output.js';
 import {
   courseExtensionInput,
   courseExtensionVersion,
@@ -29,7 +30,9 @@ class DraftResponse {
   constructor(
     readonly data: unknown,
     readonly option: { webOption?: string } = {},
-    readonly metadata?: ReturnType<typeof draftPage>['metadata'],
+    readonly metadata?:
+      | ReturnType<typeof draftPage>['metadata']
+      | { next: string; arguments: Record<string, string>; nextStep: string },
   ) {}
 }
 
@@ -69,7 +72,11 @@ export function registerDraftTools(
         inputSchema: schema as z.ZodObject,
         outputSchema: z.object({
           data: draftOutputs[name],
-          ...(name === 'list_drafts' ? pageFields : {}),
+          ...(name === 'list_drafts'
+            ? pageFields
+            : name === 'save_private_lesson'
+              ? creationStep
+              : {}),
         }) as z.ZodObject,
         annotations,
         _meta: { securitySchemes: [{ type: 'oauth2', scopes: ['study'] }] },
@@ -82,7 +89,9 @@ export function registerDraftTools(
           return {
             content: [
               { type: 'text' as const, text: JSON.stringify(data) },
-              ...(metadata ? [{ type: 'text' as const, text: JSON.stringify(metadata) }] : []),
+              ...(metadata && name === 'list_drafts'
+                ? [{ type: 'text' as const, text: JSON.stringify(metadata) }]
+                : []),
               ...(option.webOption ? [{ type: 'text' as const, text: option.webOption }] : []),
             ],
             structuredContent: { data, ...metadata },
@@ -192,13 +201,21 @@ export function registerDraftTools(
     update,
     async ({ existing, lesson }) => {
       const saved = await library.lesson(lesson, existing?.id, existing?.revision);
-      return new DraftResponse(saved, await lessonOption(access, origin, saved, lesson.series?.id));
+      return new DraftResponse(
+        saved,
+        await lessonOption(access, origin, saved, lesson.series?.id),
+        {
+          next: 'open_draft',
+          arguments: { id: saved.id },
+          nextStep: 'Offer to try the first question now.',
+        },
+      );
     },
   );
   tool(
     'answer_private_lesson',
     'Answer a private lesson question',
-    'Use when grading an independent private lesson answer with learner consent to review. Returns correctness, feedback, due date and the next question or completion. Use the id, revision and attempt from open_draft or the latest question target. Show A/B/C/D once without duplicate prefixes. Pass the chosen letter or option ID. This schedules review. A wrong option keeps the same question. On repeat passes only, if the learner cannot remember, give one non-spoiling nudge if untried, then use dontRemember without option to reveal and advance. Follow the returned target until passComplete, then follow next for a due review or the next series lesson. Reopen on conflict. Do not use when grading course lessons. Use submit_answer.',
+    'Use when grading an independent private lesson answer during saved study. Returns correctness, feedback, due date and the next question or completion. Use the id, revision and attempt from open_draft or the latest question target. Show A/B/C/D once without duplicate prefixes. Pass the chosen letter or option ID. Reviews follow learner settings. A wrong option keeps the same question. On repeat passes only, if the learner cannot remember, give one non-spoiling nudge if untried, then use dontRemember without option to reveal and advance. Follow the returned target until passComplete, then follow next for a due review or the next series lesson. Reopen on conflict. Do not use when grading course lessons. Use submit_answer.',
     z.strictObject({
       ...versionShape,
       attempt: z.int().positive().describe('Attempt from the current open_draft target.'),
@@ -212,8 +229,13 @@ export function registerDraftTools(
         .describe('On repeat passes only, record a miss and show the answer. Omit option.'),
     }),
     update,
-    ({ id, revision, attempt, option, dontRemember }) =>
-      library.answer(id, revision, attempt, option, dontRemember),
+    async (args) => {
+      const { id, revision, attempt, option, dontRemember } = args;
+      const body = await library.answer(id, revision, attempt, option, dontRemember);
+      return access.reviews
+        ? (await access.reviews.finish('answer_private_lesson', args, { status: 200, body })).body
+        : body;
+    },
   );
   tool(
     'build_from_lesson',
@@ -396,6 +418,9 @@ export function registerDraftTools(
         {
           ...release,
           published: true,
+          next: 'enroll_published_course',
+          arguments: { id: release.id, version: release.version, courseId: release.courses[0].id },
+          nextStep: 'Offer to enroll and try the first lesson now.',
           courseId: release.courses[0].id,
           url: new URL(release.path, origin).href,
         },

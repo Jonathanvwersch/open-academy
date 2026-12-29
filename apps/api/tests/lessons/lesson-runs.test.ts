@@ -1053,16 +1053,20 @@ async function finishLessonSteps(activityId?: string, runConceptId = conceptId) 
   return run;
 }
 
+function orderedQuizItems(attemptId: string) {
+  return db
+    .select()
+    .from(lessonQuizItems)
+    .where(eq(lessonQuizItems.quizAttemptId, attemptId))
+    .orderBy(lessonQuizItems.position);
+}
+
 async function answerQuizAttempt(
   quiz: { current: { attemptId: string } },
   correct = true,
   activityId?: string,
 ) {
-  const items = await db
-    .select()
-    .from(lessonQuizItems)
-    .where(eq(lessonQuizItems.quizAttemptId, quiz.current.attemptId))
-    .orderBy(lessonQuizItems.position);
+  const items = await orderedQuizItems(quiz.current.attemptId);
   for (const item of items) {
     const answer = correct
       ? correctAnswer(item.exerciseId, item.seed)
@@ -1108,11 +1112,7 @@ async function submitQuizForConcept(runConceptId: string, wrongItemIndex = -1) {
   const started = await startQuiz(undefined, runConceptId);
   expect(started.status).toBe(200);
   const startedRun = (await started.json()).run;
-  const items = await db
-    .select()
-    .from(lessonQuizItems)
-    .where(eq(lessonQuizItems.quizAttemptId, startedRun.quiz.current.attemptId))
-    .orderBy(lessonQuizItems.position);
+  const items = await orderedQuizItems(startedRun.quiz.current.attemptId);
   for (const [index, item] of items.entries()) {
     const answer =
       index === wrongItemIndex
@@ -1853,11 +1853,7 @@ test('parallel quiz starts and submits share one attempt and award its XP once',
 test('quiz answers can be revised before submit and submission grades the latest answer', async () => {
   await finishLessonSteps();
   const started = (await (await startQuiz()).json()).run;
-  const items = await db
-    .select()
-    .from(lessonQuizItems)
-    .where(eq(lessonQuizItems.quizAttemptId, started.quiz.current.attemptId))
-    .orderBy(lessonQuizItems.position);
+  const items = await orderedQuizItems(started.quiz.current.attemptId);
   expect(items.length).toBeGreaterThanOrEqual(5);
   const wrongCount = Math.floor(items.length * 0.2) + 1;
 
@@ -1869,22 +1865,14 @@ test('quiz answers can be revised before submit and submission grades the latest
     expect((await answerQuizItem(item.id, answer)).status).toBe(200);
   }
 
-  let storedItems = await db
-    .select()
-    .from(lessonQuizItems)
-    .where(eq(lessonQuizItems.quizAttemptId, started.quiz.current.attemptId))
-    .orderBy(lessonQuizItems.position);
+  let storedItems = await orderedQuizItems(started.quiz.current.attemptId);
   expect(scoreLessonQuiz(storedItems.map((item) => item.correct ?? 0)).passed).toBe(false);
   const revisedItem = items[0];
   if (!revisedItem) throw new Error('Expected a quiz item to revise');
   const revisedAnswer = correctAnswer(revisedItem.exerciseId, revisedItem.seed);
   expect((await answerQuizItem(revisedItem.id, revisedAnswer)).status).toBe(200);
 
-  storedItems = await db
-    .select()
-    .from(lessonQuizItems)
-    .where(eq(lessonQuizItems.quizAttemptId, started.quiz.current.attemptId))
-    .orderBy(lessonQuizItems.position);
+  storedItems = await orderedQuizItems(started.quiz.current.attemptId);
   expect(storedItems[0]?.answer).toEqual(revisedAnswer);
   expect(storedItems[0]?.correct).toBe(1);
   expect(scoreLessonQuiz(storedItems.map((item) => item.correct ?? 0)).passed).toBe(true);
@@ -1895,11 +1883,7 @@ test('quiz answers can be revised before submit and submission grades the latest
     .update(lessonQuizItems)
     .set({ correct: 0 })
     .where(eq(lessonQuizItems.id, itemToRegrade.id));
-  const beforeSubmitItems = await db
-    .select()
-    .from(lessonQuizItems)
-    .where(eq(lessonQuizItems.quizAttemptId, started.quiz.current.attemptId))
-    .orderBy(lessonQuizItems.position);
+  const beforeSubmitItems = await orderedQuizItems(started.quiz.current.attemptId);
   expect(scoreLessonQuiz(beforeSubmitItems.map((item) => item.correct ?? 0)).passed).toBe(false);
 
   const submitted = await submitQuiz();
@@ -1924,11 +1908,7 @@ test('quiz answers can be revised before submit and submission grades the latest
 test('legacy quiz answers stay locked and submission does not duplicate their attempt', async () => {
   await finishLessonSteps();
   const started = (await (await startQuiz()).json()).run;
-  const items = await db
-    .select()
-    .from(lessonQuizItems)
-    .where(eq(lessonQuizItems.quizAttemptId, started.quiz.current.attemptId))
-    .orderBy(lessonQuizItems.position);
+  const items = await orderedQuizItems(started.quiz.current.attemptId);
   const legacyItem = items[0];
   if (!legacyItem) throw new Error('Expected a quiz item');
   const [legacyAttempt] = await db
@@ -1987,11 +1967,7 @@ test('passing and retaking a quiz awards quiz XP only once and enables review', 
   await finishLessonSteps();
   expect(await db.select().from(reviewCards).where(eq(reviewCards.userId, userId))).toHaveLength(0);
   const started = (await (await startQuiz()).json()).run;
-  const quizRows = await db
-    .select()
-    .from(lessonQuizItems)
-    .where(eq(lessonQuizItems.quizAttemptId, started.quiz.current.attemptId))
-    .orderBy(lessonQuizItems.position);
+  const quizRows = await orderedQuizItems(started.quiz.current.attemptId);
   const dimensions = new Set(
     quizRows.map((item) => content.exercisesById.get(item.exerciseId)?.dimension),
   );
@@ -2168,11 +2144,7 @@ test('a passed quiz with any Again dimension does not credit hard prerequisites'
   const started = await startQuiz(undefined, runConceptId);
   expect(started.status).toBe(200);
   const startedRun = (await started.json()).run;
-  const items = await db
-    .select()
-    .from(lessonQuizItems)
-    .where(eq(lessonQuizItems.quizAttemptId, startedRun.quiz.current.attemptId))
-    .orderBy(lessonQuizItems.position);
+  const items = await orderedQuizItems(startedRun.quiz.current.attemptId);
   const byDimension = new Map<string, typeof items>();
   for (const item of items) {
     const dimension = content.exercisesById.get(item.exerciseId)?.dimension;
@@ -2223,11 +2195,7 @@ test('a passed quiz with any Again dimension does not credit hard prerequisites'
 test('a slow correct lesson quiz answer rates its dimension Hard and stores its duration', async () => {
   await finishLessonSteps();
   const started = (await (await startQuiz()).json()).run;
-  const quizRows = await db
-    .select()
-    .from(lessonQuizItems)
-    .where(eq(lessonQuizItems.quizAttemptId, started.quiz.current.attemptId))
-    .orderBy(lessonQuizItems.position);
+  const quizRows = await orderedQuizItems(started.quiz.current.attemptId);
   const targetItem = quizRows[0];
   if (!targetItem) throw new Error('Expected a lesson quiz item');
   const originalExercise = content.exercisesById.get(targetItem.exerciseId);
@@ -2292,11 +2260,7 @@ test('an all-correct quiz with a slow target answer credits hard prerequisites a
   const started = await startQuiz(undefined, 'logistic-regression');
   expect(started.status).toBe(200);
   const startedRun = (await started.json()).run;
-  const quizRows = await db
-    .select()
-    .from(lessonQuizItems)
-    .where(eq(lessonQuizItems.quizAttemptId, startedRun.quiz.current.attemptId))
-    .orderBy(lessonQuizItems.position);
+  const quizRows = await orderedQuizItems(startedRun.quiz.current.attemptId);
   const targetItem = quizRows[0];
   if (!targetItem) throw new Error('Expected a lesson quiz item');
   const originalExercise = content.exercisesById.get(targetItem.exerciseId);
@@ -2323,11 +2287,7 @@ test('an all-correct quiz with a slow target answer credits hard prerequisites a
     const result = await submitted.json();
     expect(result.run.quiz.last.passed).toBe(true);
 
-    const submittedItems = await db
-      .select()
-      .from(lessonQuizItems)
-      .where(eq(lessonQuizItems.quizAttemptId, startedRun.quiz.current.attemptId))
-      .orderBy(lessonQuizItems.position);
+    const submittedItems = await orderedQuizItems(startedRun.quiz.current.attemptId);
     expect(submittedItems.every((item) => item.correct !== null && item.correct >= 1)).toBe(true);
     expect(submittedItems.find((item) => item.id === targetItem.id)?.durationMs).toBe(30_001);
 
@@ -2424,4 +2384,18 @@ test('test answer endpoint is absent unless ACADEMY_E2E is enabled', async () =>
     if (previous === undefined) delete process.env.ACADEMY_E2E;
     else process.env.ACADEMY_E2E = previous;
   }
+});
+
+test('passing a quiz while paused releases placement cards without scheduling', async () => {
+  const card = await createDuePrerequisiteCard(conceptId);
+  await db.update(reviewCards).set({ suspendedAt: new Date() }).where(eq(reviewCards.id, card.id));
+  await db
+    .update(users)
+    .set({ prefs: { reviewsEnabled: false } })
+    .where(eq(users.id, userId));
+  const { result } = await submitQuizForConcept(conceptId);
+  expect(result.run.quiz.last.passed).toBe(true);
+  expect(await db.select().from(reviewCards).where(eq(reviewCards.userId, userId))).toEqual([
+    { ...card, suspendedAt: null },
+  ]);
 });

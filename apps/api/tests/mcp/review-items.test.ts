@@ -217,7 +217,7 @@ test('a due batch takes precedence over a diagnostic and pauses between cards', 
     now = new Date('2026-06-01T23:01:00Z');
     const plan = await data(client, 'get_study_progress', { view: 'plan' });
     expect(plan).toMatchObject({
-      dueReviews: 2,
+      dueReviews: 3, // Two recall cards and the diagnostic follow-up.
       next: 'get_next_activity',
       arguments: { reviewNow: true },
     });
@@ -240,6 +240,32 @@ test('a due batch takes precedence over a diagnostic and pauses between cards', 
     expect(
       (await data(client, 'get_next_activity', { sessionId, reviewNow: true })).activityId,
     ).not.toBe(activityId);
+  } finally {
+    await client.close();
+  }
+});
+
+test('answering a card while opted out keeps it available after resume', async () => {
+  let now = new Date('2026-06-01T22:40:00Z');
+  const owner = await connect(await server(() => now));
+  const client = await owner.open();
+  try {
+    const saved = await data(client, 'save_review_items', { items: [phrase] });
+    now = new Date(saved.dueAt);
+    const turn = await data(client, 'get_next_activity', { reviewNow: true });
+    await data(client, 'update_study_settings', { reviewsEnabled: false });
+    const grade = await data(client, 'submit_answer', {
+      target: turn.target,
+      answer: phrase.answer,
+    });
+    expect(grade.nextReviewAt).toBeUndefined();
+    expect(grade.reviewSummary.paused).toBe(true);
+    await data(client, 'update_study_settings', { reviewsEnabled: true });
+    const progress = await data(client, 'get_study_progress');
+    expect(progress.reviewSummary).toMatchObject({ count: 1, due: true, dueAt: saved.dueAt });
+    expect((await data(client, progress.next, progress.arguments)).question.prompt).toBe(
+      phrase.prompt,
+    );
   } finally {
     await client.close();
   }

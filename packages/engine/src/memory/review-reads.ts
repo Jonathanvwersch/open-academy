@@ -5,6 +5,7 @@ import { courseConceptIds, courseFoundationIds } from '../graph/prerequisites.js
 import { localDateDifference, localDateKey, shiftLocalDate } from '../progress/xp.js';
 import { skillActivityRuns, skillReviews } from '../skills/activity.js';
 import type { CourseStore } from '../store/course-store.js';
+import { reviewScheduleStatus } from '../tutor/review-preferences.js';
 import { isDueToday, startOfNextCalendarDay } from './fsrs.js';
 
 export async function readDueReviewCount(
@@ -23,7 +24,13 @@ export async function readDueReviewCount(
     const concept = content.conceptsById.get(id);
     return concept && concept.status !== 'stub';
   }).length;
-  return { dueNow, ...(reviews.practiced ? { skillReviews: reviews } : {}) };
+  if (!reviews.practiced && !reviews.queue.length) return { dueNow };
+  const [settings, until] = await Promise.all([
+    store.getSettings(userId),
+    store.readReviewPause(userId, now),
+  ]);
+  if (reviewScheduleStatus(settings?.prefs, until, now, timeZone)) return { dueNow };
+  return { dueNow, skillReviews: reviews };
 }
 
 export async function readReviews(

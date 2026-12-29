@@ -19,7 +19,7 @@ export const guestServerInstructions = [
   quickSession,
   reviewDraft,
   reviewChecklist,
-  'Reading does not save progress.',
+  'Reading does not save progress. Relay review disclosures. For stop reviews call update_study_settings with reviewsEnabled false.',
   'Offer sign_up after answering or to save. A guest study connection can save course drafts. Use read_course_authoring_guide first.',
   publishingGuidance,
   feedbackGuidance,
@@ -33,8 +33,8 @@ const tutoringMemoryGuidance = [
 ].join(' ');
 
 const coursesAndLessons = [
-  'If the learner asks to study for a single sitting, respect their time. Enroll and schedule only by request.',
-  'Teach code in chat. For a requested private lesson or series use save_private_lesson with shared series metadata. Reopen with open_draft. Use answer_private_lesson only if they also want future reviews. Convert with build_from_lesson.',
+  'Enroll only by request. Reviews are scheduled as you study. For one-off study teach in chat without saving. For stop reviews call update_study_settings with reviewsEnabled false. When done call end_session. Relay review disclosures and summaries.',
+  'Teach code in chat. For a requested private lesson or series use save_private_lesson with shared series metadata. Reopen with open_draft. Grade with answer_private_lesson. Convert with build_from_lesson.',
   'Before drafting, call read_course_authoring_guide. Reuse maps. Ask for missing details and wait. For additions, use get_course_extension_context, flag scope or prerequisite gaps and get approval. Sign in to save additions.',
   'Follow get_current_lesson. After decisive help use explain_lesson_problem and retest. Honor holds via hold_lesson_answer until explicit approval.',
   cardReply,

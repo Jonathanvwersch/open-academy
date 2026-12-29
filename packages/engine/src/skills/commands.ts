@@ -2,7 +2,7 @@ import type { ContentIndex } from '../course/types.js';
 import { type PlacementState, placementConceptIds } from '../placement/placement.js';
 import { localDateKey } from '../progress/xp.js';
 import type { PlacementReviewStore } from '../store/placement-review-store.js';
-import { retainEvidence } from './activity.js';
+import { retainEvidence, scheduleSkillReviews } from './activity.js';
 import { asLevel, completedDiagnostics, courseSkillMap } from './course-map.js';
 import {
   assertDiagnosticProbes,
@@ -183,6 +183,7 @@ export async function saveSkillDiagnostic(
   if (!input.success) throw await explainSkillRejection(store, userId, input.error, body);
   return store.transaction(async (tx) => {
     await tx.lockLearner(userId, 'update');
+    const today = localDateKey(now, timeZone);
     const starter = input.data.starterAnswer;
     if (
       starter &&
@@ -197,13 +198,13 @@ export async function saveSkillDiagnostic(
         demonstrates: 1,
         help: starter.help,
         result: starter.result,
-        on: localDateKey(now, timeZone),
+        on: today,
       });
     if (first) {
       const match = await findTopicDiagnostic(tx, userId, input.data.topic);
       if (match) {
         const state = await loadOwned(tx, userId, match.id);
-        return recordPractice(tx, userId, now, match.id, state, [first]);
+        return recordPractice(tx, userId, now, match.id, state, [first], today);
       }
     }
     const existing = input.data.diagnosticId
@@ -223,7 +224,7 @@ export async function saveSkillDiagnostic(
     const probes = (input.data.probes ?? []).map((probe, index) => ({
       ...probe,
       // Leave undated legacy answers tied to the original start of the diagnostic.
-      on: probe.on ?? (previous[index] ? previous[index].on : localDateKey(now, timeZone)),
+      on: probe.on ?? (previous[index] ? previous[index].on : today),
       phase: 'diagnostic' as const,
     }));
     const later = existing?.probes.filter((probe) => probe.phase !== 'diagnostic') ?? [];
@@ -277,6 +278,8 @@ export async function saveSkillDiagnostic(
       ...(existing?.topicLinks ? { topicLinks: existing.topicLinks } : {}),
       ...(existing?.lastChanges ? { lastChanges: existing.lastChanges } : {}),
     };
+    const added = first ? [first] : diagnosticProbes.slice(previous.length);
+    await scheduleSkillReviews(tx, userId, state, today, added, existing);
     const diagnosticId = input.data.diagnosticId;
     if (existing && diagnosticId) {
       const payload = view(diagnosticId, state, gaugeSkills(existing.skills, existing.probes));
@@ -287,6 +290,19 @@ export async function saveSkillDiagnostic(
         summary: payload,
       });
       return payload;
+    }
+    // A client retry before receiving its diagnostic ID must not create another review.
+    if (diagnosticProbes.length) {
+      const match = await findTopicDiagnostic(tx, userId, state.topic);
+      if (
+        match &&
+        match.state.courseId === state.courseId &&
+        match.state.complete === state.complete &&
+        sameSkillIds(match.state.skills, state.skills) &&
+        JSON.stringify(match.state.probes) ===
+          JSON.stringify(state.probes.map((probe) => skillProbeSchema.parse(probe)))
+      )
+        return view(match.id, match.state);
     }
     const run = await tx.insertDiagnosticRun(userId, {
       courseId: state.courseId ?? null,
@@ -325,7 +341,7 @@ export async function updateSkillEvidence(
     const incoming = input.data.probes.map((probe) =>
       skillProbeSchema.parse(stampEvidenceProbe(probe, today)),
     );
-    return recordPractice(tx, userId, now, input.data.diagnosticId, state, incoming);
+    return recordPractice(tx, userId, now, input.data.diagnosticId, state, incoming, today);
   });
 }
 
@@ -336,6 +352,7 @@ async function recordPractice(
   id: string,
   state: SkillDiagnosticState,
   incoming: SkillDiagnosticState['probes'],
+  today: string,
 ) {
   const ids = new Set(state.skills.map((skill) => skill.id));
   if (incoming.some((probe) => probe.skillIds.some((id) => !ids.has(id)))) {
@@ -347,6 +364,7 @@ async function recordPractice(
     skills: applyEvidenceLevels(state.skills, state.probes, incoming),
     ...retainEvidence(state, [...state.probes, ...incoming]),
   };
+  await scheduleSkillReviews(tx, userId, next, today, incoming, state);
   const payload = view(id, next, previous);
   next.lastChanges = payload.changes;
   await tx.patchDiagnosticRun(userId, id, {

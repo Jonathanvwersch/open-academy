@@ -84,9 +84,11 @@ export function registerGetStarted(
   {
     connected,
     suggestion,
+    returning,
     security,
     ...access
   }: StarterAccess & {
+    returning?: () => Promise<{ script: string } | undefined>;
     suggestion?: () => Promise<string | undefined>;
     security: { securitySchemes: { type: string; scopes?: string[] }[] };
   },
@@ -162,7 +164,7 @@ export function registerGetStarted(
         connected
           ? 'Call get_study_progress immediately. Use get_course_progress for course details and read_skill_map for saved skills.'
           : 'Call sign_up immediately and share the study connection link. Once connected, check my progress.',
-        'Skip the menu and resume my last unfinished activity. If nothing is open, start a due review or ask what I want to study.',
+        'Offer due reviews first, then resume unfinished work or ask what I want to study.',
       ].join(' '),
     ),
   );
@@ -199,6 +201,14 @@ export function registerGetStarted(
       _meta: security,
     },
     async ({ topic, intent }) => {
+      if (!topic && (!intent || intent === 'learn')) {
+        const saved = await returning?.();
+        if (saved)
+          return {
+            content: [{ type: 'text' as const, text: JSON.stringify(saved) }],
+            structuredContent: saved,
+          };
+      }
       if (topic || intent) {
         const result = await starter({ ...access, connected }, topic, intent);
         return {

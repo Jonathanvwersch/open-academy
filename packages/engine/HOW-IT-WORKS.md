@@ -92,6 +92,9 @@ Each topic has a mastery state for each of its dimensions (conceptual, math, imp
 
 ## 6. Spaced reviews (`memory/fsrs.ts`)
 
+- Reviews are on by default. When the learner turns reviews off, hide review suggestions and stop scheduling new reviews. Keep existing dates for when the learner turns reviews on again. **[Ours]**
+- Keep the existing spacing interval. If saved study has no review date, schedule a check for the next day in the learner’s time zone. Creating a lesson or deck alone does not schedule a check. **[Ours]**
+
 The engine uses the FSRS algorithm (the `ts-fsrs` library) for spaced repetition. **[Ours]** Math Academy uses its own model. Its constants are not public, so we use FSRS.
 
 - The target recall is 90%. The longest gap between reviews is 60 days. **[Ours]**
@@ -110,8 +113,8 @@ The engine uses the FSRS algorithm (the `ts-fsrs` library) for spaced repetition
 
 ### Skill-map reviews (`skills/activity.ts`)
 
-- Count at most one check per sub-skill per local day. Diagnostic answers do not schedule reviews. **[Ours]**
-- Practice without a spaced review that day makes a follow-up due the next day. Later practice completes the pending check and schedules another for the next day. A spaced review clears the check without scheduling another. **[Ours]**
+- Count at most one check per sub-skill per local day. A diagnostic answer can start a next-day check. Keep pending dates for other skills. **[Ours]**
+- Practice without a spaced review that day makes a follow-up due the next day. Later practice completes the pending check and schedules another for the next day. A spaced review clears the current check. If the new evidence leaves no follow-up for the skills studied, schedule a next-day check for the first skill in the last answer. **[Ours]**
 
 ### Learning speed (`memory/speed.ts`)
 

@@ -80,7 +80,12 @@ test.each([true, false])(
       };
       await rejectPreview({ ...starter, exerciseId: 'stale' });
       const grade = await data(client, 'submit_answer', { target: first.target, answer: 'a' });
-      expect(grade).toMatchObject({ correct: 1, sessionId: expect.any(String) });
+      expect(grade).toMatchObject({
+        correct: 1,
+        sessionId: expect.any(String),
+        reviewDisclosure: expect.stringContaining('stop reviews'),
+        reviewSummary: { count: 1, due: false },
+      });
       if (grade.next === 'submit_answer') expect(grade.target.sessionId).toBe(grade.sessionId);
       else expect(grade.arguments).toEqual({ sessionId: grade.sessionId });
       const resume = await started({ topic: 'backpropagation' });
@@ -122,7 +127,10 @@ test.each([true, false])(
         arguments: { deckId: expect.any(String) },
       });
       if (signedIn) {
-        await data(client, 'end_session', { sessionId: grade.sessionId });
+        expect(await data(client, 'end_session', { sessionId: grade.sessionId })).toMatchObject({
+          reviewInstruction: expect.stringContaining('Tell the learner'),
+          reviewSummary: { count: expect.any(Number) },
+        });
         const other = await data(client, 'study_topic', { topicId: 'mdp' });
         const [row] = await db
           .select()
