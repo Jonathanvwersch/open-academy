@@ -26,6 +26,7 @@ export type EngineOperation =
   | { kind: 'hint'; body: unknown }
   | ({ kind: 'tutorContext' } & TutorContextInput)
   | { kind: 'activeSession' }
+  | { kind: 'lessonStarter'; conceptId: string; exerciseId: string }
   | { kind: 'lessonRun'; conceptId: string; activityId?: string }
   | { kind: 'lessonQuizReview'; conceptId: string; attemptId: string }
   | { kind: 'learn' }

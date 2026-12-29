@@ -51,6 +51,7 @@ import {
 } from './features/public-lessons/oauth-routes.js';
 import { learnerReviewItems } from './features/public-lessons/review-items.js';
 import { learnerTopicInterests } from './features/public-lessons/topic-interests.js';
+import { hasStudyHistory } from './features/public-lessons/unstarted-study.js';
 import type { TutorProvider } from './features/tutor/provider.js';
 import type { ApiEnv } from './http/context.js';
 import { createApiEngine } from './http/engine.js';
@@ -266,6 +267,7 @@ export function createApp(deps: {
               grantId: identity.grant,
               clientName: identity.clientName,
               study: {
+                hasHistory: () => hasStudyHistory(deps.db, identity.id),
                 resolveCourse: async (id) =>
                   (await content()).coursesById.has(id)
                     ? { courseId: id }

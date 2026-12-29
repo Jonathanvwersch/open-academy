@@ -67,3 +67,12 @@ test('save_skill_diagnostic MCP validation names the size limit that failed', ()
   expect(longLabel).toBe('skills.0.label must be at most 80 characters.');
   expect(`${tooManyProbes} ${longLabel}`).not.toMatch(/[:—–]/);
 });
+
+test('starter help lists only accepted choices', () => {
+  expect(
+    textFor({
+      topic: 'ROS 2',
+      starterAnswer: { skillId: 'nodes', result: 'correct', help: 'hint' },
+    }),
+  ).toBe('starterAnswer.help is required. Use none or explanation.');
+});

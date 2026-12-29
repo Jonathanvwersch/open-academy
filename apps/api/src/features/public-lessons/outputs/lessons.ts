@@ -146,10 +146,16 @@ export const lessonCheck = {
   tutoring,
   submissionHeld: z.boolean(),
   question: exercise,
-  target: z.object({ kind: z.literal('lesson'), ...lesson, problemId: z.string() }),
+  target: z.object({
+    kind: z.literal('lesson'),
+    ...lesson,
+    problemId: z.string(),
+    sessionId: z.string().optional(),
+  }),
   next: z.literal('submit_answer'),
 };
 const grade = {
+  sessionId: z.string().optional(),
   correctAnswer: z.string().optional(),
   answerOptions: answerOptions.optional(),
   correct: z.number(),
@@ -160,7 +166,7 @@ const grade = {
 };
 export const lessonAnswer = z.union([
   z.object({ ...grade, ...lessonCheck }),
-  z.object({ ...grade, next: z.literal('get_next_activity') }),
+  z.object({ ...grade, next: z.literal('get_next_activity'), arguments: args.optional() }),
 ]);
 export const ended = z.object({
   stage: z.literal('session_ended'),

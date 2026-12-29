@@ -24,7 +24,7 @@ import type { DrizzleConnection } from '../../db/learner-core-store.js';
 import { drizzleLearnerStore } from '../../db/learner-store.js';
 import { reviewItemReceipts, reviewItems, userDecks } from '../../db/review-item-schema.js';
 import { diagnosticRuns, reviewCards, reviewLogs } from '../../db/schema.js';
-import { enqueue, filters, learnerDecks, missingDeck } from './decks.js';
+import { enqueue, filters, learnerDecks, missingDeck, type starterCard } from './decks.js';
 import { clues, gradesCorrectly } from './recall-answer.js';
 import { cardReply } from './tutoring.js';
 
@@ -61,9 +61,7 @@ export const saveReviewItems = z.strictObject({
     .describe('One to ten prompts with exact answers. Include diagnosticId with skillId.'),
 });
 
-// The course planner only schedules known curriculum concepts. A unique ID keeps
-// each saved card independent even when several prompts share a topic.
-// The slash cannot appear in an authored concept or exercise ID.
+// The slash distinguishes independent cards from authored concept IDs.
 const prefix = 'recall/';
 type ExerciseTarget = {
   sessionId?: string;
@@ -381,8 +379,11 @@ export function learnerReviewItems(
       return ok({ reviewStatus: turn(row) });
     },
 
-    async submit(target: ExerciseTarget, answer: unknown, forgot = false): Promise<EngineResult> {
-      if (target.mode !== 'review' || !target.sessionId) return stale;
+    async submit(
+      target: ExerciseTarget | z.infer<typeof starterCard>,
+      answer: unknown,
+      forgot = false,
+    ): Promise<EngineResult> {
       if (
         forgot
           ? answer !== undefined
@@ -392,6 +393,18 @@ export function learnerReviewItems(
           status: 400,
           body: { error: 'Send a text or number answer, or use dontRemember alone.' },
         };
+      if ('cardId' in target) {
+        const { deckId, cardId } = target;
+        if (catalog().find((deck) => deck.id === deckId)?.cards[0]?.id !== cardId) return stale;
+        const started = await decks.start({ deckId });
+        if (started.status >= 400) return started;
+        const [row] = await rows(db).where(
+          and(owned, eq(userDecks.catalogId, deckId), eq(reviewItems.catalogCardId, cardId)),
+        );
+        if (!row || row.card.reps) return stale;
+        target = turn(row).target;
+      }
+      if (target.mode !== 'review' || !target.sessionId) return stale;
       const now = clock();
       const sessionId = target.sessionId;
       return db.transaction(async (tx) => {

@@ -7,7 +7,7 @@ import { idempotentUpdate, idempotentWrite, read, update, write } from '../mcp-t
 import { registerCourseworkTools } from './coursework-tools.js';
 import { currentLesson } from './current-lesson.js';
 import { registerDeckTools } from './deck-tools.js';
-import { filters } from './decks.js';
+import { filters, starterCard } from './decks.js';
 import { applyEmptyReviewsGuidance } from './empty-reviews.js';
 import { chooseActiveCourse, courseSelectionResult } from './next-lesson-handoff.js';
 import { answerPlacementTurn, presentPlacement } from './placement-turn.js';
@@ -283,9 +283,9 @@ export function registerStudyTools(server: McpServer, access: StudyAccess, searc
     'Submit an answer',
     `Use when recording the learner’s own answer with the exact current target. Returns feedback or the updated turn. Do not use when answering a private lesson. Use answer_private_lesson. Grading can change mastery, progress and reviews. Submit clear answers immediately unless the learner asks to hold. ${explainGuidance} For forgotten review answers, give one small non-spoiling nudge if untried, then use dontRemember without answer if still stuck. Timed quiz and placement answers are final. Send timed answers before the server deadline. Only for placement, set answer.dontKnow to true if the learner explicitly says they do not know. Lesson quiz answers stay editable until finish_quiz. Use a savedAnswers target to revise one on request. Call hold_lesson_answer for a held lesson check and set confirmed only with explicit approval to submit. Record decisive help with explain_lesson_problem. For chat questions, preview only when upNext.canPresentWhileSaving is true. Verify its target against the result before submitting. Follow the next action at a boundary or conflict.`,
     z.strictObject({
-      target: target.describe(
-        'Copy the exact target from the question or savedAnswers. Never construct IDs.',
-      ),
+      target: target
+        .or(starterCard)
+        .describe('Copy the exact target from the question or savedAnswers. Never construct IDs.'),
       answer: answer.optional(),
       dontRemember: z
         .boolean()
@@ -298,8 +298,10 @@ export function registerStudyTools(server: McpServer, access: StudyAccess, searc
     }),
     update,
     (l, a) =>
-      access.reviewItems && a.target.kind === 'exercise' && isReviewItem(a.target.exerciseId)
-        ? access.reviewItems.submit(a.target, a.answer, a.dontRemember)
+      a.target.kind === 'starter_card' ||
+      (access.reviewItems && a.target.kind === 'exercise' && isReviewItem(a.target.exerciseId))
+        ? (access.reviewItems?.submit(a.target, a.answer, a.dontRemember) ??
+          Promise.resolve({ status: 404, body: { error: 'Deck unavailable.' } }))
         : submit(l, a.target, a.answer, a.confirmed, a.dontRemember),
   );
   tool(

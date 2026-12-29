@@ -8,6 +8,7 @@ import type {
 import { unknownCourseMessage } from '../../content/messages.js';
 import { earliestReview, skillReviewFields } from '../mcp-review-handoff.js';
 import {
+  activeStudyHandoff,
   courseStudyHandoff,
   loadCourseNextLesson,
   nextAuthoredLesson,
@@ -15,6 +16,7 @@ import {
   planStudyHandoff,
   recommendedCatalogCourse,
 } from './next-lesson-handoff.js';
+import { firstStep } from './starter-guidance.js';
 import type { StudyAccess } from './study-activity.js';
 import { mergeReviewItems, planNextStep, reviewsNextStep } from './study-reviews.js';
 
@@ -139,14 +141,15 @@ export async function presentStudyProgress(
     settings: () => learner.settings(),
     skills: () => learner.readSkillMap({}),
   }[view]();
-  return withNextStep(
-    result,
-    view === 'progress'
-      ? progressNextStep(result)
-      : view === 'skills'
-        ? skillsNextStep(result)
-        : genericNextStep[view],
-  );
+  if (view === 'progress') {
+    const step = progressNextStep(result);
+    if (step === genericNextStep.progress && result.status < 400 && isRecord(result.body)) {
+      const resume = await activeStudyHandoff(learner);
+      if (resume) return { ...result, body: { ...result.body, ...resume } };
+    }
+    return withNextStep(result, step);
+  }
+  return withNextStep(result, view === 'skills' ? skillsNextStep(result) : genericNextStep[view]);
 }
 
 const genericNextStep = {
@@ -375,10 +378,7 @@ function catalogNextStep(courses: readonly PresentedCourse[]) {
   if (active) return `Continue ${active.title}.`;
   const enrolled = courses.find((course) => course.status === 'enrolled');
   if (enrolled) return `Start ${enrolled.title}. It is enrolled and not started yet.`;
-  const first = courses.find((course) => course.status === 'not_started') ?? courses[0];
-  return first
-    ? `Pick a course to start. ${first.title} is a good place to begin.`
-    : 'Pick a course to start.';
+  return firstStep;
 }
 
 function courseNextStep(
@@ -447,7 +447,7 @@ function progressNextStep(result: EngineResult) {
   const subjects = result.body.subjects;
   const topicsTotal = numberField(result.body, 'topicsTotal');
   if ((Array.isArray(subjects) && subjects.length === 0) || topicsTotal === 0) {
-    return 'No courses are started yet. Ask what the learner wants to study. Search for courses, lessons and decks with list_lessons before offering a skill diagnostic.';
+    return firstStep;
   }
   const current = (result.body as unknown as ProgressPayload).subjects
     ?.flatMap((subject) => subject.courses)
@@ -472,7 +472,7 @@ function skillsNextStep(result: EngineResult) {
       !result.body.courseId &&
       !result.body.diagnosticId)
   ) {
-    return 'No skill map yet. Ask what the learner wants to study. Search for courses, lessons and decks with list_lessons before offering a skill diagnostic.';
+    return firstStep;
   }
   if (result.body.teachNowSkillId && typeof result.body.guidance === 'string')
     return result.body.guidance;

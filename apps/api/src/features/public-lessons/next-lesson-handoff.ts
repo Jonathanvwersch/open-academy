@@ -1,5 +1,9 @@
 import type { EngineLearner, EngineResult } from '@open-academy/engine';
-import type { CourseCatalogPayload, TodayPayload } from '@open-academy/engine/api';
+import type {
+  ActiveSessionPayload,
+  CourseCatalogPayload,
+  TodayPayload,
+} from '@open-academy/engine/api';
 
 export type NextLesson = {
   conceptId: string;
@@ -215,4 +219,16 @@ export async function chooseActiveCourse(
     selected?.status === 'completed' ? { ...result, body: { ...body, completed: true } } : result,
     'Call get_next_activity now to start or resume studying this course.',
   );
+}
+
+export async function activeStudyHandoff(learner: EngineLearner) {
+  const active = await learner.activeSession().catch(() => undefined);
+  if (!active) return;
+  const session = active.body as ActiveSessionPayload | null;
+  if (active.status >= 400 || !session?.id) return;
+  return {
+    nextStep: 'Resume the lesson already in progress.',
+    next: 'get_next_activity',
+    arguments: { sessionId: session.id },
+  };
 }

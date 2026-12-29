@@ -130,9 +130,10 @@ function searchHint(
   guest = false,
 ) {
   const topic = `“${query}”`;
-  const intro = 'There’s no ready-made course for this topic yet, so offer';
+  const intro =
+    'For learning, call get_started with this exact topic now. Only for explicit browsing, explain there’s no ready-made course and offer';
   const offer = guest
-    ? `${intro} a 10-minute Socratic session, a custom course, or flashcards in chat. Call sign_up to connect before saving.`
+    ? `${intro} a 10-minute Socratic session, a custom course, or flashcards in chat. Use sign_up only when saving requires it.`
     : `${intro} a quick Socratic chat, a custom course, or flashcards via save_review_items.`;
   const inCourse = courseId ? ` in ${courseId}` : '';
   const elsewhere = otherCourses.length

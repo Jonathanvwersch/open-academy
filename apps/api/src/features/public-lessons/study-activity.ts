@@ -41,6 +41,7 @@ export type OpenPrivateLesson = {
 };
 
 export type StudyAccess = {
+  hasHistory?: () => Promise<boolean>;
   timeZone?: string;
   resolveCourse?: (id: string) => Promise<{ courseId: string } | EngineResult>;
   activityOption?: (id: string) => Promise<{ webOption?: string }>;

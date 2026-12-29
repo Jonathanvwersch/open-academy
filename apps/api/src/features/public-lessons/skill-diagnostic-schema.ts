@@ -36,6 +36,14 @@ const skill = z.strictObject({
 });
 
 export const saveSkillDiagnosticSchema = z.strictObject({
+  starterAnswer: z
+    .strictObject({
+      skillId,
+      result: diagnosticProbe.shape.result,
+      help: z.enum(['none', 'explanation']),
+    })
+    .optional()
+    .describe('First easy chat answer only. Include skills and omit probes and diagnosticId.'),
   topic: z.string().trim().min(1).max(160).describe('Name of the topic being assessed.'),
   diagnosticId: z
     .uuid()
@@ -102,6 +110,8 @@ function diagnosticIssueText(issue: z.ZodIssue): string {
   if (parts.includes('topic')) {
     return 'topic is required. Send a topic name of 1 to 160 characters.';
   }
+  if (path === 'starterAnswer.help')
+    return 'starterAnswer.help is required. Use none or explanation.';
   if (parts.includes('help')) {
     return `${namedPath(parts, 'help')} is required. Use none, hint, or explanation.`;
   }

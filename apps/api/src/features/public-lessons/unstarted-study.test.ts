@@ -3,6 +3,7 @@ import type { EngineLearner } from '@open-academy/engine';
 import { expect, test } from 'vitest';
 import { loadContent } from '../../content/load.js';
 import { createPublicLessonsMcp } from './mcp.js';
+import { firstStep } from './starter-guidance.js';
 import type { ListedStudyDraft, StudyAccess } from './study-activity.js';
 import { applyUnstartedStudy, unstartedNextStep } from './unstarted-study.js';
 
@@ -137,15 +138,11 @@ test('brand-new learners still get the default course choice plan', async () => 
     expect(plan.studyCourses).toEqual([]);
     expect(plan.courseTitle).toBe('Machine Learning Foundations');
     expect(plan.unitTitle).toBe('ML fundamentals');
-    expect(plan.nextStep).toBe(
-      'Ask what the learner wants to study, then use list_lessons to find courses, lessons and decks.',
-    );
+    expect(plan.nextStep).toBe(firstStep);
     expect(plan.drafts).toBeUndefined();
     expect(plan.diagnostic).toBeUndefined();
     const progress = await data(client, 'get_study_progress', { view: 'progress' });
-    expect(progress.nextStep).toBe(
-      'No courses are started yet. Ask what the learner wants to study. Search for courses, lessons and decks with list_lessons before offering a skill diagnostic.',
-    );
+    expect(progress.nextStep).toBe(firstStep);
   } finally {
     await client.close();
   }
@@ -157,9 +154,7 @@ test('published course drafts do not replace the default plan', async () => {
   });
   try {
     const plan = await data(client, 'get_study_progress', { view: 'plan' });
-    expect(plan.nextStep).toBe(
-      'Ask what the learner wants to study, then use list_lessons to find courses, lessons and decks.',
-    );
+    expect(plan.nextStep).toBe(firstStep);
     expect(plan.courseTitle).toBe('Machine Learning Foundations');
   } finally {
     await client.close();

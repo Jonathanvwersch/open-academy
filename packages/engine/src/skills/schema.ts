@@ -75,6 +75,13 @@ export const skillDiagnosticStateSchema = z.strictObject({
 export type SkillDiagnosticState = z.infer<typeof skillDiagnosticStateSchema>;
 
 export const saveSkillDiagnosticInput = z.strictObject({
+  starterAnswer: z
+    .strictObject({
+      skillId,
+      result: skillProbeSchema.shape.result,
+      help: z.enum(['none', 'explanation']),
+    })
+    .optional(),
   topic: z.string().trim().min(1).max(160),
   diagnosticId: rowId.optional(),
   skills: z.array(skillSpecSchema).min(4).max(10).optional(),

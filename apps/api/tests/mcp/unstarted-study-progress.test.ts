@@ -4,6 +4,7 @@ import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
+import { firstStep } from '../../src/features/public-lessons/starter-guidance.js';
 import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
 import { connect, data, removeTestConnections } from './study-client.js';
 
@@ -33,13 +34,11 @@ test('get_study_progress plan keeps the default onboarding for a brand-new learn
     expect(plan.studyCourses).toEqual([]);
     expect(plan.courseTitle).toBe('Machine Learning Foundations');
     expect(plan.unitTitle).toBe('ML fundamentals');
-    expect(plan.nextStep).toBe(
-      'Ask what the learner wants to study, then use list_lessons to find courses, lessons and decks.',
-    );
+    expect(plan.nextStep).toBe(firstStep);
     expect(plan.drafts).toBeUndefined();
     expect(plan.diagnostic).toBeUndefined();
     const progress = await data(client, 'get_study_progress', { view: 'progress' });
-    expect(progress.nextStep).toContain('No courses are started yet');
+    expect(progress.nextStep).toContain('get_started');
     const week = await data(client, 'get_study_progress', { view: 'week' });
     expect(week.units).toEqual([]);
     expect(week.nextStep).toContain('list_courses');

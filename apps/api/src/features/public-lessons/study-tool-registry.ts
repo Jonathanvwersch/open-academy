@@ -41,7 +41,7 @@ function hasOptionId(option: unknown): option is { id: string } {
   );
 }
 
-function labeledChoices(value: unknown[], exerciseId: string) {
+export function labeledChoices(value: unknown[], exerciseId: string) {
   if (value.every(hasOptionId)) return screenChoices(value, exerciseId);
   return onScreenOptions(value, exerciseId).map((option, index) => ({
     ...(option && typeof option === 'object'

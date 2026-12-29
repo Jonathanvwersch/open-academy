@@ -30,7 +30,13 @@ const practiceMode = z
   .enum(['practice', 'review', 'assessment'])
   .describe('Use the mode returned in the target.');
 export const target = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal('lesson'), ...lesson, problemId: rowId }),
+  z.strictObject({ kind: z.literal('starter_lesson'), conceptId: id, exerciseId: id }),
+  z.strictObject({
+    kind: z.literal('lesson'),
+    ...lesson,
+    problemId: rowId,
+    sessionId: rowId.optional(),
+  }),
   z.strictObject({
     kind: z.literal('lesson_quiz'),
     ...lesson,
@@ -123,14 +129,53 @@ export async function submit(
     });
   }
   switch (to.kind) {
-    case 'lesson':
+    case 'starter_lesson': {
+      const preview = await learner.lessonStarter({
+        conceptId: to.conceptId,
+        exerciseId: to.exerciseId,
+      });
+      if (preview.status !== 200) return preview;
+      const session = await learner.createSession({ body: { standaloneTopic: to.conceptId } });
+      if (session.status >= 400) return session;
+      const sessionId = (session.body as { id: string }).id;
+      const turn = await sessionTurn(learner, sessionId, {
+        lessonMode: 'check',
+      });
+      if (turn.status >= 400) return turn;
+      const current = turn.body as {
+        target?: unknown;
+        question?: { id: string };
+        submissionHeld?: boolean;
+        questionNumber?: number;
+      };
+      const pending = target.safeParse(current.target);
+      if (
+        !pending.success ||
+        pending.data.kind !== 'lesson' ||
+        pending.data.conceptId !== to.conceptId ||
+        current.question?.id !== to.exerciseId ||
+        current.questionNumber !== 1 ||
+        current.submissionHeld
+      )
+        return {
+          status: 409,
+          body: {
+            error: 'The lesson has moved on. Resume with get_next_activity before answering.',
+          },
+        };
+      return submit(learner, { ...pending.data, sessionId }, answer);
+    }
+    case 'lesson': {
+      const { sessionId, ...key } = to;
       return savedLessonAnswer(
-        await updateLessonAnswer(learner, to, {
+        await updateLessonAnswer(learner, key, {
           answer,
           mcpSubmission: confirmed ? 'confirmed' : 'submit',
         }),
-        to,
+        key,
+        sessionId,
       );
+    }
     case 'lesson_quiz':
       return presentLessonQuiz(
         learner.answerLessonQuiz({
@@ -234,6 +279,7 @@ async function submitExplanation(
 function savedLessonAnswer(
   result: EngineResult,
   target: z.infer<typeof lessonProblem>,
+  sessionId?: string,
 ): EngineResult {
   if (result.status >= 400) return resumeAfterSavedAnswer(result);
   const { state, ...feedback } = result.body as LessonRunAnswerPayload;
@@ -248,15 +294,19 @@ function savedLessonAnswer(
     question &&
     !question.mcpSubmissionHeld &&
     question.knowledgePointId === last.knowledgePointId;
+  const check = sameStep && lessonCheckTurn(state, question, target);
   return {
     ...result,
     body: {
       ...feedback,
+      ...(sessionId && { sessionId }),
       ...(last?.id === target.problemId
         ? { correctAnswer: last.result.correctAnswer, answerOptions: last.result.answerOptions }
         : {}),
       progress: state && { points: state.points, xpEarned: state.xpEarned },
-      ...(sameStep ? lessonCheckTurn(state, question, target) : { next: 'get_next_activity' }),
+      ...(check
+        ? { ...check, target: { ...check.target, ...(sessionId && { sessionId }) } }
+        : { next: 'get_next_activity', ...(sessionId && { arguments: { sessionId } }) }),
     },
   };
 }

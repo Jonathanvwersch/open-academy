@@ -3,6 +3,7 @@ import type { EngineLearner } from '@open-academy/engine';
 import { expect, test } from 'vitest';
 import { loadContent } from '../../content/load.js';
 import { createPublicLessonsMcp } from './mcp.js';
+import { firstStep } from './starter-guidance.js';
 import type { StudyAccess } from './study-activity.js';
 import {
   courseProgressState,
@@ -414,8 +415,7 @@ test('progress view tells a learner with no courses how to start', async () => {
   expect(presented.body).toMatchObject({
     subjects: [],
     topicsTotal: 0,
-    nextStep:
-      'No courses are started yet. Ask what the learner wants to study. Search for courses, lessons and decks with list_lessons before offering a skill diagnostic.',
+    nextStep: firstStep,
   });
   expect(String((presented.body as { nextStep: string }).nextStep)).not.toContain(
     'Continue the course with the least progress.',
@@ -423,6 +423,7 @@ test('progress view tells a learner with no courses how to start', async () => {
   expect(String((presented.body as { nextStep: string }).nextStep)).not.toMatch(/[:—–]/);
 
   const started = {
+    activeSession: async () => ok(null),
     progressSummary: async () =>
       ok({
         topicsDone: 1,
@@ -431,6 +432,16 @@ test('progress view tells a learner with no courses how to start', async () => {
       }),
   } as unknown as EngineLearner;
   const continued = await presentStudyProgress(started, 'progress');
+  const failedLookup = await presentStudyProgress(
+    {
+      ...started,
+      activeSession: async () => {
+        throw new Error('unavailable');
+      },
+    },
+    'progress',
+  );
+  expect(failedLookup).toEqual(continued);
   expect(continued.body).toMatchObject({
     nextStep: 'Continue the course with the least progress.',
   });

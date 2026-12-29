@@ -49,6 +49,8 @@ export function httpRequestFor(operation: SimulatorOperation): SimulatorHttpRequ
       throw new Error('Tutor context is not a standalone simulator HTTP operation');
     case 'activeSession':
       return { method: 'GET', path: '/sessions/active' };
+    case 'lessonStarter':
+      throw new Error('Lesson starter eligibility is not a standalone simulator HTTP operation');
     case 'lessonRun':
       return {
         method: 'GET',
