@@ -89,7 +89,9 @@ export function registerDraftTools(
           return {
             content: [
               { type: 'text' as const, text: JSON.stringify(data) },
-              ...(metadata ? [{ type: 'text' as const, text: JSON.stringify(metadata) }] : []),
+              ...(metadata && name === 'list_drafts'
+                ? [{ type: 'text' as const, text: JSON.stringify(metadata) }]
+                : []),
               ...(option.webOption ? [{ type: 'text' as const, text: option.webOption }] : []),
             ],
             structuredContent: { data, ...metadata },

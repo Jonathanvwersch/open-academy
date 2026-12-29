@@ -49,6 +49,10 @@ test('guests discover 53 tools and all 65 original study names resolve through t
   expect(tools).toHaveLength(53);
   expect(tools.map(({ name }) => name).sort()).toEqual(guestToolNames);
 
+  const end = tools.find(({ name }) => name === 'end_session');
+  expect(end?.inputSchema.properties).toHaveProperty('sessionId');
+  expect(end?.inputSchema.required ?? []).not.toContain('sessionId');
+
   type StudyTool = (typeof legacyStudyToolNames)[number];
   const validInputs: Partial<Record<StudyTool, Record<string, unknown>>> = {
     course_authoring_guide: {},
@@ -56,6 +60,7 @@ test('guests discover 53 tools and all 65 original study names resolve through t
     course_progress: {},
     course_readiness: { courseId },
     current_lesson: {},
+    end_session: {},
     get_started: {},
     list_courses: {},
     list_drafts: {},
