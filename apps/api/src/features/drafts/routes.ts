@@ -112,6 +112,7 @@ export function registerDraftRoutes(api: Hono<ApiEnv>, services: ApiServices) {
       db: services.db,
       userId: c.get('userId'),
       author: Boolean(c.get('signedIn')),
+      enabled: (c.get('user').prefs as Record<string, unknown>).reviewsEnabled !== false,
       now: () => services.requestNow(c),
       timeZone: c.get('timeZone'),
     });

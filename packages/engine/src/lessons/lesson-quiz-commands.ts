@@ -339,7 +339,7 @@ export async function submitLessonQuiz(
           updatedAt: now,
         });
         const reviewsEnabled = (await tx.getSettings(userId))?.prefs.reviewsEnabled !== false;
-        if (reviewsEnabled) await tx.setReviewCardSuspension(userId, [conceptId], null);
+        await tx.setReviewCardSuspension(userId, [conceptId], null);
         const inserted = await tx.insertXpEventOnce(userId, {
           kind: 'quiz',
           sourceKey: `quiz:${run.id}`,

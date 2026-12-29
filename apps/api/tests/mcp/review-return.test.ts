@@ -221,3 +221,22 @@ test('an unfinished standalone lesson has a usable review before session closure
     await client.close();
   }
 });
+
+test('browser lesson answers honor a pause saved through MCP', async () => {
+  const { app } = setup();
+  const owner = await connect(app);
+  const client = await owner.open();
+  try {
+    const saved = await data(client, 'save_private_lesson', { lesson });
+    await data(client, 'update_study_settings', { reviewsEnabled: false });
+    const response = await app.request(`/api/drafts/${saved.id}/answers`, {
+      method: 'POST',
+      headers: { cookie: owner.browser, 'content-type': 'application/json' },
+      body: JSON.stringify({ revision: saved.revision, attempt: 1, option: 'A' }),
+    });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ passComplete: true, dueAt: null });
+  } finally {
+    await client.close();
+  }
+});

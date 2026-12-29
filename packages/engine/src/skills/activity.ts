@@ -95,18 +95,23 @@ export async function scheduleSkillReviews(
   userId: string,
   state: SkillDiagnosticState,
   today: string,
+  incoming: Probes,
+  previous?: SkillDiagnosticState,
 ) {
-  if (!state.probes.length) return;
-  if ((await store.getSettings(userId))?.prefs.reviewsEnabled === false) {
-    state.reviewQueue = [];
-    return;
+  function dates(source: SkillDiagnosticState) {
+    return skillReviews([{ id: '', startedAt: new Date(today), state: source }], today).queue.map(
+      ({ skillId, dueOn }) => ({ skillId, dueOn }),
+    );
   }
-  const { queue } = skillReviews(
-    [{ id: '', startedAt: new Date(today), state: { ...state, reviewQueue: undefined } }],
-    today,
+  const pending = previous?.reviewQueue ?? (previous ? dates(previous) : []);
+  state.reviewQueue = pending;
+  if (!incoming.length || (await store.getSettings(userId))?.prefs.reviewsEnabled === false) return;
+  const touched = new Set(incoming.flatMap((probe) => probe.skillIds));
+  const updated = dates({ ...state, reviewQueue: undefined }).filter((item) =>
+    touched.has(item.skillId),
   );
-  state.reviewQueue = queue.map(({ skillId, dueOn }) => ({ skillId, dueOn }));
-  const last = state.probes.at(-1);
-  if (!queue.length && last?.on)
-    state.reviewQueue.push({ skillId: last.skillIds[0], dueOn: shiftLocalDate(last.on, 1) });
+  const last = incoming.at(-1);
+  if (!updated.length && last?.on)
+    updated.push({ skillId: last.skillIds[0], dueOn: shiftLocalDate(last.on, 1) });
+  state.reviewQueue = [...pending.filter((item) => !touched.has(item.skillId)), ...updated];
 }

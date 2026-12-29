@@ -400,13 +400,12 @@ export function learnerReviewItems(
         );
         const pause = await paused(tx, now);
         const disabled = pause === 'disabled';
-        const next = scheduled.card;
+        const next = disabled ? { ...scheduled.card, due: card.dueAt } : scheduled.card;
         await tx
           .update(reviewCards)
           .set({
             fsrs: next,
-            dueAt: disabled ? card.dueAt : next.due,
-            suspendedAt: disabled ? now : null,
+            dueAt: next.due,
             lastReviewAt: now,
             reps: next.reps,
             lapses: next.lapses,

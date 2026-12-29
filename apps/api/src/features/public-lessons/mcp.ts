@@ -149,13 +149,17 @@ export function createPublicLessonsMcp(
         securitySchemes: study ? [{ type: 'oauth2', scopes: ['study'] }] : [{ type: 'noauth' }],
       };
       const returning = async () => {
-        const reviewSummary = study
-          ? await study.reviews?.read()
-          : await (await guestReviews?.(false))?.service?.read();
-        const script = opener(reviewSummary);
-        if (!script || !reviewSummary) return;
-        const action = reviewSummary.due ? reviewSummary : reviewSummary.resume;
-        return { reviewSummary, script, next: action?.next, arguments: action?.arguments };
+        try {
+          const reviewSummary = study
+            ? await study.reviews?.read()
+            : await (await guestReviews?.(false))?.service?.read();
+          const script = opener(reviewSummary);
+          if (!script || !reviewSummary) return;
+          const action = reviewSummary.due ? reviewSummary : reviewSummary.resume;
+          return { reviewSummary, script, next: action?.next, arguments: action?.arguments };
+        } catch {
+          return undefined;
+        }
       };
       registerGetStarted(server, {
         returning,

@@ -302,3 +302,30 @@ test('get_started and its prompt are available on /api/mcp/study', async () => {
     await client.close();
   }
 });
+
+test('a failed optional guest review read still allows onboarding and browsing', async () => {
+  const origin = 'https://academy.example';
+  let reads = 0;
+  const server = createPublicLessonsMcp(() => fixture, {
+    origin,
+    guestReviews: async () => {
+      reads++;
+      throw new Error('Review storage unavailable');
+    },
+  });
+  const client = await openClient(`${origin}/api/mcp`, async (input, init) =>
+    server.fetch(new Request(input, init)),
+  );
+  try {
+    for (const name of ['get_started', 'list_courses']) {
+      const result = await client.callTool({ name, arguments: {} });
+      expect(result.isError).not.toBe(true);
+      expect(result.structuredContent).toHaveProperty(
+        name === 'get_started' ? 'script' : 'courses',
+      );
+    }
+    expect(reads).toBe(2);
+  } finally {
+    await client.close();
+  }
+});

@@ -77,10 +77,11 @@ export async function trackMcpRequest(
   const userAgent = clip(request.headers.get('user-agent'), limits.agent);
   const timeoutMs = options.timeoutMs ?? mcpRequestTimeoutMs;
   const deadline = bindMcpDeadline(request, timeoutMs);
-  let parsed: Promise<McpCall[]> | undefined;
-  const callsForRequest = () => (parsed ??= settledBody(body).then(parseMcpCalls));
+  // Only telemetry may give up early. Discovery follows the handler's request deadline.
+  const parsed = body.then(parseMcpCalls);
+  const callsForRequest = () => settledBody(parsed);
   const pending = handle(deadline.request, async () =>
-    (await callsForRequest()).some(
+    (await raceMcpDeadline(parsed, deadline.signal, deadline.timeout)).some(
       ({ rpcMethod }) => rpcMethod === 'initialize' || rpcMethod === 'server/discover',
     ),
   );
@@ -180,13 +181,13 @@ function readBody(request: Request): Promise<string> {
   }
 }
 
-async function settledBody(body: Promise<string>) {
+async function settledBody(body: Promise<McpCall[]>) {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     return await Promise.race([
       body,
-      new Promise<string>((resolve) => {
-        timer = setTimeout(() => resolve(''), mcpBodyReadTimeoutMs);
+      new Promise<McpCall[]>((resolve) => {
+        timer = setTimeout(() => resolve(parseMcpCalls('')), mcpBodyReadTimeoutMs);
       }),
     ]);
   } finally {

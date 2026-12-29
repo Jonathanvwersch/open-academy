@@ -278,7 +278,8 @@ export async function saveSkillDiagnostic(
       ...(existing?.topicLinks ? { topicLinks: existing.topicLinks } : {}),
       ...(existing?.lastChanges ? { lastChanges: existing.lastChanges } : {}),
     };
-    await scheduleSkillReviews(tx, userId, state, today);
+    const added = first ? [first] : diagnosticProbes.slice(previous.length);
+    await scheduleSkillReviews(tx, userId, state, today, added, existing);
     const diagnosticId = input.data.diagnosticId;
     if (existing && diagnosticId) {
       const payload = view(diagnosticId, state, gaugeSkills(existing.skills, existing.probes));
@@ -363,7 +364,7 @@ async function recordPractice(
     skills: applyEvidenceLevels(state.skills, state.probes, incoming),
     ...retainEvidence(state, [...state.probes, ...incoming]),
   };
-  await scheduleSkillReviews(tx, userId, next, today);
+  await scheduleSkillReviews(tx, userId, next, today, incoming, state);
   const payload = view(id, next, previous);
   next.lastChanges = payload.changes;
   await tx.patchDiagnosticRun(userId, id, {
