@@ -80,9 +80,8 @@ async function expectOnboarding(client: Client, connected: boolean) {
     (started.content as { text: string }[])[0]?.text ??
     '';
   expect(script).toContain('list_decks');
-  for (const name of ['start_deck', 'export_deck_anki']) {
-    expect(script.includes(name)).toBe(connected);
-  }
+  expect(script).toContain('Guests can use start_deck');
+  expect(script.includes('export_deck_anki')).toBe(connected);
   expect(script).toContain('Ask one question at a time');
   expect(script).toContain('built-in choice controls');
   expect(script).toContain('skip the starter menu');
@@ -111,7 +110,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
       expect(copy).toContain('Save only actual diagnostic answers with save_skill_diagnostic');
       expect(copy).toContain('send only new evidence to update_skill_evidence');
     } else {
-      expect(copy).toContain('cannot save answers or progress');
+      expect(copy).toContain('Only deck progress is saved here');
       expect(copy).not.toMatch(
         /read_tutoring_memory|read_skill_map|save_skill_diagnostic|update_skill_evidence|save_private_lesson/,
       );
@@ -216,7 +215,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
   });
   expect(notesPrompt.messages[0]?.content).toMatchObject({
     text: expect.stringContaining(
-      connected ? 'Use save_private_lesson only if I agree' : 'cannot save answers or progress',
+      connected ? 'Use save_private_lesson only if I agree' : 'Only deck progress is saved here',
     ),
   });
   for (const [name, action] of [
@@ -240,7 +239,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
         ? 'read_course_authoring_guide'
         : connected
           ? 'read_tutoring_memory'
-          : 'cannot save answers or progress',
+          : 'Only deck progress is saved here',
     ]) {
       expect(message.text).toContain(part);
     }

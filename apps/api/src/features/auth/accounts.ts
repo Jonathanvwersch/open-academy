@@ -15,6 +15,7 @@ import {
   studySessions,
   users,
 } from '../../db/schema.js';
+import { mergeGuestDecks } from './merge-guest-decks.js';
 
 export const sessionSeconds = 365 * 24 * 60 * 60;
 export const challengeSeconds = 600;
@@ -130,6 +131,7 @@ export async function signInAccount(
         return { status: 'guest_missing' } as const;
       if (existing && guest) return { status: 'existing' } as const;
     }
+    if (existing && guest) await mergeGuestDecks(tx, guest.id, existing.id);
     let account: { id: string } | undefined = existing;
     if (existing && input.identity.email && input.identity.email !== existing.email) {
       await tx.update(users).set({ email: input.identity.email }).where(eq(users.id, existing.id));

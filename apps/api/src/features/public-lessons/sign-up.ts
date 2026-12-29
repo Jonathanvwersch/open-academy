@@ -31,7 +31,7 @@ function studyLinks(origin: string) {
 const publicInstructions = [
   'Connecting the study server opens a browser page.',
   'Sign in with Google there to create an account immediately, or connect as a guest to try saving right away.',
-  'Guest progress stays in that browser until you create an account.',
+  'For public decks, sign in from the browser that holds your guest cookie. If your client does not keep cookies, connect as a guest before starting a deck.',
   'Use the install links to add the study server in Cursor or VS Code, or open the sign-up page directly.',
 ].join(' ');
 
@@ -40,7 +40,7 @@ const guestInstructions = [
   'You can save private lessons and course drafts on this guest profile.',
   publishingGuidance,
   'Open the sign-up link and sign in with Google to create an account or open one you already have.',
-  'A first sign-in keeps this guest profile, including saved drafts and study progress.',
+  'Sign in from the same browser to keep deck progress across devices. A first sign-in keeps this guest profile, including saved drafts and study progress.',
   'Then reconnect this app so it uses your account.',
 ].join(' ');
 

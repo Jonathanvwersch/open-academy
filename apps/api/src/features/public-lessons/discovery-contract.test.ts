@@ -78,7 +78,7 @@ test.each(['public', 'guest', 'signed-in'] as const)(
           ? [...publicToolNames, ...legacyPublicToolNames]
           : [...studyToolNames, ...legacyStudyToolNames];
       expect(registered).toEqual(new Set(expected));
-      expect(registered.size).toBe(access === 'public' ? 9 : 83);
+      expect(registered.size).toBe(access === 'public' ? 13 : 83);
     } finally {
       register.mockRestore();
     }
@@ -108,7 +108,12 @@ const widgets = new Map([
 const reads = new Set([
   'list_decks',
   'export_deck_anki',
-  ...publicToolNames.filter((name) => name !== 'send_feedback'),
+  'read_course_authoring_guide',
+  'get_started',
+  'list_courses',
+  'list_lessons',
+  'read_lesson',
+  'sign_up',
   'get_review_status',
   'review_quiz',
   'read_project',
@@ -153,9 +158,10 @@ const repeatableUpdates = new Set([
   'delete_draft',
 ]);
 
-function expectedAnnotations(name: string, signedIn: boolean) {
+function expectedAnnotations(name: string, signedIn: boolean, study: boolean) {
   const savesInterest = signedIn && name === 'list_lessons';
-  const readOnlyHint = reads.has(name) && !savesInterest;
+  const readOnlyHint =
+    (reads.has(name) && !savesInterest) || (!study && name === 'get_next_activity');
   return {
     readOnlyHint,
     destructiveHint:
@@ -228,7 +234,7 @@ function checkDiscovery(
       for (const [, copy] of JSON.stringify(inputSchema).matchAll(/"description":"([^"]*)"/g))
         expect(copy, name).not.toMatch(/[:—–]/);
     }
-    expect(annotations, name).toEqual(expectedAnnotations(name, signedIn));
+    expect(annotations, name).toEqual(expectedAnnotations(name, signedIn, study));
     expect(outputSchema, name).toMatchObject({ type: 'object', properties: expect.any(Object) });
     const properties = outputSchema?.properties as Record<string, unknown>;
     expect(Object.keys(properties).length, name).toBeGreaterThan(0);
@@ -241,11 +247,13 @@ function checkDiscovery(
     for (const [, copy] of descriptions) expect(copy, name).not.toMatch(/[:—–]/);
     expect(description?.trim(), name).toBeTruthy();
     expect(`${title} ${description}`, name).not.toMatch(/[:—–]/);
-    expect(_meta?.['anthropic/alwaysLoad'], name).toBe(coreTools.has(name) ? true : undefined);
+    expect(_meta?.['anthropic/alwaysLoad'], name).toBe(
+      coreTools.has(name) && (study || name === 'get_started') ? true : undefined,
+    );
     expect(_meta?.securitySchemes, name).toEqual(
       study ? [{ type: 'oauth2', scopes: ['study'] }] : [{ type: 'noauth' }],
     );
-    const uri = widgets.get(name);
+    const uri = study ? widgets.get(name) : undefined;
     expect(_meta?.ui, name).toEqual(
       name === 'get_review_status'
         ? { visibility: ['model', 'app'] }
@@ -255,11 +263,9 @@ function checkDiscovery(
     );
     expect(_meta?.['ui/resourceUri'], name).toBe(uri);
   }
-  // The study version of list_decks includes learner counts in the study data envelope.
-  const shared = publicToolNames.filter((name) => name !== 'list_decks');
-  expect(envelopes).toBe(study ? names.length - shared.length : 0);
-  // UTF-8 bytes of the compact tools/list result (excluding JSON-RPC framing),
-  // the tools array alone for comparison with audit dumps, and the raw instructions.
+  // The original public tools retain their flat output on both endpoints.
+  expect(envelopes).toBe(study ? names.length - legacyPublicToolNames.length : 0);
+  // Compact UTF-8 bytes without JSON-RPC framing.
   return {
     result: Buffer.byteLength(JSON.stringify(list)),
     tools: Buffer.byteLength(JSON.stringify(list.tools)),
@@ -268,12 +274,12 @@ function checkDiscovery(
 }
 
 test.each(['legacy', { pin: '2026-07-28' }] as const)(
-  '/api/mcp keeps all eight public tools and hints only get_started (%j)',
+  '/api/mcp keeps all twelve public tools and hints only get_started (%j)',
   async (mode) => {
     expect(checkDiscovery(await discover('public', mode), publicToolNames, false)).toEqual({
-      result: mode === 'legacy' ? 18_693 : 18_838,
-      tools: 18_683,
-      instructions: 2_449,
+      result: mode === 'legacy' ? 26_053 : 26_198,
+      tools: 26_043,
+      instructions: 2_444,
     });
   },
 );
@@ -289,13 +295,13 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     expect(signedIn.instructions).toEqual(full.instructions);
     expect(full.list.tools).toHaveLength(66);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 387_706 : 387_851,
-      tools: 387_696,
-      instructions: 5_995,
+      result: mode === 'legacy' ? 387_745 : 387_890,
+      tools: 387_735,
+      instructions: 5_999,
     });
     for (const [access, names, count, bytes] of [
-      ['guest', guestToolNames, 52, 348_236],
-      ['signed-in', signedInToolNames, 57, 361_279],
+      ['guest', guestToolNames, 53, 350_002],
+      ['signed-in', signedInToolNames, 57, 361_318],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);
@@ -308,7 +314,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(checkDiscovery(filtered, names, true, access === 'signed-in')).toEqual({
         result: bytes + (mode === 'legacy' ? 10 : 155),
         tools: bytes,
-        instructions: 5_995,
+        instructions: 5_999,
       });
     }
   },

@@ -78,14 +78,18 @@ export const legacyStudyToolNames = [
 ] as const;
 
 export const publicToolNames = [
+  'get_next_activity',
   'get_started',
   'list_courses',
   'list_decks',
   'list_lessons',
   'read_course_authoring_guide',
   'read_lesson',
+  'save_review_items',
   'send_feedback',
   'sign_up',
+  'start_deck',
+  'submit_answer',
 ] as const;
 
 export const studyToolNames = [
@@ -172,11 +176,7 @@ const hidden = new Set([
 export const signedInToolNames = studyToolNames.filter((name) => !hidden.has(name));
 export const guestToolNames = signedInToolNames.filter(
   (name) =>
-    ![
-      'start_deck',
-      'export_deck_anki',
-      'extend_course',
-      'publish_course',
-      'submit_course_to_catalog',
-    ].includes(name),
+    !['export_deck_anki', 'extend_course', 'publish_course', 'submit_course_to_catalog'].includes(
+      name,
+    ),
 );

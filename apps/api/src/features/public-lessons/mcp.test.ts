@@ -1,6 +1,7 @@
 import { cursorInstallUrl, vscodeInstallUrl } from '@academy/shared/mcp-install';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { expect, test, vi } from 'vitest';
+import { publicToolNames } from '../../../tests/mcp/tool-names.fixture.js';
 import { createApp } from '../../app.js';
 import { loadDecks } from '../../content/decks.js';
 import { loadContent } from '../../content/load.js';
@@ -69,9 +70,7 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
       expect(client.getInstructions()).toContain('Keep quick sessions in chat by default');
       expect(client.getInstructions()).toContain('guest study connection can save course drafts');
       expect(client.getInstructions()).toContain('Reading does not save progress');
-      expect(client.getInstructions()).toContain(
-        'This public connection cannot save answers or progress',
-      );
+      expect(client.getInstructions()).toContain('Only deck progress is saved here');
       expect(client.getInstructions()).toContain('explain this codebase');
       expect(client.getInstructions()).toContain('turn these notes into a lesson');
       expect(client.getInstructions()).toContain('turn this video into a lesson');
@@ -86,19 +85,15 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
         'only if the answer would change what you teach',
       );
       const { tools } = await client.listTools();
-      expect(tools.map((tool) => tool.name).sort()).toEqual([
-        'get_started',
-        'list_courses',
-        'list_decks',
-        'list_lessons',
-        'read_course_authoring_guide',
-        'read_lesson',
-        'send_feedback',
-        'sign_up',
-      ]);
+      expect(tools.map((tool) => tool.name).sort()).toEqual(publicToolNames);
       expect(
         tools
-          .filter((tool) => tool.name !== 'send_feedback')
+          .filter(
+            (tool) =>
+              !['start_deck', 'save_review_items', 'submit_answer', 'send_feedback'].includes(
+                tool.name,
+              ),
+          )
           .every((tool) => tool.annotations?.readOnlyHint),
       ).toBe(true);
       expect(tools.find((tool) => tool.name === 'send_feedback')?.annotations).toMatchObject({

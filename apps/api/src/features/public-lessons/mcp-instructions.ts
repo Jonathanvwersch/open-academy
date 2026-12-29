@@ -17,7 +17,7 @@ const quickSession = [
 export const guestServerInstructions = [
   getStartedInstruction(false),
   quickSession,
-  'Show the skill map in chat. Use list_courses, list_lessons and read_lesson for public material. Reading does not save progress.',
+  'Show the skill map in chat. Use list_courses, list_lessons and read_lesson for public material. Reading does not save progress. Guests can use start_deck and save_review_items.',
   'Call sign_up when the learner wants an account or the study connection for private lessons, reviews, timed quizzes or placement tests. A guest study connection can save course drafts. Use read_course_authoring_guide before drafting. Publishing requires sign-in. Share the returned link and reconnect after sign-in.',
   publishingGuidance,
   feedbackGuidance,
@@ -40,7 +40,7 @@ const coursesAndLessons = [
   'For timed quizzes, placeholders or no card, give full questions and choices or progress in chat. Only if a chat clarification scrolls the card away, ask for a letter in chat and submit_answer with its option ID. Never ask them to scroll back.',
   'Clarify ambiguity. Submit only learner answers. Resume with get_next_activity.',
   'No assessment help or feedback until the end. Use answer.dontKnow only for explicit placement unknowns. State timed limits and await explicit readiness. Send timed answers immediately. Use start_quiz with quiz.kind lesson, timed or retake, get_quiz_status before finish_quiz and review_quiz after grading. After a pass, claim advancement only if activityCompleted is true. Else resume.',
-  'Call sign_up when the learner wants an account. Share the link. First sign-in keeps guest drafts.',
+  'Call sign_up when the learner wants an account. Share the link. First sign-in keeps drafts and decks.',
   publishingGuidance,
 ].join(' ');
 
