@@ -2710,9 +2710,9 @@ test('tutor scroll-to-latest button returns to the bottom', async ({ page }) => 
     conversation.evaluate(
       (element) => element.scrollTop + element.clientHeight >= element.scrollHeight - 2,
     );
-  await conversation.evaluate((element) => {
-    element.scrollTop = 0;
-  });
+  await expect.poll(atBottom).toBe(true);
+  await conversation.hover();
+  await page.mouse.wheel(0, -600);
   await expect.poll(atBottom).toBe(false);
 
   const scrollButton = tutor.getByRole('button', { name: 'Scroll to latest message' });
