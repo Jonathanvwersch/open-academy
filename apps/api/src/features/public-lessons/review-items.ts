@@ -5,7 +5,7 @@ import {
   scheduleReviewWithDetails,
   startOfNextCalendarDay,
 } from '@open-academy/engine/store';
-import { and, eq, inArray, isNull, lt } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull, isNull, lt } from 'drizzle-orm';
 import type { Card } from 'ts-fsrs';
 import { z } from 'zod';
 import {
@@ -21,7 +21,7 @@ import type { DrizzleConnection } from '../../db/learner-core-store.js';
 import { drizzleLearnerStore } from '../../db/learner-store.js';
 import { reviewItemReceipts, reviewItems, userDecks } from '../../db/review-item-schema.js';
 import { diagnosticRuns, reviewCards, reviewLogs } from '../../db/schema.js';
-import { enqueue, filters, learnerDecks, missingDeck, signIn } from './decks.js';
+import { enqueue, filters, learnerDecks, missingDeck } from './decks.js';
 import { clues, gradesCorrectly } from './recall-answer.js';
 import { cardReply } from './tutoring.js';
 
@@ -128,6 +128,7 @@ export function learnerReviewItems(
   timeZone: string,
   catalog: () => CatalogDeck[],
   signedIn: boolean,
+  decksOnly = false,
 ) {
   const decks = learnerDecks(db, userId, clock, timeZone, catalog, signedIn);
   const owned = and(eq(reviewCards.userId, userId), isNull(reviewCards.suspendedAt));
@@ -179,7 +180,6 @@ export function learnerReviewItems(
       deckId,
       deckTitle,
     }: z.infer<typeof saveReviewItems>): Promise<EngineResult> {
-      if ((deckId || deckTitle) && !signedIn) return signIn;
       if (deckId && deckTitle)
         return { status: 400, body: { error: 'Choose deckId or deckTitle.' } };
       if (
@@ -193,9 +193,7 @@ export function learnerReviewItems(
             Object.keys(cardDetails).some((name) => name in i),
         )
       )
-        return signedIn
-          ? { status: 400, body: { error: 'Choose a deck for tagged cards.' } }
-          : signIn;
+        return { status: 400, body: { error: 'Choose a deck for tagged cards.' } };
       const ids = items.flatMap((i) => (i.diagnosticId ? [i.diagnosticId] : []));
       if (ids.length) {
         const maps = await db
@@ -221,6 +219,7 @@ export function learnerReviewItems(
       }
       const dueAt = firstReviewDue(clock(), timeZone, Boolean(deckId || deckTitle));
       return db.transaction(async (tx): Promise<EngineResult> => {
+        if (deckId || deckTitle) await decks.lockLearner(tx);
         let deck = deckId ? await decks.lookup(tx, deckId) : undefined;
         if (deckId && !deck) return missingDeck;
         let savedAt = dueAt;
@@ -385,11 +384,13 @@ export function learnerReviewItems(
       const now = clock();
       const sessionId = target.sessionId;
       return db.transaction(async (tx) => {
+        await decks.lockLearner(tx);
         const [row] = await rows(tx)
           .where(
             and(
               owned,
               due(now),
+              decksOnly ? isNotNull(reviewItems.deckId) : undefined,
               eq(reviewItems.sessionId, sessionId),
               eq(reviewCards.id, target.activityId),
               eq(reviewCards.conceptId, target.exerciseId),
@@ -460,7 +461,9 @@ export function learnerReviewItems(
           nextReviewAt: next.due.toISOString(),
           ...(following
             ? turn(following)
-            : { next: 'get_study_progress', arguments: { view: 'reviews' } }),
+            : decksOnly
+              ? { next: 'list_decks' }
+              : { next: 'get_study_progress', arguments: { view: 'reviews' } }),
         });
       });
     },

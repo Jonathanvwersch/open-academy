@@ -15,7 +15,7 @@ const studyStart =
   'Call read_tutoring_memory with the topic, then read_skill_map by topic. Resume the saved map if present. If the map is empty, start a short diagnostic.';
 
 const guestStart =
-  'Teach in chat using what the learner has shared. This public connection cannot save answers or progress. Never claim anything was saved.';
+  'Teach in chat using what the learner has shared. Only deck progress is saved here.';
 
 function learningRoutes(connected: boolean) {
   return [
@@ -47,10 +47,12 @@ export function getStartedScript(connected: boolean, suggestion?: string) {
     learningRoutes(connected),
     ...(connected
       ? [
-          'Browse flashcards with list_decks. Sign in to start_deck, add cards with deckId or deckTitle, or use export_deck_anki.',
+          'Browse flashcards with list_decks. Guests can use start_deck and save_review_items with deckId or deckTitle. Sign in for export_deck_anki.',
           'Use save_review_items for concrete phrases, vocabulary, formulas or facts instead of handoff notes.',
         ]
-      : ['Browse public flashcards with list_decks. Sign in to study a deck.']),
+      : [
+          'Browse flashcards with list_decks. Guests can use start_deck and save_review_items with deckId or deckTitle. Keep cookies enabled or use a guest study connection. Sign in to keep progress across devices.',
+        ]),
     diagnosticStart,
     'Show the initial map and let the learner change the proposed starting skill. Use built-in choice controls when available.',
     teachingLoop,

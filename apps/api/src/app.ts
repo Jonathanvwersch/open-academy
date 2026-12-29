@@ -98,9 +98,30 @@ export function createApp(deps: {
           });
     return contentPromise;
   };
+  const clock = deps.authClock ?? (() => new Date());
+  const resolve = createDemoLearnerResolver(deps.db, demo?.ttlHours ?? 0);
+  async function demoLearner(context: Context<ApiEnv>, allowCreate: boolean) {
+    if (!demo) return;
+    const requested = context.req.header('X-Time-Zone');
+    const guest = await resolve({
+      cookie: getCookie(context, 'academy_demo'),
+      allowCreate,
+      ip: requestIp(context),
+      timeZone: isValidTimeZone(requested) ? requested : 'Europe/London',
+      now: clock(),
+    });
+    if (guest?.created)
+      setCookie(context, 'academy_demo', guest.user.id, {
+        httpOnly: true,
+        sameSite: 'Lax',
+        path: '/',
+        secure: isSecureRequest(context),
+        maxAge: demo.ttlHours * 3600,
+      });
+    return guest?.user;
+  }
   const noise = createMcpNoise();
   const mcpPath = '/api/mcp';
-  const clock = deps.authClock ?? (() => new Date());
   const connector = { db: deps.db, origin: env.ACADEMY_MCP_ORIGIN, now: clock, ip: requestIp };
   const logRegistrationRejection = createRegistrationLogger(clock);
   const publicLimit = rateLimit(180, 60_000);
@@ -136,7 +157,7 @@ export function createApp(deps: {
         });
       }
       const request = mcpRequest(context.req.raw, path);
-      return withMcpCors(
+      const response = withMcpCors(
         await trackMcpRequest(
           deps.db,
           request,
@@ -155,6 +176,21 @@ export function createApp(deps: {
                   origin: connectorOrigin(context, connector.origin),
                   db: deps.db,
                   endpoint: 'public',
+                  guestReviews: async (allowCreate) => {
+                    if (originRejection(context)) return;
+                    if (!allowCreate && !getCookie(context, 'academy_demo')) return;
+                    const guest = await demoLearner(context, allowCreate);
+                    if (!guest) return;
+                    return learnerReviewItems(
+                      deps.db,
+                      guest.id,
+                      clock,
+                      guest.timezone,
+                      decks,
+                      false,
+                      true,
+                    );
+                  },
                   decks: deps.decks ? decks : undefined,
                   rateLimitKey: requestIp(context),
                 }).fetch(request),
@@ -275,6 +311,7 @@ export function createApp(deps: {
           { noise },
         ),
       );
+      return context.newResponse(response.body, response);
     }
     if (!['GET', 'HEAD', 'OPTIONS'].includes(context.req.method)) {
       const rejected = originRejection(context);
@@ -329,7 +366,6 @@ export function createApp(deps: {
   const auth = createAuth({ db: deps.db, auth: deps.auth, now: deps.authClock, demo });
   app.use('/api/*', auth.middleware);
   if (demo) {
-    const resolve = createDemoLearnerResolver(deps.db, demo.ttlHours);
     app.use('/api/*', async (context, next) => {
       const path = context.req.path;
       const startDemo = path === '/api/auth/demo' && context.req.method === 'POST';
@@ -344,29 +380,14 @@ export function createApp(deps: {
         startDemo ||
         Boolean(context.get('connectorConsent')) ||
         (context.req.method === 'POST' && Boolean(publishedEnrollmentPage(path)));
-      const requestedTimeZone = context.req.header('X-Time-Zone');
-      const result = await resolve({
-        cookie: getCookie(context, 'academy_demo'),
-        allowCreate,
-        ip: requestIp(context),
-        timeZone: isValidTimeZone(requestedTimeZone) ? requestedTimeZone : 'Europe/London',
-        now: deps.authClock?.() ?? new Date(),
-      });
+      const result = await demoLearner(context, allowCreate);
       if (!result) {
         if (allowCreate)
           return context.json({ error: 'Too many new demo learners, try again later' }, 429);
         if (path === '/api/auth/me') return next();
         return context.json({ error: 'unauthenticated' }, 401);
       }
-      context.set('user', result.user);
-      if (result.created)
-        setCookie(context, 'academy_demo', result.user.id, {
-          httpOnly: true,
-          sameSite: 'Lax',
-          path: '/',
-          secure: isSecureRequest(context),
-          maxAge: demo.ttlHours * 3600,
-        });
+      context.set('user', result);
       await next();
     });
   }

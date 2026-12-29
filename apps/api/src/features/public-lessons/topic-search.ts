@@ -94,9 +94,8 @@ export function searchTopics(
         deckId,
         title: deck.title,
         levels: deck.levels,
-        ...(study && signedIn
-          ? { next: 'start_deck', arguments: { deckId } }
-          : { next: 'sign_up', arguments: {} }),
+        next: 'start_deck',
+        arguments: { deckId },
       },
     ];
   });
@@ -136,9 +135,9 @@ export function searchTopics(
     listLessonsHandoff(found.matches[offset], study) ??
     (first && { next: first.next, arguments: first.arguments });
   const hint = decks.length
-    ? study && signedIn
+    ? signedIn
       ? 'Use start_deck with the chosen deckId and optionally a listed level as startLevel.'
-      : 'Use sign_up to sign in and reconnect to the study server. Then start the chosen deck with its deckId and level.'
+      : 'Use start_deck with the chosen deckId and optionally a listed level as startLevel. Sign in to keep deck progress across devices.'
     : found.hint;
   return {
     courses,

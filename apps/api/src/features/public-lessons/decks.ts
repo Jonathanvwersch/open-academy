@@ -6,7 +6,7 @@ import { type CatalogDeck, level, situation } from '../../content/decks.js';
 import type { Database } from '../../db/client.js';
 import type { DrizzleConnection } from '../../db/learner-core-store.js';
 import { reviewItems, userDecks } from '../../db/review-item-schema.js';
-import { reviewCards } from '../../db/schema.js';
+import { reviewCards, users } from '../../db/schema.js';
 
 export const deckId = z.string().trim().min(1).describe('Deck ID from list_decks.');
 export const filters = {
@@ -51,9 +51,9 @@ export const deckOutputs = {
   }),
   export_deck_anki: z.object({ title: z.string(), cardCount: z.number(), tsv: z.string() }),
 };
-export const signIn = {
+const signIn = {
   status: 403 as const,
-  body: { error: 'Sign in to use decks or save tagged cards.' },
+  body: { error: 'Sign in to export a deck for Anki.' },
 };
 export const missingDeck = {
   status: 404 as const,
@@ -168,6 +168,14 @@ export function learnerDecks(
   catalog: () => CatalogDeck[],
   signedIn: boolean,
 ) {
+  async function lockLearner(tx: DrizzleConnection) {
+    const [learner] = await tx
+      .select({ subject: users.googleSubject })
+      .from(users)
+      .where(eq(users.id, userId))
+      .for('share');
+    if (!learner || (!signedIn && learner.subject)) throw new Error('Guest identity expired');
+  }
   const owner = eq(userDecks.userId, userId);
   const find = (id: string) => catalog().find((d) => d.id === id);
   async function lookup(tx: DrizzleConnection, id: string) {
@@ -299,7 +307,6 @@ export function learnerDecks(
     return ok({ decks: [...decks, ...available] });
   }
   async function start({ deckId, startLevel, situation }: z.infer<typeof startDeck>) {
-    if (!signedIn) return signIn;
     const info = find(deckId);
     if (!info) return missingDeck;
     const initial = startLevel ?? info.levels[0];
@@ -310,6 +317,7 @@ export function learnerDecks(
         body: { error: 'Choose a level and situation with available cards.' },
       };
     return db.transaction(async (tx) => {
+      await lockLearner(tx);
       // The unique learner and catalog pair decides which concurrent selection wins.
       const [created] = await tx
         .insert(userDecks)
@@ -380,13 +388,11 @@ export function learnerDecks(
     return {
       status: 409 as const,
       body: {
-        error: signedIn
-          ? 'Use start_deck first to begin this deck.'
-          : 'Sign in and use start_deck first.',
+        error: 'Use start_deck first to begin this deck.',
       },
     };
   }
-  return { start, list, exportAnki, advance, lookup, custom, notStarted };
+  return { lockLearner, start, list, exportAnki, advance, lookup, custom, notStarted };
 }
 
 export function catalogListing(catalog: CatalogDeck[]) {

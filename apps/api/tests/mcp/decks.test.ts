@@ -42,18 +42,17 @@ test('empty catalogs and signed-in boundaries', async () => {
   try {
     expect(await data(client, 'list_decks')).toEqual({ decks: [] });
     expect((await data(client, 'list_lessons', { query: 'Chinese' })).decks).toEqual([]);
-    expect((await call(client, 'save_review_items', { deckTitle: 'Mine', items })).isError).toBe(
-      true,
-    );
+    expect(await data(client, 'save_review_items', { deckTitle: 'Mine', items })).toMatchObject({
+      saved: 1,
+    });
     for (const extra of [{ reading: 'hi' }, { level: 'A1' }, { cardType: 'recognition' }]) {
       const result = await call(client, 'save_review_items', {
         items: [{ ...items[0], ...extra }],
       });
-      expect(JSON.stringify(result.content)).toContain('Sign in to use decks or save tagged cards');
+      expect(JSON.stringify(result.content)).toContain('Choose a deck for tagged cards');
     }
-    for (const tool of ['start_deck', 'export_deck_anki']) {
-      expect(JSON.stringify(await call(client, tool, { deckId }))).toContain('Sign in');
-    }
+    expect(JSON.stringify(await call(client, 'start_deck', { deckId }))).toContain('list_decks');
+    expect(JSON.stringify(await call(client, 'export_deck_anki', { deckId }))).toContain('Sign in');
   } finally {
     await client.close();
   }

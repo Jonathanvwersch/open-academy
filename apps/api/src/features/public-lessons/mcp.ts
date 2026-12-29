@@ -11,6 +11,7 @@ import { courseAuthoringGuideUri, readCourseAuthoringGuide } from './course-auth
 import { registerPublicDecks } from './deck-tools.js';
 import { registerFeedbackTool } from './feedback-tool.js';
 import { registerGetStarted } from './get-started.js';
+import type { GuestReviews } from './guest-deck-tools.js';
 import {
   nextLessonId,
   publicCourseRows,
@@ -69,6 +70,7 @@ export function createPublicLessonsMcp(
   load: () => Promise<ContentIndex>,
   {
     study,
+    guestReviews,
     extend,
     origin,
     signedIn = false,
@@ -81,6 +83,7 @@ export function createPublicLessonsMcp(
     clientName,
   }: {
     study?: StudyAccess;
+    guestReviews?: GuestReviews;
     decks?: () => CatalogDeck[];
     extend?: (server: McpServer) => void;
     origin?: string;
@@ -148,7 +151,7 @@ export function createPublicLessonsMcp(
         },
       );
       const discovery = filterStudyDiscovery(server, signedIn, filtered);
-      configureToolDiscovery(server, toolNames, discovery.visible);
+      configureToolDiscovery(server, toolNames, Boolean(study), discovery.visible);
       const security = {
         securitySchemes: study ? [{ type: 'oauth2', scopes: ['study'] }] : [{ type: 'noauth' }],
       };
@@ -427,7 +430,7 @@ export function createPublicLessonsMcp(
         clientName,
         security,
       });
-      if (!study) registerPublicDecks(server, decks ?? defaultDecks, search);
+      if (!study) registerPublicDecks(server, decks ?? defaultDecks, search, guestReviews);
       extend?.(server);
       if (study) {
         registerAppResources(server);
@@ -471,15 +474,16 @@ const alwaysLoad = new Set([
 function configureToolDiscovery(
   server: McpServer,
   names: string[],
+  study: boolean,
   visible?: (name: string) => boolean,
 ) {
   const register = server.registerTool.bind(server);
   server.registerTool = ((...args: Parameters<McpServer['registerTool']>) => {
     const name = args[0];
     if (!names.includes(name) && (!visible || visible(name))) names.push(name);
-    const alias = legacyNames.get(name);
+    const alias = study || name !== 'get_next_activity' ? legacyNames.get(name) : undefined;
     if (alias) register(alias, args[1], args[2]);
-    if (alwaysLoad.has(name)) {
+    if (alwaysLoad.has(name) && (study || name === 'get_started')) {
       const config = args[1];
       args[1] = { ...config, _meta: { ...config._meta, 'anthropic/alwaysLoad': true } };
     }

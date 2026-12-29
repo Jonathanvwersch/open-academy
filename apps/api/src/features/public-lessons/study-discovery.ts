@@ -43,7 +43,6 @@ const hidden = new Set([
 ]);
 
 const signedInOnly = new Set([
-  'start_deck',
   'export_deck_anki',
   'extend_course',
   'publish_course',

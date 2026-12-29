@@ -32,13 +32,16 @@ export async function signInWithTestGoogle(
   app: ReturnType<typeof createApp>,
   google: Awaited<ReturnType<typeof createTestGoogle>>,
   subject: string,
+  guestCookie = '',
 ) {
   const challenge = await app.request('/api/auth/google/challenge', { method: 'POST' });
   const { nonce } = await challenge.json();
   const result = await app.request('/api/auth/google', {
     method: 'POST',
     headers: {
-      cookie: challenge.headers.getSetCookie()[0].split(';')[0],
+      cookie: [challenge.headers.getSetCookie()[0].split(';')[0], guestCookie]
+        .filter(Boolean)
+        .join('; '),
       'content-type': 'application/json',
     },
     body: JSON.stringify({

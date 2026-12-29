@@ -60,7 +60,7 @@ test('public and study searches share the catalog and recommend only available a
         const hasCourse = mixed || query === 'calligraphy';
         for (const page of [publicPage, guestPage, signedPage]) {
           const study = page !== publicPage;
-          const signed = page === signedPage;
+          if (deckId) expect(page.hint).toContain('Use start_deck');
           expect(JSON.stringify(page)).not.toContain('Secret');
           expect(page.courses).toHaveLength(hasCourse ? 1 : 0);
           if (hasCourse)
@@ -85,8 +85,8 @@ test('public and study searches share the catalog and recommend only available a
                     deckId,
                     title: mixed ? 'Mandarin Chinese' : 'Spanish',
                     levels: ['A1', 'A2', 'B1'],
-                    next: signed ? 'start_deck' : 'sign_up',
-                    arguments: signed ? { deckId } : {},
+                    next: 'start_deck',
+                    arguments: { deckId },
                   },
                 ]
               : [],

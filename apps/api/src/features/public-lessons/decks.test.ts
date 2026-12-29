@@ -26,11 +26,11 @@ test('only known catalog slugs direct learners to start a deck', () => {
   expect(decks.notStarted('klingon-999').body.error).toContain('list_decks');
 });
 
-test('tagged cards require sign-in before choosing a deck', async () => {
+test('tagged cards require a deck for guests and accounts', async () => {
   const items = [{ prompt: 'Hello', answer: 'hi', reading: 'hello' }];
   expect(await reviews(false).save({ items })).toMatchObject({
-    status: 403,
-    body: { error: expect.stringContaining('Sign in') },
+    status: 400,
+    body: { error: expect.stringContaining('Choose a deck') },
   });
   expect(await reviews(true).save({ items })).toMatchObject({
     status: 400,
