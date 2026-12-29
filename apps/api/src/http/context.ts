@@ -11,11 +11,13 @@ import type { EngineLearnerRepository } from '@open-academy/engine/store';
 import type { Context } from 'hono';
 import type { Database } from '../db/client.js';
 import type { users } from '../db/schema.js';
+import type { AuthorizationRequest } from '../features/public-lessons/authorization.js';
 import type { TutorProvider } from '../features/tutor/provider.js';
 import type { TutorService } from '../features/tutor/service.js';
 export type ApiEnv = {
   Variables: {
     signedIn?: boolean;
+    connectorConsent: { origin: string; request: AuthorizationRequest };
     userId: string;
     timeZone: string;
     user: typeof users.$inferSelect & {

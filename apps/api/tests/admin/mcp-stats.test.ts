@@ -42,7 +42,7 @@ afterAll(async () => {
   await db.$client.end();
 });
 
-test('public and study MCP requests are recorded, including 401s and tool errors', async () => {
+test('public tool errors are stored while initialize and study 401s are skipped', async () => {
   const content = await loadContent('tests/fixtures/content');
   const app = createApp({ db, content, demo: { ttlHours: 24 }, tutorProvider: null });
   const agent = `oa-stats-${randomUUID()}`;
@@ -76,9 +76,7 @@ test('public and study MCP requests are recorded, including 401s and tool errors
 
   const rows = await db.select().from(mcpEvents).where(eq(mcpEvents.userAgent, agent));
   const lesson = rows.find((row) => row.toolName === 'read_lesson');
-  expect(rows.some((row) => row.rpcMethod === 'initialize' && row.clientName === 'Cursor')).toBe(
-    true,
-  );
+  expect(rows.some((row) => row.rpcMethod === 'initialize')).toBe(false);
   expect(lesson).toMatchObject({
     endpoint: 'public',
     rpcMethod: 'tools/call',
@@ -93,17 +91,7 @@ test('public and study MCP requests are recorded, including 401s and tool errors
     .select()
     .from(mcpEvents)
     .where(eq(mcpEvents.userAgent, `${agent}-scanner`));
-  expect(scanner).toMatchObject([
-    {
-      endpoint: 'study',
-      rpcMethod: 'tools/list',
-      status: 401,
-      isError: true,
-      errorMessage: 'Connect your learner to study.',
-      method: 'POST',
-      userId: null,
-    },
-  ]);
+  expect(scanner).toEqual([]);
   await db.delete(mcpEvents).where(eq(mcpEvents.userAgent, agent));
   await db.delete(mcpEvents).where(eq(mcpEvents.userAgent, `${agent}-scanner`));
 });
@@ -302,6 +290,12 @@ test('GET /api/admin/stats returns the protected activity window', async () => {
   };
   const { recentActivity, ...statsBody } = payload;
   expect(statsBody).toEqual({
+    approximatePerInstance: {
+      unauthorized401s: 0,
+      protocolNoise: 0,
+      livenessBots: 0,
+      retentionMinutes: 1440,
+    },
     study: emptyStudy,
     window: { since: since.toISOString(), until: until.toISOString() },
     summary: {

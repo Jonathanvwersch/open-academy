@@ -3,6 +3,7 @@ import type { Context, Hono } from 'hono';
 import type { Database } from '../../db/client.js';
 import { mcpClients, mcpEvents, mcpFeedback, mcpGrants, users } from '../../db/schema.js';
 import type { ApiEnv } from '../../http/context.js';
+import { createMcpNoise, type McpNoise } from '../mcp-noise.js';
 import { iso, statsDenied, statsWindow } from './access.js';
 import { statsExclusions } from './stats-exclusions.js';
 import { studyBreakdown } from './study-breakdown.js';
@@ -17,11 +18,11 @@ const feedbackKinds = [
   'other',
 ] as const;
 
-export function registerAdminStats(app: Hono<ApiEnv>, db: Database) {
-  app.get('/api/admin/stats', (context) => adminStats(context, db));
+export function registerAdminStats(app: Hono<ApiEnv>, db: Database, noise = createMcpNoise()) {
+  app.get('/api/admin/stats', (context) => adminStats(context, db, noise));
 }
 
-async function adminStats(context: Context<ApiEnv>, db: Database) {
+async function adminStats(context: Context<ApiEnv>, db: Database, noise: McpNoise) {
   const denied = statsDenied(context);
   if (denied) return denied;
   const window = statsWindow(
@@ -246,6 +247,7 @@ async function adminStats(context: Context<ApiEnv>, db: Database) {
   return context.json({
     window: { since: since.toISOString(), until: until.toISOString() },
     study,
+    approximatePerInstance: noise.snapshot(since, until),
     summary: {
       totalEvents: count(summary?.totalEvents),
       authenticatedEvents: count(summary?.authenticatedEvents),

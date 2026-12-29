@@ -200,3 +200,42 @@ function event(
     createdAt,
   };
 }
+
+test('admin counters include anonymous probes on this instance within the selected window', async () => {
+  const content = await loadContent('tests/fixtures/content');
+  const app = createApp({ db, content, demo: { ttlHours: 24 } });
+  for (const [path, status] of [
+    ['/api/mcp', 200],
+    ['/api/mcp/study', 401],
+  ] as const) {
+    for (const method of ['initialize', 'server/discover']) {
+      const response = await app.request(path, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          accept: 'application/json, text/event-stream',
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 1,
+          method,
+          params: {
+            protocolVersion: '2025-06-18',
+            capabilities: {},
+            clientInfo: { name: 'Cursor', version: '1' },
+          },
+        }),
+      });
+      expect(response.status).toBe(status);
+    }
+  }
+  await app.request('/api/mcp', { headers: { 'user-agent': 'HostedMCPBot' } });
+  const stats = await app.request('/api/admin/stats', { headers });
+  expect(await stats.json()).toMatchObject({
+    approximatePerInstance: { unauthorized401s: 2, protocolNoise: 2, livenessBots: 1 },
+  });
+  const historical = await app.request('/api/admin/stats?until=2020-01-01', { headers });
+  expect(await historical.json()).toMatchObject({
+    approximatePerInstance: { unauthorized401s: 0, protocolNoise: 0, livenessBots: 0 },
+  });
+});

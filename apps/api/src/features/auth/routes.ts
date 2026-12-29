@@ -21,6 +21,12 @@ import {
 import type { GoogleSignIn } from './google.js';
 
 const sessionCookie = 'academy_session';
+
+function sessionToken(context: Context) {
+  const token = getCookie(context, sessionCookie);
+  return token && /^[\w-]{43}$/.test(token) ? token : undefined;
+}
+
 const challengeCookie = (nonce: string) => `academy_google_${nonce}`;
 const loginBody = z.object({
   credential: z.string().min(1).max(16_384),
@@ -68,7 +74,7 @@ export function createAuth({
   const middleware: MiddlewareHandler<ApiEnv> = async (context, next) => {
     const path = context.req.path;
     if (path === '/api/health') return next();
-    const token = getCookie(context, sessionCookie);
+    const token = sessionToken(context);
     if (auth && token) {
       const account = await sessionAccount(db, token, now());
       if (account) {
@@ -189,7 +195,7 @@ export function createAuth({
   });
 
   routes.post('/logout', async (context) => {
-    const token = getCookie(context, sessionCookie);
+    const token = sessionToken(context);
     if (token) await db.delete(authSessions).where(eq(authSessions.tokenHash, digest(token)));
     deleteCookie(context, sessionCookie, cookieOptions(context));
     return context.json({ ok: true });

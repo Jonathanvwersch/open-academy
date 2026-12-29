@@ -27,6 +27,7 @@ import {
 } from './features/drafts/release-content.js';
 import { registerReleaseRoutes } from './features/drafts/routes.js';
 import { registerDraftTools } from './features/drafts/tools.js';
+import { createMcpNoise } from './features/mcp-noise.js';
 import { activityOption } from './features/mcp-web-option.js';
 import type { PaperFetcher } from './features/papers/fetcher.js';
 import { createPaperPdfLoader } from './features/papers/pdf-loader.js';
@@ -97,6 +98,7 @@ export function createApp(deps: {
           });
     return contentPromise;
   };
+  const noise = createMcpNoise();
   const mcpPath = '/api/mcp';
   const clock = deps.authClock ?? (() => new Date());
   const connector = { db: deps.db, origin: env.ACADEMY_MCP_ORIGIN, now: clock, ip: requestIp };
@@ -269,6 +271,7 @@ export function createApp(deps: {
             });
             return { response: await study.fetch(request), actor: identity };
           },
+          { noise },
         ),
       );
     }
@@ -292,7 +295,7 @@ export function createApp(deps: {
     }
     await next();
   });
-  registerAdminStats(app, deps.db);
+  registerAdminStats(app, deps.db, noise);
   registerAdminEvents(app, deps.db);
   registerReleaseRoutes(app, deps.db);
   if (demo) registerConnectorDiscovery(app, { ...connector, logRegistrationRejection });
@@ -338,7 +341,7 @@ export function createApp(deps: {
       // Connector authorization and enrolling from a shared course are explicit guest entry points.
       const allowCreate =
         startDemo ||
-        path === authorizePath ||
+        Boolean(context.get('connectorConsent')) ||
         (context.req.method === 'POST' && Boolean(publishedEnrollmentPage(path)));
       const requestedTimeZone = context.req.header('X-Time-Zone');
       const result = await resolve({
@@ -374,8 +377,19 @@ export function createApp(deps: {
     context.header('Server-Timing', `api;dur=${(performance.now() - started).toFixed(1)}`);
   });
 
-  app.get('/api/health', async (context) => {
+  let healthyUntil = 0;
+  let checking: Promise<void> | undefined;
+  async function checkDatabase() {
     await deps.db.execute(sql`select 1`);
+    healthyUntil = Date.now() + 60_000;
+  }
+  app.get('/api/health', async (context) => {
+    if (Date.now() >= healthyUntil) {
+      checking ??= checkDatabase().finally(() => {
+        checking = undefined;
+      });
+      await checking;
+    }
     return context.json(HealthResponseSchema.parse({ ok: true, db: true }));
   });
 
