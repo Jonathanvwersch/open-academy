@@ -46,12 +46,14 @@ export function createSessionOperation(
 // lesson may still have a saved final or quiz, so check the actual turn before closing.
 async function finishPreviousStudy(request: EngineRequest) {
   const { store, userId, timeZone } = request;
-  const [previous] = await store.listSessions(userId, {
+  const [candidate] = await store.listSessions(userId, {
     status: 'active',
     mcpOnly: true,
     limit: 1,
   });
-  if (!previous) return respond({ needsPlan: true });
+  // Replanning locks the session, so read its activities only after acquiring that lock.
+  const previous = candidate && (await store.lockSession(userId, candidate.id));
+  if (previous?.status !== 'active') return respond({ needsPlan: true });
   const activities = await store.listActivities(userId, { sessionIds: [previous.id] });
   if (activities.some((row) => row.status === 'planned' || row.status === 'in_progress')) return;
   const state = await sessionById(request, previous.id, true);

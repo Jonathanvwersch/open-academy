@@ -59,12 +59,13 @@ async function resumeStudy(
   present: (session: EngineResult) => Promise<EngineResult>,
 ): Promise<EngineResult> {
   if (started.status >= 400) return started;
-  const { finishedSessionId, completionXp, needsPlan } = started.body as {
+  const { finishedSessionId, completionXp, needsPlan, empty } = started.body as {
     finishedSessionId?: string;
     completionXp?: unknown;
     needsPlan?: boolean;
+    empty?: boolean;
   };
-  if (!needsPlan) return present(started);
+  if (!needsPlan && !empty) return present(started);
   if (completionXp)
     return {
       status: 200,
@@ -94,7 +95,9 @@ async function resumeStudy(
       const saved = await access.reviewItems?.next(undefined, reviewTopicId);
       if (saved && saved.status < 400) return saved;
     }
-    const planned = await learner.createSession({ body: { reviewTopicId }, resume: true });
+    const planned = empty
+      ? started
+      : await learner.createSession({ body: { reviewTopicId }, resume: true });
     if (planned.status >= 400) return planned;
     if (!(planned.body as { empty?: boolean }).empty) return present(planned);
     const card = await access.reviewItems?.next();

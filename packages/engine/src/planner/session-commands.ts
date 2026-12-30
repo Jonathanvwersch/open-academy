@@ -201,7 +201,13 @@ export async function createSession(
   // An automatic return must respect pauses and remain deferrable, unlike reviewNow.
   const review =
     input.requestedReviews || (input.implicitStudy && input.reviewTopicId && !state.reviewsPaused)
-      ? requestedReviewPlan(state, index, now, input.reviewTopicId)
+      ? requestedReviewPlan(
+          state,
+          index,
+          now,
+          input.reviewTopicId,
+          input.requestedReviews ? undefined : budgetMinutes,
+        )
       : undefined;
   let plan =
     review && (input.requestedReviews || review.activities.length)
@@ -285,6 +291,7 @@ function requestedReviewPlan(
   content: ContentIndex,
   now: Date,
   topicId?: string,
+  budgetMinutes = Infinity,
 ) {
   const reviewState = { ...state, focusSubjectId: undefined };
   const due = collectDueReviewCards(reviewState, content, now, undefined, new Set());
@@ -297,7 +304,8 @@ function requestedReviewPlan(
   for (const [conceptId, cards] of byDueDate) {
     if (topicId && conceptId !== topicId) continue;
     const activity = buildReviewActivityForConcept(reviewState, content, now, conceptId, cards);
-    if (activity) return { activities: [activity], reasons: [activity.reason] };
+    if (activity && activity.plannedMinutes <= budgetMinutes)
+      return { activities: [activity], reasons: [activity.reason] };
   }
   return { activities: [], reasons: [] };
 }

@@ -427,3 +427,27 @@ test('a finished standalone session gives way to unseen deck practice without an
     await back.close();
   }
 });
+
+test('an unfinished standalone lesson from yesterday falls back without creating an empty plan', async () => {
+  const { app, login, tomorrow } = setup(true);
+  const owner = await connect(app, 'allow', await login());
+  const client = await owner.open();
+  await data(client, 'get_study_progress', { view: 'plan' });
+  const { sessionId } = await data(client, 'study_topic', { topicId: 'supervised-learning' });
+  await client.close();
+  tomorrow();
+  const back = await owner.open();
+  try {
+    await data(back, 'list_courses');
+    expect(await data(back, 'get_next_activity')).toMatchObject({
+      stage: 'study_next',
+      next: 'get_started',
+    });
+    expect(await data(back, 'get_next_activity', { sessionId })).toMatchObject({
+      sessionId,
+      stage: 'lesson_walkthrough',
+    });
+  } finally {
+    await back.close();
+  }
+});
