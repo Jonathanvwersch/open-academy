@@ -174,3 +174,99 @@ test('one concurrent save wins and legacy collisions block building until positi
     await client.close();
   }
 });
+
+test('parallel saves give one format reminder per owner and series alongside one start offer', async () => {
+  const app = await server();
+  const connection = await connect(app);
+  const client = await connection.open();
+  const other = await (await connect(app)).open();
+  try {
+    const positions = [5, 1, 4, 3, 2, 6];
+    const results = await Promise.all(
+      positions.map((position) =>
+        call(client, 'save_private_lesson', { lesson: lesson(position) }),
+      ),
+    );
+    for (const result of results) expect(result.isError).not.toBe(true);
+    const steps = results.map((r) => (r.structuredContent as { nextStep?: string }).nextStep ?? '');
+    expect(steps.filter((step) => step.includes('I can set this up two ways'))).toHaveLength(1);
+    expect(steps.filter((step) => step.includes('Want to try the first lesson now?'))).toHaveLength(
+      1,
+    );
+    expect(steps[1]).toContain('Want to try the first lesson now?');
+    expect(steps[3]).toBe('');
+    expect(steps[4]).toBe('');
+    expect(steps.join('')).toContain('before any pending lesson 1 offer');
+    expect(steps.join('')).not.toMatch(/[:—–]/);
+    expect(await data(client, 'list_drafts', { seriesId: 'robotics' })).toHaveLength(6);
+    const existing = (results[0].structuredContent as { data: unknown }).data;
+    const edit = await call(client, 'save_private_lesson', { lesson: lesson(5), existing });
+    expect(edit.isError).not.toBe(true);
+    expect(edit.structuredContent).not.toHaveProperty('nextStep');
+    const retry = await call(client, 'save_private_lesson', { lesson: lesson(5) });
+    expect(retry.isError).toBe(true);
+    expect(JSON.stringify(retry.content)).not.toContain('I can set this up two ways');
+    for (const [owner, id] of [
+      [other, 'robotics'],
+      [client, 'maps'],
+    ] as const) {
+      const response = await call(owner, 'save_private_lesson', {
+        lesson: lesson(4, 'Fourth', id),
+      });
+      expect(response.structuredContent).toMatchObject({
+        nextStep: expect.stringContaining('Full course.'),
+      });
+    }
+  } finally {
+    await client.close();
+    await other.close();
+  }
+});
+
+test('explicit lessons persist without suppressing study and building only skips both offers', async () => {
+  const client = await (await connect(await server())).open();
+  try {
+    const first = await call(client, 'save_private_lesson', {
+      lesson: lesson(1),
+      learnerChoice: 'lessons',
+    });
+    expect(first.structuredContent).toMatchObject({ next: 'read_lesson' });
+    for (const args of [
+      { lesson: lesson(4) },
+      { lesson: lesson(4, 'Fourth', 'chosen'), learnerChoice: 'lessons' },
+      { lesson: lesson(4, 'Fourth', 'author'), authoringOnly: true },
+    ]) {
+      const result = await call(client, 'save_private_lesson', args);
+      expect(result.isError).not.toBe(true);
+      expect(result.structuredContent).not.toHaveProperty('nextStep');
+    }
+  } finally {
+    await client.close();
+  }
+});
+
+test('private answer checks reject ambiguous displayed options before creating or editing', async () => {
+  const client = await (await connect(await server())).open();
+  try {
+    const valid = lesson(1);
+    const broken = {
+      ...valid,
+      questions: [
+        ...valid.questions,
+        { ...valid.questions[0], options: ['A. Camera', 'B. Camera'], correctIndex: 1 },
+      ],
+    };
+    const rejected = await call(client, 'save_private_lesson', { lesson: broken });
+    expect(rejected.isError).toBe(true);
+    expect(JSON.stringify(rejected.content)).toContain('Question 2 has duplicate options');
+    expect(JSON.stringify(rejected.content)).toContain('independent reviewer');
+    expect(await data(client, 'list_drafts', {})).toEqual([]);
+    const existing = await data(client, 'save_private_lesson', { lesson: valid });
+    expect((await call(client, 'save_private_lesson', { lesson: broken, existing })).isError).toBe(
+      true,
+    );
+    expect(await data(client, 'open_draft', { id: existing.id })).toMatchObject({ revision: 1 });
+  } finally {
+    await client.close();
+  }
+});

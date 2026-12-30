@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { type EngineLearner, relinkSkillDiagnostic } from '@open-academy/engine';
 import { screenChoices } from '@open-academy/engine/api';
 import { parseCourses } from '@open-academy/engine/node';
-import { and, eq, inArray, sql } from 'drizzle-orm';
+import { and, eq, inArray } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js';
@@ -14,11 +14,20 @@ import {
   formatValidationIssues,
   savedCourseIssues,
 } from './course-issues.js';
-import { checkPosition, DraftError, seriesForBuild } from './draft-conflicts.js';
+import {
+  checkPosition,
+  claimCourseReminder,
+  DraftError,
+  seriesForBuild,
+} from './draft-conflicts.js';
 import { listDrafts } from './draft-list.js';
 import { guestPublishMessage } from './guest-access.js';
 import { refreshSeriesSkills, skillDiagnostics, snapshot } from './lesson-diagnostics.js';
-import { privateLessonChoices, resolvePrivateLessonOption } from './private-lesson-choice.js';
+import {
+  checkPrivateAnswers,
+  gradePrivateAnswer,
+  privateLessonChoices,
+} from './private-lesson-choice.js';
 import {
   duePrivateLessons,
   privateLessonDueAt,
@@ -31,14 +40,14 @@ import {
   seriesPassGuidance,
 } from './private-series-handoff.js';
 import { readDraft } from './read-draft.js';
-import type { fileChanges } from './schemas.js';
+import { saveDraft } from './save-draft.js';
 import {
+  type fileChanges,
   invalidPackFilePathMessage,
   invalidPackFilePaths,
   pack,
   privateLesson,
 } from './schemas.js';
-import { updatedMarker } from './study-marker.js';
 
 export { DraftError } from './draft-conflicts.js';
 
@@ -83,40 +92,6 @@ export function draftLibrary({
     if (!draft) throw new DraftError('Draft unavailable.');
     return draft;
   }
-  async function save(
-    kind: 'lesson' | 'course',
-    name: string,
-    document: unknown,
-    id?: string,
-    revision?: number,
-    studyStart: typeof courseDrafts.$inferSelect.studyStart = null,
-    writer: Pick<Database, 'insert' | 'update'> = db,
-  ) {
-    const fields = { kind, title: name, document };
-    const rows = id
-      ? await writer
-          .update(courseDrafts)
-          .set({
-            ...fields,
-            revision: (revision ?? 0) + 1,
-            // An answer can clear the marker without changing the draft revision.
-            ...(kind === 'lesson'
-              ? {
-                  studyStart: sql`case when ${courseDrafts.studyStart} is not null then ${updatedMarker(courseDrafts.studyStart, studyStart ?? {})} end`,
-                }
-              : { attempts: 0, dueAt: null, studyStart }),
-          })
-          .where(
-            and(own(id), eq(courseDrafts.kind, kind), eq(courseDrafts.revision, revision ?? 0)),
-          )
-          .returning({ id: courseDrafts.id, revision: courseDrafts.revision })
-      : await writer
-          .insert(courseDrafts)
-          .values({ ...fields, userId, studyStart })
-          .returning({ id: courseDrafts.id, revision: courseDrafts.revision });
-    if (!rows[0]) throw new DraftError('Reopen the draft to get its current revision.');
-    return rows[0];
-  }
   async function saveGeneratedCourse(title: string, files: Record<string, string>) {
     checkPackSize(files);
     // Bound each file only after the aggregate limit check, so oversized series still fail as before.
@@ -127,7 +102,7 @@ export function draftLibrary({
       throw new DraftError(
         'The lesson material did not pass course validation. Check the source lessons before building again.',
       );
-    return save('course', title, { title, files });
+    return saveDraft(db, userId, 'course', title, { title, files });
   }
   async function preview(id: string) {
     const draft = await get(id);
@@ -208,7 +183,9 @@ export function draftLibrary({
       id?: string,
       revision?: number,
       authoringOnly?: boolean,
+      choice?: 'lessons',
     ) {
+      checkPrivateAnswers(lesson.questions);
       if (id && (!lesson.series || !lesson.diagnosticId)) {
         const draft = await get(id);
         if (draft.kind === 'lesson' && draft.revision === revision) {
@@ -232,10 +209,25 @@ export function draftLibrary({
       }
       const series = lesson.series;
       const start = { ...series, authoringOnly };
-      if (!series) return save('lesson', lesson.title, lesson, id, revision, start);
+      if (!series)
+        return {
+          ...(await saveDraft(db, userId, 'lesson', lesson.title, lesson, id, revision, start)),
+          remind: false,
+        };
       return db.transaction(async (tx) => {
         await checkPosition(tx, userId, series, id);
-        return save('lesson', lesson.title, lesson, id, revision, start, tx);
+        const saved = await saveDraft(
+          tx,
+          userId,
+          'lesson',
+          lesson.title,
+          lesson,
+          id,
+          revision,
+          start,
+        );
+        const remind = await claimCourseReminder(tx, userId, series, choice, authoringOnly);
+        return { ...saved, remind };
       });
     },
     async answer(
@@ -254,10 +246,7 @@ export function draftLibrary({
       const question = lesson.questions[draft.attempts % lesson.questions.length];
       if (dontRemember && draft.attempts < lesson.questions.length)
         throw new DraftError('Use dontRemember only when reviewing a completed private lesson.');
-      const selected =
-        option === undefined ? undefined : resolvePrivateLessonOption(question.options, option);
-      if (selected && 'error' in selected) throw new DraftError(selected.error);
-      const correct = selected?.index === question.correctIndex;
+      const correct = option !== undefined && gradePrivateAnswer(question, option);
       const advances = correct || dontRemember;
       const finished = advances && attempt % lesson.questions.length === 0;
       // A retry can recover a wrong option. A forgotten answer advances without recovery.
@@ -389,7 +378,16 @@ export function draftLibrary({
           authoringOnly = current?.marker?.authoringOnly;
         }
         const marker = authoringOnly ? { authoringOnly } : issues.length ? null : {};
-        const saved = await save('course', name, { title: name, files }, id, revision, marker, tx);
+        const saved = await saveDraft(
+          tx,
+          userId,
+          'course',
+          name,
+          { title: name, files },
+          id,
+          revision,
+          marker,
+        );
         return { ...saved, authoringOnly, issues, nextStep: courseDraftNextStep(issues, author) };
       });
     },

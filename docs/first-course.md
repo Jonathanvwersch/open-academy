@@ -4,6 +4,15 @@ A course pack is a folder of topics, lessons and practice questions. You can wri
 
 ## Build through the MCP connection
 
+Give one-off explanations and single quick lessons immediately without asking about format. If they want to learn a subject properly or the plan needs more than 3 lessons, ask once before building and wait. Skip the question if they already chose. Respect their choice. For several big subjects, suggest one course on their top priority, teaching its first lesson now with consent and adding the others later. Skip study offers when building only. Recommend the course by default. Replace `<topic>` with their subject.
+
+> I can set this up two ways.
+> Quick lesson. Ready in seconds, and you can start right now. Good for trying a topic out.
+> Full course. Takes a few minutes to build. It teaches things in the right order, double-checks the answers, tracks your progress and brings things back for review so you remember them. You can share it too.
+> For learning `<topic>` properly, I'd go with the course. Which would you like? You can always turn a quick lesson into a course later.
+
+If they choose lessons, pass `learnerChoice` set to `lessons` on each series save with `save_private_lesson`. Use `build_from_lesson` if they later want a course. For a course, continue below.
+
 1. Read `academy://guides/build-a-course` or call `read_course_authoring_guide` when the client cannot read MCP resources. Agree on the learner’s goal, what they already know, how much time they can spend, and when they want to finish. Ask whether they want spaced reviews after studying. Reuse details they already gave you. If a skill diagnostic was already run, its 0–5 map is the starting knowledge. Go light on or skip sub-skills at 4 or 5, teach the weaker ones, and keep those topic links so placement does not test them again. If they ask for a short course, ask what “short” means to them.
 2. Propose an outline that fits the budget, including time to practice and take a final quiz. For an hour today, pick one outcome and teach it in a single sitting. For a week, use the learner’s available days and time per day to pace the work. If they want a one-off course without spaced reviews, teach it in chat with worked examples, practice questions, and a final quiz. Skip enrollment and review scheduling for that path. Saved Academy course enrollments use the review scheduler. Ask for feedback on the outline before drafting.
 3. After drafting a course, lesson, deck or flashcards, have your AI app run an independent review before saving or previewing. Give the draft to a reviewer subagent if available. Otherwise do a separate review yourself. Check facts, every correct and accepted answer, wrong options, hints that give away answers, notation and language rules. Fix any problems first.

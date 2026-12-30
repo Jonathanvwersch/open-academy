@@ -22,7 +22,7 @@ export const guestServerInstructions = [
   reviewDraft,
   reviewChecklist,
   'Reading does not save progress. Relay review disclosures. For stop reviews call update_study_settings with reviewsEnabled false.',
-  'Offer sign_up after answering or to save. A guest study connection can save course drafts. Use read_course_authoring_guide first.',
+  'Offer sign_up to save. A guest study connection can save course drafts. Use read_course_authoring_guide first.',
   publishingGuidance,
   feedbackGuidance,
 ].join(' ');
@@ -55,6 +55,7 @@ export const studyServerInstructions = [
   reviewDraft,
   reviewChecklist,
   'Show maps and level changes. Follow teachFirst and teachingMode. Set study time or quizTimeMultiplier via update_study_settings. Keep active deadlines.',
+  'For several subjects suggest one priority course now and the others later.',
   tutoringMemoryGuidance,
   coursesAndLessons,
   feedbackGuidance,

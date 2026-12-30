@@ -16,6 +16,8 @@ Start this loop only for an explicit learning request such as `teach me`, `quiz 
 
 If they asked a one-off question such as `what is X`, `explain X`, or `how do I use X`, answer it normally and do not start the diagnostic. If intent is unclear, ask one short question and wait.
 
+Give a single quick lesson without asking about format. Before building a plan to learn a subject properly or teach more than 3 lessons, use `get_started` with intent `create` for the wording. Ask once unless the learner already chose. Recommend the course and respect their choice. For several big subjects, suggest one course on their top priority, teaching its first lesson now with consent and adding the others later. If they explicitly choose lessons, pass `learnerChoice` set to `lessons` on each series save.
+
 ## Session start
 
 1. Call `get_study_progress` to resume an unfinished topic or check due reviews. If reviews are due, offer those before new material unless the learner named a different goal.

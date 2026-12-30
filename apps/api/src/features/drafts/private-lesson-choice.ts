@@ -1,4 +1,7 @@
 import { optionText } from '@open-academy/engine/api';
+import { reviewDraft } from '../authoring-review.js';
+import { DraftError } from './draft-conflicts.js';
+
 export interface PrivateLessonChoice {
   id: string;
   label: string;
@@ -43,4 +46,33 @@ function rejection(choices: readonly PrivateLessonChoice[]): string {
   const letters = choices.map((choice) => choice.label).join(', ');
   const last = Math.max(0, choices.length - 1);
   return `Choose an option by its id (${ids}), its display letter (${letters}), or its 0-based index (0-${last}).`;
+}
+
+type PrivateQuestion = { options: string[]; correctIndex: number };
+
+export function gradePrivateAnswer(question: PrivateQuestion, token: string | number) {
+  const answer = resolvePrivateLessonOption(question.options, token);
+  if ('error' in answer) throw new DraftError(answer.error);
+  return answer.index === question.correctIndex;
+}
+
+export function checkPrivateAnswers(questions: PrivateQuestion[]) {
+  for (const [index, question] of questions.entries()) {
+    const choices = privateLessonChoices(question.options);
+    const seen = new Set<string>();
+    for (const [position, choice] of choices.entries()) {
+      const text = choice.text.normalize('NFC').trim();
+      if (seen.has(text))
+        throw new DraftError(
+          `Question ${index + 1} has duplicate options after removing labels. Give each option distinct text. ${reviewDraft}`,
+        );
+      seen.add(text);
+      for (const token of [choice.id, choice.label, position]) {
+        if (gradePrivateAnswer(question, token) !== (position === question.correctIndex))
+          throw new DraftError(
+            `Question ${index + 1} failed grading. Check the correct option and distractors. ${reviewDraft}`,
+          );
+      }
+    }
+  }
 }

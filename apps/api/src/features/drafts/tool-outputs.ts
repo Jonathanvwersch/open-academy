@@ -9,7 +9,7 @@ export class DraftResponse {
     readonly option: { webOption?: string } = {},
     readonly metadata?:
       | ReturnType<typeof draftPage>['metadata']
-      | { next: string; arguments: Record<string, string>; nextStep: string },
+      | { next?: string; arguments?: Record<string, string>; nextStep: string },
   ) {}
 }
 

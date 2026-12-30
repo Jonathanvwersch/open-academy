@@ -1,11 +1,7 @@
 import { and, eq, sql } from 'drizzle-orm';
 import type { Database } from '../db/client.js';
-import {
-  courseEnrollments,
-  mcpCourseMentions,
-  sessionActivities,
-  studySessions,
-} from '../db/schema.js';
+import { courseEnrollments, sessionActivities, studySessions } from '../db/schema.js';
+import { claimMention } from './mcp-course-mention.js';
 
 type Access = { db: Database; userId: string };
 
@@ -21,21 +17,12 @@ export async function lessonOption(
   { id, revision }: { id: string; revision: number },
   seriesId?: string,
 ) {
-  const mention = seriesId ? await claim(access, `series/${seriesId}`) : revision === 1;
+  const mention = seriesId ? await claimMention(access, `series/${seriesId}`) : revision === 1;
   return mention ? note(origin, `/courses?item=${id}`, 'this lesson') : {};
 }
 
-async function claim({ db, userId }: Access, courseKey: string) {
-  const rows = await db
-    .insert(mcpCourseMentions)
-    .values({ userId, courseKey })
-    .onConflictDoNothing()
-    .returning({ key: mcpCourseMentions.courseKey });
-  return rows.length > 0;
-}
-
 export async function publishOption(access: Access, origin: string, id: string, revision: number) {
-  return (await claim(access, `draft/${id}`))
+  return (await claimMention(access, `draft/${id}`))
     ? note(origin, `/api/course-releases/${id}/${revision}`, 'this published course')
     : {};
 }
@@ -60,7 +47,7 @@ export async function activityOption(access: Access, origin: string, activityId:
   if (!course) return {};
   // All revisions of a published draft share the author's original introduction.
   const key = course.id.replace(/^published-([0-9a-f-]{36})-\d+--.*$/, 'draft/$1');
-  return (await claim(access, key))
+  return (await claimMention(access, key))
     ? note(origin, `/courses/${encodeURIComponent(course.id)}`, 'this course')
     : {};
 }
