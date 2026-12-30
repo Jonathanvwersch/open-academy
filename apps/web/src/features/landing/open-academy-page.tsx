@@ -80,7 +80,7 @@ export function OpenAcademyPage() {
                 ].map(([title, description]) => (
                   <div key={title}>
                     <h3 className="font-heading text-2xl">{title}</h3>
-                    <p className="mt-2 text-lg leading-relaxed text-(--landing-muted)">
+                    <p className="mt-2 text-lg leading-relaxed text-(--landing-muted) max-md:text-balance">
                       {description}
                     </p>
                   </div>
