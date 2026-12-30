@@ -119,6 +119,9 @@ test('batch validation and skill links are scoped to the learner', async () => {
     });
     expect(missingMap.isError).toBe(true);
     expect(JSON.stringify(missingMap.content)).toContain('diagnosticId');
+    expect(missingMap.content[0]).toMatchObject({
+      text: expect.stringMatching(/skillId.*diagnosticId.*save_review_items \{items\}/),
+    });
     expect((await call(other, 'save_review_items', { items: [linked] })).isError).toBe(true);
     expect(
       (

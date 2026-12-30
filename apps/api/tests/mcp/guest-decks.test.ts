@@ -60,6 +60,27 @@ async function browser(cookie = '') {
   };
 }
 
+test('invalid guest cards explain field corrections before creating a session', async () => {
+  const guest = await browser();
+  try {
+    const result = await call(guest.client, 'save_review_items', {
+      deckTitle: 'Mine',
+      items: [
+        { prompt: 'Hello', answer: 'Hi', skillId: 'greet', cardType: 'cloze', sentence: 'Hi' },
+      ],
+    });
+    expect(result.isError).toBe(true);
+    expect(result.content[0]).toMatchObject({
+      text: expect.stringMatching(
+        /skillId.*diagnosticId.*___ blank.*4 to 12 words.*save_review_items \{deckTitle, items\}/,
+      ),
+    });
+    expect(guest.cookie()).toBe('');
+  } finally {
+    await guest.client.close();
+  }
+});
+
 test('empty public activity calls resume only a single owned deck', async () => {
   const guest = await browser();
   const { client } = guest;

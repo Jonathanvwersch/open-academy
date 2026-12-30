@@ -1,6 +1,22 @@
 import { z } from 'zod';
 import { chooseGuestDeck } from './guest-deck-guidance.js';
 
+// Keep corrections specific to the failed fields without echoing SDK prose or submitted values.
+function reviewItemGuidance(message: string, study: boolean) {
+  const retry = study
+    ? 'Call save_review_items {items} with one to ten prompt and answer pairs.'
+    : 'Call save_review_items {deckId, items} for a started deck or save_review_items {deckTitle, items} for a custom deck. Include one to ten prompt and answer pairs.';
+  const hints = [];
+  if (message.includes('diagnosticId') || message.includes('skillId'))
+    hints.push(
+      'For each card with a skillId, include the matching diagnosticId from save_skill_diagnostic.',
+    );
+  if (message.includes('cloze card')) hints.push('Use exactly one ___ blank for a cloze card.');
+  if (message.includes('sentence of 4 to 12 words'))
+    hints.push('Use a complete sentence of 4 to 12 words on one line.');
+  return [...hints, retry].join(' ');
+}
+
 export function inputGuidance(
   name: string,
   schema: z.ZodObject | undefined,
@@ -29,9 +45,15 @@ export function inputGuidance(
     case 'submit_answer':
       return 'Copy the exact target from the current question and call submit_answer {target, answer} with the learner’s response.';
     case 'save_review_items':
-      return study
-        ? 'Call save_review_items {items} with one to ten prompt and answer pairs.'
-        : 'Call save_review_items {deckId, items} for a started deck or save_review_items {deckTitle, items} for a custom deck. Include one to ten prompt and answer pairs.';
+      return reviewItemGuidance(message, study);
+    case 'save_private_lesson':
+      if (message.includes('option index'))
+        return 'Set correctIndex to an option index starting at zero, then call save_private_lesson {lesson}.';
+      break;
+    case 'update_skill_evidence':
+      if (message.includes('kebab-case'))
+        return 'Use lowercase kebab-case for skillIds, then call update_skill_evidence {diagnosticId, probes}.';
+      break;
     case 'answer_private_lesson':
       return 'Use the current question from open_draft and call answer_private_lesson {id, revision, attempt, option} with the learner’s choice.';
     case 'end_session':
