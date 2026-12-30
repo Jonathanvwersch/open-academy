@@ -7,10 +7,12 @@ import type {
 import { z } from 'zod';
 import { presentLessonQuiz } from './lesson-quiz-turn.js';
 import { answerPlacementTurn } from './placement-turn.js';
+import { lessonSelector } from './read-public-lesson.js';
 import { lessonCheckTurn, presentQuiz, sessionTurn } from './study-activity.js';
 import { resumeAfterSavedAnswer } from './tutoring.js';
 
-const id = z.string().min(1).max(256).describe('Exact ID supplied with the question.');
+const id = lessonSelector.describe('Exact ID supplied with the question.');
+const answerId = z.string().min(1).max(256).describe('Exact ID supplied with the question.');
 const rowId = z.uuid().describe('Copy unchanged from the current target.');
 const lesson = { conceptId: id, activityId: rowId };
 export const lessonProblem = z.strictObject({
@@ -78,14 +80,14 @@ export const target = z.discriminatedUnion('kind', [
 const answerSchema = z.union([
   z.string().max(8000),
   z.number(),
-  z.array(id).max(100),
+  z.array(answerId).max(100),
   z.strictObject({
     text: z
       .string()
       .max(8000)
       .describe('The learner’s original explanation. Include metCriteria on the first call.'),
     metCriteria: z
-      .array(id)
+      .array(answerId)
       .max(100)
       .optional()
       .describe(
@@ -94,7 +96,7 @@ const answerSchema = z.union([
   }),
   z.strictObject({
     line: z.int().positive().describe('One-based line containing the problem.'),
-    fixId: id,
+    fixId: answerId,
   }),
 ]);
 const submission = z.union([

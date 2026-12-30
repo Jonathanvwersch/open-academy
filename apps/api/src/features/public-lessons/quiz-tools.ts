@@ -3,10 +3,11 @@ import { z } from 'zod';
 import { idempotentUpdate, read, update } from '../mcp-tool-annotations.js';
 import { presentLessonQuiz } from './lesson-quiz-turn.js';
 import { presentLessonQuizPass } from './quiz-pass-handoff.js';
+import { lessonSelector } from './read-public-lesson.js';
 import { presentQuiz } from './study-activity.js';
 import type { studyTool } from './study-tool-registry.js';
 
-const conceptId = z.string().min(1).max(256).describe('Exact conceptId from the lesson activity.');
+const conceptId = lessonSelector.describe('Exact conceptId from the lesson activity.');
 const activityId = z
   .uuid()
   .describe('Activity ID from get_next_activity for this offer or lesson.');

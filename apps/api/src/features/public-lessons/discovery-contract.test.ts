@@ -297,13 +297,13 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
     expect(signedIn.instructions).toEqual(full.instructions);
     expect(full.list.tools).toHaveLength(66);
     expect(checkDiscovery(full, studyToolNames, true)).toEqual({
-      result: mode === 'legacy' ? 412_669 : 412_814,
-      tools: 412_659,
+      result: mode === 'legacy' ? 412_237 : 412_382,
+      tools: 412_227,
       instructions: 5_881,
     });
     for (const [access, names, count, bytes] of [
-      ['guest', guestToolNames, 53, 374_468],
-      ['signed-in', signedInToolNames, 57, 386_206],
+      ['guest', guestToolNames, 53, 374_068],
+      ['signed-in', signedInToolNames, 57, 385_806],
     ] as const) {
       const filtered = await discover(access, mode);
       expect(filtered.list.tools).toHaveLength(count);

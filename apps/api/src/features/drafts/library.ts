@@ -377,16 +377,21 @@ export function draftLibrary({
       }
       checkPackSize(files);
       const issues = await savedCourseIssues(files);
-      authoringOnly ??= existing?.studyStart?.authoringOnly;
-      const saved = await save(
-        'course',
-        name,
-        { title: name, files },
-        id,
-        revision,
-        authoringOnly ? { authoringOnly } : issues.length ? null : {},
-      );
-      return { ...saved, authoringOnly, issues, nextStep: courseDraftNextStep(issues, author) };
+      // Publication can change the preference without advancing the revision.
+      // Validate first, then lock only for the preference read and revision-checked write.
+      return db.transaction(async (tx) => {
+        if (id && authoringOnly === undefined) {
+          const [current] = await tx
+            .select({ marker: courseDrafts.studyStart })
+            .from(courseDrafts)
+            .where(own(id))
+            .for('update');
+          authoringOnly = current?.marker?.authoringOnly;
+        }
+        const marker = authoringOnly ? { authoringOnly } : issues.length ? null : {};
+        const saved = await save('course', name, { title: name, files }, id, revision, marker, tx);
+        return { ...saved, authoringOnly, issues, nextStep: courseDraftNextStep(issues, author) };
+      });
     },
     async previewCourse(id: string, topicId?: string) {
       const draft = await get(id);

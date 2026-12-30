@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { eq } from 'drizzle-orm';
-import { afterAll, expect, test } from 'vitest';
+import { afterAll, expect, test, vi } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
@@ -13,8 +13,11 @@ import {
   courseReleases,
   lessonRuns,
   mcpGrants,
+  reviewCards,
   users,
 } from '../../src/db/schema.js';
+import * as validation from '../../src/features/drafts/course-issues.js';
+import { draftLibrary } from '../../src/features/drafts/library.js';
 import { repositoryPath } from '../../src/paths.js';
 import { createTestGoogle } from '../auth/google-fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
@@ -193,6 +196,34 @@ test('a guest can draft a course and keep it after a first sign-in', async () =>
       const shared = await data(client, 'publish_course', { ...authorOnly, confirmPublish: true });
       expect(shared.nextStep).not.toContain('Want to');
       expect(shared).not.toHaveProperty('next');
+
+      // Commit publication after the editor reads the files but before it writes.
+      const publisher = draftLibrary({
+        db,
+        userId: guestConnection.userId,
+        author: true,
+        now: () => new Date(),
+      });
+      const check = validation.savedCourseIssues;
+      using duringEdit = vi.spyOn(validation, 'savedCourseIssues');
+      let existing = authorOnly;
+      for (const skip of [false, true]) {
+        duringEdit.mockImplementationOnce(async (files) => {
+          await publisher.publish(existing.id, existing.revision, skip);
+          return check(files);
+        });
+        existing = await data(client, 'save_course_draft', {
+          existing,
+          title: 'For students',
+          files: {},
+        });
+        expect(existing.next).toBe(skip ? undefined : 'read_lesson');
+        const [row] = await db
+          .select({ start: courseDrafts.studyStart })
+          .from(courseDrafts)
+          .where(eq(courseDrafts.id, existing.id));
+        expect(Boolean(row.start?.authoringOnly)).toBe(skip);
+      }
       expect(approval.approvalUrl).toContain(`/preview/${saved.revision}`);
     } finally {
       await client.close();
@@ -283,6 +314,29 @@ test('release reads preserve long IDs and only activity within the selected cour
     expect((await call(client, 'get_started')).structuredContent).not.toHaveProperty(
       'reviewSummary.ready',
     );
+    const turn = await data(client, 'study_topic', {
+      topicId: lessonId,
+      returnCourse: enrolled.courseId,
+      lessonMode: 'check',
+    });
+    expect(turn.target).toMatchObject({ conceptId: lessonId, kind: 'lesson' });
+    const resumed = await data(client, 'get_next_activity', {
+      sessionId: turn.sessionId,
+      lessonMode: 'check',
+    });
+    expect(resumed.target).toEqual(turn.target);
+    await data(client, 'submit_answer', { target: turn.target, answer: 'a' });
+    await db
+      .update(reviewCards)
+      .set({ dueAt: new Date(0) })
+      .where(eq(reviewCards.userId, userId));
+    const review = await data(client, 'get_next_activity', {
+      reviewNow: true,
+      reviewTopicId: lessonId,
+    });
+    expect(review.kind).toBe('review');
+    expect(review.target.exerciseId.length).toBeGreaterThan(256);
+    await data(client, 'submit_answer', { target: review.target, answer: 'a' });
   } finally {
     await client.close();
   }
