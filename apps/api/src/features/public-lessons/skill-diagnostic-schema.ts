@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { limitIssueText } from './input-issues.js';
 
 const skillId = z
   .string()
@@ -96,15 +97,7 @@ export function formatDiagnosticIssues(error: z.ZodError): string {
 function diagnosticIssueText(issue: z.ZodIssue): string {
   const path = issue.path.map(String).join('.');
   const parts = issue.path.map(String);
-  if (issue.code === 'unrecognized_keys') {
-    const keys =
-      'keys' in issue && Array.isArray(issue.keys)
-        ? issue.keys.filter((key): key is string => typeof key === 'string')
-        : [];
-    return keys.length
-      ? `Remove unrecognized ${keys.length === 1 ? 'key' : 'keys'} ${keys.join(', ')}.`
-      : 'Remove unrecognized keys.';
-  }
+  if (issue.code === 'unrecognized_keys') return 'Remove unrecognized keys.';
   const limit = limitIssueText(issue, path);
   if (limit) return limit;
   if (parts.includes('topic')) {
@@ -149,28 +142,4 @@ function diagnosticIssueText(issue: z.ZodIssue): string {
 function namedPath(parts: string[], ...names: string[]): string {
   const index = parts.findIndex((part) => names.includes(part));
   return index >= 0 ? parts.slice(0, index + 1).join('.') : parts.join('.') || names[0] || 'field';
-}
-
-function limitIssueText(issue: z.ZodIssue, path: string): string | undefined {
-  const field = path || 'input';
-  const origin = 'origin' in issue ? issue.origin : undefined;
-  if (issue.code === 'too_big' && 'maximum' in issue) {
-    if (origin === 'array') {
-      return `${field} must list at most ${String(issue.maximum)} ${Number(issue.maximum) === 1 ? 'item' : 'items'}.`;
-    }
-    if (origin === 'string') {
-      return `${field} must be at most ${String(issue.maximum)} characters.`;
-    }
-    return `${field} must be at most ${String(issue.maximum)}.`;
-  }
-  if (issue.code === 'too_small' && 'minimum' in issue) {
-    if (origin === 'array') {
-      return `${field} must list at least ${String(issue.minimum)} ${Number(issue.minimum) === 1 ? 'item' : 'items'}.`;
-    }
-    if (origin === 'string' && Number(issue.minimum) <= 1) return `${field} is required.`;
-    if (origin === 'string') {
-      return `${field} must be at least ${String(issue.minimum)} characters.`;
-    }
-    return `${field} must be at least ${String(issue.minimum)}.`;
-  }
 }

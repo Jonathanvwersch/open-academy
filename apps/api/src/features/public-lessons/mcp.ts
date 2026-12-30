@@ -34,7 +34,7 @@ import { registerSignUpTool } from './sign-up.js';
 import { registerSkillTools } from './skill-tools.js';
 import { firstAction } from './starter-guidance.js';
 import type { StudyAccess } from './study-activity.js';
-import { configureToolDiscovery, filterStudyDiscovery } from './study-discovery.js';
+import { filterStudyDiscovery } from './study-discovery.js';
 import { registerTutoringMemoryTools } from './study-memory-tools.js';
 import { registerStudyTools } from './study-tools.js';
 import { enrichUnknownToolResponse } from './tool-not-found.js';
@@ -143,8 +143,7 @@ export function createPublicLessonsMcp(
           },
         },
       );
-      const discovery = filterStudyDiscovery(server, signedIn, filtered);
-      configureToolDiscovery(server, toolNames, Boolean(study), discovery.visible);
+      const discovery = filterStudyDiscovery(server, signedIn, filtered, Boolean(study), toolNames);
       const security = {
         securitySchemes: study ? [{ type: 'oauth2', scopes: ['study'] }] : [{ type: 'noauth' }],
       };

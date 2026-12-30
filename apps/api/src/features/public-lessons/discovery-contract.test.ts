@@ -279,8 +279,8 @@ test.each(['legacy', { pin: '2026-07-28' }] as const)(
   '/api/mcp keeps all public tools and hints only get_started (%j)',
   async (mode) => {
     expect(checkDiscovery(await discover('public', mode), publicToolNames, false)).toEqual({
-      result: mode === 'legacy' ? 31_081 : 31_226,
-      tools: 31_071,
+      result: mode === 'legacy' ? 31_124 : 31_269,
+      tools: 31_114,
       instructions: 2_366,
     });
   },
@@ -360,7 +360,7 @@ test('the SDK validates hidden tool inputs and rejects malformed learner output'
     expect(invalid.content).toMatchObject([{ text: expect.not.stringMatching(/[:—]/) }]);
     expect(invalid).toMatchObject({
       isError: true,
-      content: [{ text: expect.stringContaining('Invalid arguments for tool set_quiz_time') }],
+      content: [{ text: expect.stringContaining('Call set_quiz_time {multiplier}') }],
     });
     expect(saveSettings).not.toHaveBeenCalled();
     expect(await call(2)).toMatchObject({

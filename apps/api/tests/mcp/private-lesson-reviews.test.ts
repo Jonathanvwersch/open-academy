@@ -32,6 +32,44 @@ function textOf(result: { content: unknown }) {
   return content[0]?.text ?? '';
 }
 
+test('invalid option indexes and skill IDs retain their corrections', async () => {
+  const app = createApp({
+    db,
+    content: await content,
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+  });
+  const client = await (await connect(app)).open();
+  try {
+    const invalidLesson = await call(client, 'save_private_lesson', {
+      lesson: {
+        ...lessonBody,
+        title: 'x'.repeat(161),
+        questions: [
+          { ...lessonBody.questions[0], correctIndex: 4 },
+          { ...lessonBody.questions[0], feedback: undefined },
+        ],
+        'secret:field—name': 'sensitive-value',
+      },
+    });
+    expect(invalidLesson.isError).toBe(true);
+    expect(textOf(invalidLesson)).toMatch(/lesson.title.*160 characters/);
+    expect(textOf(invalidLesson)).toContain('lesson.questions.1.feedback');
+    expect(textOf(invalidLesson)).not.toMatch(
+      /secret|private$|[:—]|Invalid input|validation error/,
+    );
+    expect(textOf(invalidLesson)).toMatch(/correctIndex.*zero.*save_private_lesson/);
+    const invalidProbe = await call(client, 'update_skill_evidence', {
+      diagnosticId: crypto.randomUUID(),
+      probes: [{ skillIds: ['Bad ID'], demonstrates: 1, result: 'correct', help: 'none' }],
+    });
+    expect(invalidProbe.isError).toBe(true);
+    expect(textOf(invalidProbe)).toMatch(/kebab-case.*skillIds.*update_skill_evidence/);
+  } finally {
+    await client.close();
+  }
+});
+
 test('missed private lesson answers stay on the question and are due the next morning', async () => {
   let now = new Date('2026-06-01T22:40:00Z');
   const app = createApp({

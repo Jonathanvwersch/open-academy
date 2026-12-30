@@ -91,10 +91,37 @@ test('guests discover 53 tools and all 65 original study names resolve through t
       expect(result.structuredContent, name).toBeDefined();
     } else {
       // Require the tool's own validation or domain error, never a generic failure.
-      const error = domainErrors[name] ?? `Invalid arguments for tool ${name}.`;
+      const error = domainErrors[name] ?? `${name} {`;
       expect(result.isError, name).toBe(true);
       expect(result.content[0], name).toMatchObject({ text: expect.stringContaining(error) });
     }
+  }
+});
+
+test('study calls with missing required fields name the retry without SDK errors', async () => {
+  env.ACADEMY_MCP_FILTERED_DISCOVERY = false;
+  const client = await openGuest();
+  const { tools } = await client.listTools();
+  for (const { name, inputSchema } of tools) {
+    if (!inputSchema.required?.length) continue;
+    const result = await call(client, name);
+    expect(result.isError, name).toBe(true);
+    expect(result.content[0], name).toMatchObject({ text: expect.stringContaining(`${name} {`) });
+    expect(result.content[0], name).toMatchObject({
+      text: expect.not.stringMatching(/[:—]|validation error|Invalid arguments|Invalid input/),
+    });
+  }
+  const invalidEnd = await call(client, 'end_session', { sessionId: 'bad' });
+  expect(invalidEnd.isError).toBe(true);
+  expect(invalidEnd.content[0]).toMatchObject({
+    text: expect.stringMatching(
+      /end_session \{sessionId\}.*course or standalone.*end_session \{\}.*chat topics, private lessons or decks/,
+    ),
+  });
+  for (const name of ['get_next_activity', 'next_activity']) {
+    const result = await call(client, name, { sessionId: 'bad' });
+    expect(result.isError).toBe(true);
+    expect(result.content[0]).toMatchObject({ text: expect.stringContaining(`Call ${name} {}`) });
   }
 });
 

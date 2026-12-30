@@ -4,8 +4,8 @@ import { z } from 'zod';
 import { reviewChecklist, reviewDraft } from '../authoring-review.js';
 import { idempotentUpdate, idempotentWrite, read, update, write } from '../mcp-tool-annotations.js';
 import { deckTrial } from '../review-output.js';
-import { deckId, deckOutputs, filters, startDeck, starterCard } from './decks.js';
-import { guestDeckHint, missingGuestSession } from './guest-deck-guidance.js';
+import { deckOutputs, filters, startDeck, starterCard } from './decks.js';
+import { chooseGuestDeck, guestDeckHint, missingGuestSession } from './guest-deck-guidance.js';
 import { type learnerReviewItems, saveReviewItems } from './review-items.js';
 
 type Reviews = ReturnType<typeof learnerReviewItems>;
@@ -29,7 +29,7 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
       reviews: Reviews,
       args: z.output<T>,
       service?: import('../review-summary.js').ReviewService,
-    ) => Promise<EngineResult>,
+    ) => Promise<EngineResult | string>,
   ) {
     server.registerTool(
       name,
@@ -46,6 +46,8 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
           const input = args as z.output<T>;
           const allowCreate = typeof create === 'function' ? create(input) : create;
           const guest = await resolve?.(allowCreate);
+          if (!guest && name === 'get_next_activity')
+            return error(`${missingGuestSession} ${chooseGuestDeck}`);
           if (!guest)
             return error(
               allowCreate
@@ -53,6 +55,7 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
                 : missingGuestSession,
             );
           const raw = await run(guest.reviews, input, guest.service);
+          if (typeof raw === 'string') return error(raw);
           const result = guest.service ? await guest.service.finish(name, args, raw) : raw;
           const body = result.body as Record<string, unknown>;
           const response = guest.created ? { ...body, hint: guestDeckHint } : body;
@@ -108,22 +111,18 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
     'save_review_items',
     'Save flashcards',
     `Use when adding cards with deckId or creating a custom deck with deckTitle. Returns the deck ID, count and due date. Do not use when saving notes. ${reviewDraft} ${reviewChecklist}`,
-    saveReviewItems,
+    saveReviewItems.refine(({ deckId, deckTitle }) => Boolean(deckId) !== Boolean(deckTitle)),
     z.object({ deckId: z.string(), saved: z.number(), dueAt: z.string() }),
     write,
     ({ deckTitle, deckId }) => Boolean(deckTitle && !deckId),
-    async (reviews, args) =>
-      args.deckId || args.deckTitle
-        ? reviews.save(args)
-        : { status: 400, body: { error: 'Choose a deckId or deckTitle.' } },
+    (reviews, args) => reviews.save(args),
   );
   tool(
     'get_next_activity',
     'Review a flashcard',
-    'Use when opening a due flashcard. Returns the prompt and answer target or deck status. Do not use when browsing decks.',
+    'Use when opening a due flashcard. Omit deckId to resume the only started deck. Returns the prompt and answer target or deck status. Do not use when browsing decks.',
     z.strictObject({
       ...filters,
-      deckId,
       reviewNow: z
         .boolean()
         .optional()
@@ -132,37 +131,46 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
     z.looseObject({ stage: z.string() }),
     read,
     false,
-    async (reviews, { reviewNow, ...filter }) =>
-      (await reviews.next(undefined, undefined, reviewNow, filter)) ?? {
-        status: 200,
-        body: { stage: 'no_due_cards', next: 'list_decks' },
-      },
+    async (reviews, { reviewNow, ...filter }) => {
+      const deckId = filter.deckId ?? (await reviews.decks.onlyDeckId());
+      if (!deckId) return chooseGuestDeck;
+      return (
+        (await reviews.next(undefined, undefined, reviewNow, { ...filter, deckId })) ?? {
+          status: 200,
+          body: { stage: 'no_due_cards', next: 'list_decks' },
+        }
+      );
+    },
   );
   tool(
     'submit_answer',
     'Answer a flashcard',
     'Use when recording the learner’s own flashcard answer. Returns feedback and the next step. Do not use when asking for a hint.',
-    z.strictObject({
-      target: z
-        .strictObject({
-          kind: z.literal('exercise'),
-          mode: z.literal('review'),
-          sessionId: z.uuid(),
-          activityId: z.uuid(),
-          exerciseId: z.string(),
-          expectedAttempt: z.int().positive(),
-        })
-        .or(starterCard)
-        .describe('Copy the exact target from the card.'),
-      answer: z
-        .union([z.string().max(8000), z.number()])
-        .optional()
-        .describe('The learner’s answer.'),
-      dontRemember: z
-        .boolean()
-        .optional()
-        .describe('Only when the learner cannot recall the answer. Omit answer.'),
-    }),
+    z
+      .strictObject({
+        target: z
+          .strictObject({
+            kind: z.literal('exercise'),
+            mode: z.literal('review'),
+            sessionId: z.uuid(),
+            activityId: z.uuid(),
+            exerciseId: z.string(),
+            expectedAttempt: z.int().positive(),
+          })
+          .or(starterCard)
+          .describe('Copy the exact target from the card.'),
+        answer: z
+          .union([z.string().max(8000), z.number()])
+          .optional()
+          .describe('The learner’s answer.'),
+        dontRemember: z
+          .boolean()
+          .optional()
+          .describe('Only when the learner cannot recall the answer. Omit answer.'),
+      })
+      .refine(({ answer, dontRemember }) =>
+        dontRemember ? answer === undefined : typeof answer === 'number' || Boolean(answer?.trim()),
+      ),
     z.looseObject({ status: z.string() }),
     update,
     ({ target }) => target.kind === 'starter_card',

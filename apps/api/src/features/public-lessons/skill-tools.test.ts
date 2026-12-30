@@ -102,6 +102,8 @@ test.each(['unknown', 'incorrect'])(
       expect(missingTopic.isError).toBe(true);
       const missingText = (missingTopic.content as { text: string }[])[0]?.text ?? '';
       expect(missingText).toContain('topic is required');
+      expect(missingText).toContain('save_skill_diagnostic {');
+      expect(missingText).not.toMatch(/validation error|Invalid arguments|[:—]/);
       expect(missingText).not.toContain('Each answer needs help');
       expect(missingText.length).toBeLessThan(280);
 
