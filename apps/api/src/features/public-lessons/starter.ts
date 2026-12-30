@@ -41,7 +41,7 @@ export async function starter(access: StarterAccess, topic?: string, intent = 'l
     return {
       topic,
       script:
-        'Call read_course_authoring_guide now. Use the supplied topic and ask only for missing details.',
+        'Call read_course_authoring_guide now. Use the supplied topic and ask only for missing details. For authoring alone set authoringOnly true on each save or publication.',
     };
   if (!topic) return { script: intent === 'browse' ? 'Browse with list_courses.' : firstStep };
   const page = await access.search(topic);

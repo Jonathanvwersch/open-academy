@@ -31,7 +31,7 @@ function learningRoutes(connected: boolean) {
         ' Save only actual diagnostic answers with save_skill_diagnostic before asking again. For practice or review, send only new evidence to update_skill_evidence.'
       : 'Deck progress is saved only if your app keeps the session cookie.',
     connected
-      ? 'When returning without a new goal, asking what to study today or resuming, call get_study_progress first. Check due reviews and open drafts or private lessons. Prefer get_course_progress with courseId for course prerequisites and evidence, and read_skill_map for skills. Resume unfinished work from saved state.'
+      ? 'When returning without a new goal, asking what to study today or resuming, call get_study_progress first. Check due reviews, unfinished work and unstarted lessons or decks. Prefer get_course_progress with courseId for course prerequisites and evidence, and read_skill_map for skills. Resume unfinished work from saved state.'
       : '',
   ]
     .filter(Boolean)

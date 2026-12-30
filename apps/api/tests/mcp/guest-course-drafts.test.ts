@@ -2,12 +2,22 @@ import { randomUUID } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { eq } from 'drizzle-orm';
-import { afterAll, expect, test } from 'vitest';
+import { afterAll, expect, test, vi } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
-import { mcpGrants, users } from '../../src/db/schema.js';
+import {
+  attempts,
+  courseDrafts,
+  courseReleases,
+  lessonRuns,
+  mcpGrants,
+  reviewCards,
+  users,
+} from '../../src/db/schema.js';
+import * as validation from '../../src/features/drafts/course-issues.js';
+import { draftLibrary } from '../../src/features/drafts/library.js';
 import { repositoryPath } from '../../src/paths.js';
 import { createTestGoogle } from '../auth/google-fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
@@ -99,6 +109,12 @@ test('a guest can draft a course and keep it after a first sign-in', async () =>
     let saved = await data(guest, 'save_course_draft', { title: 'Guest maps', files });
     expect(saved.id).toEqual(expect.any(String));
     expect(saved.nextStep).toContain('sign_up');
+    expect(saved.nextStep).toContain('Want to try the first lesson now?');
+    expect(saved.nextStep).toContain(saved.id);
+    expect((await call(guest, saved.next, saved.arguments)).structuredContent).toMatchObject({
+      draftId: saved.id,
+    });
+    expect((await call(stranger, saved.next, saved.arguments)).isError).toBe(true);
     expect(saved.nextStep).not.toMatch(/publish_course|[:—–]/);
     expect(await data(guest, 'list_drafts', {})).toContainEqual(
       expect.objectContaining({ id: saved.id, kind: 'course', title: 'Guest maps' }),
@@ -141,7 +157,73 @@ test('a guest can draft a course and keep it after a first sign-in', async () =>
         expect.objectContaining({ id: saved.id, kind: 'course', title: 'Guest maps revised' }),
       );
       expect((await data(client, 'open_draft', { id: saved.id })).files).toEqual(files);
+      for (const authoringOnly of [true, false]) {
+        const preview = await data(client, 'publish_course', { ...saved, authoringOnly });
+        expect(preview.nextStep).toContain(`authoringOnly set to ${authoringOnly}`);
+        expect(preview.published).toBe(false);
+      }
+      expect(
+        await db
+          .select({ start: courseDrafts.studyStart })
+          .from(courseDrafts)
+          .where(eq(courseDrafts.id, saved.id)),
+      ).toEqual([{ start: {} }]);
+      expect(
+        await db.select().from(courseReleases).where(eq(courseReleases.draftId, saved.id)),
+      ).toEqual([]);
       const approval = await data(client, 'publish_course', saved);
+      expect(approval.nextStep).not.toContain('Want to');
+      const release = await data(client, 'publish_course', { ...saved, confirmPublish: true });
+      expect(release.nextStep).toContain('Want to try the first lesson now?');
+      expect(release.nextStep).toContain(`read_lesson with lessonId ${saved.id}`);
+      const enrolled = await data(client, release.next, release.arguments);
+      expect(enrolled.nextStep).toContain('Want to try the first lesson now?');
+      expect(enrolled.nextStep).toContain(enrolled.arguments.lessonId);
+      expect(enrolled.nextStep).not.toMatch(/[:—]/);
+      expect(
+        (await call(client, enrolled.next, enrolled.arguments)).structuredContent,
+      ).toMatchObject({ courseId: enrolled.courseId });
+      expect(await data(client, 'get_started')).toMatchObject({
+        next: enrolled.next,
+        arguments: enrolled.arguments,
+      });
+      const authorOnly = await data(client, 'save_course_draft', {
+        title: 'For students',
+        files,
+        authoringOnly: true,
+      });
+      expect(authorOnly.nextStep).not.toContain('Want to');
+      const shared = await data(client, 'publish_course', { ...authorOnly, confirmPublish: true });
+      expect(shared.nextStep).not.toContain('Want to');
+      expect(shared).not.toHaveProperty('next');
+
+      // Commit publication after the editor reads the files but before it writes.
+      const publisher = draftLibrary({
+        db,
+        userId: guestConnection.userId,
+        author: true,
+        now: () => new Date(),
+      });
+      const check = validation.savedCourseIssues;
+      using duringEdit = vi.spyOn(validation, 'savedCourseIssues');
+      let existing = authorOnly;
+      for (const skip of [false, true]) {
+        duringEdit.mockImplementationOnce(async (files) => {
+          await publisher.publish(existing.id, existing.revision, skip);
+          return check(files);
+        });
+        existing = await data(client, 'save_course_draft', {
+          existing,
+          title: 'For students',
+          files: {},
+        });
+        expect(existing.next).toBe(skip ? undefined : 'read_lesson');
+        const [row] = await db
+          .select({ start: courseDrafts.studyStart })
+          .from(courseDrafts)
+          .where(eq(courseDrafts.id, existing.id));
+        expect(Boolean(row.start?.authoringOnly)).toBe(skip);
+      }
       expect(approval.approvalUrl).toContain(`/preview/${saved.revision}`);
     } finally {
       await client.close();
@@ -152,3 +234,110 @@ test('a guest can draft a course and keep it after a first sign-in', async () =>
     await db.delete(users).where(eq(users.googleSubject, subject));
   }
 }, 60000);
+
+test('release reads preserve long IDs and only activity within the selected course dismisses its offer', async () => {
+  const app = createApp({
+    db,
+    content: await loadContent('tests/fixtures/content'),
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+  });
+  const connection = await connect(app);
+  const { userId } = connection;
+  const client = await connection.open();
+  try {
+    const slug = 'v'.repeat(207);
+    const second = 'd'.repeat(208);
+    const courseId = 'c'.repeat(209);
+    const files = Object.fromEntries(
+      Object.entries(await fixtureFiles()).map(([path, file]) => [
+        path,
+        file
+          .replaceAll('vectors', slug)
+          .replaceAll('derivatives', second)
+          .replaceAll('fixture-course', courseId),
+      ]),
+    );
+    const [draft] = await db
+      .insert(courseDrafts)
+      .values({ userId, kind: 'course', title: 'Maps', document: { files } })
+      .returning();
+    await db.insert(courseReleases).values({ draftId: draft.id, version: 1, title: 'Maps', files });
+    const ref = { id: draft.id, version: 1, courseId };
+    for (const authoringOnly of [true, undefined]) {
+      const hidden = await data(client, 'enroll_published_course', { ...ref, authoringOnly });
+      expect(hidden).not.toHaveProperty('next');
+      expect(hidden.nextStep).not.toContain('Want to');
+      expect((await call(client, 'get_started')).structuredContent).not.toHaveProperty(
+        'reviewSummary.ready',
+      );
+    }
+    await data(client, 'enroll_published_course', { ...ref, authoringOnly: false });
+    const enrolled = await data(client, 'enroll_published_course', ref);
+    const prefix = `published-${draft.id}-1--`;
+    const lessonId = prefix + slug;
+    expect(lessonId).toHaveLength(257);
+    expect(enrolled.arguments.lessonId).toBe(lessonId);
+    for (const args of [
+      enrolled.arguments,
+      { lessonId, courseId: `  ${enrolled.courseId.toUpperCase()}  ` },
+      { id: `  ${lessonId.toUpperCase()}  ` },
+    ]) {
+      expect((await call(client, 'read_lesson', args)).structuredContent).toMatchObject({
+        lessonId,
+        courseId: prefix + courseId,
+        nextLessonId: prefix + second,
+      });
+    }
+    await db.insert(lessonRuns).values({ userId, conceptId: `${prefix}switching-topic` });
+    expect(await data(client, 'get_started')).toMatchObject({ arguments: enrolled.arguments });
+    const [run] = await db
+      .insert(lessonRuns)
+      .values({ userId, conceptId: prefix + second })
+      .returning();
+    expect((await call(client, 'get_started')).structuredContent).not.toHaveProperty(
+      'reviewSummary.ready',
+    );
+    await db.delete(lessonRuns).where(eq(lessonRuns.id, run.id));
+    await db.insert(attempts).values({
+      userId,
+      conceptId: `${prefix}linear-algebra`,
+      exerciseId: 'practice',
+      exerciseVersion: '1',
+      dimension: 'conceptual',
+      mode: 'practice',
+      answer: {},
+      correct: 0,
+      credit: 0,
+      gradedBy: 'test',
+    });
+    expect((await call(client, 'get_started')).structuredContent).not.toHaveProperty(
+      'reviewSummary.ready',
+    );
+    const turn = await data(client, 'study_topic', {
+      topicId: lessonId,
+      returnCourse: enrolled.courseId,
+      lessonMode: 'check',
+    });
+    expect(turn.target).toMatchObject({ conceptId: lessonId, kind: 'lesson' });
+    const resumed = await data(client, 'get_next_activity', {
+      sessionId: turn.sessionId,
+      lessonMode: 'check',
+    });
+    expect(resumed.target).toEqual(turn.target);
+    await data(client, 'submit_answer', { target: turn.target, answer: 'a' });
+    await db
+      .update(reviewCards)
+      .set({ dueAt: new Date(0) })
+      .where(eq(reviewCards.userId, userId));
+    const review = await data(client, 'get_next_activity', {
+      reviewNow: true,
+      reviewTopicId: lessonId,
+    });
+    expect(review.kind).toBe('review');
+    expect(review.target.exerciseId.length).toBeGreaterThan(256);
+    await data(client, 'submit_answer', { target: review.target, answer: 'a' });
+  } finally {
+    await client.close();
+  }
+});

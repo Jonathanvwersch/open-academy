@@ -3,7 +3,7 @@ import type { EngineResult } from '@open-academy/engine';
 import { z } from 'zod';
 import { reviewChecklist, reviewDraft } from '../authoring-review.js';
 import { idempotentUpdate, idempotentWrite, read, update, write } from '../mcp-tool-annotations.js';
-import { deckTrial } from '../review-output.js';
+import { creationStep } from '../review-output.js';
 import { deckOutputs, filters, startDeck, starterCard } from './decks.js';
 import { chooseGuestDeck, guestDeckHint, missingGuestSession } from './guest-deck-guidance.js';
 import { type learnerReviewItems, saveReviewItems } from './review-items.js';
@@ -59,10 +59,7 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
           const result = guest.service ? await guest.service.finish(name, args, raw) : raw;
           const body = result.body as Record<string, unknown>;
           const response = guest.created ? { ...body, hint: guestDeckHint } : body;
-          const content = [
-            { type: 'text' as const, text: JSON.stringify(response) },
-            ...deckTrial(name, result),
-          ];
+          const content = [{ type: 'text' as const, text: JSON.stringify(response) }];
           return result.status >= 400
             ? { content, isError: true }
             : { content, structuredContent: response };
@@ -112,7 +109,7 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
     'Save flashcards',
     `Use when adding cards with deckId or creating a custom deck with deckTitle. Returns the deck ID, count and due date. Do not use when saving notes. ${reviewDraft} ${reviewChecklist}`,
     saveReviewItems.refine(({ deckId, deckTitle }) => Boolean(deckId) !== Boolean(deckTitle)),
-    z.object({ deckId: z.string(), saved: z.number(), dueAt: z.string() }),
+    z.object({ ...creationStep, deckId: z.string(), saved: z.number(), dueAt: z.string() }),
     write,
     ({ deckTitle, deckId }) => Boolean(deckTitle && !deckId),
     (reviews, args) => reviews.save(args),

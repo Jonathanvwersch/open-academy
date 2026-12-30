@@ -19,6 +19,7 @@ export const userDecks = pgTable(
       .references(() => users.id, { onDelete: 'cascade' }),
     catalogId: text('catalog_id'),
     customKey: text('custom_key'),
+    authoringOnly: boolean('authoring_only').notNull().default(false),
     title: text('title').notNull(),
     startLevel: text('start_level'),
     currentLevel: text('current_level'),

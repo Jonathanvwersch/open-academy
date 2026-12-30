@@ -1,5 +1,6 @@
 import { reviewChecklist, reviewDraft } from '../authoring-review.js';
 import { publishingGuidance } from '../mcp-publishing.js';
+import { buildGuidance } from '../study-start.js';
 import { getStartedInstruction } from './get-started.js';
 import { diagnosticStart, quickCommands } from './socratic-guidance.js';
 import { standingPreferenceGuidance } from './study-memory-tools.js';
@@ -17,6 +18,7 @@ const quickSession = [
 export const guestServerInstructions = [
   getStartedInstruction(false),
   quickSession,
+  buildGuidance,
   reviewDraft,
   reviewChecklist,
   'Reading does not save progress. Relay review disclosures. For stop reviews call update_study_settings with reviewsEnabled false.',
@@ -49,6 +51,7 @@ const coursesAndLessons = [
 export const studyServerInstructions = [
   getStartedInstruction(true),
   quickSession,
+  buildGuidance,
   reviewDraft,
   reviewChecklist,
   'Show maps and level changes. Follow teachFirst and teachingMode. Set study time or quizTimeMultiplier via update_study_settings. Keep active deadlines.',

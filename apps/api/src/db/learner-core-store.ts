@@ -27,7 +27,11 @@ export type DrizzleConnection = Database | Transaction;
 
 const { userId: _attemptOwner, ...attemptFields } = getTableColumns(attempts);
 const { userId: _xpOwner, ...xpFields } = getTableColumns(xpEvents);
-const { userId: _enrollmentOwner, ...enrollmentFields } = getTableColumns(courseEnrollments);
+const {
+  userId: _enrollmentOwner,
+  studyStart: _studyStart,
+  ...enrollmentFields
+} = getTableColumns(courseEnrollments);
 
 function attemptOrder(order: AttemptQuery['order']) {
   switch (order) {

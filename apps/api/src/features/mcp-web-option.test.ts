@@ -93,7 +93,11 @@ test('save_private_lesson and publish_course give one direct link and preserve r
   expect(publish).not.toHaveBeenCalled();
   const saved = await tools.save_private_lesson({ lesson: {} });
   expect(saved).toMatchObject({
-    structuredContent: { data: { id, revision: 1 }, next: 'open_draft', arguments: { id } },
+    structuredContent: {
+      data: { id, revision: 1 },
+      next: 'read_lesson',
+      arguments: { lessonId: id },
+    },
   });
   expect(saved.content[1].text).toContain(`${origin}/courses?item=${id}`);
   const existing = JSON.parse(saved.content[0].text);

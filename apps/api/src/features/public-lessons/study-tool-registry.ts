@@ -4,7 +4,7 @@ import { onScreenOptions, optionText, screenChoices } from '@open-academy/engine
 import { z } from 'zod';
 import { withAppUi } from '../mcp-apps/resources.js';
 import type { read } from '../mcp-tool-annotations.js';
-import { deckTrial, withReviewFields } from '../review-output.js';
+import { creationStep, withReviewFields } from '../review-output.js';
 import { deckOutputs } from './decks.js';
 import { activityOutputs } from './outputs/activities.js';
 import { assessmentOutputs } from './outputs/assessments.js';
@@ -20,6 +20,7 @@ const outputs = {
   ...deckOutputs,
   list_decks: z.union([topicOutput, deckOutputs.list_decks]),
   save_review_items: z.object({
+    ...creationStep,
     deckId: z.string().optional(),
     saved: z.number(),
     dueAt: z.string(),
@@ -129,11 +130,9 @@ export function studyTool(server: McpServer, access: StudyAccess) {
       async (args) => {
         try {
           const result = await run(access.learner(), args as z.output<T>);
-          const response = toolResult(
+          return toolResult(
             access.reviews ? await access.reviews.finish(name, args, result) : result,
           );
-          response.content.push(...deckTrial(name, result));
-          return response;
         } catch {
           console.error('Academy study tool unavailable', name);
           return {

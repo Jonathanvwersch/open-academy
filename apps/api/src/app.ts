@@ -348,6 +348,7 @@ export function createApp(deps: {
                   )[0]?.id,
                 duePrivateLessons: () =>
                   draftLibrary({ ...drafts, origin }).dueLessons(identity.timeZone),
+                studyContent,
                 readPrivateLesson: (id) => draftLibrary(drafts).readLesson(id),
                 listDrafts: (seriesId) => draftLibrary({ ...drafts, origin }).list(seriesId),
                 openPrivateLessons: () => draftLibrary({ ...drafts, origin }).openLessons(),

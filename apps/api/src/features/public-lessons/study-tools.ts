@@ -12,6 +12,7 @@ import { applyEmptyReviewsGuidance } from './empty-reviews.js';
 import { chooseActiveCourse, courseSelectionResult } from './next-lesson-handoff.js';
 import { answerPlacementTurn, presentPlacement } from './placement-turn.js';
 import { registerQuizTools } from './quiz-tools.js';
+import { lessonSelector as id } from './read-public-lesson.js';
 import { nextActivity } from './resume-study.js';
 import { isReviewItem, saveReviewItems } from './review-items.js';
 import { reviewStatus } from './session-question-turn.js';
@@ -28,7 +29,6 @@ import type { TopicSearch } from './topic-search.js';
 import { explainGuidance } from './tutoring.js';
 import { applyUnstartedStudy } from './unstarted-study.js';
 
-const id = z.string().min(1).max(256);
 const rowId = z.uuid();
 const lessonMode = z
   .enum(['teach', 'check'])
@@ -150,7 +150,10 @@ export function registerStudyTools(server: McpServer, access: StudyAccess, searc
     'Change study focus',
     'Use when narrowing future study to one subjectId, or pass null to include all enrolled subjects. This also replaces planned activities in the active session and updates future plans. Returns the saved focusSubjectId. Do not use when adjusting minutes. Use replan_session for a one-time change to the minutes left.',
     z.strictObject({
-      subjectId: id
+      subjectId: z
+        .string()
+        .min(1)
+        .max(256)
         .nullable()
         .describe('Subject ID from get_study_progress or null for all subjects.'),
     }),

@@ -109,7 +109,7 @@ async function expectOnboarding(client: Client, connected: boolean) {
     expect(copy).not.toMatch(/[:—–]|obvious first step/);
     if (connected) {
       expect(copy).toContain(
-        'When returning without a new goal, asking what to study today or resuming, call get_study_progress first. Check due reviews and open drafts or private lessons. Prefer get_course_progress with courseId for course prerequisites and evidence, and read_skill_map for skills. Resume unfinished work from saved state.',
+        'When returning without a new goal, asking what to study today or resuming, call get_study_progress first. Check due reviews, unfinished work and unstarted lessons or decks. Prefer get_course_progress with courseId for course prerequisites and evidence, and read_skill_map for skills. Resume unfinished work from saved state.',
       );
       expect(copy).toContain('read_tutoring_memory with the topic, then read_skill_map by topic');
       expect(copy).toContain('Resume the saved map');

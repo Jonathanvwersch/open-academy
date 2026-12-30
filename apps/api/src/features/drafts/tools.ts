@@ -7,6 +7,7 @@ import { publishingGuidance } from '../mcp-publishing.js';
 import { idempotentUpdate, idempotentWrite, read, update } from '../mcp-tool-annotations.js';
 import { lessonOption, publishOption } from '../mcp-web-option.js';
 import { creationStep } from '../review-output.js';
+import { authoringOnly, lessonStart } from '../study-start.js';
 import {
   courseExtensionInput,
   courseExtensionVersion,
@@ -23,18 +24,7 @@ import {
   releaseReference,
 } from './release-content.js';
 import { fileChanges, privateLesson, seriesId } from './schemas.js';
-import { draftOutputs } from './tool-outputs.js';
-
-// Keep the JSON reference reusable as input to strict follow-up tools.
-class DraftResponse {
-  constructor(
-    readonly data: unknown,
-    readonly option: { webOption?: string } = {},
-    readonly metadata?:
-      | ReturnType<typeof draftPage>['metadata']
-      | { next: string; arguments: Record<string, string>; nextStep: string },
-  ) {}
-}
+import { DraftResponse, draftOutputs } from './tool-outputs.js';
 
 export function registerDraftTools(
   server: McpServer,
@@ -89,10 +79,15 @@ export function registerDraftTools(
           return {
             content: [
               { type: 'text' as const, text: JSON.stringify(data) },
-              ...(metadata && name === 'list_drafts'
-                ? [{ type: 'text' as const, text: JSON.stringify(metadata) }]
-                : []),
               ...(option.webOption ? [{ type: 'text' as const, text: option.webOption }] : []),
+              ...(metadata
+                ? [
+                    {
+                      type: 'text' as const,
+                      text: 'nextStep' in metadata ? metadata.nextStep : JSON.stringify(metadata),
+                    },
+                  ]
+                : []),
             ],
             structuredContent: { data, ...metadata },
           };
@@ -126,6 +121,7 @@ export function registerDraftTools(
     'Enroll in a published course',
     'Use when the learner chooses a shared course. Returns courseId, activeCourseId, path, URL and next step. Do not use when joining a catalog course. Use start_course. Pass the release id and version from the link and courseId from get_published_course_outline. By default this selects the course and closes the previous study session. Saved progress is preserved. Set makeActive to false to enroll without switching. Use the returned courseId for get_course_progress or call get_next_activity to begin.',
     releaseReference.extend({
+      authoringOnly,
       makeActive: z
         .boolean()
         .optional()
@@ -136,22 +132,30 @@ export function registerDraftTools(
         .describe('Exact lowercase course ID from get_published_course_outline.'),
     }),
     update,
-    async ({ id, version, courseId, makeActive }) => {
-      const enrollment = await enrollPublishedCourse(
+    async ({ id, version, courseId, makeActive, authoringOnly }) => {
+      const { lessonId, ...enrollment } = await enrollPublishedCourse(
         access.db,
         access.userId,
         { id, version },
         courseId,
         access.now(),
         makeActive,
+        authoringOnly,
       );
+      const start = lessonId ? lessonStart(lessonId, enrollment.courseId) : undefined;
       return {
         ...enrollment,
         url: new URL(enrollment.path, origin).href,
-        nextStep:
+        ...start,
+        nextStep: [
           makeActive === false
-            ? 'Enrolled without changing your active course or session. Call get_course_progress with this courseId to view the syllabus.'
-            : 'Enrolled and set as your active course. Call get_next_activity without a sessionId to study or get_course_progress with this courseId to view the syllabus.',
+            ? 'Enrolled without changing your active course or session.'
+            : 'Enrolled and set as your active course.',
+          start?.nextStep,
+          start && makeActive !== false ? 'Use get_next_activity for planned study.' : '',
+        ]
+          .join(' ')
+          .trim(),
       };
     },
   );
@@ -194,20 +198,24 @@ export function registerDraftTools(
       reviewDraft,
     z.strictObject({
       ...edit,
+      authoringOnly,
       lesson: privateLesson.describe(
         'Lesson content and questions. Include series metadata only for an ordered series.',
       ),
     }),
     update,
-    async ({ existing, lesson }) => {
-      const saved = await library.lesson(lesson, existing?.id, existing?.revision);
+    async ({ existing, lesson, authoringOnly }) => {
+      const saved = await library.lesson(lesson, existing?.id, existing?.revision, authoringOnly);
+      // The unique position is stable even when parallel saves finish out of order.
+      if (existing || authoringOnly || (lesson.series && lesson.series.position !== 1))
+        return saved;
+      const start = lessonStart(saved.id);
       return new DraftResponse(
         saved,
         await lessonOption(access, origin, saved, lesson.series?.id),
         {
-          next: 'open_draft',
-          arguments: { id: saved.id },
-          nextStep: 'Offer to try the first question now.',
+          ...start,
+          nextStep: `${start.nextStep} Then use open_draft with id ${saved.id} for practice.`,
         },
       );
     },
@@ -343,6 +351,7 @@ export function registerDraftTools(
       publishingGuidance,
     z.strictObject({
       ...edit,
+      authoringOnly,
       title: z
         .string()
         .trim()
@@ -354,7 +363,18 @@ export function registerDraftTools(
       ),
     }),
     update,
-    ({ title, files, existing }) => library.course(title, files, existing?.id, existing?.revision),
+    async ({ title, files, existing, authoringOnly }) => {
+      const { authoringOnly: skip, ...saved } = await library.course(
+        title,
+        files,
+        existing?.id,
+        existing?.revision,
+        authoringOnly,
+      );
+      if (skip || saved.issues.length) return saved;
+      const start = lessonStart(saved.id);
+      return { ...saved, ...start, nextStep: `${start.nextStep} ${saved.nextStep}` };
+    },
   );
   tool(
     'preview_course',
@@ -391,6 +411,7 @@ export function registerDraftTools(
     'Publish a course',
     'Use when a signed-in author wants to publish a validated course directly through MCP. Pass the owned draft id and exact current revision. Omit confirmPublish to check the title and revision first. Explain that all files become public and downloadable. Only set confirmPublish to true after explicit author confirmation for that revision. Returns the public URL, id, version, courseId and all courses. Retrying the same current revision returns the same release. Do not use when requesting catalog review. Use submit_course_to_catalog.',
     version.extend({
+      authoringOnly,
       confirmPublish: z
         .boolean()
         .optional()
@@ -399,7 +420,7 @@ export function registerDraftTools(
         ),
     }),
     { ...idempotentWrite, openWorldHint: true },
-    async ({ id, revision, confirmPublish }) => {
+    async ({ id, revision, confirmPublish, authoringOnly }) => {
       if (!access.author) throw new DraftError(guestPublishMessage(origin));
       if (confirmPublish !== true) {
         const { title } = await library.checked(id, revision);
@@ -409,22 +430,35 @@ export function registerDraftTools(
           revision,
           title,
           approvalUrl: new URL(`/api/drafts/${id}/preview/${revision}`, origin).href,
-          nextStep:
-            'Ask the author to confirm making this revision and all downloadable files public. Only after explicit confirmation call publish_course with the same id and revision and confirmPublish set to true.',
+          nextStep: `Ask the author to confirm making this revision and all downloadable files public. Only after explicit confirmation call publish_course with the same id and revision and confirmPublish set to true.${authoringOnly === undefined ? '' : ` Keep authoringOnly set to ${authoringOnly}.`}`,
         };
       }
-      const release = await library.publish(id, revision);
+      const { authoringOnly: skip, ...release } = await library.publish(
+        id,
+        revision,
+        authoringOnly,
+      );
       return new DraftResponse(
         {
           ...release,
           published: true,
-          next: 'enroll_published_course',
-          arguments: { id: release.id, version: release.version, courseId: release.courses[0].id },
-          nextStep: 'Offer to enroll and try the first lesson now.',
+          ...(skip
+            ? { nextStep: 'Published. Share the URL with the author.' }
+            : {
+                next: 'enroll_published_course',
+                arguments: {
+                  id: release.id,
+                  version: release.version,
+                  courseId: release.courses[0].id,
+                },
+                nextStep:
+                  lessonStart(id).nextStep +
+                  ' Only enroll by request with enroll_published_course using the returned arguments.',
+              }),
           courseId: release.courses[0].id,
           url: new URL(release.path, origin).href,
         },
-        await publishOption(access, origin, release.id, revision),
+        skip ? {} : await publishOption(access, origin, release.id, revision),
       );
     },
   );

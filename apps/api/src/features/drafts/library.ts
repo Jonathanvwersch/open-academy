@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { type EngineLearner, relinkSkillDiagnostic } from '@open-academy/engine';
 import { screenChoices } from '@open-academy/engine/api';
 import { parseCourses } from '@open-academy/engine/node';
-import { and, eq, inArray } from 'drizzle-orm';
+import { and, eq, inArray, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js';
@@ -24,11 +24,13 @@ import {
   privateLessonDueAt,
   privateLessonFeedback,
 } from './private-lesson-review.js';
+import { privateLessonTurn } from './private-lesson-turn.js';
 import {
   loadOpenPrivateLessons,
   loadSeriesLessons,
   seriesPassGuidance,
 } from './private-series-handoff.js';
+import { readDraft } from './read-draft.js';
 import type { fileChanges } from './schemas.js';
 import {
   invalidPackFilePathMessage,
@@ -36,6 +38,7 @@ import {
   pack,
   privateLesson,
 } from './schemas.js';
+import { updatedMarker } from './study-marker.js';
 
 export { DraftError } from './draft-conflicts.js';
 
@@ -57,31 +60,6 @@ export type DraftAccess = {
   learner?: () => EngineLearner;
   origin?: string;
 };
-
-function privateLessonTurn(
-  lesson: z.infer<typeof privateLesson>,
-  id: string,
-  revision: number,
-  attempt: number,
-) {
-  const index = (attempt - 1) % lesson.questions.length;
-  const present = (offset: number) => {
-    const { prompt, options } = lesson.questions[index + offset];
-    const choices = privateLessonChoices(options);
-    return {
-      title: lesson.title,
-      question: { prompt, options: choices.map((choice) => choice.text), choices },
-      target: { id, revision, attempt: attempt + offset },
-    };
-  };
-  return {
-    attempt,
-    ...present(0),
-    upNext:
-      index + 1 < lesson.questions.length ? { ...present(1), canPresentWhileSaving: true } : null,
-    next: 'answer_private_lesson',
-  };
-}
 
 export function draftLibrary({
   db,
@@ -111,6 +89,7 @@ export function draftLibrary({
     document: unknown,
     id?: string,
     revision?: number,
+    studyStart: typeof courseDrafts.$inferSelect.studyStart = null,
     writer: Pick<Database, 'insert' | 'update'> = db,
   ) {
     const fields = { kind, title: name, document };
@@ -120,7 +99,12 @@ export function draftLibrary({
           .set({
             ...fields,
             revision: (revision ?? 0) + 1,
-            ...(kind === 'lesson' ? {} : { attempts: 0, dueAt: null }),
+            // An answer can clear the marker without changing the draft revision.
+            ...(kind === 'lesson'
+              ? {
+                  studyStart: sql`case when ${courseDrafts.studyStart} is not null then ${updatedMarker(courseDrafts.studyStart, studyStart ?? {})} end`,
+                }
+              : { attempts: 0, dueAt: null, studyStart }),
           })
           .where(
             and(own(id), eq(courseDrafts.kind, kind), eq(courseDrafts.revision, revision ?? 0)),
@@ -128,7 +112,7 @@ export function draftLibrary({
           .returning({ id: courseDrafts.id, revision: courseDrafts.revision })
       : await writer
           .insert(courseDrafts)
-          .values({ ...fields, userId })
+          .values({ ...fields, userId, studyStart })
           .returning({ id: courseDrafts.id, revision: courseDrafts.revision });
     if (!rows[0]) throw new DraftError('Reopen the draft to get its current revision.');
     return rows[0];
@@ -197,15 +181,7 @@ export function draftLibrary({
     dueLessons: (zone: string) => duePrivateLessons(db, userId, now(), zone),
     openLessons: () => loadOpenPrivateLessons(db, userId),
     preview,
-    async readLesson(id: string) {
-      const [draft] = await db
-        .select({ document: courseDrafts.document, revision: courseDrafts.revision })
-        .from(courseDrafts)
-        .where(and(own(id), eq(courseDrafts.kind, 'lesson')));
-      if (!draft) return;
-      const { title, objective, explanation, workedExample } = privateLesson.parse(draft.document);
-      return { title, objective, explanation, workedExample, revision: draft.revision };
-    },
+    readLesson: (id: string) => readDraft(db, userId, id),
     async deleteDrafts(ids: string[]) {
       await db
         .delete(courseDrafts)
@@ -227,7 +203,12 @@ export function draftLibrary({
       }
       return { id: deleted.id, kind: deleted.kind, title: deleted.title, deleted: true };
     },
-    async lesson(lesson: z.infer<typeof privateLesson>, id?: string, revision?: number) {
+    async lesson(
+      lesson: z.infer<typeof privateLesson>,
+      id?: string,
+      revision?: number,
+      authoringOnly?: boolean,
+    ) {
       if (id && (!lesson.series || !lesson.diagnosticId)) {
         const draft = await get(id);
         if (draft.kind === 'lesson' && draft.revision === revision) {
@@ -250,10 +231,11 @@ export function draftLibrary({
         lesson = withoutMap;
       }
       const series = lesson.series;
-      if (!series) return save('lesson', lesson.title, lesson, id, revision);
+      const start = { ...series, authoringOnly };
+      if (!series) return save('lesson', lesson.title, lesson, id, revision, start);
       return db.transaction(async (tx) => {
         await checkPosition(tx, userId, series, id);
-        return save('lesson', lesson.title, lesson, id, revision, tx);
+        return save('lesson', lesson.title, lesson, id, revision, start, tx);
       });
     },
     async answer(
@@ -288,6 +270,7 @@ export function draftLibrary({
       const changed = await db
         .update(courseDrafts)
         .set({
+          studyStart: null,
           attempts: advances ? attempt : draft.attempts,
           passHadLapse: !finished && passHadLapse,
           dueAt,
@@ -381,6 +364,7 @@ export function draftLibrary({
       changes: z.infer<typeof fileChanges>,
       id?: string,
       revision?: number,
+      authoringOnly?: boolean,
     ) {
       const invalidPaths = invalidPackFilePaths(Object.keys(changes));
       if (invalidPaths.length > 0) throw new DraftError(invalidPackFilePathMessage(invalidPaths));
@@ -392,9 +376,22 @@ export function draftLibrary({
         else files[path] = value;
       }
       checkPackSize(files);
-      const saved = await save('course', name, { title: name, files }, id, revision);
       const issues = await savedCourseIssues(files);
-      return { ...saved, issues, nextStep: courseDraftNextStep(issues, author) };
+      // Publication can change the preference without advancing the revision.
+      // Validate first, then lock only for the preference read and revision-checked write.
+      return db.transaction(async (tx) => {
+        if (id && authoringOnly === undefined) {
+          const [current] = await tx
+            .select({ marker: courseDrafts.studyStart })
+            .from(courseDrafts)
+            .where(own(id))
+            .for('update');
+          authoringOnly = current?.marker?.authoringOnly;
+        }
+        const marker = authoringOnly ? { authoringOnly } : issues.length ? null : {};
+        const saved = await save('course', name, { title: name, files }, id, revision, marker, tx);
+        return { ...saved, authoringOnly, issues, nextStep: courseDraftNextStep(issues, author) };
+      });
     },
     async previewCourse(id: string, topicId?: string) {
       const draft = await get(id);
@@ -452,19 +449,25 @@ export function draftLibrary({
       };
     },
     checked,
-    async publish(id: string, revision: number) {
+    async publish(id: string, revision: number, authoringOnly?: boolean) {
       writeAuthor();
       return db.transaction(async (tx) => {
         // Serialize edits, deletion and both publishing paths until the snapshot commits.
         const [draft] = await tx.select().from(courseDrafts).where(own(id)).for('update');
         if (!draft) throw new DraftError('Draft unavailable.');
         const snapshot = validateDraft(draft, revision);
+        const skip = authoringOnly ?? draft.studyStart?.authoringOnly;
+        await tx
+          .update(courseDrafts)
+          .set({ studyStart: skip ? { authoringOnly: true } : {} })
+          .where(own(id));
         await tx
           .insert(courseReleases)
           .values({ ...snapshot, draftId: draft.id, version: revision })
           .onConflictDoNothing();
         return {
           id: draft.id,
+          ...(skip && { authoringOnly: true }),
           path: `/api/course-releases/${draft.id}/${revision}`,
           version: revision,
           courses: parseCourses(snapshot.files).courses.map(({ id, title }) => ({ id, title })),

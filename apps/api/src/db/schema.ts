@@ -281,6 +281,12 @@ export const courseEnrollments = pgTable(
       .references(() => users.id, { onDelete: 'cascade' }),
     courseId: text('course_id').notNull(),
     status: text('status').$type<'active' | 'paused' | 'completed'>().notNull().default('active'),
+    studyStart: jsonb('study_start').$type<{
+      lessonId: string;
+      title: string;
+      conceptIds: string[];
+      authoringOnly?: boolean;
+    }>(),
     startMethod: text('start_method').$type<'placement' | 'beginning'>().notNull(),
     startedAt: timestamp('started_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
     completedAt: timestamp('completed_at', { withTimezone: true, mode: 'date' }),
