@@ -55,6 +55,12 @@ test('anonymous probes never access the database, including through middleware',
     const guest = await app.request('/api/mcp', probe(method));
     expect(guest.status).toBe(method.startsWith('notifications/') ? 202 : 200);
   }
+  const discovery = probe('server/discover');
+  const returning = await app.request('/api/mcp', {
+    ...discovery,
+    headers: { ...discovery.headers, cookie: `academy_demo=${crypto.randomUUID()}` },
+  });
+  expect(returning.status).toBe(200);
   for (const agent of ['mCpBeAt/1', 'HOSTEDMCPBOT']) {
     const guest = await app.request('/api/mcp', probe('unknown', agent));
     expect(guest.status).toBe(200);

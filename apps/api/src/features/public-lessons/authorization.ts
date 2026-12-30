@@ -5,6 +5,7 @@ import type { Database } from '../../db/client.js';
 import { publishedCourseIds } from '../../db/learner-content-state.js';
 import { mcpClients, mcpCodes, mcpGrants, users } from '../../db/schema.js';
 import { reviewSnapshot } from '../review-summary.js';
+import type { McpRequestKind } from './mcp-telemetry.js';
 
 export const studyPath = '/api/mcp/study';
 export const studyScope = 'study';
@@ -179,15 +180,42 @@ export async function exchange(
     };
 }
 
-export async function studyIdentity(
+export function createStudyIdentity(db: Database) {
+  const cache = new Map<
+    string,
+    { until: number; identity: NonNullable<Awaited<ReturnType<typeof lookup>>> }
+  >();
+  return async function studyIdentity(
+    authorization: string | undefined,
+    resource: string,
+    now: Date,
+    kind: McpRequestKind,
+  ) {
+    const match = /^Bearer ([\w-]{43})$/i.exec(authorization ?? '');
+    if (!match) return;
+    const hash = digest(match[1]);
+    const key = hash + resource;
+    // Only static discovery and notifications can tolerate brief revocation lag.
+    // Always revalidate tools, learner data and initialize against the database.
+    const cached = cache.get(key);
+    if (kind === 'protocol' && cached && cached.until > +now) return cached.identity;
+    cache.delete(key);
+    const identity = await lookup(db, hash, resource, now, kind);
+    if (identity && kind === 'protocol') {
+      if (cache.size >= 512) cache.delete(cache.keys().next().value ?? '');
+      cache.set(key, { until: Math.min(+now + 30_000, +identity.accessUntil), identity });
+    }
+    return identity;
+  };
+}
+
+async function lookup(
   db: Database,
-  authorization: string | undefined,
+  hash: string,
   resource: string,
   now: Date,
-  discovery = false,
+  kind: McpRequestKind,
 ) {
-  const match = /^Bearer ([\w-]{43})$/i.exec(authorization ?? '');
-  if (!match) return;
   const [identity] = await db
     .select({
       id: users.id,
@@ -195,8 +223,9 @@ export async function studyIdentity(
       grant: mcpGrants.id,
       author: sql<boolean>`${users.googleSubject} is not null`,
       clientName: mcpClients.name,
-      publishedCourseIds,
-      ...(discovery ? { snapshot: reviewSnapshot(now) } : {}),
+      accessUntil: mcpGrants.accessUntil,
+      publishedCourseIds: kind === 'protocol' ? sql<string[]>`array[]::text[]` : publishedCourseIds,
+      ...(kind === 'initialize' ? { snapshot: reviewSnapshot(now) } : {}),
       enabled: sql<boolean>`coalesce(${users.prefs}->>'reviewsEnabled','true') != 'false'`,
     })
     .from(mcpGrants)
@@ -204,7 +233,7 @@ export async function studyIdentity(
     .innerJoin(mcpClients, eq(mcpClients.id, mcpGrants.clientId))
     .where(
       and(
-        eq(mcpGrants.accessHash, digest(match[1])),
+        eq(mcpGrants.accessHash, hash),
         eq(mcpGrants.resource, resource),
         gt(mcpGrants.accessUntil, now),
       ),

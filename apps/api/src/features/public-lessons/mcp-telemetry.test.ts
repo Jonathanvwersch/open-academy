@@ -39,6 +39,7 @@ test('records initialize, batch tool calls, and JSON-RPC or tool errors', async 
         method: 'tools/call',
         params: { name: 'list_courses', arguments: {} },
       },
+      { jsonrpc: '2.0', id: 4, method: 'tools/list' },
       { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'read_lesson' } },
     ]),
     'public',
@@ -149,7 +150,7 @@ test('prefers the initialize client name and falls back to the OAuth client', as
   );
   await trackMcpRequest(
     db,
-    request({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, { 'user-agent': 'HostedMCPBot' }),
+    request({ jsonrpc: '2.0', id: 2, method: 'resources/read' }, { 'user-agent': 'HostedMCPBot' }),
     'study',
     async () => ({
       actor: { id: 'user-1', grant: 'grant-1', clientName: 'oauth-client' },
@@ -158,7 +159,10 @@ test('prefers the initialize client name and falls back to the OAuth client', as
   );
 
   expect(inserted[0]?.[0]).toMatchObject({ clientName: 'Cursor' });
-  expect(inserted[1]?.[0]).toMatchObject({ rpcMethod: 'tools/list', clientName: 'oauth-client' });
+  expect(inserted[1]?.[0]).toMatchObject({
+    rpcMethod: 'resources/read',
+    clientName: 'oauth-client',
+  });
 });
 
 test('skips unauthorized requests, records unlabeled RPC errors, and caps large batches', async () => {
