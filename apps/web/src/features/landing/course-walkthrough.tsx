@@ -1,15 +1,23 @@
 const steps = [
   [
-    'Ask to learn anything, or build a course',
-    'Tell your AI “Teach me about large language models.” It checks what you already know, builds a skill map, and teaches you from there. It can also build a full course on any topic by itself, or from a textbook or your notes.',
+    'Connect your AI',
+    'Add Open Academy to Claude, ChatGPT, Cursor or another supported AI app. You can start as a guest.',
   ],
   [
-    'Start studying',
-    'It breaks the topic into short lessons. Work through each one and answer questions in our app or in your favorite AI chat app, where you can ask your agent for a hint.',
+    'Pick a topic, course or deck',
+    'Tell your AI “Teach me backpropagation with Open Academy” and it starts with a short explanation and one question. You can also ask for a full course or a language flashcard deck.',
   ],
   [
-    'Come back for the next lesson',
-    'Your study plan keeps your place. Alongside your lessons, you’ll get quizzes and reviews to help you remember what you’ve already learned.',
+    'Learn a little at a time',
+    "Work through short lessons or practice flashcards in your AI chat. Your answers get checked as you go, and you can ask for a hint when you're stuck.",
+  ],
+  [
+    'Come back for reviews',
+    "Open Academy schedules reviews as you study. Next time you come back, your AI tells you what's due and helps you pick up where you left off.",
+  ],
+  [
+    'Build and share your own course',
+    'Give your AI a subject, your notes or a textbook, and it can turn that into a course. Keep it private, or sign in to publish a link with downloadable course files.',
   ],
 ] as const;
 

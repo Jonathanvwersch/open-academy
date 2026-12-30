@@ -1,5 +1,5 @@
 /** Hero headline. Change this string to swap the tagline. */
-export const landingTagline = 'The best way to learn anything with AI';
+export const landingTagline = 'Courses and flashcards with your AI';
 
 export const landingSubline =
-  'Open Academy is an MCP for learning. It’s a free, open-source engine that teaches any subject in your AI chat. It checks what you already know, teaches you step by step, and brings reviews back so what you learn sticks.';
+  'Open Academy is a free, open-source learning engine. Your own AI does the teaching in chat, and Open Academy saves your progress and schedules reviews. You can start as a guest.';

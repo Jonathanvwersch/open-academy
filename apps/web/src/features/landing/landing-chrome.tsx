@@ -136,7 +136,7 @@ function GitHubStarLink({ onClick }: { onClick?: () => void }) {
 
 const sectionLinks = [
   { label: 'How it works', hash: 'how-it-works' },
-  { label: 'How learning works', hash: 'how-learning-works' },
+  { label: 'What you can do here', hash: 'how-learning-works' },
   { label: 'Connect your AI', hash: 'connect' },
 ] as const;
 

@@ -102,7 +102,7 @@ export function DocsIndex() {
         <div className="max-sm:[&_h1]:text-4xl">
           <PageTitle
             title="Learn with Open Academy right from your AI chat."
-            description="Build a course on a subject you want to learn or take a course from our library."
+            description="Take a course, practice flashcards or build a course on a subject you want to learn."
           />
         </div>
         <div className="mx-auto max-w-[1440px] px-6 py-12 sm:px-8 lg:px-20 lg:py-16">

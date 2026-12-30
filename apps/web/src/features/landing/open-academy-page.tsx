@@ -58,21 +58,21 @@ export function OpenAcademyPage() {
           >
             <div className="mx-auto max-w-[1440px] px-6 py-14 sm:px-8 lg:px-20 lg:py-20">
               <h2 id="methods-heading" className="font-heading text-4xl tracking-tight lg:text-5xl">
-                How learning works
+                What you can do here
               </h2>
               <div className="mt-8 grid gap-7 md:grid-cols-3 lg:gap-12">
                 {[
                   [
-                    'Learn topics in order',
-                    'Each course maps out which topics depend on others. You can start at the beginning or take a placement check to skip what you already know. As you master a topic, the lessons that need it open up.',
+                    'Take a course',
+                    'Study short lessons, worked examples and quizzes in your browser or with your AI. Start at the beginning or take a placement check to skip what you already know.',
                   ],
                   [
-                    'Lessons and practice',
-                    'Study a worked example, then solve a similar problem and get feedback. A quiz checks whether you can apply the same idea on your own.',
+                    'Practice with flashcards',
+                    'There are 25 language decks with 1,100 cards each, from A1 to B1, and you can make your own decks too. Study flashcards in your AI chat, even as a guest. Sign in if you want to export a deck to Anki.',
                   ],
                   [
-                    'Spaced repetition reviews',
-                    'Reviews mix questions from earlier topics so you practice choosing the right approach. Your answers determine when each topic comes back, helping you remember it over time.',
+                    'Remember what you learn',
+                    'Reviews are scheduled automatically as you study, for both courses and flashcards. Your answers determine when each one comes back. You can pause reviews anytime.',
                   ],
                 ].map(([title, description]) => (
                   <div key={title}>

@@ -96,7 +96,7 @@ describe('public discovery files', () => {
     const sitemap = readFileSync(new URL('apps/web/public/sitemap.xml', root), 'utf8');
     const robots = readFileSync(new URL('apps/web/public/robots.txt', root), 'utf8');
     const guide = readFileSync(new URL('apps/web/public/llms.txt', root), 'utf8');
-    expect(html).toContain(siteDescription);
+    expect(html.split(siteDescription).length - 1).toBe(4);
     expect(html).toContain('SoftwareApplication');
     expect(html).toContain(`${siteOrigin}/og.png`);
     expect(robots).toContain(`${siteOrigin}/sitemap.xml`);
