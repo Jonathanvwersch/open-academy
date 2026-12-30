@@ -73,6 +73,7 @@ export async function createSession(
     kind?: Session['kind'];
     budgetMinutes?: number;
     focusConceptId?: Id;
+    implicitStudy?: boolean;
     requestedReviews?: true;
     reviewTopicId?: string;
     publishedStudy?: { replacesSessionId?: string };
@@ -197,11 +198,17 @@ export async function createSession(
         };
     }
   }
-  let plan = input.requestedReviews
-    ? requestedReviewPlan(state, index, now, input.reviewTopicId)
-    : planSession(state, index, now, budgetMinutes, sessionKind, undefined, undefined, {
-        focusConceptId: input.focusConceptId,
-      });
+  // An automatic return must respect pauses and remain deferrable, unlike reviewNow.
+  const review =
+    input.requestedReviews || (input.implicitStudy && input.reviewTopicId && !state.reviewsPaused)
+      ? requestedReviewPlan(state, index, now, input.reviewTopicId)
+      : undefined;
+  let plan =
+    review && (input.requestedReviews || review.activities.length)
+      ? review
+      : planSession(state, index, now, budgetMinutes, sessionKind, undefined, undefined, {
+          focusConceptId: input.focusConceptId,
+        });
   if (
     input.focusConceptId &&
     !plan.activities.some(
@@ -217,6 +224,7 @@ export async function createSession(
     plan = planSession({ ...state, reviewsPaused: false }, index, now, budgetMinutes, sessionKind);
   if (input.requestedReviews && !plan.activities.length)
     return { kind: 'conflict' as const, error: 'There are no eligible review questions due now.' };
+  if (input.implicitStudy && !plan.activities.length) return { kind: 'empty' as const };
   if (input.publishedStudy) {
     const today = localDateKey(now, timeZone);
     const active = await store.listSessions(learnerId, { status: 'active', mcpOnly: true });

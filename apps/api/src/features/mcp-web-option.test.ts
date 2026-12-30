@@ -7,7 +7,7 @@ import type { Database } from '../db/client.js';
 import * as library from './drafts/library.js';
 import { registerDraftTools } from './drafts/tools.js';
 import { activityOption } from './mcp-web-option.js';
-import { nextActivity } from './public-lessons/study-activity.js';
+import { nextActivity } from './public-lessons/resume-study.js';
 
 const origin = 'https://app.openacademy.dev';
 const id = '00000000-0000-4000-8000-000000000001';

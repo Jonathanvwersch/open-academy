@@ -5,7 +5,7 @@ import { courseUnitPositions } from '../graph/prerequisites.js';
 import { initialLearnProgress } from '../lessons/initial-learn-progress.js';
 import { scheduledStudySession } from '../planner/scheduled-study.js';
 import type { SessionPreferences } from '../planner/session-budget.js';
-import { createSession } from '../planner/session-commands.js';
+import { createSession, endSession } from '../planner/session-commands.js';
 import { localDateKey } from '../progress/xp.js';
 import { isScheduledReview } from '../tutor/review-preferences.js';
 import { publishedStudyState } from './published-study.js';
@@ -16,13 +16,17 @@ import { type EngineRequest, type EngineResult, respond } from './types.js';
 export function createSessionOperation(
   request: EngineRequest,
   input: unknown,
-  resume: boolean | { sessionId: string } = false,
+  resume: boolean | 'continue' | { sessionId: string } = false,
 ): Promise<EngineResult> {
   return request.store.transaction(async (tx) => {
     await tx.lockLearner(request.userId, 'no_key_update');
     const repo = request.freshRepo(tx, Boolean(resume));
     const locked = { ...request, store: tx, repo };
     if (!resume) return createSessionRequest(locked, input);
+    if (resume === 'continue') {
+      const finished = await finishPreviousStudy(locked);
+      if (finished) return finished;
+    }
     const selectedId = typeof resume === 'object' ? resume.sessionId : undefined;
     const courseId = (await repo.user())?.activeCourseId;
     if (
@@ -30,11 +34,45 @@ export function createSessionOperation(
       isPublishedCourse(courseId) &&
       (await repo.studyCourseIds(request.content)).includes(courseId)
     ) {
-      return resumePublishedCourse(locked, courseId, selectedId);
+      return resumePublishedCourse(locked, courseId, selectedId, input);
     }
     if (selectedId) return respond({ id: selectedId });
     const active = await activeSession(locked);
-    return active.body ? active : createSessionRequest(locked, input);
+    return active.body ? active : createSessionRequest(locked, input, { implicitStudy: true });
+  });
+}
+
+// Claim completion once under the same learner lock as implicit resume. A completed
+// lesson may still have a saved final or quiz, so check the actual turn before closing.
+async function finishPreviousStudy(request: EngineRequest) {
+  const { store, userId, timeZone } = request;
+  const [previous] = await store.listSessions(userId, {
+    status: 'active',
+    mcpOnly: true,
+    limit: 1,
+  });
+  if (!previous) return respond({ needsPlan: true });
+  const activities = await store.listActivities(userId, { sessionIds: [previous.id] });
+  if (activities.some((row) => row.status === 'planned' || row.status === 'in_progress')) return;
+  const state = await sessionById(request, previous.id, true);
+  if (state.status >= 400) return state;
+  const session = state.body as SessionPayload;
+  if (session.current.activityId || session.current.deferredReviewId) return;
+  const now = request.now();
+  const last = Math.max(0, ...activities.map((row) => row.completedAt?.getTime() ?? 0));
+  // Do not count the learner's time away as study time.
+  await endSession(store, userId, previous, last ? new Date(last) : (previous.startedAt ?? now));
+  // Stateless MCP calls have no sitting ID. Only a recent, timestamped finish
+  // on this local day can be the final turn of the current sitting.
+  const fresh =
+    last > 0 &&
+    last <= +now &&
+    +now - last < 5 * 60_000 &&
+    localDateKey(new Date(last), timeZone) === localDateKey(now, timeZone);
+  return respond({
+    needsPlan: true,
+    finishedSessionId: previous.id,
+    completionXp: fresh ? session.xp : undefined,
   });
 }
 
@@ -43,7 +81,8 @@ export function createSessionOperation(
 async function resumePublishedCourse(
   request: EngineRequest,
   courseId: string,
-  selectedId?: string,
+  selectedId: string | undefined,
+  input: unknown,
 ) {
   const { repo, content } = request;
   const now = request.now();
@@ -79,19 +118,25 @@ async function resumePublishedCourse(
       { status: 'abandoned', endedAt: now },
     );
   }
-  return createSessionRequest(
-    request,
-    {},
-    courseId,
-    active?.id ?? (typeof pending === 'string' ? pending : undefined),
-  );
+  return createSessionRequest(request, selectedId ? {} : input, {
+    selectedCourseId: courseId,
+    replacesSessionId: active?.id ?? (typeof pending === 'string' ? pending : undefined),
+    implicitStudy: !selectedId,
+  });
 }
 
 async function createSessionRequest(
   request: EngineRequest,
   input: unknown,
-  selectedCourseId?: string,
-  replacesSessionId?: string,
+  {
+    selectedCourseId,
+    replacesSessionId,
+    implicitStudy,
+  }: {
+    selectedCourseId?: string;
+    replacesSessionId?: string;
+    implicitStudy?: boolean;
+  } = {},
 ) {
   const body = z
     .object({
@@ -142,7 +187,11 @@ async function createSessionRequest(
     request.content,
     request.now(),
     request.timeZone,
-    selectedCourseId ? { ...body.data, publishedStudy: { replacesSessionId } } : body.data,
+    {
+      ...body.data,
+      implicitStudy,
+      publishedStudy: selectedCourseId ? { replacesSessionId } : undefined,
+    },
     {
       schedulerState: async (date, course) => {
         const state = await repo.schedulerState(date, course);
@@ -152,6 +201,7 @@ async function createSessionRequest(
       initialProgress: (activity, lesson) => initialLearnProgress(store, userId, activity, lesson),
     },
   );
+  if (outcome.kind === 'empty') return respond({ empty: true });
   if (useSelection && outcome.kind === 'created')
     await store.patchSettings(userId, { prefs: remainingPrefs });
   return outcome.kind === 'created'

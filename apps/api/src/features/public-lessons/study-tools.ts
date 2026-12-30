@@ -12,10 +12,11 @@ import { applyEmptyReviewsGuidance } from './empty-reviews.js';
 import { chooseActiveCourse, courseSelectionResult } from './next-lesson-handoff.js';
 import { answerPlacementTurn, presentPlacement } from './placement-turn.js';
 import { registerQuizTools } from './quiz-tools.js';
+import { nextActivity } from './resume-study.js';
 import { isReviewItem, saveReviewItems } from './review-items.js';
 import { reviewStatus } from './session-question-turn.js';
 import { presentSkillMapResult } from './skill-map-mcp.js';
-import { nextActivity, type StudyAccess } from './study-activity.js';
+import type { StudyAccess } from './study-activity.js';
 import { answer, lessonProblem, submit, target, updateLessonAnswer } from './study-answers.js';
 import {
   presentCourseProgress,
@@ -254,7 +255,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess, searc
     async (l, { sessionId, lessonMode, reviewNow, reviewTopicId, ...filter }) => {
       if (reviewTopicId && !reviewNow)
         return { status: 400, body: { error: 'Set reviewNow to review a specific topic.' } };
-      const turn = await nextActivity(
+      return nextActivity(
         { ...access, learner: () => l },
         sessionId,
         lessonMode,
@@ -262,14 +263,6 @@ export function registerStudyTools(server: McpServer, access: StudyAccess, searc
         reviewTopicId,
         filter.deckId || filter.level || filter.situation ? filter : undefined,
       );
-      if (
-        !sessionId &&
-        !reviewNow &&
-        (turn.body as { stage?: string })?.stage === 'session_complete'
-      ) {
-        return applyUnstartedStudy(l, 'activity', turn, access);
-      }
-      return turn;
     },
   );
   tool(

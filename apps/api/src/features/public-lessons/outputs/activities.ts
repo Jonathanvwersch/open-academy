@@ -69,6 +69,7 @@ const questionTurn = activity.extend({
   upNext: preview,
 });
 const turn = z.union([
+  z.object({ stage: z.literal('study_next'), next, arguments: args, nextStep, ...savedWork }),
   z.object({ stage: z.literal('no_due_cards'), next: z.literal('list_decks') }),
   ended,
   z.object({

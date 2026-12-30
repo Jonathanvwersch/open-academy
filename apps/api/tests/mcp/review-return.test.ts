@@ -4,7 +4,13 @@ import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
-import { courseDrafts, reviewCards, sessionActivities, users } from '../../src/db/schema.js';
+import {
+  courseDrafts,
+  reviewCards,
+  sessionActivities,
+  studySessions,
+  users,
+} from '../../src/db/schema.js';
 import { createTestGoogle, signInWithTestGoogle } from '../auth/google-fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
@@ -46,6 +52,11 @@ function setup(utc = false) {
   return {
     app,
     login: (cookie = '') => signInWithTestGoogle(app, google, subject, cookie),
+    subject,
+    clock: () => now,
+    advance: (minutes: number) => {
+      now = new Date(+now + minutes * 60_000);
+    },
     tomorrow: () => {
       now = new Date(+now + 120000);
     },
@@ -238,5 +249,180 @@ test('browser lesson answers honor a pause saved through MCP', async () => {
     expect(await response.json()).toMatchObject({ passComplete: true, dueAt: null });
   } finally {
     await client.close();
+  }
+});
+
+async function finishPlan(client: Parameters<typeof data>[0], completedAt?: Date) {
+  await data(client, 'start_course', { courseId: 'fixture-course' });
+  const first = await data(client, 'get_next_activity');
+  await db
+    .update(sessionActivities)
+    .set({ status: 'completed', completedAt })
+    .where(eq(sessionActivities.sessionId, first.sessionId));
+  return first.sessionId;
+}
+
+test.each(['missing timestamp', 'later today', 'after midnight'])(
+  'resume finished course work on reconnect (%s)',
+  async (when) => {
+    const { app, tomorrow, clock, advance } = setup();
+    if (when === 'later today') advance(-30);
+    const owner = await connect(app);
+    const client = await owner.open();
+    const sessionId = await finishPlan(client, when === 'missing timestamp' ? undefined : clock());
+    await client.close();
+    if (when === 'after midnight') tomorrow();
+    if (when === 'later today') advance(30);
+    const back = await owner.open();
+    try {
+      await data(back, 'list_courses');
+      const turn = await data(back, 'get_next_activity', {});
+      expect(turn).toMatchObject({
+        stage: 'lesson_walkthrough',
+        sessionId: expect.any(String),
+        reviewInstruction: expect.stringContaining('Tell the learner'),
+      });
+      expect(turn.sessionId).not.toBe(sessionId);
+      const [previous] = await db
+        .select()
+        .from(studySessions)
+        .where(eq(studySessions.id, sessionId));
+      expect(previous.status).toBe('completed');
+      expect(previous.activeSeconds).toBe(0);
+    } finally {
+      await back.close();
+    }
+  },
+);
+
+test('a fresh completion is shown once even without end_session', async () => {
+  const { app, clock } = setup();
+  const client = await (await connect(app)).open();
+  try {
+    const sessionId = await finishPlan(client, clock());
+    expect(await data(client, 'get_next_activity')).toMatchObject({
+      stage: 'session_complete',
+      sessionId,
+      next: 'end_session',
+      reviewSummary: { count: 0 },
+      reviewInstruction: expect.stringContaining('Tell the learner'),
+    });
+    const next = await data(client, 'get_next_activity');
+    expect(next.stage).toBe('lesson_walkthrough');
+    expect(next.sessionId).not.toBe(sessionId);
+  } finally {
+    await client.close();
+  }
+});
+
+test.each(['enabled', 'paused', 'disabled'])(
+  'returning learners get the due card or course with reviews %s',
+  async (mode) => {
+    const { app, tomorrow, clock } = setup();
+    const owner = await connect(app);
+    const client = await owner.open();
+    const sessionId = await finishPlan(client, clock());
+    await data(client, 'save_review_items', { items: [{ prompt: 'Two plus three', answer: '5' }] });
+    if (mode === 'disabled') await data(client, 'update_study_settings', { reviewsEnabled: false });
+    await client.close();
+    tomorrow();
+    const back = await owner.open();
+    try {
+      if (mode === 'paused')
+        await data(back, 'update_tutoring_memory', {
+          change: { action: 'pause_reviews', until: 'tonight' },
+        });
+      await data(back, 'list_courses');
+      const turn = await data(back, 'get_next_activity');
+      expect(turn.sessionId).not.toBe(sessionId);
+      expect(turn).toMatchObject(
+        mode === 'enabled'
+          ? {
+              kind: 'review',
+              question: { prompt: 'Two plus three' },
+              reviewSummary: { due: true },
+            }
+          : { stage: 'lesson_walkthrough', reviewSummary: { paused: true } },
+      );
+    } finally {
+      await back.close();
+    }
+  },
+);
+
+test('no available work asks for a topic without writing empty sessions', async () => {
+  const { app, login, subject } = setup(true);
+  const owner = await connect(app, 'allow', await login());
+  const client = await owner.open();
+  try {
+    await data(client, 'list_courses');
+    expect(await data(client, 'get_next_activity')).toMatchObject({
+      next: 'get_started',
+      nextStep: expect.stringContaining('What would you like to learn?'),
+    });
+    expect(
+      await db
+        .select()
+        .from(studySessions)
+        .innerJoin(users, eq(users.id, studySessions.userId))
+        .where(eq(users.googleSubject, subject)),
+    ).toHaveLength(0);
+  } finally {
+    await client.close();
+  }
+});
+
+test('a due lesson review opens before the enrolled course after reconnect', async () => {
+  const { app, tomorrow, clock } = setup();
+  const owner = await connect(app);
+  const client = await owner.open();
+  await data(client, 'start_course', { courseId: 'fixture-course' });
+  const lesson = await data(client, 'study_topic', {
+    topicId: 'supervised-learning',
+    lessonMode: 'check',
+  });
+  await data(client, 'submit_answer', { target: lesson.target, answer: 'a' });
+  await db
+    .update(sessionActivities)
+    .set({ status: 'completed', completedAt: clock() })
+    .where(eq(sessionActivities.sessionId, lesson.sessionId));
+  await client.close();
+  tomorrow();
+  const back = await owner.open();
+  try {
+    await data(back, 'list_courses');
+    const turn = await data(back, 'get_next_activity');
+    expect(turn).toMatchObject({ kind: 'review', stage: 'question', reviewSummary: { due: true } });
+    expect(turn.sessionId).not.toBe(lesson.sessionId);
+  } finally {
+    await back.close();
+  }
+});
+
+test('a finished standalone session gives way to unseen deck practice without an enrollment', async () => {
+  const { app, login } = setup(true);
+  const owner = await connect(app, 'allow', await login());
+  const client = await owner.open();
+  await data(client, 'get_study_progress', { view: 'plan' });
+  const { sessionId } = await data(client, 'study_topic', { topicId: 'supervised-learning' });
+  await db
+    .update(sessionActivities)
+    .set({ status: 'completed' })
+    .where(eq(sessionActivities.sessionId, sessionId));
+  await data(client, 'save_review_items', {
+    deckTitle: 'Practice',
+    items: [{ prompt: 'Two plus three', answer: '5' }],
+  });
+  await client.close();
+  const back = await owner.open();
+  try {
+    await data(back, 'list_courses');
+    expect(await data(back, 'get_next_activity')).toMatchObject({
+      kind: 'review',
+      question: { prompt: 'Two plus three' },
+      reviewSummary: { due: false },
+    });
+  } finally {
+    await back.close();
   }
 });
