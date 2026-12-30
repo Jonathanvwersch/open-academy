@@ -142,8 +142,7 @@ export function registerDraftTools(
         makeActive,
         authoringOnly,
       );
-      const start =
-        lessonId && !authoringOnly ? lessonStart(lessonId, enrollment.courseId) : undefined;
+      const start = lessonId ? lessonStart(lessonId, enrollment.courseId) : undefined;
       return {
         ...enrollment,
         url: new URL(enrollment.path, origin).href,

@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { type EngineLearner, relinkSkillDiagnostic } from '@open-academy/engine';
 import { screenChoices } from '@open-academy/engine/api';
 import { parseCourses } from '@open-academy/engine/node';
-import { and, eq, inArray } from 'drizzle-orm';
+import { and, eq, inArray, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { courseDrafts, courseReleases, diagnosticRuns } from '../../db/schema.js';
@@ -38,6 +38,7 @@ import {
   pack,
   privateLesson,
 } from './schemas.js';
+import { updatedMarker } from './study-marker.js';
 
 export { DraftError } from './draft-conflicts.js';
 
@@ -99,7 +100,11 @@ export function draftLibrary({
             ...fields,
             revision: (revision ?? 0) + 1,
             // An answer can clear the marker without changing the draft revision.
-            ...(kind === 'lesson' ? {} : { attempts: 0, dueAt: null, studyStart }),
+            ...(kind === 'lesson'
+              ? {
+                  studyStart: sql`case when ${courseDrafts.studyStart} is not null then ${updatedMarker(courseDrafts.studyStart, studyStart ?? {})} end`,
+                }
+              : { attempts: 0, dueAt: null, studyStart }),
           })
           .where(
             and(own(id), eq(courseDrafts.kind, kind), eq(courseDrafts.revision, revision ?? 0)),
@@ -226,7 +231,7 @@ export function draftLibrary({
         lesson = withoutMap;
       }
       const series = lesson.series;
-      const start = authoringOnly ? { authoringOnly } : (series ?? {});
+      const start = { ...series, authoringOnly };
       if (!series) return save('lesson', lesson.title, lesson, id, revision, start);
       return db.transaction(async (tx) => {
         await checkPosition(tx, userId, series, id);

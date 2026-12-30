@@ -12,6 +12,7 @@ import { drizzleLearnerStore } from '../../db/learner-store.js';
 import { courseDrafts, courseEnrollments, courseReleases } from '../../db/schema.js';
 import { DraftError } from './library.js';
 import { firstTopic } from './read-draft.js';
+import { updatedMarker } from './study-marker.js';
 
 export const releaseReference = z.object({
   id: z.uuid().describe('Release ID from the shared course link.'),
@@ -96,7 +97,7 @@ export async function enrollPublishedCourse(
   courseId: string,
   now: Date,
   makeActive = true,
-  authoringOnly = false,
+  authoringOnly?: boolean,
 ) {
   const { index } = await loadPublishedRelease(db, ref);
   const course = index.courses.find((course) => course.id === courseId);
@@ -115,14 +116,28 @@ export async function enrollPublishedCourse(
     const topic = firstTopic(index, course);
     const lessonId = topic && prefix + topic;
     const conceptIds = course.units.flatMap((unit) => unit.concepts.map((id) => prefix + id));
-    await tx
+    const [saved] = await tx
       .update(courseEnrollments)
       .set({
-        studyStart:
-          lessonId && !authoringOnly ? { lessonId, title: course.title, conceptIds } : null,
+        studyStart: lessonId
+          ? updatedMarker(courseEnrollments.studyStart, {
+              lessonId,
+              title: course.title,
+              conceptIds,
+              authoringOnly,
+            })
+          : null,
       })
-      .where(and(eq(courseEnrollments.userId, userId), eq(courseEnrollments.courseId, enrolledId)));
-    return { ...selection, lessonId, courseId: enrolledId, path: `/courses/${enrolledId}` };
+      .where(and(eq(courseEnrollments.userId, userId), eq(courseEnrollments.courseId, enrolledId)))
+      .returning({
+        skip: sql<boolean>`coalesce((${courseEnrollments.studyStart}->>'authoringOnly')::boolean,false)`,
+      });
+    return {
+      ...selection,
+      lessonId: saved.skip ? undefined : lessonId,
+      courseId: enrolledId,
+      path: `/courses/${enrolledId}`,
+    };
   });
 }
 

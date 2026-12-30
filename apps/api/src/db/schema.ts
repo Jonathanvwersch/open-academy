@@ -285,6 +285,7 @@ export const courseEnrollments = pgTable(
       lessonId: string;
       title: string;
       conceptIds: string[];
+      authoringOnly?: boolean;
     }>(),
     startMethod: text('start_method').$type<'placement' | 'beginning'>().notNull(),
     startedAt: timestamp('started_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),

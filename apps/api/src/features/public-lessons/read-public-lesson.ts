@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-// Release IDs include the draft UUID and version before the authored slug.
-export const lessonIdInput = z.string().trim().max(256);
+// Authored slugs have no fixed length. The transport bounds the request body.
+export const lessonIdInput = z.string().trim();
 export const lessonSelector = lessonIdInput.min(1);
 export const lessonOutput = z.object({
   lessonId: lessonSelector,

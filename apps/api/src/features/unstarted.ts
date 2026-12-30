@@ -30,6 +30,7 @@ export function unstarted(decksOnly: boolean) {
       from course_enrollments e where e.user_id=users.id and e.status='active' and e.study_start is not null
         -- A first-lesson-only marker cannot establish that the whole course is unstarted.
         and e.study_start ? 'conceptIds'
+        and e.study_start->>'authoringOnly' is distinct from 'true'
         and not exists (
           select 1 from jsonb_array_elements_text(e.study_start->'conceptIds') as topic(id)
           where exists (select 1 from lesson_runs r where r.user_id=users.id and r.concept_id=topic.id)

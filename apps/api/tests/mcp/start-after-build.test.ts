@@ -228,3 +228,31 @@ test.each([true, false])(
     }
   },
 );
+
+test('unstarted lesson edits retain omitted preferences and refresh series metadata', async () => {
+  const { app } = setup();
+  const client = await (await connect(app)).open();
+  try {
+    let existing = await data(client, 'save_private_lesson', { lesson });
+    const edit = async (title: string, authoringOnly?: boolean) => {
+      existing = await data(client, 'save_private_lesson', {
+        existing,
+        authoringOnly,
+        lesson: { ...lesson, series: { id: 'maps', title, position: 1 } },
+      });
+      return (await call(client, 'get_started')).structuredContent;
+    };
+    expect(await edit('Maps', true)).not.toHaveProperty('reviewSummary.ready');
+    expect(await edit('Atlas')).not.toHaveProperty('reviewSummary.ready');
+    expect(await edit('Atlas', false)).toHaveProperty(
+      'reviewSummary.ready.message',
+      expect.stringContaining('Atlas'),
+    );
+    expect(await edit('Cartography')).toHaveProperty(
+      'reviewSummary.ready.message',
+      expect.stringContaining('Cartography'),
+    );
+  } finally {
+    await client.close();
+  }
+});

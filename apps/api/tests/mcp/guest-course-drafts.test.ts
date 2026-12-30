@@ -215,11 +215,16 @@ test('release reads preserve long IDs and only activity within the selected cour
   const { userId } = connection;
   const client = await connection.open();
   try {
-    const slug = 'v'.repeat(120);
+    const slug = 'v'.repeat(207);
+    const second = 'd'.repeat(208);
+    const courseId = 'c'.repeat(209);
     const files = Object.fromEntries(
       Object.entries(await fixtureFiles()).map(([path, file]) => [
-        path.replaceAll('vectors', slug),
-        file.replaceAll('vectors', slug),
+        path,
+        file
+          .replaceAll('vectors', slug)
+          .replaceAll('derivatives', second)
+          .replaceAll('fixture-course', courseId),
       ]),
     );
     const [draft] = await db
@@ -227,14 +232,20 @@ test('release reads preserve long IDs and only activity within the selected cour
       .values({ userId, kind: 'course', title: 'Maps', document: { files } })
       .returning();
     await db.insert(courseReleases).values({ draftId: draft.id, version: 1, title: 'Maps', files });
-    const enrolled = await data(client, 'enroll_published_course', {
-      id: draft.id,
-      version: 1,
-      courseId: 'fixture-course',
-    });
+    const ref = { id: draft.id, version: 1, courseId };
+    for (const authoringOnly of [true, undefined]) {
+      const hidden = await data(client, 'enroll_published_course', { ...ref, authoringOnly });
+      expect(hidden).not.toHaveProperty('next');
+      expect(hidden.nextStep).not.toContain('Want to');
+      expect((await call(client, 'get_started')).structuredContent).not.toHaveProperty(
+        'reviewSummary.ready',
+      );
+    }
+    await data(client, 'enroll_published_course', { ...ref, authoringOnly: false });
+    const enrolled = await data(client, 'enroll_published_course', ref);
     const prefix = `published-${draft.id}-1--`;
     const lessonId = prefix + slug;
-    expect(lessonId).toHaveLength(170);
+    expect(lessonId).toHaveLength(257);
     expect(enrolled.arguments.lessonId).toBe(lessonId);
     for (const args of [
       enrolled.arguments,
@@ -243,14 +254,15 @@ test('release reads preserve long IDs and only activity within the selected cour
     ]) {
       expect((await call(client, 'read_lesson', args)).structuredContent).toMatchObject({
         lessonId,
-        courseId: enrolled.courseId,
+        courseId: prefix + courseId,
+        nextLessonId: prefix + second,
       });
     }
     await db.insert(lessonRuns).values({ userId, conceptId: `${prefix}switching-topic` });
     expect(await data(client, 'get_started')).toMatchObject({ arguments: enrolled.arguments });
     const [run] = await db
       .insert(lessonRuns)
-      .values({ userId, conceptId: `${prefix}derivatives` })
+      .values({ userId, conceptId: prefix + second })
       .returning();
     expect((await call(client, 'get_started')).structuredContent).not.toHaveProperty(
       'reviewSummary.ready',
