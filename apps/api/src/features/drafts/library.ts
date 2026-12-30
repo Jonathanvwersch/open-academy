@@ -102,7 +102,8 @@ export function draftLibrary({
       throw new DraftError(
         'The lesson material did not pass course validation. Check the source lessons before building again.',
       );
-    return saveDraft(db, userId, 'course', title, { title, files });
+    const { saved } = await saveDraft(db, userId, 'course', title, { title, files });
+    return saved;
   }
   async function preview(id: string) {
     const draft = await get(id);
@@ -209,24 +210,14 @@ export function draftLibrary({
       }
       const series = lesson.series;
       const start = { ...series, authoringOnly };
-      if (!series)
-        return {
-          ...(await saveDraft(db, userId, 'lesson', lesson.title, lesson, id, revision, start)),
-          remind: false,
-        };
+      const write = (writer: Pick<Database, 'insert' | 'update'>) =>
+        saveDraft(writer, userId, 'lesson', lesson.title, lesson, id, revision, start);
+      if (!series) return { ...(await write(db)).saved, remind: false };
       return db.transaction(async (tx) => {
         await checkPosition(tx, userId, series, id);
-        const saved = await saveDraft(
-          tx,
-          userId,
-          'lesson',
-          lesson.title,
-          lesson,
-          id,
-          revision,
-          start,
-        );
-        const remind = await claimCourseReminder(tx, userId, series, choice, authoringOnly);
+        const { saved, marker } = await write(tx);
+        const effective = marker?.authoringOnly ?? authoringOnly;
+        const remind = await claimCourseReminder(tx, userId, series, choice, effective);
         return { ...saved, remind };
       });
     },
@@ -378,7 +369,7 @@ export function draftLibrary({
           authoringOnly = current?.marker?.authoringOnly;
         }
         const marker = authoringOnly ? { authoringOnly } : issues.length ? null : {};
-        const saved = await saveDraft(
+        const { saved } = await saveDraft(
           tx,
           userId,
           'course',

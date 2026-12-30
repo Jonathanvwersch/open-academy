@@ -270,3 +270,31 @@ test('private answer checks reject ambiguous displayed options before creating o
     await client.close();
   }
 });
+
+test('an edit retains building only without consuming the later course reminder', async () => {
+  const client = await (await connect(await server())).open();
+  try {
+    const fourth = lesson(4);
+    const first = await data(client, 'save_private_lesson', {
+      lesson: fourth,
+      authoringOnly: true,
+    });
+    const edit = await call(client, 'save_private_lesson', { lesson: fourth, existing: first });
+    expect(edit.isError).not.toBe(true);
+    const existing = { id: first.id, revision: first.revision + 1 };
+    expect(edit.structuredContent).toEqual({ data: existing });
+    const resumed = await call(client, 'save_private_lesson', {
+      lesson: fourth,
+      existing,
+      authoringOnly: false,
+    });
+    expect(resumed.structuredContent).toMatchObject({
+      nextStep: expect.stringContaining('Full course.'),
+    });
+    const later = await call(client, 'save_private_lesson', { lesson: lesson(5) });
+    expect(later.isError).not.toBe(true);
+    expect(later.structuredContent).not.toHaveProperty('nextStep');
+  } finally {
+    await client.close();
+  }
+});

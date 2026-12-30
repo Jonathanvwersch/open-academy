@@ -15,6 +15,11 @@ export async function saveDraft(
   studyStart: typeof courseDrafts.$inferSelect.studyStart = null,
 ) {
   const fields = { kind, title: name, document };
+  const returning = {
+    id: courseDrafts.id,
+    revision: courseDrafts.revision,
+    marker: courseDrafts.studyStart,
+  };
   const rows = id
     ? await writer
         .update(courseDrafts)
@@ -36,11 +41,12 @@ export async function saveDraft(
             eq(courseDrafts.revision, revision ?? 0),
           ),
         )
-        .returning({ id: courseDrafts.id, revision: courseDrafts.revision })
+        .returning(returning)
     : await writer
         .insert(courseDrafts)
         .values({ ...fields, userId, studyStart })
-        .returning({ id: courseDrafts.id, revision: courseDrafts.revision });
+        .returning(returning);
   if (!rows[0]) throw new DraftError('Reopen the draft to get its current revision.');
-  return rows[0];
+  const { marker, ...saved } = rows[0];
+  return { saved, marker };
 }
