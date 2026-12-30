@@ -102,7 +102,7 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
     'href',
     '/#how-it-works',
   );
-  await expect(mainNav.getByRole('link', { name: 'What you can do here' })).toHaveAttribute(
+  await expect(mainNav.getByRole('link', { name: 'Courses and flashcards' })).toHaveAttribute(
     'href',
     '/#how-learning-works',
   );
@@ -118,21 +118,23 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
   await expect(hero.getByRole('link', { name: 'Build your own course' })).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Example lessons' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'How it works' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'What you can do here' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Connect your AI', exact: true })).toBeVisible();
-  await expect(
-    page.getByText('Teach me backpropagation with Open Academy', { exact: false }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Courses and flashcards' })).toBeVisible();
+  await expect(page.locator('#how-it-works h3')).toHaveText([
+    'Connect your AI',
+    'Start learning',
+    'Come back for reviews',
+  ]);
+  await expect(page.locator('#how-learning-works h3')).toHaveText([
+    'Ready-made courses',
+    'Language flashcards',
+    'Your own courses and decks',
+  ]);
   await expect(page.getByRole('heading', { name: 'To start, connect your AI' })).toBeVisible();
   await expect(
     page.getByRole('banner').getByRole('link', { name: 'Star on GitHub, 1,234 stars' }),
   ).toHaveAttribute('href', 'https://github.com/Jonathanvwersch/open-academy');
-  await expect(
-    page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About' }),
-  ).toHaveCount(0);
-  await expect(
-    page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Courses' }),
-  ).toHaveCount(0);
+  await expect(mainNav.getByRole('link', { name: 'About' })).toHaveCount(0);
+  await expect(mainNav.getByRole('link', { name: 'Courses', exact: true })).toHaveCount(0);
   await screenshot(page, {
     path: `${screenshotDir}/open-academy-desktop.png`,
     fullPage: true,
@@ -145,12 +147,8 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
   await expect(page.locator('[data-slot="sidebar-wrapper"]')).toHaveCount(0);
   await expect(page.locator('[data-sidebar="sidebar"]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Settings' })).toHaveCount(0);
-  await expect(
-    page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Courses' }),
-  ).toHaveCount(0);
-  await expect(
-    page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About' }),
-  ).toHaveCount(0);
+  await expect(mainNav.getByRole('link', { name: 'Courses', exact: true })).toHaveCount(0);
+  await expect(mainNav.getByRole('link', { name: 'About' })).toHaveCount(0);
 
   const signInLinks = page.getByRole('link', { name: 'Sign in', exact: true });
   await expect(signInLinks).toHaveCount(3);
@@ -195,7 +193,7 @@ test('signed-out visitors can navigate to the public courses and how it works pa
   await expect(page).toHaveTitle('Courses · Open Academy');
   await expect(page.locator('[data-sidebar="sidebar"]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Settings' })).toHaveCount(0);
-  await expect(mainNav.getByRole('link', { name: 'Courses' })).toHaveCount(0);
+  await expect(mainNav.getByRole('link', { name: 'Courses', exact: true })).toHaveCount(0);
   await screenshot(page, { path: `${screenshotDir}/catalog-desktop.png` });
   await page.goto('/about');
   await expect(page).toHaveURL('/');
@@ -210,11 +208,11 @@ test('signed-out visitors can navigate to the public courses and how it works pa
   await page.goto('/ai');
   await page.getByRole('main').getByRole('link', { name: 'How learning works' }).click();
   await expect(page).toHaveURL('/#how-learning-works');
-  await expect(page.getByRole('heading', { name: 'What you can do here' })).toBeInViewport();
+  await expect(page.getByRole('heading', { name: 'Courses and flashcards' })).toBeInViewport();
   await expect(
     page
       .getByRole('navigation', { name: 'Footer' })
-      .getByRole('link', { name: 'What you can do here' }),
+      .getByRole('link', { name: 'Courses and flashcards' }),
   ).toHaveCount(0);
   await page
     .getByRole('navigation', { name: 'Footer' })
@@ -225,8 +223,8 @@ test('signed-out visitors can navigate to the public courses and how it works pa
   await page.goto('/courses/');
   await expect(page.getByRole('heading', { name: 'Courses', level: 1 })).toBeVisible();
   await page.goto('/how-it-works/');
-  await expect(page).toHaveURL('/#how-learning-works');
-  await expect(page.getByRole('heading', { name: 'What you can do here' })).toBeVisible();
+  await expect(page).toHaveURL('/#how-it-works');
+  await expect(page.getByRole('heading', { name: 'How it works' })).toBeInViewport();
 });
 
 test('signed-out visitors are redirected from course detail pages', async ({ page }) => {
@@ -431,9 +429,9 @@ test('public pages fit mobile viewports and expose their links through the menu'
       const closeButton = menu.getByRole('button', { name: 'Close menu' });
       await expect(closeButton).toBeFocused();
       expect(await menu.boundingBox()).toEqual({ x: 0, y: 0, width, height });
-      await expect(mainNav.getByRole('link', { name: 'Courses' })).toHaveCount(0);
+      await expect(mainNav.getByRole('link', { name: 'Courses', exact: true })).toHaveCount(0);
       await expect(mainNav.getByRole('link', { name: 'How it works' })).toBeVisible();
-      await expect(mainNav.getByRole('link', { name: 'What you can do here' })).toBeVisible();
+      await expect(mainNav.getByRole('link', { name: 'Courses and flashcards' })).toBeVisible();
       await expect(mainNav.getByRole('link', { name: 'Connect your AI' })).toBeVisible();
       await expect(mainNav.getByRole('link', { name: 'About' })).toHaveCount(0);
       await expect(

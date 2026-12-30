@@ -218,7 +218,7 @@ export function ConnectionSetup({
             {pasteLink && <li>Name it Open Academy and paste the connection link.</li>}
             {app.followUp && <li>{app.followUp}</li>}
             {approve && <li>{approve}</li>}
-            <li>Ask your AI to help you build or study a course with Open Academy.</li>
+            <li>Ask your AI to teach you something with Open Academy.</li>
           </ol>
           {command && (
             <pre className="mt-4 overflow-x-auto rounded-lg bg-(--landing-bone) p-3 text-sm">

@@ -61,21 +61,21 @@ export function OpenAcademyPage() {
           >
             <div className="mx-auto max-w-[1440px] px-6 py-14 sm:px-8 lg:px-20 lg:py-20">
               <h2 id="methods-heading" className="font-heading text-4xl tracking-tight lg:text-5xl">
-                What you can do here
+                Courses and flashcards
               </h2>
               <div className="mt-8 grid gap-7 md:grid-cols-3 lg:gap-12">
                 {[
                   [
-                    'Take a course',
-                    'Study short lessons, worked examples and quizzes in your browser or with your AI. Start at the beginning or take a placement check to skip what you already know.',
+                    'Ready-made courses',
+                    'Browse our catalog, which includes six courses on AI. You can take these courses with your AI or in your browser.',
                   ],
                   [
-                    'Practice with flashcards',
-                    'There are 25 language decks with 1,100 cards each, from A1 to B1, and you can make your own decks too. Study flashcards in your AI chat, even as a guest. Sign in if you want to export a deck to Anki.',
+                    'Language flashcards',
+                    'There are 25 language decks with 1,100 cards each, covering A1 to B1. Practice them with your AI in chat, or sign in to export a deck to Anki.',
                   ],
                   [
-                    'Remember what you learn',
-                    'Reviews are scheduled automatically as you study, for both courses and flashcards. Your answers determine when each one comes back. You can pause reviews anytime.',
+                    'Your own courses and decks',
+                    "Give your AI a topic, your notes or a textbook, and it'll make a course or a flashcard deck from it. You can share what you make with a link.",
                   ],
                 ].map(([title, description]) => (
                   <div key={title}>

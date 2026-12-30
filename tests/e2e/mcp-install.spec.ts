@@ -65,6 +65,9 @@ for (const path of ['/', '/docs#build'] as const) {
     ).toBeVisible();
     await expect(connect.getByText(instinctMessage, { exact: false })).toBeVisible();
     await expect(connect.getByText('Sign in and approve access.')).toBeVisible();
+    await expect(connect.getByRole('listitem').last()).toHaveText(
+      'Ask your AI to teach you something with Open Academy.',
+    );
 
     await connect.getByRole('button', { name: 'Set up in Gemini', exact: true }).click();
     await expect(connect.getByText(geminiCommand)).toBeVisible();

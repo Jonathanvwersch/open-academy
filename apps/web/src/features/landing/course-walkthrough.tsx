@@ -1,23 +1,15 @@
 const steps = [
   [
     'Connect your AI',
-    'Add Open Academy to Claude, ChatGPT, Cursor or another supported AI app. You can start as a guest.',
+    'Add Open Academy to Claude, ChatGPT, Cursor or VS Code. Your AI will teach you right there in your chat.',
   ],
   [
-    'Pick a topic, course or deck',
-    'Tell your AI “Teach me backpropagation with Open Academy” and it starts with a short explanation and one question. You can also ask for a full course or a language flashcard deck.',
-  ],
-  [
-    'Learn a little at a time',
-    "Work through short lessons or practice flashcards in your AI chat. Your answers get checked as you go, and you can ask for a hint when you're stuck.",
+    'Start learning',
+    "Tell your AI what you want to learn. Name a topic and you'll get a short explanation and a first question.",
   ],
   [
     'Come back for reviews',
-    "Open Academy schedules reviews as you study. Next time you come back, your AI tells you what's due and helps you pick up where you left off.",
-  ],
-  [
-    'Build and share your own course',
-    'Give your AI a subject, your notes or a textbook, and it can turn that into a course. Keep it private, or sign in to publish a link with downloadable course files.',
+    "We save your progress and schedule reviews as you study. When you come back, your AI tells you what's due.",
   ],
 ] as const;
 
