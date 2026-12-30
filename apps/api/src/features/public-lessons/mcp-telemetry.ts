@@ -17,7 +17,6 @@ import { redactMcpText, sanitizeMcpText } from './mcp-text.js';
 
 const probes = ['mcpbeat', 'hostedmcpbot', 'uptimerobot', 'better uptime bot'];
 const protocol = new Set([
-  'initialize',
   'server/discover',
   'ping',
   'tools/list',
@@ -26,9 +25,14 @@ const protocol = new Set([
   'resources/templates/list',
 ]);
 
+function isProtocol({ rpcMethod }: McpCall) {
+  return rpcMethod !== null && (protocol.has(rpcMethod) || rpcMethod.startsWith('notifications/'));
+}
+
 const maxBatch = 32;
 const limits = { method: 120, tool: 160, client: 200, agent: 512, error: 300, httpMethod: 16 };
 
+export type McpRequestKind = 'initialize' | 'protocol' | 'other';
 export type McpEndpoint = 'public' | 'study';
 
 export type McpRequestActor = {
@@ -68,7 +72,7 @@ export async function trackMcpRequest(
   endpoint: McpEndpoint,
   handle: (
     request: Request,
-    discovery: () => Promise<boolean>,
+    requestKind: () => Promise<McpRequestKind>,
   ) => Promise<{ response: Response; actor?: McpRequestActor }>,
   options: { timeoutMs?: number; noise?: McpNoise } = {},
 ): Promise<Response> {
@@ -80,32 +84,30 @@ export async function trackMcpRequest(
   // Only telemetry may give up early. Discovery follows the handler's request deadline.
   const parsed = body.then(parseMcpCalls);
   const callsForRequest = () => settledBody(parsed);
-  const pending = handle(deadline.request, async () =>
-    (await raceMcpDeadline(parsed, deadline.signal, deadline.timeout)).some(
-      ({ rpcMethod }) => rpcMethod === 'initialize' || rpcMethod === 'server/discover',
-    ),
-  );
+  const pending = handle(deadline.request, async () => {
+    const calls = await raceMcpDeadline(parsed, deadline.signal, deadline.timeout);
+    if (calls.some(({ rpcMethod }) => rpcMethod === 'initialize')) return 'initialize';
+    // Never authorize mixed or truncated batches from a cached grant.
+    return calls.length === 1 && calls.every(isProtocol) ? 'protocol' : 'other';
+  });
   pending.catch(() => {});
-  function skip(calls: McpCall[], status: number) {
-    // Preserve mixed batches and public tools even with a spoofed monitor header.
-    if (calls.some((call) => call.rpcMethod === 'tools/call')) return false;
+  function retained(calls: McpCall[], status: number, actor?: McpRequestActor) {
     const agent = request.headers.get('user-agent')?.toLowerCase();
-    if (probes.some((probe) => agent?.includes(probe))) {
-      options.noise?.record('livenessBots');
-      return true;
-    }
     if (
-      endpoint === 'public' &&
-      (status === 405 ||
-        calls.every(
-          ({ rpcMethod }) =>
-            rpcMethod && (protocol.has(rpcMethod) || rpcMethod.startsWith('notifications/')),
-        ))
+      !actor &&
+      !calls.some((call) => call.rpcMethod === 'tools/call') &&
+      probes.some((probe) => agent?.includes(probe))
     ) {
-      options.noise?.record('protocolNoise');
-      return true;
+      options.noise?.record('livenessBots');
+      return [];
     }
-    return false;
+    const skipRequest =
+      (status === 405 && request.method !== 'POST') ||
+      (endpoint === 'public' &&
+        calls.every((call) => call.rpcMethod === 'initialize' || isProtocol(call)));
+    const remaining = skipRequest ? [] : calls.filter((call) => !isProtocol(call));
+    if (remaining.length !== calls.length) options.noise?.record('protocolNoise');
+    return remaining;
   }
   try {
     const { response, actor } = await raceMcpDeadline(pending, deadline.signal, deadline.timeout);
@@ -113,8 +115,8 @@ export async function trackMcpRequest(
       options.noise?.record('unauthorized401s');
       return response;
     }
-    const calls = await callsForRequest();
-    if (!actor && skip(calls, response.status)) return response;
+    const calls = retained(await callsForRequest(), response.status, actor);
+    if (!calls.length) return response;
     const captured = await captureBody(deadline.request, response);
     await insertEvents(
       db,
@@ -122,7 +124,8 @@ export async function trackMcpRequest(
     );
     return captured.response;
   } catch (error) {
-    const calls = await callsForRequest();
+    const parsedCalls = await callsForRequest();
+    const calls = retained(parsedCalls, 500);
     if (error instanceof McpDeadlineError || deadline.signal.aborted) {
       const kind =
         error instanceof McpDeadlineError
@@ -131,10 +134,10 @@ export async function trackMcpRequest(
             ? 'timeout'
             : 'abort';
       const response = mcpDeadlineResponse(
-        calls.length === 1 ? (calls[0]?.id ?? null) : null,
+        parsedCalls.length === 1 ? (parsedCalls[0]?.id ?? null) : null,
         kind,
       );
-      if (skip(calls, response.status)) return response;
+      if (!calls.length) return response;
       const payload = kind === 'timeout' ? await response.clone().text() : null;
       const { rpcMethod, toolName } = calls[0] ?? { rpcMethod: null, toolName: null };
       logMcpDeadline(kind, endpoint, { rpcMethod, toolName }, elapsed(started));
@@ -152,7 +155,7 @@ export async function trackMcpRequest(
       );
       return response;
     }
-    if (skip(calls, 500)) throw error;
+    if (!calls.length) throw error;
     await insertEvents(
       db,
       rows(

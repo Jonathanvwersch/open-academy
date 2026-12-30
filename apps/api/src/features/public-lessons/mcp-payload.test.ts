@@ -121,7 +121,7 @@ test('stores full params and responses for retained calls on both endpoints', as
   const retainedPublic = methods.filter(
     ({ method }) => !['initialize', 'tools/list'].includes(method),
   );
-  const retained = [...retainedPublic, ...methods];
+  const retained = [...retainedPublic, ...methods.filter((call) => call.method !== 'tools/list')];
   expect(inserted).toHaveLength(retained.length);
   for (const [index, row] of inserted.entries()) {
     const call = retained[index];
