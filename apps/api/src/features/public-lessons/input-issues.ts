@@ -51,7 +51,8 @@ export function limitIssueText(issue: z.ZodIssue, path: string): string | undefi
     if (origin === 'string') {
       return `${field} must be at most ${String(issue.maximum)} characters.`;
     }
-    return `${field} must be at most ${String(issue.maximum)}.`;
+    const comparison = issue.inclusive === false ? 'less than' : 'at most';
+    return `${field} must be ${comparison} ${String(issue.maximum)}.`;
   }
   if (issue.code === 'too_small' && 'minimum' in issue) {
     if (origin === 'array') {
@@ -61,6 +62,7 @@ export function limitIssueText(issue: z.ZodIssue, path: string): string | undefi
     if (origin === 'string') {
       return `${field} must be at least ${String(issue.minimum)} characters.`;
     }
-    return `${field} must be at least ${String(issue.minimum)}.`;
+    const comparison = issue.inclusive === false ? 'greater than' : 'at least';
+    return `${field} must be ${comparison} ${String(issue.minimum)}.`;
   }
 }
