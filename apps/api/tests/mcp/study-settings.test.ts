@@ -57,7 +57,12 @@ test('course progress, partial settings and saved lessons follow the authorized 
       dailyMinutes: { ...savedSettings.dailyMinutes, monday: 17, tuesday: 29 },
     });
     expect(await data(y, 'get_study_progress', { view: 'settings' })).toEqual(other);
-    expect((await call(x, 'update_study_settings', {})).isError).toBe(true);
+    for (const args of [{}, { dailyMinutes: {} }]) {
+      expect(await call(x, 'update_study_settings', args)).toMatchObject({
+        isError: true,
+        content: [{ text: expect.stringContaining('update_study_settings {reviewsEnabled}') }],
+      });
+    }
     expect((await call(x, 'update_study_settings', { dailyMinutes: { monday: 0 } })).isError).toBe(
       true,
     );

@@ -60,6 +60,50 @@ async function browser(cookie = '') {
   };
 }
 
+test('empty public activity calls resume only a single owned deck', async () => {
+  const guest = await browser();
+  const { client } = guest;
+  async function expectChoice() {
+    const result = await call(client, 'get_next_activity', {});
+    expect(result.isError).toBe(true);
+    expect(result.content[0]).toMatchObject({
+      text: expect.stringMatching(
+        /list_decks .*get_next_activity \{deckId\}.*start_deck \{deckId\}.*get_started \{topic\}/,
+      ),
+    });
+  }
+  try {
+    const tool = (await client.listTools()).tools.find(({ name }) => name === 'get_next_activity');
+    expect(tool?.inputSchema.required ?? []).not.toContain('deckId');
+    await expectChoice();
+    for (const [name, args] of [
+      ['get_next_activity', { deckId: 123 }],
+      ['start_deck', {}],
+      ['update_study_settings', {}],
+      ['save_review_items', { items }],
+      ['submit_answer', { target: { kind: 'starter_card', deckId, cardId: 'first' } }],
+      ['send_feedback', {}],
+    ] as const) {
+      const result = await call(client, name, args);
+      expect(result.isError, name).toBe(true);
+      expect(result.content[0]).toMatchObject({ text: expect.stringContaining(`${name} {`) });
+      expect(result.content[0]).toMatchObject({
+        text: expect.not.stringMatching(/[:—]|validation error|Invalid arguments/),
+      });
+    }
+    expect(guest.cookie()).toBe('');
+    await data(client, 'update_study_settings', { reviewsEnabled: true });
+    await expectChoice();
+    await data(client, 'start_deck', { deckId });
+    const { target } = await data(client, 'get_next_activity', { deckId });
+    expect((await data(client, 'get_next_activity')).target).toEqual(target);
+    await data(client, 'save_review_items', { deckTitle: 'Mine', items });
+    await expectChoice();
+  } finally {
+    await client.close();
+  }
+});
+
 test('public guests study only their own decks and first Google sign-in preserves the same cards', async () => {
   const a = await browser();
   const b = await browser();
@@ -154,7 +198,9 @@ test('public deck hints distinguish new sessions from returning cookies and reje
         expect(failed.content).toEqual([
           {
             type: 'text',
-            text: 'No guest session was found. Progress won’t be saved on this connection. Connect to the study server or sign in to keep it.',
+            text: expect.stringContaining(
+              'No guest session was found. Progress won’t be saved on this connection. Connect to the study server or sign in to keep it.',
+            ),
           },
         ]);
         expect(failed.structuredContent).toBeUndefined();

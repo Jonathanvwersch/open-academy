@@ -6,6 +6,8 @@ import type {
   McpServer,
   ServerContext,
 } from '@modelcontextprotocol/server';
+import { z } from 'zod';
+import { inputGuidance } from './input-guidance.js';
 
 export const legacyNames = new Map([
   ['read_course_authoring_guide', 'course_authoring_guide'],
@@ -49,11 +51,18 @@ const signedInOnly = new Set([
   'submit_course_to_catalog',
 ]);
 
-export function filterStudyDiscovery(server: McpServer, signedIn: boolean, filtered: boolean) {
+export function filterStudyDiscovery(
+  server: McpServer,
+  signedIn: boolean,
+  filtered: boolean,
+  study: boolean,
+  names: string[],
+) {
   const visible = (name: string) =>
     !aliases.has(name) &&
     (!filtered || (!hidden.has(name) && (signedIn || !signedInOnly.has(name))));
 
+  const schemas = new Map<string, z.ZodObject>();
   // Defer tool capabilities until after construction to avoid eager handler installation.
   server.server.registerCapabilities({ tools: { listChanged: false } });
   // The SDK installs its list handler on first tool registration and has no public getter.
@@ -75,12 +84,11 @@ export function filterStudyDiscovery(server: McpServer, signedIn: boolean, filte
           const result = await call(request, context);
           if (result.isError) {
             for (const block of result.content) {
-              if (
-                block.type === 'text' &&
-                /^(Input validation error|Output validation error|Invalid arguments for tool)/.test(
-                  block.text,
-                )
-              ) {
+              if (block.type !== 'text') continue;
+              const name = request.params.name;
+              if (/^(Input validation error|Invalid arguments for tool)/.test(block.text)) {
+                block.text = inputGuidance(name, schemas.get(name), study, block.text);
+              } else if (block.text.startsWith('Output validation error')) {
                 block.text = block.text.replace(/:(?!\/\/)\s*|—/g, '. ');
               }
             }
@@ -92,8 +100,8 @@ export function filterStudyDiscovery(server: McpServer, signedIn: boolean, filte
     },
   });
 
+  configureToolDiscovery(server, names, study, visible, schemas);
   return {
-    visible,
     install() {
       server.server.setRequestHandler = setHandler;
       const sdkList = list;
@@ -118,18 +126,24 @@ const alwaysLoad = new Set([
   'submit_answer',
 ]);
 
-export function configureToolDiscovery(
+function configureToolDiscovery(
   server: McpServer,
   names: string[],
   study: boolean,
-  visible?: (name: string) => boolean,
+  visible: (name: string) => boolean,
+  schemas: Map<string, z.ZodObject>,
 ) {
   const register = server.registerTool.bind(server);
   server.registerTool = ((...args: Parameters<McpServer['registerTool']>) => {
     const name = args[0];
-    if (!names.includes(name) && (!visible || visible(name))) names.push(name);
+    if (!names.includes(name) && visible(name)) names.push(name);
     const alias =
       study || name === 'read_course_authoring_guide' ? legacyNames.get(name) : undefined;
+    const schema = args[1].inputSchema;
+    if (schema instanceof z.ZodObject) {
+      schemas.set(name, schema);
+      if (alias) schemas.set(alias, schema);
+    }
     if (alias) register(alias, args[1], args[2]);
     if (alwaysLoad.has(name) && (study || name === 'get_started')) {
       const config = args[1];

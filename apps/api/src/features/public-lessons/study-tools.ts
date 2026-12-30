@@ -110,22 +110,25 @@ export function registerStudyTools(server: McpServer, access: StudyAccess, searc
     'update_study_settings',
     'Update study settings',
     'Use reviewsEnabled false to stop reviews or true to resume. Use when saving recurring study minutes for one or more weekdays, a quizTimeMultiplier from 1 to 5 for future timed quizzes, or both. Returns the updated settings. Other days and running quiz deadlines stay unchanged. Do not use when adjusting only today’s work. Use replan_session.',
-    z.strictObject({
-      reviewsEnabled: z
-        .boolean()
-        .optional()
-        .describe('Set false to pause all reviews until resumed.'),
-      dailyMinutes: z
-        .partialRecord(z.enum(studyDays), z.int().min(5).max(600))
-        .optional()
-        .describe('Weekday minutes to change. Omitted days keep their settings.'),
-      quizTimeMultiplier: z
-        .number()
-        .min(1)
-        .max(5)
-        .optional()
-        .describe('Multiplier for future timed quizzes only. Omit to keep the current value.'),
-    }),
+    z
+      .strictObject({
+        reviewsEnabled: z
+          .boolean()
+          .optional()
+          .describe('Set false to pause all reviews until resumed.'),
+        dailyMinutes: z
+          .partialRecord(z.enum(studyDays), z.int().min(5).max(600))
+          .refine((days) => Object.keys(days).length > 0)
+          .optional()
+          .describe('Weekday minutes to change. Omitted days keep their settings.'),
+        quizTimeMultiplier: z
+          .number()
+          .min(1)
+          .max(5)
+          .optional()
+          .describe('Multiplier for future timed quizzes only. Omit to keep the current value.'),
+      })
+      .refine((settings) => Object.keys(settings).length > 0),
     idempotentUpdate,
     (l, body) => l.saveSettings({ body }),
   );

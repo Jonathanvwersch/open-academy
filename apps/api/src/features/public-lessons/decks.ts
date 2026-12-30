@@ -247,6 +247,10 @@ export function learnerDecks(
       .returning();
     return updated;
   }
+  async function onlyDeckId() {
+    const decks = await db.select({ id: userDecks.id }).from(userDecks).where(owner).limit(2);
+    return decks.length === 1 ? decks[0].id : undefined;
+  }
   async function list() {
     const owned = await db.select().from(userDecks).where(owner);
     const end = startOfNextCalendarDay(clock(), timeZone);
@@ -419,7 +423,18 @@ export function learnerDecks(
         row.card.dueAt < startOfNextCalendarDay(clock(), timeZone),
     );
   }
-  return { canPreview, lockLearner, start, list, exportAnki, advance, lookup, custom, notStarted };
+  return {
+    canPreview,
+    lockLearner,
+    start,
+    list,
+    onlyDeckId,
+    exportAnki,
+    advance,
+    lookup,
+    custom,
+    notStarted,
+  };
 }
 
 export function catalogListing(catalog: CatalogDeck[]) {
