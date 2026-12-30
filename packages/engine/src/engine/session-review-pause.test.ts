@@ -265,3 +265,52 @@ it('targets a queued prerequisite in an older requested session while its origin
   });
   expect(result.body).toMatchObject({ id: older.id, reviewActivityId: prerequisite.id });
 });
+
+it('keeps automatic reviews within the daily budget and allows an explicit longer review', async () => {
+  const { learner, store, userId, session, due } = await fixture();
+  await learner().endSession({ sessionId: session.id });
+  await store.patchSettings(userId, { prefs: { saturdayMinutes: 5 } });
+  await store.insertReviewCard(userId, {
+    conceptId: 'supervised-learning',
+    dimension: 'conceptual',
+    fsrs: newReviewCard(due),
+    dueAt: due,
+    lastReviewAt: null,
+    reps: 0,
+    lapses: 0,
+  });
+  const automatic = await learner().createSession({
+    resume: true,
+    body: { reviewTopicId: targetedReview.reviewTopicId },
+  });
+  const plan = automatic.body as { empty?: boolean; activities?: { plannedMinutes: number }[] };
+  const minutes = plan.empty
+    ? 0
+    : plan.activities?.reduce((total, row) => total + row.plannedMinutes, 0);
+  expect(minutes).toBeLessThanOrEqual(5);
+  expect((await learner().createSession({ body: targetedReview })).body).toMatchObject({
+    activities: [{ kind: 'review', conceptId: 'supervised-learning', plannedMinutes: 6 }],
+  });
+});
+
+it('checks activities after acquiring the session lock shared with replanning', async () => {
+  const { learner, store, userId, session, lesson } = await fixture();
+  await store.patchActivities(userId, { sessionIds: [session.id] }, { status: 'completed' });
+  const transaction = store.transaction.bind(store);
+  store.transaction = (run) =>
+    transaction(async (tx) => {
+      const lock = tx.lockSession.bind(tx);
+      tx.lockSession = async (owner, id) => {
+        // A concurrent replan commits just before we acquire its row lock.
+        await tx.patchActivities(owner, { ids: [lesson.id] }, { status: 'planned' });
+        return lock(owner, id);
+      };
+      return run(tx);
+    });
+  expect((await learner().createSession({ resume: 'continue', body: {} })).body).toMatchObject({
+    id: session.id,
+  });
+  expect(await store.listSessions(userId, { ids: [session.id] })).toMatchObject([
+    { status: 'active' },
+  ]);
+});

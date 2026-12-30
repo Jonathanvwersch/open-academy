@@ -217,7 +217,10 @@ const storedActivity = z.looseObject({
   completedAt: z.string().nullable(),
 });
 export const activityOutputs = {
-  get_next_activity: turn,
+  get_next_activity: z.union([
+    ...turn.options,
+    z.object({ stage: z.literal('study_next'), next, arguments: args, nextStep, ...savedWork }),
+  ]),
   get_review_status: z.object({
     reviewStatus: z.union([questionTurn, z.enum(['complete', 'unavailable'])]),
   }),

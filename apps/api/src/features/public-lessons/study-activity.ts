@@ -6,7 +6,7 @@ import type {
   TeachingMode,
 } from '@open-academy/engine/api';
 import { lessonQuizTurn } from './lesson-quiz-turn.js';
-import type { learnerReviewItems, ReviewFilters } from './review-items.js';
+import type { learnerReviewItems } from './review-items.js';
 import { sessionQuestionTurn } from './session-question-turn.js';
 import { teachingGuidance } from './skill-map-mcp.js';
 import type { learnerTopicInterests } from './topic-interests.js';
@@ -141,49 +141,6 @@ export async function presentQuiz(operation: Promise<EngineResult>): Promise<Eng
           }
         : { next: 'finish_quiz', arguments: { quiz: { kind: 'timed', quizId: quiz.id } } }),
   });
-}
-
-export async function nextActivity(
-  access: StudyAccess,
-  selectedSessionId?: string,
-  lessonMode: 'teach' | 'check' = 'teach',
-  reviewNow = false,
-  reviewTopicId?: string,
-  filter?: ReviewFilters,
-): Promise<EngineResult> {
-  const learner = access.learner();
-  const quizId = selectedSessionId || filter ? undefined : await access.activeQuiz();
-  if (quizId) {
-    const quiz = await presentQuiz(learner.timedQuiz({ quizId }));
-    return quiz.status >= 400 ? quiz : ok({ stage: 'timed_quiz', quizId, quiz: quiz.body });
-  }
-  if (reviewNow || selectedSessionId || filter) {
-    const saved = await access.reviewItems?.next(
-      selectedSessionId,
-      reviewTopicId,
-      reviewNow,
-      filter,
-    );
-    if (saved) return saved;
-    if (filter) return ok({ stage: 'no_due_cards', next: 'list_decks' });
-  }
-  const started = reviewNow
-    ? await learner.createSession({
-        body: { requestedReviews: true, reviewFromSessionId: selectedSessionId, reviewTopicId },
-      })
-    : await learner.createSession({
-        body: {},
-        resume: selectedSessionId ? { sessionId: selectedSessionId } : true,
-      });
-  if (started.status >= 400) return started;
-  const { id: sessionId, reviewActivityId } = started.body as {
-    id: string;
-    reviewActivityId?: string;
-  };
-  const turn = await sessionTurn(learner, sessionId, { reviewActivityId, lessonMode });
-  const body = turn.body as { activityId?: string };
-  if (turn.status >= 400 || !access.activityOption || !body?.activityId || reviewNow) return turn;
-  return { ...turn, body: { ...body, ...(await access.activityOption(body.activityId)) } };
 }
 
 export async function sessionTurn(
