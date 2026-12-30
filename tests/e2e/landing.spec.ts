@@ -84,14 +84,15 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
 
   await expect(page).toHaveURL('/');
   await expect(
-    page.getByRole('heading', { name: 'Courses and flashcards with your AI', level: 1 }),
+    page.getByRole('heading', { name: 'Remember what your AI teaches you', level: 1 }),
   ).toBeVisible();
-  await expect(
-    page.getByRole('region', { name: 'Courses and flashcards with your AI' }).locator('h1 + p'),
-  ).toHaveText(
-    'Open Academy is a free, open-source learning engine. Your own AI does the teaching in chat, and Open Academy saves your progress and schedules reviews. You can start as a guest.',
+  const hero = page.getByRole('region', { name: 'Remember what your AI teaches you' });
+  await expect(hero.locator('h1 + p')).toHaveText(
+    "Connect Open Academy to your AI for lessons and flashcards, or make your own course. We'll track your progress and schedule reviews so you don't forget.",
   );
-  const hero = page.getByRole('region', { name: 'Courses and flashcards with your AI' });
+  await expect(
+    hero.getByText('Free and open source. Start as a guest without signing up.', { exact: true }),
+  ).toBeVisible();
   await expect(hero.getByRole('link', { name: 'Connect your AI' })).toHaveAttribute(
     'href',
     '/#connect',
@@ -199,7 +200,7 @@ test('signed-out visitors can navigate to the public courses and how it works pa
   await page.goto('/about');
   await expect(page).toHaveURL('/');
   await expect(
-    page.getByRole('heading', { name: 'Courses and flashcards with your AI', level: 1 }),
+    page.getByRole('heading', { name: 'Remember what your AI teaches you', level: 1 }),
   ).toBeVisible();
   await page.goto('/docs/local');
   await expect(page).toHaveURL('/docs#build');
@@ -398,7 +399,7 @@ test('public pages fit mobile viewports and expose their links through the menu'
   for (const width of [390, 320]) {
     const height = width === 320 ? 640 : 844;
     const pages = {
-      '/': 'Courses and flashcards with your AI',
+      '/': 'Remember what your AI teaches you',
       '/ai': aiHeading,
       '/catalog': 'Courses',
       '/privacy-policy': 'Privacy',

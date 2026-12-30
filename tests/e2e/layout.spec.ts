@@ -251,7 +251,7 @@ test('signed-out root auth pending shows the centered loader without app navigat
   } finally {
     releaseAuth();
   }
-  await expect(page.locator('main h1')).toHaveText('Courses and flashcards with your AI');
+  await expect(page.locator('main h1')).toHaveText('Remember what your AI teaches you');
 });
 
 test('settings edits stay accessible and the save spinner keeps its geometry', async ({ page }) => {

@@ -23,7 +23,7 @@ const pillOrder = [
 test('the landing hero does not offer a separate Add to Cursor button', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
-  const hero = page.getByRole('region', { name: 'Courses and flashcards with your AI' });
+  const hero = page.getByRole('region', { name: 'Remember what your AI teaches you' });
   await expect(hero.getByRole('link', { name: 'Add to Cursor' })).toHaveCount(0);
   await expect(hero.getByRole('link', { name: 'Connect your AI' })).toBeVisible();
   await expect(hero.getByRole('link', { name: 'Browse courses' })).toBeVisible();

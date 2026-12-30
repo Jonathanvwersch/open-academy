@@ -26,7 +26,7 @@ export function OpenAcademyPage() {
           <div>
             <h1
               id="hero-heading"
-              className="max-w-[14ch] font-heading text-[clamp(40px,5.6vw,88px)] leading-[0.96] font-medium tracking-[-0.045em] sm:max-w-none"
+              className="max-w-[14ch] text-balance font-heading text-[clamp(40px,5.6vw,88px)] leading-[0.96] font-medium tracking-[-0.045em] sm:max-w-none"
             >
               {landingTagline}
             </h1>
@@ -46,6 +46,9 @@ export function OpenAcademyPage() {
                 <Link to={PUBLIC_PATHS.catalog}>Browse courses</Link>
               </Button>
             </div>
+            <p className="mt-4 text-balance text-sm text-(--landing-subline)">
+              Free and open source. Start as a guest without signing up.
+            </p>
           </div>
           <HeroLesson />
         </section>

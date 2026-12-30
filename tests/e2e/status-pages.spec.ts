@@ -31,7 +31,7 @@ test('shows the academy error page when the API fails and retries the same route
   apiAvailable = true;
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(
-    page.getByRole('heading', { name: 'Courses and flashcards with your AI' }),
+    page.getByRole('heading', { name: 'Remember what your AI teaches you' }),
   ).toBeVisible();
 });
 
