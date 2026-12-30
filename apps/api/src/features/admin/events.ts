@@ -4,16 +4,17 @@ import { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { mcpEvents, users } from '../../db/schema.js';
 import type { ApiEnv } from '../../http/context.js';
+import type { McpNoise } from '../mcp-noise.js';
 import { iso, statsDenied, statsWindow } from './access.js';
 
 const endpoints = ['public', 'study'] as const;
 const maxLimit = 500;
 
-export function registerAdminEvents(app: Hono<ApiEnv>, db: Database) {
-  app.get('/api/admin/stats/events', (context) => adminEvents(context, db));
+export function registerAdminEvents(app: Hono<ApiEnv>, db: Database, noise: McpNoise) {
+  app.get('/api/admin/stats/events', (context) => adminEvents(context, db, noise));
 }
 
-async function adminEvents(context: Context<ApiEnv>, db: Database) {
+async function adminEvents(context: Context<ApiEnv>, db: Database, noise: McpNoise) {
   const denied = statsDenied(context);
   if (denied) return denied;
   const query = context.req.query();
@@ -133,6 +134,10 @@ async function adminEvents(context: Context<ApiEnv>, db: Database) {
   return context.json({
     window: { since, until },
     count: events.length,
+    // Instance counts cover the time window only. No actor or payload is retained.
+    ...(filters.includeNoise
+      ? { approximatePerInstance: noise.snapshot(window.since, window.until) }
+      : {}),
     ...(last
       ? {
           nextCursor: Buffer.from(

@@ -32,7 +32,7 @@ import { activityOption } from './features/mcp-web-option.js';
 import type { PaperFetcher } from './features/papers/fetcher.js';
 import { createPaperPdfLoader } from './features/papers/pdf-loader.js';
 import { readPaperPage } from './features/papers/service.js';
-import { studyIdentity, studyPath } from './features/public-lessons/authorization.js';
+import { createStudyIdentity, studyPath } from './features/public-lessons/authorization.js';
 import { createPublicLessonsMcp } from './features/public-lessons/mcp.js';
 import {
   apiRequestBodyLimit,
@@ -133,6 +133,7 @@ export function createApp(deps: {
   const connector = { db: deps.db, origin: env.ACADEMY_MCP_ORIGIN, now: clock, ip: requestIp };
   const logRegistrationRejection = createRegistrationLogger(clock);
   const publicLimit = rateLimit(180, 60_000);
+  const studyIdentity = createStudyIdentity(deps.db);
   const studyLimit = rateLimit(180, 60_000);
   app.use('/api/*', async (context, next) => {
     await next();
@@ -170,7 +171,7 @@ export function createApp(deps: {
           deps.db,
           request,
           path === mcpPath ? 'public' : 'study',
-          async (request, discovery) => {
+          async (request, requestKind) => {
             if (path === mcpPath) {
               if (!publicLimit(requestIp(context), +clock())) {
                 return {
@@ -185,9 +186,10 @@ export function createApp(deps: {
                   db: deps.db,
                   endpoint: 'public',
                   initial:
+                    request.method === 'POST' &&
                     getCookie(context, 'academy_demo') &&
                     !originRejection(context) &&
-                    (await discovery())
+                    (await requestKind()) === 'initialize'
                       ? await guestSummary(
                           deps.db,
                           getCookie(context, 'academy_demo'),
@@ -229,12 +231,14 @@ export function createApp(deps: {
                 ),
               };
             }
+            if (request.method !== 'POST' && context.req.header('Authorization')) {
+              return { response: new Response(null, { status: 405, headers: { Allow: 'POST' } }) };
+            }
             const identity = await studyIdentity(
-              deps.db,
               context.req.header('Authorization'),
               origin + studyPath,
               clock(),
-              await discovery(),
+              await requestKind(),
             );
             if (!identity) {
               return {
@@ -378,7 +382,7 @@ export function createApp(deps: {
     await next();
   });
   registerAdminStats(app, deps.db, noise);
-  registerAdminEvents(app, deps.db);
+  registerAdminEvents(app, deps.db, noise);
   registerReleaseRoutes(app, deps.db);
   if (demo) registerConnectorDiscovery(app, { ...connector, logRegistrationRejection });
   app.get('/.well-known/openai-apps-challenge', (context) => {

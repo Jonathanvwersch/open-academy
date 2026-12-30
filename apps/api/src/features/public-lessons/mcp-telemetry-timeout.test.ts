@@ -81,7 +81,7 @@ test('a text/event-stream response returns without blocking on captureBody', asy
   const started = Date.now();
   const response = await trackMcpRequest(
     db,
-    request({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
+    request({ jsonrpc: '2.0', id: 1, method: 'resources/read' }),
     'study',
     async () => ({
       response: new Response(stream, { headers: { 'content-type': 'text/event-stream' } }),
@@ -91,7 +91,7 @@ test('a text/event-stream response returns without blocking on captureBody', asy
   expect(Date.now() - started).toBeLessThan(1_000);
   expect(response.headers.get('content-type')).toContain('text/event-stream');
   expect(inserted[0]?.[0]).toMatchObject({
-    rpcMethod: 'tools/list',
+    rpcMethod: 'resources/read',
     status: 200,
     responseBody: { omitted: 'timeout' },
   });
@@ -286,6 +286,6 @@ test('slow discovery uses the request deadline and preserves the telemetry metho
   const response = await trackMcpRequest(db, slow, 'study', async (_, discovery) => ({
     response: Response.json({ discovery: await discovery() }),
   }));
-  expect(await response.json()).toEqual({ discovery: true });
+  expect(await response.json()).toEqual({ discovery: 'initialize' });
   expect(inserted[0][0]).toMatchObject({ rpcMethod: 'initialize' });
 });

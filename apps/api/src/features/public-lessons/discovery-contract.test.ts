@@ -26,11 +26,10 @@ async function discover(
   access: 'public' | 'guest' | 'signed-in',
   mode: 'legacy' | { pin: '2026-07-28' } = 'legacy',
 ) {
-  const study = access !== 'public';
-  const path = study ? '/api/mcp/study' : '/api/mcp';
-  const app = createApp({ db: {} as Database, demo: { ttlHours: 24 }, tutorProvider: null });
+  const path = access === 'public' ? '/api/mcp' : '/api/mcp/study';
   // Only the identity lookup needs PostgreSQL. Let the route assemble the whole registry.
-  const identity = vi.spyOn(authorization, 'studyIdentity').mockResolvedValue({
+  const identity = vi.spyOn(authorization, 'createStudyIdentity').mockReturnValue(async () => ({
+    accessUntil: new Date(Date.now() + 60000),
     enabled: true,
     id: 'learner',
     timeZone: 'UTC',
@@ -38,7 +37,8 @@ async function discover(
     grant: 'grant',
     clientName: 'discovery-test',
     publishedCourseIds: [],
-  });
+  }));
+  const app = createApp({ db: {} as Database, demo: { ttlHours: 24 }, tutorProvider: null });
   const client = new Client(
     { name: 'discovery-test', version: '1.0' },
     { versionNegotiation: { mode } },

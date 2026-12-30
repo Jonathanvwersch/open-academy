@@ -89,7 +89,8 @@ test.each([false, true])(
       tomorrow();
       const back = await connection.open(signedIn ? 'legacy' : { pin: '2026-07-28' });
       try {
-        expect(back.getInstructions()).toContain('1 review due now');
+        if (signedIn) expect(back.getInstructions()).toContain('1 review due now');
+        else expect(back.getInstructions()).not.toContain('1 review due now');
         for (const name of ['get_started', 'get_study_progress', 'list_courses']) {
           const result = await call(back, name);
           const body =
