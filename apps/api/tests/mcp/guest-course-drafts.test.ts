@@ -99,6 +99,12 @@ test('a guest can draft a course and keep it after a first sign-in', async () =>
     let saved = await data(guest, 'save_course_draft', { title: 'Guest maps', files });
     expect(saved.id).toEqual(expect.any(String));
     expect(saved.nextStep).toContain('sign_up');
+    expect(saved.nextStep).toContain('Want to try the first lesson now?');
+    expect(saved.nextStep).toContain(saved.id);
+    expect((await call(guest, saved.next, saved.arguments)).structuredContent).toMatchObject({
+      draftId: saved.id,
+    });
+    expect((await call(stranger, saved.next, saved.arguments)).isError).toBe(true);
     expect(saved.nextStep).not.toMatch(/publish_course|[:—–]/);
     expect(await data(guest, 'list_drafts', {})).toContainEqual(
       expect.objectContaining({ id: saved.id, kind: 'course', title: 'Guest maps' }),
@@ -142,6 +148,30 @@ test('a guest can draft a course and keep it after a first sign-in', async () =>
       );
       expect((await data(client, 'open_draft', { id: saved.id })).files).toEqual(files);
       const approval = await data(client, 'publish_course', saved);
+      expect(approval.nextStep).not.toContain('Want to');
+      const release = await data(client, 'publish_course', { ...saved, confirmPublish: true });
+      expect(release.nextStep).toContain('Want to try the first lesson now?');
+      expect(release.nextStep).toContain(`read_lesson with lessonId ${saved.id}`);
+      const enrolled = await data(client, release.next, release.arguments);
+      expect(enrolled.nextStep).toContain('Want to try the first lesson now?');
+      expect(enrolled.nextStep).toContain(enrolled.arguments.lessonId);
+      expect(enrolled.nextStep).not.toMatch(/[:—]/);
+      expect(
+        (await call(client, enrolled.next, enrolled.arguments)).structuredContent,
+      ).toMatchObject({ courseId: enrolled.courseId });
+      expect(await data(client, 'get_started')).toMatchObject({
+        next: enrolled.next,
+        arguments: enrolled.arguments,
+      });
+      const authorOnly = await data(client, 'save_course_draft', {
+        title: 'For students',
+        files,
+        authoringOnly: true,
+      });
+      expect(authorOnly.nextStep).not.toContain('Want to');
+      const shared = await data(client, 'publish_course', { ...authorOnly, confirmPublish: true });
+      expect(shared.nextStep).not.toContain('Want to');
+      expect(shared).not.toHaveProperty('next');
       expect(approval.approvalUrl).toContain(`/preview/${saved.revision}`);
     } finally {
       await client.close();

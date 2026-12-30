@@ -79,7 +79,7 @@ async function resumeStudy(
 
   const learner = access.learner();
   // A failed summary read must not strand a learner after the close has committed.
-  const summary = await access.reviews?.read().catch(() => undefined);
+  const summary = await access.reviews?.read(false).catch(() => undefined);
   const handoff = (next: string, args: unknown, nextStep: string): EngineResult => ({
     status: 200,
     body: { stage: 'study_next', next, arguments: args, nextStep },

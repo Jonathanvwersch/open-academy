@@ -24,6 +24,7 @@ import type { DrizzleConnection } from '../../db/learner-core-store.js';
 import { drizzleLearnerStore } from '../../db/learner-store.js';
 import { reviewItemReceipts, reviewItems, userDecks } from '../../db/review-item-schema.js';
 import { diagnosticRuns, reviewCards, reviewLogs } from '../../db/schema.js';
+import { authoringOnly, deckStart } from '../study-start.js';
 import { enqueue, filters, learnerDecks, missingDeck, type starterCard } from './decks.js';
 import { clues, gradesCorrectly } from './recall-answer.js';
 import { title, turn } from './recall-turn.js';
@@ -51,6 +52,7 @@ const item = z
     message: 'Include diagnosticId when linking a skill.',
   });
 export const saveReviewItems = z.strictObject({
+  authoringOnly,
   deckId: filters.deckId.describe('Add cards to this started deck from list_decks.'),
   deckTitle: field(200).optional().describe('Create or reuse a custom deck by title. Omit deckId.'),
   creationId: z.uuid().optional().describe('Reuse this UUID when retrying the same batch.'),
@@ -142,6 +144,7 @@ export function learnerReviewItems(
       creationId,
       deckId,
       deckTitle,
+      authoringOnly,
     }: z.infer<typeof saveReviewItems>): Promise<EngineResult> {
       if (deckId && deckTitle)
         return { status: 400, body: { error: 'Choose deckId or deckTitle.' } };
@@ -223,6 +226,8 @@ export function learnerReviewItems(
           }
         }
         if (deckTitle) deck = await decks.custom(tx, deckTitle);
+        if (deck && !deck.catalogId && !replay && authoringOnly !== undefined)
+          await tx.update(userDecks).set({ authoringOnly }).where(eq(userDecks.id, deck.id));
         if (!replay)
           await enqueue(
             tx,
@@ -233,6 +238,9 @@ export function learnerReviewItems(
             ),
           );
         return ok({
+          ...(deck && !(authoringOnly ?? deck.authoringOnly) && !(await paused(tx, clock()))
+            ? deckStart(deck.catalogId ?? deck.id)
+            : {}),
           saved: items.length,
           dueAt: savedAt.toISOString(),
           deckId: deck?.catalogId ?? deck?.id,

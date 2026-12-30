@@ -1,5 +1,17 @@
 import { z } from 'zod';
 import { creationStep, reviewFields } from '../review-output.js';
+import type { draftPage } from './draft-list.js';
+
+// Keep the JSON reference reusable as input to strict follow-up tools.
+export class DraftResponse {
+  constructor(
+    readonly data: unknown,
+    readonly option: { webOption?: string } = {},
+    readonly metadata?:
+      | ReturnType<typeof draftPage>['metadata']
+      | { next: string; arguments: Record<string, string>; nextStep: string },
+  ) {}
+}
 
 // Drizzle returns Dates before the SDK serializes structuredContent to JSON.
 const timestamp = z.preprocess(
@@ -63,6 +75,7 @@ export const draftOutputs = {
     ),
   }),
   enroll_published_course: z.object({
+    ...creationStep,
     activeCourseId: z.string().nullable(),
     courseId: z.string(),
     path: z.string(),
@@ -169,7 +182,12 @@ export const draftOutputs = {
     authoringGuideTool: z.string(),
   }),
   extend_course: z.object({ courseId: z.string(), topicIds: z.array(z.string()) }),
-  save_course_draft: z.object({ ...version, issues: z.array(z.string()), nextStep }),
+  save_course_draft: z.object({
+    ...creationStep,
+    ...version,
+    issues: z.array(z.string()),
+    nextStep,
+  }),
   preview_course: z.union([
     z.object({
       ...version,

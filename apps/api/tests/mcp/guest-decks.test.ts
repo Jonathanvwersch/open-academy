@@ -153,6 +153,8 @@ test('public guests study only their own decks and first Google sign-in preserve
     const saved = await data(a.client, 'save_review_items', { deckId, items });
     expect(saved.saved).toBe(1);
     const custom = await data(a.client, 'save_review_items', { deckTitle: 'Mine', items });
+    expect(custom.nextStep).toContain(`get_next_activity with deckId ${custom.deckId}`);
+    expect(await data(a.client, custom.next, custom.arguments)).toHaveProperty('target');
     const { target } = await data(a.client, 'get_next_activity', { deckId });
     await data(b.client, 'start_deck', { deckId });
     expect((await call(b.client, 'submit_answer', { target, answer: 'Here' })).isError).toBe(true);
@@ -175,9 +177,11 @@ test('public guests study only their own decks and first Google sign-in preserve
     const returning = await browser(a.cookie());
     try {
       expect(returning.client.getInstructions()).toContain(grade.reviewSummary.message);
-      expect((await data(returning.client, 'get_study_progress')).reviewSummary).toEqual(
-        grade.reviewSummary,
-      );
+      expect((await data(returning.client, 'get_study_progress')).reviewSummary).toMatchObject({
+        ...grade.reviewSummary,
+        message: expect.stringContaining('1 new card ready in "Mine"'),
+        ready: { next: 'get_next_activity', arguments: { deckId: custom.deckId } },
+      });
     } finally {
       await returning.client.close();
     }

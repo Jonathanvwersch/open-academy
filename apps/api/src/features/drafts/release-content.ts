@@ -9,8 +9,9 @@ import { and, eq, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../../db/client.js';
 import { drizzleLearnerStore } from '../../db/learner-store.js';
-import { courseDrafts, courseReleases } from '../../db/schema.js';
+import { courseDrafts, courseEnrollments, courseReleases } from '../../db/schema.js';
 import { DraftError } from './library.js';
+import { firstTopic } from './read-draft.js';
 
 export const releaseReference = z.object({
   id: z.uuid().describe('Release ID from the shared course link.'),
@@ -95,20 +96,29 @@ export async function enrollPublishedCourse(
   courseId: string,
   now: Date,
   makeActive = true,
+  authoringOnly = false,
 ) {
   const { index } = await loadPublishedRelease(db, ref);
-  if (!index.courses.some((course) => course.id === courseId))
-    throw new DraftError('Choose a course from this published version.');
+  const course = index.courses.find((course) => course.id === courseId);
+  if (!course) throw new DraftError('Choose a course from this published version.');
   const enrolledId = releasePrefix(ref) + courseId;
-  const selection = await enrollForStudy(
-    drizzleLearnerStore(db),
-    userId,
-    enrolledId,
-    now,
-    makeActive,
-    scopePublishedContent(index, releasePrefix(ref)),
-  );
-  return { ...selection, courseId: enrolledId, path: `/courses/${enrolledId}` };
+  return db.transaction(async (tx) => {
+    const selection = await enrollForStudy(
+      drizzleLearnerStore(tx),
+      userId,
+      enrolledId,
+      now,
+      makeActive,
+      scopePublishedContent(index, releasePrefix(ref)),
+    );
+    const topic = firstTopic(index, course);
+    const lessonId = topic && releasePrefix(ref) + topic;
+    await tx
+      .update(courseEnrollments)
+      .set({ studyStart: lessonId && !authoringOnly ? { lessonId, title: course.title } : null })
+      .where(and(eq(courseEnrollments.userId, userId), eq(courseEnrollments.courseId, enrolledId)));
+    return { ...selection, lessonId, courseId: enrolledId, path: `/courses/${enrolledId}` };
+  });
 }
 
 // Scope aliases to actual enrollments, not every sibling course loaded with a release.

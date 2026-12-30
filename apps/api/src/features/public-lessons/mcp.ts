@@ -6,9 +6,10 @@ import { type CatalogDeck, defaultDeckMetadata, defaultDecks } from '../../conte
 import { unknownPublicCourseMessage } from '../../content/messages.js';
 import type { Database } from '../../db/client.js';
 import { reviewChecklist, reviewDraft } from '../authoring-review.js';
+import { readPublicLesson } from '../lesson-page.js';
 import { registerAppResources } from '../mcp-apps/resources.js';
 import { read as annotations, write } from '../mcp-tool-annotations.js';
-import { opener, type summarize } from '../review-summary.js';
+import { opener, returnAction, type summarize } from '../review-summary.js';
 import { courseAuthoringGuideUri, readCourseAuthoringGuide } from './course-authoring-guide.js';
 import { registerPublicDecks } from './deck-tools.js';
 import { registerFeedbackTool } from './feedback-tool.js';
@@ -29,7 +30,7 @@ import {
 import { closePostedMcpStream } from './mcp-deadline.js';
 import { guestServerInstructions, studyServerInstructions } from './mcp-instructions.js';
 import { listLessonsHandoff } from './next-lesson-handoff.js';
-import { lessonOutput, readPublicLesson } from './read-public-lesson.js';
+import { lessonOutput } from './read-public-lesson.js';
 import { registerSignUpTool } from './sign-up.js';
 import { registerSkillTools } from './skill-tools.js';
 import { firstAction } from './starter-guidance.js';
@@ -154,7 +155,7 @@ export function createPublicLessonsMcp(
             : await (await guestReviews?.(false))?.service?.read();
           const script = opener(reviewSummary);
           if (!script || !reviewSummary) return;
-          const action = reviewSummary.due ? reviewSummary : reviewSummary.resume;
+          const action = returnAction(reviewSummary);
           return { reviewSummary, script, next: action?.next, arguments: action?.arguments };
         } catch {
           return undefined;
@@ -333,7 +334,7 @@ export function createPublicLessonsMcp(
           description:
             'Use when the learner wants text by ID without starting a session or saving progress. Returns Markdown, title, step counts and navigation IDs. Do not use when searching by topic. Use list_lessons. Pass a lessonId from list_lessons and optionally courseId to select a copy. IDs ignore case. Omit step for the whole lesson or pass a one-based step and follow nextStep. Check nextLessonId for the following lesson.' +
             (study
-              ? ' For a private lesson, use its id from list_drafts as lessonId and omit courseId. Use open_draft to practise, study_topic to start a published topic or get_current_lesson for the active session.'
+              ? ' For a private lesson or the first lesson of a course draft, use its id from list_drafts as lessonId and omit courseId. Use open_draft to practise, study_topic to start a published topic or get_current_lesson for the active session.'
               : ''),
           inputSchema: z.strictObject({
             lessonId: lessonIdInput.describe(
@@ -364,7 +365,10 @@ export function createPublicLessonsMcp(
               true,
             );
           }
-          const index = await loadLibrary();
+          const index =
+            courseId?.startsWith('published-') && study?.studyContent
+              ? await study.studyContent()
+              : await loadLibrary();
           const resolved = courseId ? resolveCourseId(index.courses, courseId) : undefined;
           if (courseId && !resolved) return textResult(unknownPublicCourseMessage, true);
           const rows = publicLessonRows(index);
@@ -386,16 +390,7 @@ export function createPublicLessonsMcp(
               if (draft) {
                 if (step !== undefined && step !== 1)
                   return textResult('This lesson has one step.', true);
-                const { title, objective, explanation, workedExample, revision } = draft;
-                const markdown = [
-                  `# ${title}`,
-                  '## Objective',
-                  objective,
-                  '## Explanation',
-                  explanation,
-                  '## Worked example',
-                  workedExample,
-                ].join('\n\n');
+                const { title, markdown, revision } = draft;
                 return {
                   ...textResult(markdown),
                   structuredContent: {

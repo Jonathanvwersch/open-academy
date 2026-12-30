@@ -1,4 +1,4 @@
-import type { EngineLearner, EngineResult } from '@open-academy/engine';
+import type { ContentIndex, EngineLearner, EngineResult } from '@open-academy/engine';
 import type {
   LessonRunPayload,
   QuizPayload,
@@ -52,16 +52,10 @@ export type StudyAccess = {
   interests?: ReturnType<typeof learnerTopicInterests>;
   reviewItems?: ReturnType<typeof learnerReviewItems>;
   duePrivateLessons?: () => Promise<DuePrivateLesson[]>;
-  readPrivateLesson?: (id: string) => Promise<
-    | {
-        title: string;
-        objective: string;
-        explanation: string;
-        workedExample: string;
-        revision: number;
-      }
-    | undefined
-  >;
+  studyContent?: () => Promise<ContentIndex>;
+  readPrivateLesson?: (
+    id: string,
+  ) => Promise<{ title: string; markdown: string; revision: number } | undefined>;
   listDrafts?: (seriesId?: string) => Promise<readonly ListedStudyDraft[]>;
   openPrivateLessons?: () => Promise<readonly OpenPrivateLesson[]>;
 };

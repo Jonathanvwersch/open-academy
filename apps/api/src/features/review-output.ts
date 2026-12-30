@@ -20,16 +20,3 @@ export function withReviewFields(schema: z.ZodType): z.ZodType {
     return z.union(schema.options.map((option) => withReviewFields(option as z.ZodType)));
   return schema instanceof z.ZodObject ? schema.extend(reviewFields) : schema;
 }
-
-export function deckTrial(name: string, result: { status: number; body: unknown }) {
-  if (name !== 'save_review_items' || result.status >= 400) return [];
-  const { deckId } = result.body as { deckId?: string };
-  return deckId
-    ? [
-        {
-          type: 'text' as const,
-          text: `Offer to try a card now with get_next_activity using deckId ${deckId}.`,
-        },
-      ]
-    : [];
-}
