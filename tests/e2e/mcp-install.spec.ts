@@ -23,7 +23,7 @@ const pillOrder = [
 test('the landing hero does not offer a separate Add to Cursor button', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
-  const hero = page.getByRole('region', { name: 'The best way to learn anything with AI' });
+  const hero = page.getByRole('region', { name: 'Remember what your AI teaches you' });
   await expect(hero.getByRole('link', { name: 'Add to Cursor' })).toHaveCount(0);
   await expect(hero.getByRole('link', { name: 'Connect your AI' })).toBeVisible();
   await expect(hero.getByRole('link', { name: 'Browse courses' })).toBeVisible();
@@ -65,6 +65,9 @@ for (const path of ['/', '/docs#build'] as const) {
     ).toBeVisible();
     await expect(connect.getByText(instinctMessage, { exact: false })).toBeVisible();
     await expect(connect.getByText('Sign in and approve access.')).toBeVisible();
+    await expect(connect.getByRole('listitem').last()).toHaveText(
+      'Ask your AI to teach you something with Open Academy.',
+    );
 
     await connect.getByRole('button', { name: 'Set up in Gemini', exact: true }).click();
     await expect(connect.getByText(geminiCommand)).toBeVisible();

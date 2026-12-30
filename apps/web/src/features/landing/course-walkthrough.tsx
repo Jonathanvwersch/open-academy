@@ -1,15 +1,15 @@
 const steps = [
   [
-    'Ask to learn anything, or build a course',
-    'Tell your AI “Teach me about large language models.” It checks what you already know, builds a skill map, and teaches you from there. It can also build a full course on any topic by itself, or from a textbook or your notes.',
+    'Connect your AI',
+    'Add Open Academy to Claude, ChatGPT, Cursor or VS Code. Your AI will teach you right there in your chat.',
   ],
   [
-    'Start studying',
-    'It breaks the topic into short lessons. Work through each one and answer questions in our app or in your favorite AI chat app, where you can ask your agent for a hint.',
+    'Start learning',
+    "Tell your AI what you want to learn. Name a topic and you'll get a short explanation and a first question.",
   ],
   [
-    'Come back for the next lesson',
-    'Your study plan keeps your place. Alongside your lessons, you’ll get quizzes and reviews to help you remember what you’ve already learned.',
+    'Come back for reviews',
+    "We save your progress and schedule reviews as you study. When you come back, your AI tells you what's due.",
   ],
 ] as const;
 

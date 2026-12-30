@@ -26,7 +26,7 @@ export function OpenAcademyPage() {
           <div>
             <h1
               id="hero-heading"
-              className="max-w-[14ch] font-heading text-[clamp(40px,5.6vw,88px)] leading-[0.96] font-medium tracking-[-0.045em] sm:max-w-none"
+              className="max-w-[14ch] text-balance font-heading text-[clamp(40px,5.6vw,88px)] leading-[0.96] font-medium tracking-[-0.045em] sm:max-w-none"
             >
               {landingTagline}
             </h1>
@@ -46,6 +46,9 @@ export function OpenAcademyPage() {
                 <Link to={PUBLIC_PATHS.catalog}>Browse courses</Link>
               </Button>
             </div>
+            <p className="mt-4 text-balance text-sm text-(--landing-subline)">
+              Free and open source. Start as a guest without signing up.
+            </p>
           </div>
           <HeroLesson />
         </section>
@@ -58,26 +61,26 @@ export function OpenAcademyPage() {
           >
             <div className="mx-auto max-w-[1440px] px-6 py-14 sm:px-8 lg:px-20 lg:py-20">
               <h2 id="methods-heading" className="font-heading text-4xl tracking-tight lg:text-5xl">
-                How learning works
+                Courses and flashcards
               </h2>
               <div className="mt-8 grid gap-7 md:grid-cols-3 lg:gap-12">
                 {[
                   [
-                    'Learn topics in order',
-                    'Each course maps out which topics depend on others. You can start at the beginning or take a placement check to skip what you already know. As you master a topic, the lessons that need it open up.',
+                    'Ready-made courses',
+                    'Browse our catalog, which includes six courses on AI. You can take these courses with your AI or in your browser.',
                   ],
                   [
-                    'Lessons and practice',
-                    'Study a worked example, then solve a similar problem and get feedback. A quiz checks whether you can apply the same idea on your own.',
+                    'Language flashcards',
+                    'There are 25 language decks with 1,100 cards each, covering A1 to B1. Practice them with your AI in chat, or sign in to export a deck to Anki.',
                   ],
                   [
-                    'Spaced repetition reviews',
-                    'Reviews mix questions from earlier topics so you practice choosing the right approach. Your answers determine when each topic comes back, helping you remember it over time.',
+                    'Your own courses and decks',
+                    "Give your AI a topic, your notes or a textbook, and it'll make a course or a flashcard deck from it. You can share what you make with a link.",
                   ],
                 ].map(([title, description]) => (
                   <div key={title}>
                     <h3 className="font-heading text-2xl">{title}</h3>
-                    <p className="mt-2 text-lg leading-relaxed text-(--landing-muted)">
+                    <p className="mt-2 text-lg leading-relaxed text-(--landing-muted) max-md:text-balance">
                       {description}
                     </p>
                   </div>
