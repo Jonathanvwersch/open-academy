@@ -7,7 +7,14 @@ import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
-import { mcpGrants, users } from '../../src/db/schema.js';
+import {
+  attempts,
+  courseDrafts,
+  courseReleases,
+  lessonRuns,
+  mcpGrants,
+  users,
+} from '../../src/db/schema.js';
 import { repositoryPath } from '../../src/paths.js';
 import { createTestGoogle } from '../auth/google-fixture.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
@@ -147,6 +154,20 @@ test('a guest can draft a course and keep it after a first sign-in', async () =>
         expect.objectContaining({ id: saved.id, kind: 'course', title: 'Guest maps revised' }),
       );
       expect((await data(client, 'open_draft', { id: saved.id })).files).toEqual(files);
+      for (const authoringOnly of [true, false]) {
+        const preview = await data(client, 'publish_course', { ...saved, authoringOnly });
+        expect(preview.nextStep).toContain(`authoringOnly set to ${authoringOnly}`);
+        expect(preview.published).toBe(false);
+      }
+      expect(
+        await db
+          .select({ start: courseDrafts.studyStart })
+          .from(courseDrafts)
+          .where(eq(courseDrafts.id, saved.id)),
+      ).toEqual([{ start: {} }]);
+      expect(
+        await db.select().from(courseReleases).where(eq(courseReleases.draftId, saved.id)),
+      ).toEqual([]);
       const approval = await data(client, 'publish_course', saved);
       expect(approval.nextStep).not.toContain('Want to');
       const release = await data(client, 'publish_course', { ...saved, confirmPublish: true });
@@ -182,3 +203,75 @@ test('a guest can draft a course and keep it after a first sign-in', async () =>
     await db.delete(users).where(eq(users.googleSubject, subject));
   }
 }, 60000);
+
+test('release reads preserve long IDs and only activity within the selected course dismisses its offer', async () => {
+  const app = createApp({
+    db,
+    content: await loadContent('tests/fixtures/content'),
+    demo: { ttlHours: 24 },
+    tutorProvider: null,
+  });
+  const connection = await connect(app);
+  const { userId } = connection;
+  const client = await connection.open();
+  try {
+    const slug = 'v'.repeat(120);
+    const files = Object.fromEntries(
+      Object.entries(await fixtureFiles()).map(([path, file]) => [
+        path.replaceAll('vectors', slug),
+        file.replaceAll('vectors', slug),
+      ]),
+    );
+    const [draft] = await db
+      .insert(courseDrafts)
+      .values({ userId, kind: 'course', title: 'Maps', document: { files } })
+      .returning();
+    await db.insert(courseReleases).values({ draftId: draft.id, version: 1, title: 'Maps', files });
+    const enrolled = await data(client, 'enroll_published_course', {
+      id: draft.id,
+      version: 1,
+      courseId: 'fixture-course',
+    });
+    const prefix = `published-${draft.id}-1--`;
+    const lessonId = prefix + slug;
+    expect(lessonId).toHaveLength(170);
+    expect(enrolled.arguments.lessonId).toBe(lessonId);
+    for (const args of [
+      enrolled.arguments,
+      { lessonId, courseId: `  ${enrolled.courseId.toUpperCase()}  ` },
+      { id: `  ${lessonId.toUpperCase()}  ` },
+    ]) {
+      expect((await call(client, 'read_lesson', args)).structuredContent).toMatchObject({
+        lessonId,
+        courseId: enrolled.courseId,
+      });
+    }
+    await db.insert(lessonRuns).values({ userId, conceptId: `${prefix}switching-topic` });
+    expect(await data(client, 'get_started')).toMatchObject({ arguments: enrolled.arguments });
+    const [run] = await db
+      .insert(lessonRuns)
+      .values({ userId, conceptId: `${prefix}derivatives` })
+      .returning();
+    expect((await call(client, 'get_started')).structuredContent).not.toHaveProperty(
+      'reviewSummary.ready',
+    );
+    await db.delete(lessonRuns).where(eq(lessonRuns.id, run.id));
+    await db.insert(attempts).values({
+      userId,
+      conceptId: `${prefix}linear-algebra`,
+      exerciseId: 'practice',
+      exerciseVersion: '1',
+      dimension: 'conceptual',
+      mode: 'practice',
+      answer: {},
+      correct: 0,
+      credit: 0,
+      gradedBy: 'test',
+    });
+    expect((await call(client, 'get_started')).structuredContent).not.toHaveProperty(
+      'reviewSummary.ready',
+    );
+  } finally {
+    await client.close();
+  }
+});

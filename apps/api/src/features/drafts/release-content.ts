@@ -101,7 +101,8 @@ export async function enrollPublishedCourse(
   const { index } = await loadPublishedRelease(db, ref);
   const course = index.courses.find((course) => course.id === courseId);
   if (!course) throw new DraftError('Choose a course from this published version.');
-  const enrolledId = releasePrefix(ref) + courseId;
+  const prefix = releasePrefix(ref);
+  const enrolledId = prefix + courseId;
   return db.transaction(async (tx) => {
     const selection = await enrollForStudy(
       drizzleLearnerStore(tx),
@@ -109,13 +110,17 @@ export async function enrollPublishedCourse(
       enrolledId,
       now,
       makeActive,
-      scopePublishedContent(index, releasePrefix(ref)),
+      scopePublishedContent(index, prefix),
     );
     const topic = firstTopic(index, course);
-    const lessonId = topic && releasePrefix(ref) + topic;
+    const lessonId = topic && prefix + topic;
+    const conceptIds = course.units.flatMap((unit) => unit.concepts.map((id) => prefix + id));
     await tx
       .update(courseEnrollments)
-      .set({ studyStart: lessonId && !authoringOnly ? { lessonId, title: course.title } : null })
+      .set({
+        studyStart:
+          lessonId && !authoringOnly ? { lessonId, title: course.title, conceptIds } : null,
+      })
       .where(and(eq(courseEnrollments.userId, userId), eq(courseEnrollments.courseId, enrolledId)));
     return { ...selection, lessonId, courseId: enrolledId, path: `/courses/${enrolledId}` };
   });

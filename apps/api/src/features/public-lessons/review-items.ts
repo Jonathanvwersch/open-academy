@@ -237,8 +237,12 @@ export function learnerReviewItems(
               deck ? { ...i, topic: i.topic ?? deck.title, deckId: deck.id, source: 'custom' } : i,
             ),
           );
+        const skipOffer =
+          replay && deck && !deck.catalogId
+            ? deck.authoringOnly
+            : (authoringOnly ?? deck?.authoringOnly);
         return ok({
-          ...(deck && !(authoringOnly ?? deck.authoringOnly) && !(await paused(tx, clock()))
+          ...(deck && !skipOffer && !(await paused(tx, clock()))
             ? deckStart(deck.catalogId ?? deck.id)
             : {}),
           saved: items.length,

@@ -431,8 +431,7 @@ export function registerDraftTools(
           revision,
           title,
           approvalUrl: new URL(`/api/drafts/${id}/preview/${revision}`, origin).href,
-          nextStep:
-            'Ask the author to confirm making this revision and all downloadable files public. Only after explicit confirmation call publish_course with the same id and revision and confirmPublish set to true.',
+          nextStep: `Ask the author to confirm making this revision and all downloadable files public. Only after explicit confirmation call publish_course with the same id and revision and confirmPublish set to true.${authoringOnly === undefined ? '' : ` Keep authoringOnly set to ${authoringOnly}.`}`,
         };
       }
       const { authoringOnly: skip, ...release } = await library.publish(

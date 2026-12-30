@@ -30,7 +30,7 @@ import {
 import { closePostedMcpStream } from './mcp-deadline.js';
 import { guestServerInstructions, studyServerInstructions } from './mcp-instructions.js';
 import { listLessonsHandoff } from './next-lesson-handoff.js';
-import { lessonOutput } from './read-public-lesson.js';
+import { lessonIdInput, lessonOutput, lessonSelector } from './read-public-lesson.js';
 import { registerSignUpTool } from './sign-up.js';
 import { registerSkillTools } from './skill-tools.js';
 import { firstAction } from './starter-guidance.js';
@@ -50,7 +50,6 @@ import {
 } from './topic-search.js';
 
 const id = z.string().min(1).max(160);
-const lessonIdInput = z.string().trim().max(160).nullish();
 
 function textResult(text: string, isError = false) {
   return { content: [{ type: 'text' as const, text }], ...(isError ? { isError: true } : {}) };
@@ -337,13 +336,15 @@ export function createPublicLessonsMcp(
               ? ' For a private lesson or the first lesson of a course draft, use its id from list_drafts as lessonId and omit courseId. Use open_draft to practise, study_topic to start a published topic or get_current_lesson for the active session.'
               : ''),
           inputSchema: z.strictObject({
-            lessonId: lessonIdInput.describe(
-              study
-                ? 'Case-insensitive lessonId from list_lessons or private lesson UUID from list_drafts. Required unless id is supplied.'
-                : 'Case-insensitive lessonId from list_lessons. Required unless id is supplied.',
-            ),
-            id: lessonIdInput.describe('Fallback when lessonId is missing or blank.'),
-            courseId: id
+            lessonId: lessonIdInput
+              .nullish()
+              .describe(
+                study
+                  ? 'Case-insensitive lessonId from list_lessons or private lesson UUID from list_drafts. Required unless id is supplied.'
+                  : 'Case-insensitive lessonId from list_lessons. Required unless id is supplied.',
+              ),
+            id: lessonIdInput.nullish().describe('Fallback when lessonId is missing or blank.'),
+            courseId: lessonSelector
               .optional()
               .describe(
                 'Case-insensitive courseId from list_lessons to select a copy. Omit for the first match.',
@@ -365,11 +366,12 @@ export function createPublicLessonsMcp(
               true,
             );
           }
+          const selector = courseId?.trim().toLowerCase();
           const index =
-            courseId?.startsWith('published-') && study?.studyContent
+            (selector ?? normalizedLessonId).startsWith('published-') && study?.studyContent
               ? await study.studyContent()
               : await loadLibrary();
-          const resolved = courseId ? resolveCourseId(index.courses, courseId) : undefined;
+          const resolved = selector ? resolveCourseId(index.courses, selector) : undefined;
           if (courseId && !resolved) return textResult(unknownPublicCourseMessage, true);
           const rows = publicLessonRows(index);
           const matches = rows.filter(

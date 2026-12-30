@@ -91,14 +91,15 @@ export function draftLibrary({
     studyStart: typeof courseDrafts.$inferSelect.studyStart = null,
     writer: Pick<Database, 'insert' | 'update'> = db,
   ) {
-    const fields = { kind, title: name, document, studyStart };
+    const fields = { kind, title: name, document };
     const rows = id
       ? await writer
           .update(courseDrafts)
           .set({
             ...fields,
             revision: (revision ?? 0) + 1,
-            ...(kind === 'lesson' ? {} : { attempts: 0, dueAt: null }),
+            // An answer can clear the marker without changing the draft revision.
+            ...(kind === 'lesson' ? {} : { attempts: 0, dueAt: null, studyStart }),
           })
           .where(
             and(own(id), eq(courseDrafts.kind, kind), eq(courseDrafts.revision, revision ?? 0)),
@@ -106,7 +107,7 @@ export function draftLibrary({
           .returning({ id: courseDrafts.id, revision: courseDrafts.revision })
       : await writer
           .insert(courseDrafts)
-          .values({ ...fields, userId })
+          .values({ ...fields, userId, studyStart })
           .returning({ id: courseDrafts.id, revision: courseDrafts.revision });
     if (!rows[0]) throw new DraftError('Reopen the draft to get its current revision.');
     return rows[0];
@@ -203,10 +204,9 @@ export function draftLibrary({
       revision?: number,
       authoringOnly?: boolean,
     ) {
-      if (id && (!lesson.series || !lesson.diagnosticId || authoringOnly === undefined)) {
+      if (id && (!lesson.series || !lesson.diagnosticId)) {
         const draft = await get(id);
         if (draft.kind === 'lesson' && draft.revision === revision) {
-          authoringOnly ??= draft.studyStart?.authoringOnly;
           const saved = privateLesson.parse(draft.document);
           lesson = {
             ...lesson,

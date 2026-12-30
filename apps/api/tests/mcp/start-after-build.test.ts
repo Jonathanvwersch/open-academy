@@ -183,3 +183,48 @@ test('due reviews keep priority and a failed first answer counts as started', as
     await client.close();
   }
 });
+
+test('editing after an incorrect answer with reviews disabled preserves the cleared marker', async () => {
+  const { app } = setup();
+  const client = await (await connect(app)).open();
+  try {
+    await data(client, 'update_study_settings', { reviewsEnabled: false });
+    let existing = await data(client, 'save_private_lesson', { lesson });
+    await data(client, 'answer_private_lesson', { ...existing, attempt: 1, option: 'B' });
+    await data(client, 'update_study_settings', { reviewsEnabled: true });
+    for (const series of [undefined, { id: 'maps', position: 1, title: 'Maps' }]) {
+      existing = await data(client, 'save_private_lesson', {
+        existing,
+        lesson: { ...lesson, series },
+        authoringOnly: false,
+      });
+      expect((await call(client, 'get_started')).structuredContent).not.toHaveProperty(
+        'reviewSummary.ready',
+      );
+    }
+  } finally {
+    await client.close();
+  }
+});
+
+test.each([true, false])(
+  'custom deck replays use the stored authoringOnly value of %s',
+  async (authoringOnly) => {
+    const { app } = setup();
+    const client = await (await connect(app)).open();
+    try {
+      const args = {
+        creationId: crypto.randomUUID(),
+        deckTitle: 'Maps',
+        items: [{ prompt: 'Hi', answer: 'Hello' }],
+      };
+      const original = await data(client, 'save_review_items', { ...args, authoringOnly });
+      expect(Boolean(original.nextStep)).toBe(!authoringOnly);
+      expect(
+        await data(client, 'save_review_items', { ...args, authoringOnly: !authoringOnly }),
+      ).toEqual(original);
+    } finally {
+      await client.close();
+    }
+  },
+);

@@ -28,8 +28,13 @@ export function unstarted(decksOnly: boolean) {
       union all
       select 'course',e.study_start->>'lessonId',e.study_start->>'title',1,e.course_id,e.started_at,1
       from course_enrollments e where e.user_id=users.id and e.status='active' and e.study_start is not null
-        and not exists (select 1 from lesson_runs r where r.user_id=users.id and r.concept_id=e.study_start->>'lessonId')
-        and not exists (select 1 from attempts a where a.user_id=users.id and a.concept_id=e.study_start->>'lessonId')
+        -- A first-lesson-only marker cannot establish that the whole course is unstarted.
+        and e.study_start ? 'conceptIds'
+        and not exists (
+          select 1 from jsonb_array_elements_text(e.study_start->'conceptIds') as topic(id)
+          where exists (select 1 from lesson_runs r where r.user_id=users.id and r.concept_id=topic.id)
+             or exists (select 1 from attempts a where a.user_id=users.id and a.concept_id=topic.id)
+        )
       union all`
     }
     select 'deck' as kind,d.id::text,d.title,count(*) as total,null::text as course,max(c.due_at) as saved,1 as position
