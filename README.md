@@ -1,6 +1,8 @@
 # Open Academy
 
-Open Academy is a free, open-source engine for building interactive courses on any subject using AI. Take a course in your browser or study with your own AI agent.
+Open Academy is a free, open-source learning engine for courses and flashcard decks. [Connect it to your AI](https://openacademy.dev/#connect) to study any subject or build your own course. You can also take courses in your browser.
+
+Your own AI does the teaching in chat. Open Academy keeps track of your answers and progress, and schedules reviews so you remember what you learned.
 
 [![Claude Connectors Directory](https://img.shields.io/badge/Claude-Connectors%20Directory-D97757?style=flat)](https://claude.ai/directory/connectors/open-academy)
 [![Add to Cursor](https://img.shields.io/badge/Add%20to-Cursor-000000?style=flat)](https://cursor.com/install-mcp?name=open-academy&config=eyJ1cmwiOiJodHRwczovL2FwcC5vcGVuYWNhZGVteS5kZXYvYXBpL21jcC9zdHVkeSJ9)
@@ -8,11 +10,41 @@ Open Academy is a free, open-source engine for building interactive courses on a
 [![Jonathanvwersch/open-academy MCP server](https://glama.ai/mcp/connectors/io.github.Jonathanvwersch/open-academy/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Jonathanvwersch/open-academy)
 [![Official MCP Registry](https://img.shields.io/badge/Official-MCP%20Registry-000000?style=flat)](https://registry.modelcontextprotocol.io/?q=io.github.Jonathanvwersch/open-academy)
 
-- **Try AI Academy.** Start Machine Learning Foundations as a guest, then work through short lessons, practice questions and scheduled reviews. [Open the browser demo](https://app.openacademy.dev/demo)
-- **Study with your AI agent.** In Claude, add Open Academy from the [Claude Connectors Directory](https://claude.ai/directory/connectors/open-academy) and approve the connection. For other AI apps, open **Study in AI Chat**, choose your app, and approve its connection. Then ask your agent to start a lesson or pick up where you left off. Claude Code and Cursor users can also drop in the [tutor skill](https://openacademy.dev/skills/tutor/SKILL.md).
-- **Build your own course.** Choose **Build your own course** from the homepage. Once connected, tell your AI what you want to learn and what you already know. Save a draft as a guest or sign in. Once signed in and reconnected, preview the course and confirm in chat to publish that revision with downloadable files and a shared enrollment link. For local files, see the [course pack guide](docs/first-course.md).
+## How it works
+
+1. **Connect your AI.** Add Open Academy in Claude, Cursor, VS Code or another AI app that supports MCP. You can start as a guest or sign in with Google.
+2. **Pick what to learn.** Name a topic, and your AI gives you a short explanation and a first question. Or ask it to find a course or flashcard deck. Searching covers courses, lessons and decks, and understands names like Español as well as Spanish.
+3. **Learn in short sessions.** Work through a short lesson and answer questions, or practice a few flashcards in the same chat.
+4. **Come back for reviews.** Open Academy schedules reviews as you study. When you return, your AI tells you what's due. You can pause reviews whenever you like.
+5. **Build and share your own course.** Tell your AI what you want to learn and what you already know. Keep the course private, or publish a link so others can use it.
 
 ![The learner study plan](docs/images/home.png)
+
+## Start learning
+
+- **Claude.** Add Open Academy from the [Claude Connectors Directory](https://claude.ai/directory/connectors/open-academy) and approve the connection.
+- **Other AI apps.** Follow the steps in [Study in AI Chat](https://openacademy.dev/docs). Claude Code and Cursor users can also add the [tutor skill](https://openacademy.dev/skills/tutor/SKILL.md).
+- **Try AI Academy in your browser.** Start Machine Learning Foundations as a guest in the [browser demo](https://app.openacademy.dev/demo). The web app is for courses and their reviews. Flashcard decks are only available through your AI app.
+
+## Flashcard decks
+
+There are [25 language decks](content/decks) for English speakers, including Spanish, Japanese, Arabic and Brazilian Portuguese. Each deck has 1,100 cards covering A1, A2 and B1. You can start at the level you choose and focus on situations like travel, shopping or ordering food.
+
+Some cards ask what a word means, some ask you to fill in a blank, and others ask you to come up with the word yourself. Cards you've answered come back for review based on how well you remembered them.
+
+- **Start as a guest.** Ask your AI to list the flashcard decks and pick one to start. Sign in with Google before your guest session expires and your progress carries over to your account.
+- **Make your own cards.** Ask your AI to save words, phrases or facts as a custom deck.
+- **Use Anki.** Sign in and ask your AI to export a deck, then import the file into Anki.
+
+## Build your own course
+
+Connect your AI and tell it what you want to learn. You can give it your notes, slides, links or a textbook, or just name a subject. Guests can save drafts too. If you only need one lesson, your AI can save that as a private lesson instead.
+
+When you save a course draft, Open Academy checks its structure and tests how its answers are graded. Your AI is also asked to do a separate review, checking the facts, answers and hints for mistakes.
+
+To publish, sign in and reconnect, preview the course, and confirm in chat. Anyone with the resulting link can open the public course page and download the course files. Publishing doesn't add the course to the catalog. If you'd like it listed there, ask your AI to request a catalog review.
+
+To build a course with local files, see the [course pack guide](docs/first-course.md).
 
 ## How the engine works
 
@@ -57,27 +89,27 @@ The [engine README](packages/engine/README.md) lists the entry points, the store
 
 ## What's included
 
-| Path              | What's there                                                                     |
-| ----------------- | -------------------------------------------------------------------------------- |
-| `packages/engine` | The engine, the `academy` CLI and the learner simulator                          |
-| `apps/api`        | The API for sign-in, study records, the MCP connector and the optional tutor     |
-| `apps/web`        | The React learner app and public website                                         |
-| `content`         | A full AI course pack, from the maths through to LLMs and reinforcement learning |
-| `labs`            | Starter code and tests for the course's programming projects                     |
-| `packages/shared` | Small helpers shared by the two apps                                             |
+| Path              | What's there                                                                  |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `packages/engine` | The engine, the `academy` CLI and the learner simulator                       |
+| `apps/api`        | The API for sign-in, study records, the MCP connector and the optional tutor  |
+| `apps/web`        | The React learner app and public website                                      |
+| `content`         | AI courses from maths to LLMs and reinforcement learning, plus language decks |
+| `labs`            | Starter code and tests for the course's programming projects                  |
+| `packages/shared` | Small helpers shared by the two apps                                          |
 
 The sample app adds an optional AI tutor next to every lesson if you set an OpenAI API key. The tutor gives hints while you work on a question and walks through the solution once you've answered. Grading is done by code.
 
 ### AI Academy
 
-AI Academy is a free six-course curriculum in artificial intelligence:
+AI Academy is a free six-course curriculum in artificial intelligence.
 
-- **Mathematics for Machine Learning:** vectors, matrices, eigenvalues and SVD, derivatives and gradients, probability, maximum likelihood, entropy
-- **Machine Learning Foundations:** linear and logistic regression, loss functions, gradient descent, softmax, evaluation
-- **Deep Learning:** neural networks, backpropagation, automatic differentiation, Adam, normalization, regularization, convolutional networks, autoencoders
-- **Transformers and LLMs:** tokenization, attention, transformer blocks, pretraining, fine-tuning, LoRA, RLHF, DPO, evaluation
-- **LLM Inference:** prefill and decode, GPUs, KV cache, fast attention, quantisation, speculative decoding, serving
-- **Reinforcement Learning:** Markov decision processes, Bellman equations, Q-learning, policy gradients, PPO, reward design
+- **Mathematics for Machine Learning.** Vectors, matrices, eigenvalues and SVD, derivatives and gradients, probability, maximum likelihood, entropy.
+- **Machine Learning Foundations.** Linear and logistic regression, loss functions, gradient descent, softmax, evaluation.
+- **Deep Learning.** Neural networks, backpropagation, automatic differentiation, Adam, normalization, regularization, convolutional networks, autoencoders.
+- **Transformers and LLMs.** Tokenization, attention, transformer blocks, pretraining, fine-tuning, LoRA, RLHF, DPO, evaluation.
+- **LLM Inference.** Prefill and decode, GPUs, KV cache, fast attention, quantisation, speculative decoding, serving.
+- **Reinforcement Learning.** Markov decision processes, Bellman equations, Q-learning, policy gradients, PPO, reward design
 
 ![A course page](docs/images/course.png)
 
@@ -115,7 +147,7 @@ pnpm academy dev ~/courses/organic-chemistry
 
 Open the pack in Codex, Claude Code or another authoring agent and tell it what you want to learn. Try “Turn my semester’s lecture notes into a course for my exam,” “Teach me macroeconomics so I can follow the news,” or “Use my syllabus and research the topics my notes skip.” The pack’s `create-course` skill guides the conversation, shows you the outline and coordinates independent reviews of the lessons and questions.
 
-You can supply notes, slides, readings or links. Tell the agent if you want it to use only those materials. To add a local file:
+You can supply notes, slides, readings or links. Tell the agent if you want it to use only those materials. To add a local file, run this command.
 
 ```sh
 pnpm academy sources add ~/Downloads/week-3-notes.pdf --pack ~/courses/organic-chemistry
@@ -125,8 +157,8 @@ Your source files stay on your machine and aren't committed. The [course pack gu
 
 ## Host it
 
-- **Vercel and Neon:** [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FJonathanvwersch%2Fopen-academy&env=DATABASE_URL,GOOGLE_CLIENT_ID&envDescription=A%20Postgres%20URL%20%28Neon%20works%29%20and%20a%20Google%20Web%20client%20ID&envLink=https%3A%2F%2Fgithub.com%2FJonathanvwersch%2Fopen-academy%2Fblob%2Fmain%2Fdocs%2Fself-hosting.md)
-- **Your own server:** `docker compose -f deploy/docker-compose.yml up -d`
+- **Vercel and Neon.** [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FJonathanvwersch%2Fopen-academy&env=DATABASE_URL,GOOGLE_CLIENT_ID&envDescription=A%20Postgres%20URL%20%28Neon%20works%29%20and%20a%20Google%20Web%20client%20ID&envLink=https%3A%2F%2Fgithub.com%2FJonathanvwersch%2Fopen-academy%2Fblob%2Fmain%2Fdocs%2Fself-hosting.md)
+- **Your own server.** `docker compose -f deploy/docker-compose.yml up -d`
 
 [Self-hosting](docs/self-hosting.md) covers both. Each learner signs in with Google and has their own study history. [Public demo mode](docs/self-hosting.md#public-demo) lets visitors start as guests and save their first lesson to an account.
 
