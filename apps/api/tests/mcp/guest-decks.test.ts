@@ -70,9 +70,24 @@ test('invalid guest cards explain field corrections before creating a session', 
       ],
     });
     expect(result.isError).toBe(true);
-    expect(result.content[0]).toMatchObject({
+    for (const hint of [
+      'skillId',
+      'diagnosticId',
+      '___ blank',
+      '4 to 12 words',
+      'save_review_items {deckTitle, items}',
+    ]) {
+      expect(result.content[0]).toMatchObject({ text: expect.stringContaining(hint) });
+    }
+    const forgotten = await call(guest.client, 'submit_answer', {
+      target: { kind: 'starter_card', deckId, cardId: 'first' },
+      dontRemember: true,
+      answer: '',
+    });
+    expect(forgotten.isError).toBe(true);
+    expect(forgotten.content[0]).toMatchObject({
       text: expect.stringMatching(
-        /skillId.*diagnosticId.*___ blank.*4 to 12 words.*save_review_items \{deckTitle, items\}/,
+        /submit_answer \{target, answer\}.*dontRemember.*true.*omit answer/,
       ),
     });
     expect(guest.cookie()).toBe('');

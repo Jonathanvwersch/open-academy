@@ -111,6 +111,13 @@ test('study calls with missing required fields name the retry without SDK errors
       text: expect.not.stringMatching(/[:—]|validation error|Invalid arguments|Invalid input/),
     });
   }
+  const invalidEnd = await call(client, 'end_session', { sessionId: 'bad' });
+  expect(invalidEnd.isError).toBe(true);
+  expect(invalidEnd.content[0]).toMatchObject({
+    text: expect.stringMatching(
+      /end_session \{sessionId\}.*course or standalone.*end_session \{\}.*chat topics, private lessons or decks/,
+    ),
+  });
   for (const name of ['get_next_activity', 'next_activity']) {
     const result = await call(client, name, { sessionId: 'bad' });
     expect(result.isError).toBe(true);

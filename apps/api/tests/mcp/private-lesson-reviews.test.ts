@@ -42,9 +42,22 @@ test('invalid option indexes and skill IDs retain their corrections', async () =
   const client = await (await connect(app)).open();
   try {
     const invalidLesson = await call(client, 'save_private_lesson', {
-      lesson: { ...lessonBody, questions: [{ ...lessonBody.questions[0], correctIndex: 4 }] },
+      lesson: {
+        ...lessonBody,
+        title: 'x'.repeat(161),
+        questions: [
+          { ...lessonBody.questions[0], correctIndex: 4 },
+          { ...lessonBody.questions[0], feedback: undefined },
+        ],
+        'secret:field—name': 'sensitive-value',
+      },
     });
     expect(invalidLesson.isError).toBe(true);
+    expect(textOf(invalidLesson)).toMatch(/lesson.title.*160 characters/);
+    expect(textOf(invalidLesson)).toContain('lesson.questions.1.feedback');
+    expect(textOf(invalidLesson)).not.toMatch(
+      /secret|private$|[:—]|Invalid input|validation error/,
+    );
     expect(textOf(invalidLesson)).toMatch(/correctIndex.*zero.*save_private_lesson/);
     const invalidProbe = await call(client, 'update_skill_evidence', {
       diagnosticId: crypto.randomUUID(),

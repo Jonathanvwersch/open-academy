@@ -87,7 +87,13 @@ export function filterStudyDiscovery(
               if (block.type !== 'text') continue;
               const name = request.params.name;
               if (/^(Input validation error|Invalid arguments for tool)/.test(block.text)) {
-                block.text = inputGuidance(name, schemas.get(name), study, block.text);
+                block.text = inputGuidance(
+                  name,
+                  schemas.get(name),
+                  study,
+                  block.text,
+                  request.params.arguments,
+                );
               } else if (block.text.startsWith('Output validation error')) {
                 block.text = block.text.replace(/:(?!\/\/)\s*|—/g, '. ');
               }

@@ -1,39 +1,31 @@
 import { z } from 'zod';
 import { chooseGuestDeck } from './guest-deck-guidance.js';
-
-// Keep corrections specific to the failed fields without echoing SDK prose or submitted values.
-function reviewItemGuidance(message: string, study: boolean) {
-  const retry = study
-    ? 'Call save_review_items {items} with one to ten prompt and answer pairs.'
-    : 'Call save_review_items {deckId, items} for a started deck or save_review_items {deckTitle, items} for a custom deck. Include one to ten prompt and answer pairs.';
-  const hints = [];
-  if (message.includes('diagnosticId') || message.includes('skillId'))
-    hints.push(
-      'For each card with a skillId, include the matching diagnosticId from save_skill_diagnostic.',
-    );
-  if (message.includes('cloze card')) hints.push('Use exactly one ___ blank for a cloze card.');
-  if (message.includes('sentence of 4 to 12 words'))
-    hints.push('Use a complete sentence of 4 to 12 words on one line.');
-  return [...hints, retry].join(' ');
-}
+import { inputCorrections } from './input-issues.js';
 
 export function inputGuidance(
   name: string,
   schema: z.ZodObject | undefined,
   study: boolean,
   message: string,
+  args: unknown,
 ) {
+  if (name === 'save_skill_diagnostic') {
+    // This Standard Schema already supplies learner-facing, field-specific corrections.
+    const detail = message
+      .replace(/^(Input validation error: )?Invalid arguments for tool save_skill_diagnostic: /, '')
+      .replace(/[:—]/g, '.');
+    return `${detail} Retry save_skill_diagnostic {topic, skills, probes} with the corrected fields.`;
+  }
+  if (!schema) return `Check the fields for ${name} in tools/list and call ${name} again.`;
+  // The SDK flattens issues to text. Recover structured paths only for rejected calls.
+  const result = schema.safeParse(args ?? {});
+  const contract = z.toJSONSchema(schema, { io: 'input' });
+  const details = result.success ? '' : inputCorrections(result.error, contract);
+  return [details, retryGuidance(name, study, contract.required ?? [])].filter(Boolean).join(' ');
+}
+
+function retryGuidance(name: string, study: boolean, required: string[]) {
   switch (name) {
-    case 'save_skill_diagnostic': {
-      // This Standard Schema already supplies learner-facing, field-specific corrections.
-      const detail = message
-        .replace(
-          /^(Input validation error: )?Invalid arguments for tool save_skill_diagnostic: /,
-          '',
-        )
-        .replace(/[:—]/g, '.');
-      return `${detail} Retry save_skill_diagnostic {topic, skills, probes} with the corrected fields.`;
-    }
     case 'get_next_activity':
     case 'next_activity':
       return study
@@ -43,22 +35,16 @@ export function inputGuidance(
     case 'export_deck_anki':
       return `Choose a deck from list_decks {} and call ${name} {deckId}.`;
     case 'submit_answer':
-      return 'Copy the exact target from the current question and call submit_answer {target, answer} with the learner’s response.';
+      return 'Copy the exact target from the current question and call submit_answer {target, answer} with the learner’s response. For a forgotten review answer, call submit_answer {target, dontRemember} with dontRemember set to true and omit answer.';
     case 'save_review_items':
-      return reviewItemGuidance(message, study);
-    case 'save_private_lesson':
-      if (message.includes('option index'))
-        return 'Set correctIndex to an option index starting at zero, then call save_private_lesson {lesson}.';
-      break;
-    case 'update_skill_evidence':
-      if (message.includes('kebab-case'))
-        return 'Use lowercase kebab-case for skillIds, then call update_skill_evidence {diagnosticId, probes}.';
-      break;
+      return study
+        ? 'Call save_review_items {items} with one to ten prompt and answer pairs.'
+        : 'Call save_review_items {deckId, items} for a started deck or save_review_items {deckTitle, items} for a custom deck. Include one to ten prompt and answer pairs.';
     case 'answer_private_lesson':
       return 'Use the current question from open_draft and call answer_private_lesson {id, revision, attempt, option} with the learner’s choice.';
     case 'end_session':
       return study
-        ? 'Call end_session {sessionId} with the intended session ID. Only omit sessionId to end the active session.'
+        ? 'Call end_session {sessionId} to close a course or standalone lesson session. Use end_session {} only for chat topics, private lessons or decks.'
         : 'Call end_session {} to end deck study.';
     case 'read_lesson':
       return 'Choose a lesson from list_lessons {} and call read_lesson {lessonId}.';
@@ -74,9 +60,6 @@ export function inputGuidance(
       return 'Choose a topic from list_lessons {} and call study_topic {topicId} using the returned study arguments.';
   }
 
-  // Use the registered input contract, including for hidden tools and historical aliases.
-  if (!schema) return `Check the fields for ${name} in tools/list and call ${name} again.`;
-  const { required = [] } = z.toJSONSchema(schema, { io: 'input' });
   const call = `${name} {${required.join(', ')}}`;
   if (required.includes('courseId') && required.length === 1)
     return `Choose a course from list_courses {} and call ${call}.`;
