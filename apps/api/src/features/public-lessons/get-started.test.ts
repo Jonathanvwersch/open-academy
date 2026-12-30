@@ -84,6 +84,31 @@ async function expectOnboarding(client: Client, connected: boolean) {
     (started.structuredContent as { script?: string } | undefined)?.script ??
     (started.content as { text: string }[])[0]?.text ??
     '';
+  const create = await client.callTool({
+    name: 'get_started',
+    arguments: { intent: 'create', topic: 'sales' },
+  });
+  for (const guidance of [script, (create.structuredContent as { script: string }).script]) {
+    expect(guidance).toContain(
+      'one-off explanations and single quick lessons immediately without asking',
+    );
+    expect(guidance).toContain(
+      'learn a subject properly or the plan needs more than 3 lessons, ask once before building and wait',
+    );
+    expect(guidance).toContain('Skip the question if they already chose. Respect their choice.');
+    expect(guidance).toContain(
+      'one course on their top priority, teaching its first lesson now with consent and adding the others later',
+    );
+    expect(guidance).toContain("I'd go with the course. Which would you like?");
+    expect(guidance).toContain('You can always turn a quick lesson into a course later.');
+    expect(guidance).not.toMatch(/[:—–]/);
+  }
+  expect(instructions).toContain('For a single quick lesson skip the choice');
+  for (const copy of [instructions, startedTool?.description]) {
+    expect(copy).toContain('learn a subject properly or plan more than 3 lessons');
+    expect(copy).toContain('ask once before building unless already chosen');
+    expect(copy).toContain('Recommend the full course');
+  }
   expect(script).toContain('list_decks');
   expect(script).toContain('Guests can use start_deck');
   expect(script.includes('export_deck_anki')).toBe(connected);

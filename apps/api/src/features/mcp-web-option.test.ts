@@ -58,8 +58,12 @@ function draftTools() {
 test('save_private_lesson mentions the web app only once per series', async () => {
   const { draft, tools } = draftTools();
   vi.spyOn(draft, 'lesson')
-    .mockResolvedValueOnce({ id, revision: 1 })
-    .mockResolvedValueOnce({ id: '00000000-0000-4000-8000-000000000002', revision: 1 });
+    .mockResolvedValueOnce({ id, remind: false, revision: 1 })
+    .mockResolvedValueOnce({
+      id: '00000000-0000-4000-8000-000000000002',
+      remind: false,
+      revision: 1,
+    });
   const series = { id: 'maps', title: 'Maps' };
   const save = (position: number) =>
     tools.save_private_lesson({ lesson: { series: { ...series, position } } });
@@ -70,8 +74,8 @@ test('save_private_lesson mentions the web app only once per series', async () =
 test('save_private_lesson and publish_course give one direct link and preserve reusable references', async () => {
   const { access, draft, tools } = draftTools();
   vi.spyOn(draft, 'lesson')
-    .mockResolvedValueOnce({ id, revision: 1 })
-    .mockResolvedValueOnce({ id, revision: 2 });
+    .mockResolvedValueOnce({ id, remind: false, revision: 1 })
+    .mockResolvedValueOnce({ id, remind: false, revision: 2 });
   vi.spyOn(draft, 'checked').mockResolvedValue({ title: 'Maps', files: {} });
   const publish = vi.spyOn(draft, 'publish').mockImplementation(async (id, version) => ({
     id,

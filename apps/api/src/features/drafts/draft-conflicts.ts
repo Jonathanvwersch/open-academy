@@ -1,9 +1,23 @@
 import { and, eq, sql } from 'drizzle-orm';
 import type { Database } from '../../db/client.js';
 import { courseDrafts } from '../../db/schema.js';
+import { claimMention } from '../mcp-course-mention.js';
 import { privateLesson } from './schemas.js';
 
 export class DraftError extends Error {}
+
+export async function claimCourseReminder(
+  tx: Pick<Database, 'insert'>,
+  userId: string,
+  series: { id: string; position: number },
+  choice?: 'lessons',
+  authoringOnly?: boolean,
+) {
+  if (!choice && (authoringOnly || series.position <= 3)) return false;
+  // Claim inside the save transaction so retries and parallel positions share one decision.
+  const claimed = await claimMention({ db: tx, userId }, `format/${series.id}`);
+  return !choice && claimed;
+}
 
 export async function checkPosition(
   tx: Pick<Database, 'execute' | 'select'>,

@@ -47,6 +47,10 @@ test.each(['guest', 'signed-in'])(
         const description = tools.find((tool) => tool.name === name)?.description;
         expect(description, name).toContain('independent reviewer subagent if available');
         expect(description, name).toContain('separate review yourself');
+        if (name === 'save_private_lesson' || name === 'save_course_draft') {
+          expect(description).toContain('ask once before building unless already chosen');
+          expect(description).toContain('one priority course');
+        }
         expect(description?.length, name).toBeLessThanOrEqual(1024);
       }
       const files: Record<string, string> = {};

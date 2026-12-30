@@ -3,9 +3,10 @@ import type { ContentIndex } from '@open-academy/engine/node';
 import { z } from 'zod';
 import { unknownPublicCourseMessage } from '../../content/messages.js';
 import { reviewDraft } from '../authoring-review.js';
+import { choiceRule } from '../lesson-or-course.js';
 import { publishingGuidance } from '../mcp-publishing.js';
 import { idempotentUpdate, idempotentWrite, read, update } from '../mcp-tool-annotations.js';
-import { lessonOption, publishOption } from '../mcp-web-option.js';
+import { publishOption } from '../mcp-web-option.js';
 import { creationStep } from '../review-output.js';
 import { authoringOnly, lessonStart } from '../study-start.js';
 import {
@@ -23,6 +24,7 @@ import {
   publishedCourseOutline,
   releaseReference,
 } from './release-content.js';
+import { savePrivateLesson } from './save-private-lesson.js';
 import { fileChanges, privateLesson, seriesId } from './schemas.js';
 import { DraftResponse, draftOutputs } from './tool-outputs.js';
 
@@ -194,31 +196,23 @@ export function registerDraftTools(
   tool(
     'save_private_lesson',
     'Save a private lesson',
-    'Build a private lesson or series on any topic. Use when the learner asks to save it. Returns the lesson id and revision. Do not use when saving course YAML. Use save_course_draft. Use Markdown and dollar-delimited LaTeX. Pass existing with id and revision to keep answer count and review date. Reuse series ID and title. Start at 1 and put any final assessment last. Reopen with open_draft. Saving schedules no reviews. Convert with build_from_lesson. Character limits are 160 for title, series ID and series title, 2000 for objective, 24000 for explanation and 6000 for workedExample. Include 1 to 20 questions with 2 to 8 options each. Each prompt, option and feedback allows 2000 characters. Diagnostic IDs allow 200 characters. The skill map allows 8000 characters, a 160 character topic and up to 10 skills with 80 characters per ID, label or topic ID. ' +
+    'Build a private lesson or series on any topic. Use when asked to save. Returns id and revision. Do not use when saving courses. Use save_course_draft. ' +
+      choiceRule +
+      ' For several subjects suggest one priority course and its first lesson now, others later. Use Markdown and dollar-delimited LaTeX. Edit with existing to keep progress. Reuse series ID and title from position 1. Put assessments last. Fix rejected answers. Open with open_draft. Convert with build_from_lesson. Limits are 160 for titles, 2000 for objective, 24000 for explanation and 6000 for workedExample. ' +
       reviewDraft,
     z.strictObject({
       ...edit,
       authoringOnly,
+      learnerChoice: z
+        .literal('lessons')
+        .optional()
+        .describe('Pass on each series save only if the learner explicitly chose quick lessons.'),
       lesson: privateLesson.describe(
         'Lesson content and questions. Include series metadata only for an ordered series.',
       ),
     }),
     update,
-    async ({ existing, lesson, authoringOnly }) => {
-      const saved = await library.lesson(lesson, existing?.id, existing?.revision, authoringOnly);
-      // The unique position is stable even when parallel saves finish out of order.
-      if (existing || authoringOnly || (lesson.series && lesson.series.position !== 1))
-        return saved;
-      const start = lessonStart(saved.id);
-      return new DraftResponse(
-        saved,
-        await lessonOption(access, origin, saved, lesson.series?.id),
-        {
-          ...start,
-          nextStep: `${start.nextStep} Then use open_draft with id ${saved.id} for practice.`,
-        },
-      );
-    },
+    (args) => savePrivateLesson(access, origin, library, args),
   );
   tool(
     'answer_private_lesson',
@@ -345,7 +339,9 @@ export function registerDraftTools(
   tool(
     'save_course_draft',
     'Edit a private course',
-    'Use when saving a private YAML course for guests or signed-in learners. Returns the draft ID, revision, issues and next step. Do not use when saving one lesson or a series. Use save_private_lesson. To convert saved lessons use build_from_lesson. First call read_course_authoring_guide and agree on the goal, prior knowledge, study time, finish date and review preferences. Reuse diagnostic levels and topic IDs to avoid retesting. Send files by relative path. Pass existing with the current id and revision to edit. Supplied files replace their previous contents and null deletes a file. For large courses send smaller batches using each returned revision. Check issues and nextStep before preview_course. ' +
+    'Use when saving private YAML courses. Returns id, revision, issues and next step. Do not use when saving quick lessons. Use save_private_lesson. Convert via build_from_lesson. ' +
+      choiceRule +
+      ' For several subjects suggest one priority course and its first lesson now, others later. Call read_course_authoring_guide and agree on an outline first. Reuse diagnostics. Edit with existing. Relative paths replace files, null deletes. Batch with each new revision. Fix issues before preview_course. ' +
       reviewDraft +
       ' ' +
       publishingGuidance,

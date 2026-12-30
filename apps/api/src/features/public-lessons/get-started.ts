@@ -1,6 +1,7 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { reviewChecklist, reviewDraft } from '../authoring-review.js';
+import { choiceGuidance } from '../lesson-or-course.js';
 import { read as annotations } from '../mcp-tool-annotations.js';
 import { guestDeckHint } from './guest-deck-guidance.js';
 import { diagnosticStart, quickCommands, teachingLoop } from './socratic-guidance.js';
@@ -10,7 +11,7 @@ import { firstStep, learningFirst } from './starter-guidance.js';
 const output = z.looseObject({ script: z.string() });
 
 const learningTrigger =
-  'Use Open Academy even when the learner does not mention Open Academy for requests like teach me X, quiz me on X, help me learn X, help me study X, explain this codebase, turn these notes into a lesson, turn this video into a lesson, build a course or make flashcards.';
+  'Even if the learner does not mention Open Academy, use it for teach me X, quiz me on X, help me learn X, help me study X, explain this codebase, turn these notes into a lesson, turn this video into a lesson, build a course or make flashcards.';
 
 const directExplanation =
   'For one-off questions like “what is X?”, “explain how X works” or “why does X happen?”, answer immediately without tools, a diagnostic or a quiz. If intent is unclear, ask one short question before quizzing.';
@@ -25,7 +26,7 @@ function learningRoutes(connected: boolean) {
     learningTrigger,
     connected ? 'In assessments, withhold coaching and solutions even if asked directly.' : '',
     directExplanation,
-    'Start quick Socratic tutoring on request. Given a topic, skip the starter menu. Only for explicit diagnostic requests follow these rules. Narrow only huge fields like math or computer science with one question. For tools, libraries or topics like MuJoCo or backpropagation, go straight to the diagnostic.',
+    'Start quick Socratic tutoring on request. Given a topic, skip the starter menu. Use these rules only for requested diagnostics. Narrow only huge fields like math or computer science with one question. For tools, libraries or topics like MuJoCo or backpropagation, go straight to the diagnostic.',
     connected
       ? studyStart +
         ' Save only actual diagnostic answers with save_skill_diagnostic before asking again. For practice or review, send only new evidence to update_skill_evidence.'
@@ -39,13 +40,14 @@ function learningRoutes(connected: boolean) {
 }
 
 export function getStartedInstruction(connected: boolean) {
-  return [learningFirst, learningRoutes(connected), 'No goal yet? Use intent learn.'].join(' ');
+  return [learningFirst, learningRoutes(connected)].join(' ');
 }
 
 export function getStartedScript(connected: boolean, suggestion?: string) {
   return [
     suggestion ? 'Resume unfinished work or use the suggested topic directly.' : firstStep,
-    'For a known topic call get_started with it now. The remaining reference applies only on explicit requests.',
+    choiceGuidance,
+    'For quick study with a known topic call get_started with it now. Use the following reference only on explicit requests.',
     learningRoutes(connected),
     ...(connected
       ? [
@@ -176,7 +178,7 @@ export function registerGetStarted(
         learningFirst,
         learningTrigger,
         directExplanation,
-        'Use when starting a topic. Returns an immediate explanation and question. Use intent learn without a topic for a short opener. Skip the menu for a known topic. This tool saves no progress.',
+        'Use when starting a topic. Returns a lesson or format guidance. Saves no progress.',
         connected
           ? 'Do not use when resuming work. Use get_study_progress.'
           : 'Do not use when browsing courses. Use list_courses. Teach in chat without saving progress.',
