@@ -291,10 +291,26 @@ test('signing in keeps the guest learner and requires new study consent', async 
   const [learner] = await db.select().from(users).where(eq(users.id, guest.userId));
   expect(learner.googleSubject).toBe('guest-grant-promotion');
   const tokens = await guest.provider.tokens();
-  const privateTools = await a.request(endpoint, {
-    headers: { Authorization: `Bearer ${tokens?.access_token}` },
+  expect(tokens?.access_token).toBeTruthy();
+  const initialize = await a.request(endpoint, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${tokens?.access_token}`,
+      'Content-Type': 'application/json',
+      Accept: 'application/json, text/event-stream',
+    },
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'initialize',
+      params: {
+        protocolVersion: '2025-06-18',
+        capabilities: {},
+        clientInfo: { name: 'guest-consent-test', version: '1' },
+      },
+    }),
   });
-  expect(privateTools.status).toBe(401);
+  expect(initialize.status).toBe(401);
   const account = await connect(a, 'allow', signedCookie(response));
   const client = await account.open();
   try {
