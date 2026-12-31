@@ -12,10 +12,14 @@ test('flags invalid course pack file paths with an actionable plain-text message
     ]),
   ).toEqual([]);
 
-  const invalid = invalidPackFilePaths(['content/curriculum.yaml', 'lessons/Vectors.md']);
-  expect(invalid).toEqual(['content/curriculum.yaml', 'lessons/Vectors.md']);
+  const invalid = invalidPackFilePaths([
+    'notation.yaml',
+    'content/curriculum.yaml',
+    'lessons/Vectors.md',
+  ]);
   const message = invalidPackFilePathMessage(invalid);
-  expect(message).toContain('content/curriculum.yaml');
+  expect(message).toContain('files.entry.1 (content/curriculum.yaml)');
+  expect(message).toContain('files.entry.2');
   expect(message).toContain('curriculum.yaml');
   expect(message).toContain('lessons/<slug>.yaml');
   expect(message).not.toMatch(/[:—]/);

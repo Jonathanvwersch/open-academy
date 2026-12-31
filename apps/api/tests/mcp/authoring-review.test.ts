@@ -86,7 +86,9 @@ test.each(['guest', 'signed-in'])(
       const card = { prompt: 'Cat', answer: '猫' };
       const rejected = await call(client, 'save_review_items', { ...args, items: [card] });
       expect(rejected.isError).toBe(true);
-      expect(JSON.stringify(rejected.content)).toContain('Card 1 requires reading');
+      expect(JSON.parse((rejected.content[0] as { text: string }).text).error).toMatch(
+        /Check items.0.reading.*save_review_items \{deckTitle, items\}/,
+      );
       const { deckId } = await data(client, 'save_review_items', {
         ...args,
         items: [{ ...card, reading: 'neko' }],
@@ -101,8 +103,11 @@ test.each(['guest', 'signed-in'])(
           ],
         });
         expect(bad.isError).toBe(true);
-        expect(JSON.stringify(bad.content)).toContain('Card 1 reveals');
-        expect(JSON.stringify(bad.content)).toContain('Card 2 unexpected script');
+        const { error } = JSON.parse((bad.content[0] as { text: string }).text);
+        expect(error).toMatch(
+          /Check items.0.prompt.*reveals.*Check items.1.answer.*unexpected script/,
+        );
+        expect(error).toContain('save_review_items {deckId, items}');
       }
       expect(
         await data(client, 'save_review_items', { deckTitle: 'Misc', items: [card] }),

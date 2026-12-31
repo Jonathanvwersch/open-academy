@@ -361,7 +361,7 @@ test('racing selections report the winner and reject conflicting retries', async
     const conflict = results[1 - winner];
     expect(JSON.parse((conflict.content as { text: string }[])[0].text)).toMatchObject({
       ...effective,
-      error: expect.stringContaining('different selection'),
+      error: `This deck already uses a different selection. It starts at ${args.startLevel} and covers ${args.situation ?? 'all situations'}. The selection cannot be changed. Call get_next_activity {deckId} with deckId set to ${deckId} to continue.`,
     });
     for (const change of [
       { startLevel: 'A1' },

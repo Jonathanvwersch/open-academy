@@ -34,9 +34,17 @@ test('an owner can delete a course draft or private lesson and sees save validat
     expect((guideResult.content as { text: string }[])[0]?.text).toContain(
       'what they already know',
     );
+    const invalidFiles = await call(owner, 'save_course_draft', {
+      title: 'Invalid files',
+      files: { 'secret:one': 4, 'secret:two': false },
+    });
+    expect(invalidFiles.isError).toBe(true);
+    const message = (invalidFiles.content[0] as { text: string }).text;
+    expect(message).toMatch(/files.entry.0.*YAML.*files.entry.1.*YAML.*save_course_draft/);
+    expect(message).not.toMatch(/secret|[:—]/);
     const invalidPath = await call(owner, 'save_course_draft', {
       title: 'Bad path draft',
-      files: { 'content/curriculum.yaml': 'courses: []' },
+      files: { 'content/curriculum.yaml': 'courses: []', 'secret:token—key': 'sensitive' },
     });
     expect(invalidPath.isError).toBe(true);
     const invalidPathText = (invalidPath.content as { text: string }[])[0]?.text ?? '';
@@ -44,7 +52,8 @@ test('an owner can delete a course draft or private lesson and sees save validat
     expect(invalidPathText).toContain('curriculum.yaml');
     expect(invalidPathText).toContain('lessons/<slug>.yaml');
     expect(invalidPathText).not.toContain('Invalid key in record');
-    expect(invalidPathText).not.toMatch(/[:—]/);
+    expect(invalidPathText).not.toMatch(/[:—]|secret|sensitive/);
+    expect(invalidPathText).toContain('save_course_draft {title, files}');
     const saved = await data(owner, 'save_course_draft', {
       title: 'Abandoned draft',
       files: { 'courses/broken.yaml': 'id: [' },

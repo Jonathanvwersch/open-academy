@@ -54,7 +54,7 @@ export { DraftError } from './draft-conflicts.js';
 function checkPackSize(files: Record<string, string>) {
   if (Object.keys(files).length > 300 || JSON.stringify(files).length > 1_000_000)
     throw new DraftError(
-      'Course exceeds the hosted draft limit of 300 files or 1,000,000 characters.',
+      'Check files. Course exceeds the hosted draft limit of 300 files or 1,000,000 characters.',
     );
 }
 
@@ -202,7 +202,10 @@ export function draftLibrary({
       }
       if (lesson.diagnosticId) {
         const found = await skillDiagnostic(lesson.diagnosticId);
-        if (!found) throw new DraftError('Skill diagnostic not found.');
+        if (!found)
+          throw new DraftError(
+            'Check lesson.diagnosticId. Use an ID from save_skill_diagnostic or omit this field.',
+          );
         lesson = { ...lesson, skillMap: snapshot(found.view) };
       } else {
         const { skillMap: _skillMap, ...withoutMap } = lesson;

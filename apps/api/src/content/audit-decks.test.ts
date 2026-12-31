@@ -28,7 +28,9 @@ test.each([
 test('learner audits check alternate answers, clozes and duplicate pairs within the batch', () => {
   const card = { prompt: 'Say hello', answer: 'hola' };
   expect(learnerCardIssues([card], 'Spanish basics')).toEqual([]);
-  expect(learnerCardIssues([card, card], 'es')).toEqual(['Card 2 duplicate prompt and answer']);
+  expect(learnerCardIssues([card, card], 'es')).toEqual([
+    expect.stringContaining('Check items.1.prompt. This prompt and answer duplicate items.0'),
+  ]);
   expect(learnerCardIssues([{ ...card, acceptedAnswers: ['hello'] }], 'Spanish')).toEqual([
     expect.stringContaining('reveals'),
   ]);
@@ -37,6 +39,37 @@ test('learner audits check alternate answers, clozes and duplicate pairs within 
       [{ ...card, cardType: 'cloze', prompt: '___ amigo', target: 'adiós' }],
       'Spanish',
     ),
-  ).toEqual(['Card 1 invalid cloze']);
+  ).toEqual([expect.stringContaining('Check items.0.target. Match the cloze answer')]);
   expect(learnerCardIssues([{ ...card, hint: 'Hola!' }], 'It works')).toEqual([]);
+});
+
+test('audit reports every affected field without copying free text', () => {
+  const issues = learnerCardIssues(
+    [
+      {
+        prompt: 'Say hello',
+        answer: 'hola',
+        acceptedAnswers: ['hola', 'holax', 'hello'],
+        hint: 'hola',
+        sentence: '秘密'.repeat(500),
+      },
+      { prompt: '___ amigo', cardType: 'cloze', answer: 'hola', target: 'adiós', hint: '{secret}' },
+    ],
+    'Spanish',
+  ).join(' ');
+  for (const field of [
+    '0.hint',
+    '0.prompt',
+    '0.sentence',
+    '0.acceptedAnswers.0',
+    '0.acceptedAnswers.1',
+    '1.target',
+    '1.hint',
+  ])
+    expect(issues).toContain(`Check items.${field}.`);
+  expect(issues).toContain('extra x');
+  expect(issues).not.toMatch(/秘密|secret|[:—]/);
+  expect(learnerCardIssues([{ prompt: 'Train', answer: 'comboio' }], 'pt-br')).toEqual([
+    expect.stringContaining('Check items.0.answer. Replace the European Portuguese form “comboio”'),
+  ]);
 });

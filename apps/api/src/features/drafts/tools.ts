@@ -94,6 +94,12 @@ export function registerDraftTools(
             structuredContent: { data, ...metadata },
           };
         } catch (error) {
+          const retry =
+            name === 'save_private_lesson'
+              ? ' Call save_private_lesson {lesson} with the corrected fields.'
+              : name === 'save_course_draft'
+                ? ' Call save_course_draft {title, files} with the corrected fields.'
+                : '';
           return {
             isError: true,
             content: [
@@ -101,7 +107,11 @@ export function registerDraftTools(
                 type: 'text' as const,
                 text:
                   error instanceof DraftError
-                    ? error.message
+                    ? error.message +
+                      retry +
+                      (retry && 'existing' in args
+                        ? ' Include existing with the current id and revision when editing.'
+                        : '')
                     : 'Could not complete this draft operation.',
               },
             ],

@@ -46,6 +46,10 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
           const input = args as z.output<T>;
           const allowCreate = typeof create === 'function' ? create(input) : create;
           const guest = await resolve?.(allowCreate);
+          if (!guest && name === 'save_review_items' && !allowCreate)
+            return error(
+              `Check deckId. ${missingGuestSession} Restore the original session and call save_review_items {deckId, items}.`,
+            );
           if (!guest && name === 'get_next_activity')
             return error(`${missingGuestSession} ${chooseGuestDeck}`);
           if (!guest)
@@ -108,7 +112,10 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
     'save_review_items',
     'Save flashcards',
     `Use when adding cards with deckId or creating a custom deck with deckTitle. Returns the deck ID, count and due date. Do not use when saving notes. ${reviewDraft} ${reviewChecklist}`,
-    saveReviewItems.refine(({ deckId, deckTitle }) => Boolean(deckId) !== Boolean(deckTitle)),
+    saveReviewItems.refine(({ deckId, deckTitle }) => Boolean(deckId) !== Boolean(deckTitle), {
+      path: ['deckId'],
+      message: 'Supply exactly one of deckId or deckTitle.',
+    }),
     z.object({ ...creationStep, deckId: z.string(), saved: z.number(), dueAt: z.string() }),
     write,
     ({ deckTitle, deckId }) => Boolean(deckTitle && !deckId),

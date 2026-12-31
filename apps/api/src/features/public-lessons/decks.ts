@@ -317,13 +317,22 @@ export function learnerDecks(
   }
   async function start({ deckId, startLevel, situation }: z.infer<typeof startDeck>) {
     const info = find(deckId);
-    if (!info) return missingDeck;
+    if (!info)
+      return {
+        status: 404 as const,
+        body: {
+          error:
+            'Check deckId. Choose a catalog deck from list_decks {} and call start_deck {deckId}.',
+        },
+      };
     const initial = startLevel ?? info.levels[0];
     const requested = { startLevel: initial, situation: situation ?? null };
     if (!info.levels.includes(initial) || !selected(requested, info).length)
       return {
         status: 400 as const,
-        body: { error: 'Choose a level and situation with available cards.' },
+        body: {
+          error: `Check startLevel and situation. No cards match this selection. Call start_deck {deckId} with deckId set to ${info.id} to use the default selection.`,
+        },
       };
     return db.transaction(async (tx) => {
       await lockLearner(tx);
@@ -345,8 +354,7 @@ export function learnerDecks(
         return {
           status: 409 as const,
           body: {
-            error:
-              'This deck already uses a different selection. Your saved settings are unchanged.',
+            error: `This deck already uses a different selection. It starts at ${deck.startLevel} and covers ${deck.situation ?? 'all situations'}. The selection cannot be changed. Call get_next_activity {deckId} with deckId set to ${info.id} to continue.`,
             ...effective,
           },
         };
