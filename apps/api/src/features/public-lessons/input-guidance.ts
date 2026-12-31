@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { chooseGuestDeck } from './guest-deck-guidance.js';
 import { inputCorrections } from './input-issues.js';
+import { reviewRetry } from './review-item-errors.js';
 
 export function inputGuidance(
   name: string,
@@ -20,8 +21,12 @@ export function inputGuidance(
   // The SDK flattens issues to text. Recover structured paths only for rejected calls.
   const result = schema.safeParse(args ?? {});
   const contract = z.toJSONSchema(schema, { io: 'input' });
-  const details = result.success ? '' : inputCorrections(result.error, contract);
-  return [details, retryGuidance(name, study, contract.required ?? [])].filter(Boolean).join(' ');
+  const details = result.success ? '' : inputCorrections(result.error, contract, args);
+  const retry =
+    name === 'save_review_items'
+      ? reviewRetry(args, study)
+      : retryGuidance(name, study, contract.required ?? []);
+  return [details, retry].filter(Boolean).join(' ');
 }
 
 function retryGuidance(name: string, study: boolean, required: string[]) {
@@ -36,10 +41,6 @@ function retryGuidance(name: string, study: boolean, required: string[]) {
       return `Choose a deck from list_decks {} and call ${name} {deckId}.`;
     case 'submit_answer':
       return 'Copy the exact target from the current question and call submit_answer {target, answer} with the learner’s response. For a forgotten review answer, call submit_answer {target, dontRemember} with dontRemember set to true and omit answer.';
-    case 'save_review_items':
-      return study
-        ? 'Call save_review_items {items} with one to ten prompt and answer pairs.'
-        : 'Call save_review_items {deckId, items} for a started deck or save_review_items {deckTitle, items} for a custom deck. Include one to ten prompt and answer pairs.';
     case 'answer_private_lesson':
       return 'Use the current question from open_draft and call answer_private_lesson {id, revision, attempt, option} with the learner’s choice.';
     case 'end_session':

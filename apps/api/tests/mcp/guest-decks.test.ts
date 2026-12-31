@@ -145,11 +145,20 @@ test('public guests study only their own decks and first Google sign-in preserve
   const b = await browser();
   try {
     expect((await data(a.client, 'list_decks')).decks[0].started).toBe(false);
+    const empty = await call(a.client, 'start_deck', { deckId, situation: 'shopping' });
+    expect(empty.isError).toBe(true);
+    expect(JSON.stringify(empty.content)).toContain('Call start_deck {deckId}');
+    expect((await data(a.client, 'list_decks')).decks[0].started).toBe(false);
     expect(a.cookie()).toBe('');
     expect(await data(a.client, 'start_deck', { deckId, startLevel: 'A1' })).toMatchObject({
       unlocked: 10,
     });
     expect(a.cookie()).toContain('academy_demo=');
+    const conflict = await call(a.client, 'start_deck', { deckId, startLevel: 'A2' });
+    expect(conflict.isError).toBe(true);
+    const message = JSON.parse((conflict.content[0] as { text: string }).text).error;
+    expect(message).toMatch(/A1.*all situations.*get_next_activity \{deckId\}.*example/);
+    expect(message).not.toMatch(/[:—]/);
     const saved = await data(a.client, 'save_review_items', { deckId, items });
     expect(saved.saved).toBe(1);
     const custom = await data(a.client, 'save_review_items', { deckTitle: 'Mine', items });
@@ -384,16 +393,41 @@ test.each(['signin', 'explicit switch'])(
   },
 );
 
-test('public guest deck creation reports language issues before saving', async () => {
-  const { client } = await browser();
-  try {
-    const result = await call(client, 'save_review_items', {
-      deckTitle: 'Japanese',
-      items: [{ prompt: 'Cat', answer: '猫' }],
-    });
+test('public retries identify new errors in the main message before saving once', async () => {
+  const guest = await browser();
+  const { client } = guest;
+  const args = { deckTitle: 'Japanese', creationId: crypto.randomUUID() };
+  const cat = { prompt: 'Cat', answer: '猫', reading: 'neko' };
+  const dog = { prompt: 'Dog', answer: '犬', reading: 'inu' };
+  async function reject(items: object[]) {
+    const result = await call(client, 'save_review_items', { ...args, items });
     expect(result.isError).toBe(true);
-    expect(JSON.stringify(result.content)).toContain('Card 1 requires reading');
+    const text = (result.content[0] as { text: string }).text;
+    const message = text.startsWith('{') ? JSON.parse(text).error : text;
+    expect(message).toContain('save_review_items {deckTitle, items}');
+    expect(message).toContain('Reuse creationId');
+    expect(message).not.toMatch(/[:—]|sensitive|Fix these cards/);
+    return message;
+  }
+  try {
+    const schema = await reject([
+      { ...cat, sentence: '短い' },
+      { ...dog, level: 'C2' },
+    ]);
+    expect(schema).toContain(
+      'Check items.0.sentence. Use a complete sentence of 4 to 12 words on one line.',
+    );
+    expect(schema).toContain('Check items.1.level. “C2”');
+    expect(guest.cookie()).toBe('');
+    expect(
+      await reject([cat, { ...dog, reading: undefined, hint: 'sensitive@example.com ж' }]),
+    ).toMatch(/Check items.1.reading.*Check items.1.hint/);
+    expect(await reject([{ ...cat, hint: '猫' }, dog])).toContain('Check items.0.hint.');
+    expect(await reject([cat, cat])).toContain('Check items.1.prompt.');
     expect((await data(client, 'list_decks')).decks).toHaveLength(1);
+    expect(await data(client, 'save_review_items', { ...args, items: [cat, dog] })).toMatchObject({
+      saved: 2,
+    });
   } finally {
     await client.close();
   }

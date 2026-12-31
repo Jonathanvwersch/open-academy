@@ -67,6 +67,7 @@ export const privateLesson = z.strictObject({
     .max(20)
     .describe('1 to 20 questions.'),
   diagnosticId: limitedText(200)
+    .refine((id) => z.uuid().safeParse(id).success, 'Use a valid UUID from save_skill_diagnostic.')
     .optional()
     .describe('ID from save_skill_diagnostic. Max 200 characters.'),
   skillMap: skillMapSnapshot
@@ -79,14 +80,23 @@ const filenamePattern =
   /^(?:(?:curriculum|notation)|sources\/index|(?:courses|concepts|lessons|exercises|projects|papers|multisteps)\/[a-z0-9][a-z0-9-]{0,100})\.yaml$/;
 const filename = z.string().regex(filenamePattern);
 export function invalidPackFilePaths(paths: readonly string[]) {
-  return paths.filter((path) => !filenamePattern.test(path));
+  return paths.flatMap((path, index) => (filenamePattern.test(path) ? [] : [{ path, index }]));
 }
-export function invalidPackFilePathMessage(invalid: readonly string[]) {
+export function invalidPackFilePathMessage(invalid: ReturnType<typeof invalidPackFilePaths>) {
   const label = invalid.length === 1 ? 'Invalid file path' : 'Invalid file paths';
-  const listed = invalid.slice(0, 5).join(', ');
+  const listed = invalid
+    .slice(0, 5)
+    .map(({ path, index }) =>
+      ['content/curriculum.yaml', 'content/notation.yaml', 'content/sources/index.yaml'].includes(
+        path,
+      )
+        ? `files.entry.${index} (${path})`
+        : `files.entry.${index}`,
+    )
+    .join(', ');
   const more = invalid.length > 5 ? ` and ${invalid.length - 5} more` : '';
   return (
-    `${label} ${listed}${more}. ` +
+    `Check files. ${label} ${listed}${more}. ` +
     'Omit any leading content/ prefix and use curriculum.yaml, notation.yaml, sources/index.yaml, ' +
     'or courses/<slug>.yaml, concepts/<slug>.yaml, lessons/<slug>.yaml, exercises/<slug>.yaml, ' +
     'projects/<slug>.yaml, papers/<slug>.yaml, or multisteps/<slug>.yaml with lowercase hyphenated slugs.'

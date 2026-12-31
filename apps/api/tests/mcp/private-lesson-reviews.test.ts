@@ -59,6 +59,12 @@ test('invalid option indexes and skill IDs retain their corrections', async () =
       /secret|private$|[:—]|Invalid input|validation error/,
     );
     expect(textOf(invalidLesson)).toMatch(/correctIndex.*zero.*save_private_lesson/);
+    const invalidLink = await call(client, 'save_private_lesson', {
+      lesson: { ...lessonBody, diagnosticId: 'secret:diagnostic' },
+    });
+    expect(invalidLink.isError).toBe(true);
+    expect(textOf(invalidLink)).toMatch(/Check lesson.diagnosticId.*UUID.*save_private_lesson/);
+    expect(textOf(invalidLink)).not.toMatch(/secret|[:—]/);
     const invalidProbe = await call(client, 'update_skill_evidence', {
       diagnosticId: crypto.randomUUID(),
       probes: [{ skillIds: ['Bad ID'], demonstrates: 1, result: 'correct', help: 'none' }],

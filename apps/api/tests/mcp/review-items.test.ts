@@ -122,14 +122,19 @@ test('batch validation and skill links are scoped to the learner', async () => {
     expect(missingMap.content[0]).toMatchObject({
       text: expect.stringMatching(/skillId.*diagnosticId.*save_review_items \{items\}/),
     });
-    expect((await call(other, 'save_review_items', { items: [linked] })).isError).toBe(true);
-    expect(
-      (
-        await call(client, 'save_review_items', {
-          items: [phrase, { ...linked, skillId: 'missing' }],
-        })
-      ).isError,
-    ).toBe(true);
+    const unknown = await call(other, 'save_review_items', { items: [linked] });
+    expect(unknown.isError).toBe(true);
+    expect(JSON.stringify(unknown.content)).toContain('Check items.0.diagnosticId.');
+    const invalid = await call(client, 'save_review_items', {
+      items: [
+        { ...linked, diagnosticId: crypto.randomUUID() },
+        { ...linked, skillId: 'missing' },
+      ],
+    });
+    expect(invalid.isError).toBe(true);
+    expect(JSON.parse((invalid.content[0] as { text: string }).text).error).toMatch(
+      /Check items.0.diagnosticId.*Check items.1.skillId.*save_review_items \{items\}/,
+    );
     expect(
       await data(client, 'save_review_items', { items: [linked, ...Array(9).fill(phrase)] }),
     ).toMatchObject({ saved: 10 });
@@ -189,14 +194,14 @@ test('retrying a batch is learner scoped and preserves the original schedule', a
     expect(duplicate).toEqual(original);
     now = new Date('2026-06-01T23:01:00Z');
     expect(await save()).toEqual(original);
-    expect(
-      (
-        await call(client, 'save_review_items', {
-          ...args,
-          items: [{ ...phrase, answer: 'different' }],
-        })
-      ).isError,
-    ).toBe(true);
+    const conflict = await call(client, 'save_review_items', {
+      ...args,
+      items: [{ ...phrase, answer: 'different' }],
+    });
+    expect(conflict.isError).toBe(true);
+    const message = JSON.parse((conflict.content[0] as { text: string }).text).error;
+    expect(message).toMatch(/Check creationId.*new creationId.*save_review_items \{items\}/);
+    expect(message).not.toContain('Reuse creationId');
     expect((await data(client, 'get_study_progress', { view: 'reviews' })).topics).toHaveLength(1);
     expect((await data(other, 'save_review_items', args)).dueAt).not.toEqual(original.dueAt);
   } finally {

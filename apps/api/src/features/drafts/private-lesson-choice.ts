@@ -57,22 +57,24 @@ export function gradePrivateAnswer(question: PrivateQuestion, token: string | nu
 }
 
 export function checkPrivateAnswers(questions: PrivateQuestion[]) {
+  const issues: string[] = [];
   for (const [index, question] of questions.entries()) {
     const choices = privateLessonChoices(question.options);
     const seen = new Set<string>();
     for (const [position, choice] of choices.entries()) {
       const text = choice.text.normalize('NFC').trim();
       if (seen.has(text))
-        throw new DraftError(
-          `Question ${index + 1} has duplicate options after removing labels. Give each option distinct text. ${reviewDraft}`,
+        issues.push(
+          `Check lesson.questions.${index}.options.${position}. Give each option distinct text after removing labels.`,
         );
       seen.add(text);
       for (const token of [choice.id, choice.label, position]) {
         if (gradePrivateAnswer(question, token) !== (position === question.correctIndex))
-          throw new DraftError(
-            `Question ${index + 1} failed grading. Check the correct option and distractors. ${reviewDraft}`,
+          issues.push(
+            `Check lesson.questions.${index}.correctIndex. Make sure only the correct option grades as correct.`,
           );
       }
     }
   }
+  if (issues.length) throw new DraftError(`${[...new Set(issues)].join(' ')} ${reviewDraft}`);
 }

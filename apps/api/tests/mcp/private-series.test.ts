@@ -258,7 +258,8 @@ test('private answer checks reject ambiguous displayed options before creating o
     };
     const rejected = await call(client, 'save_private_lesson', { lesson: broken });
     expect(rejected.isError).toBe(true);
-    expect(JSON.stringify(rejected.content)).toContain('Question 2 has duplicate options');
+    expect(JSON.stringify(rejected.content)).toContain('Check lesson.questions.1.options.1.');
+    expect(JSON.stringify(rejected.content)).toContain('save_private_lesson {lesson}');
     expect(JSON.stringify(rejected.content)).toContain('independent reviewer');
     expect(await data(client, 'list_drafts', {})).toEqual([]);
     const existing = await data(client, 'save_private_lesson', { lesson: valid });

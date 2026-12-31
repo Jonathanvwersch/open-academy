@@ -84,6 +84,12 @@ test('one filtered subscription unlocks ten cards then advances on the final rev
       situation: 'travel',
     });
     expect(retry).toEqual(first);
+    const mismatch = await call(client, 'start_deck', { deckId, situation: 'shopping' });
+    expect(mismatch.isError).toBe(true);
+    const body = JSON.parse((mismatch.content[0] as { text: string }).text);
+    expect(body).toMatchObject({ deckId, startLevel: 'A2', situation: 'travel' });
+    expect(body.error).toMatch(/No cards match.*A2.*travel.*get_next_activity .*example/);
+    expect(body.error).not.toMatch(/start_deck|[:—]/);
     expect(await list()).toMatchObject([
       { started: true, unlocked: 10, total: 13, due: 10, mastered: 0 },
     ]);
@@ -361,7 +367,7 @@ test('racing selections report the winner and reject conflicting retries', async
     const conflict = results[1 - winner];
     expect(JSON.parse((conflict.content as { text: string }[])[0].text)).toMatchObject({
       ...effective,
-      error: expect.stringContaining('different selection'),
+      error: `This deck already uses a different selection. It starts at ${args.startLevel} and covers ${args.situation ?? 'all situations'}. The selection cannot be changed. Call get_next_activity {deckId} with deckId set to ${deckId} to continue.`,
     });
     for (const change of [
       { startLevel: 'A1' },

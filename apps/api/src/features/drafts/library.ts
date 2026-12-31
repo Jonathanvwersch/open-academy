@@ -202,7 +202,10 @@ export function draftLibrary({
       }
       if (lesson.diagnosticId) {
         const found = await skillDiagnostic(lesson.diagnosticId);
-        if (!found) throw new DraftError('Skill diagnostic not found.');
+        if (!found)
+          throw new DraftError(
+            'Check lesson.diagnosticId. Use an ID from save_skill_diagnostic or omit this field.',
+          );
         lesson = { ...lesson, skillMap: snapshot(found.view) };
       } else {
         const { skillMap: _skillMap, ...withoutMap } = lesson;

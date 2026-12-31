@@ -101,6 +101,34 @@ function selected(deck: Pick<Deck, 'startLevel' | 'situation'>, catalog?: Catalo
   );
 }
 
+const noMatchingCards = 'Check startLevel and situation. No cards match this selection.';
+
+export function deckSelection(catalog: CatalogDeck[], input: z.infer<typeof startDeck>) {
+  const info = catalog.find((deck) => deck.id === input.deckId);
+  if (!info)
+    return {
+      status: 404 as const,
+      error: 'Check deckId. Choose a catalog deck from list_decks {} and call start_deck {deckId}.',
+    };
+  const startLevel = input.startLevel ?? info.levels[0];
+  const requested = { startLevel, situation: input.situation ?? null };
+  if (!info.levels.includes(startLevel) || !selected(requested, info).length)
+    return {
+      status: 400 as const,
+      error: `${noMatchingCards} Call start_deck {deckId} with deckId set to ${info.id} to use the default selection.`,
+    };
+  return { requested, info };
+}
+
+function savedSelection(deckId: string, { startLevel, situation }: Deck, reason: string) {
+  return {
+    error: `${reason} It starts at ${startLevel} and covers ${situation ?? 'all situations'}. The selection cannot be changed. Call get_next_activity {deckId} with deckId set to ${deckId} to continue.`,
+    deckId,
+    startLevel,
+    situation,
+  };
+}
+
 // Match stable IDs so later additions or rank edits never duplicate an unlocked card.
 function locked(deck: Deck, catalog: CatalogDeck | undefined, ids: (string | null)[]) {
   const seen = new Set(ids);
@@ -315,16 +343,18 @@ export function learnerDecks(
     );
     return ok({ decks: [...decks, ...available] });
   }
-  async function start({ deckId, startLevel, situation }: z.infer<typeof startDeck>) {
-    const info = find(deckId);
-    if (!info) return missingDeck;
-    const initial = startLevel ?? info.levels[0];
-    const requested = { startLevel: initial, situation: situation ?? null };
-    if (!info.levels.includes(initial) || !selected(requested, info).length)
+  async function start(input: z.infer<typeof startDeck>) {
+    const { deckId } = input;
+    const selection = deckSelection(catalog(), input);
+    if (selection.error !== undefined) {
+      const saved = selection.status === 400 ? await lookup(db, deckId) : undefined;
       return {
-        status: 400 as const,
-        body: { error: 'Choose a level and situation with available cards.' },
+        status: selection.status,
+        body: saved ? savedSelection(deckId, saved, noMatchingCards) : { error: selection.error },
       };
+    }
+    const { requested, info } = selection;
+    const initial = requested.startLevel;
     return db.transaction(async (tx) => {
       await lockLearner(tx);
       // The unique learner and catalog pair decides which concurrent selection wins.
@@ -344,11 +374,7 @@ export function learnerDecks(
       if (deck.startLevel !== initial || deck.situation !== requested.situation)
         return {
           status: 409 as const,
-          body: {
-            error:
-              'This deck already uses a different selection. Your saved settings are unchanged.',
-            ...effective,
-          },
+          body: savedSelection(deckId, deck, 'This deck already uses a different selection.'),
         };
       const updated = await advance(tx, deck.id, clock());
       return ok({ ...effective, unlocked: updated?.unlocked, currentLevel: updated?.currentLevel });

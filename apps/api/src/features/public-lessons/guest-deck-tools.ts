@@ -1,10 +1,11 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import type { EngineResult } from '@open-academy/engine';
 import { z } from 'zod';
+import type { CatalogDeck } from '../../content/decks.js';
 import { reviewChecklist, reviewDraft } from '../authoring-review.js';
 import { idempotentUpdate, idempotentWrite, read, update, write } from '../mcp-tool-annotations.js';
 import { creationStep } from '../review-output.js';
-import { deckOutputs, filters, startDeck, starterCard } from './decks.js';
+import { deckOutputs, deckSelection, filters, startDeck, starterCard } from './decks.js';
 import { chooseGuestDeck, guestDeckHint, missingGuestSession } from './guest-deck-guidance.js';
 import { type learnerReviewItems, saveReviewItems } from './review-items.js';
 
@@ -16,7 +17,11 @@ export type GuestReviews = (
   | undefined
 >;
 
-export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews) {
+export function registerGuestDeckTools(
+  server: McpServer,
+  catalog: () => CatalogDeck[],
+  resolve?: GuestReviews,
+) {
   function tool<T extends z.ZodObject>(
     name: string,
     title: string,
@@ -24,7 +29,7 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
     inputSchema: T,
     outputSchema: z.ZodObject,
     annotations: typeof read,
-    create: boolean | ((args: z.output<T>) => boolean),
+    create: boolean | ((args: z.output<T>) => boolean | string),
     run: (
       reviews: Reviews,
       args: z.output<T>,
@@ -45,7 +50,13 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
         try {
           const input = args as z.output<T>;
           const allowCreate = typeof create === 'function' ? create(input) : create;
-          const guest = await resolve?.(allowCreate);
+          const guest = await resolve?.(allowCreate === true);
+          if (!guest && typeof allowCreate === 'string')
+            return error(JSON.stringify({ error: allowCreate }));
+          if (!guest && name === 'save_review_items' && !allowCreate)
+            return error(
+              `Check deckId. ${missingGuestSession} Restore the original session and call save_review_items {deckId, items}.`,
+            );
           if (!guest && name === 'get_next_activity')
             return error(`${missingGuestSession} ${chooseGuestDeck}`);
           if (!guest)
@@ -101,14 +112,21 @@ export function registerGuestDeckTools(server: McpServer, resolve?: GuestReviews
     startDeck,
     deckOutputs.start_deck,
     idempotentWrite,
-    true,
+    (args) => {
+      // An existing guest can resume a saved selection. Never create a guest for an invalid one.
+      const selection = deckSelection(catalog(), args);
+      return selection.error ?? true;
+    },
     (reviews, args) => reviews.decks.start(args),
   );
   tool(
     'save_review_items',
     'Save flashcards',
     `Use when adding cards with deckId or creating a custom deck with deckTitle. Returns the deck ID, count and due date. Do not use when saving notes. ${reviewDraft} ${reviewChecklist}`,
-    saveReviewItems.refine(({ deckId, deckTitle }) => Boolean(deckId) !== Boolean(deckTitle)),
+    saveReviewItems.refine(({ deckId, deckTitle }) => Boolean(deckId) !== Boolean(deckTitle), {
+      path: ['deckId'],
+      message: 'Supply exactly one of deckId or deckTitle.',
+    }),
     z.object({ ...creationStep, deckId: z.string(), saved: z.number(), dueAt: z.string() }),
     write,
     ({ deckTitle, deckId }) => Boolean(deckTitle && !deckId),

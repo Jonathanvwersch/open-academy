@@ -97,65 +97,64 @@ export type AuthoredCard = Pick<CatalogDeck['cards'][number], 'prompt' | 'answer
     Pick<CatalogDeck['cards'][number], keyof typeof cardDetails | 'cardType' | 'explanation'>
   >;
 
+export type CardIssue = (field: string, rule: string) => void;
+
 export function validateCard(
   item: AuthoredCard,
   deck: Pick<DeckMetadata, 'language' | 'variant'>,
-  label: string,
+  report: CardIssue,
 ) {
   if (item.cardType === 'cloze' && !hasOneBlank(item.prompt))
-    throw new Error(`${label} needs exactly one ___ blank`);
-  const displayedPrompt = [item.prompt, item.hint].filter(Boolean).join(' ');
+    report('prompt', 'Use exactly one ___ blank for a cloze card.');
   const policy = languagePolicy(deck.language);
   const normalize = (value: string) => recallKey(value, policy?.language);
-  const answers = [item.answer, ...(item.acceptedAnswers ?? [])];
-  for (const answer of answers) {
-    if (!/[\p{L}\p{N}]/u.test(normalize(answer)))
-      throw new Error(`${label} needs a gradable answer`);
-    if (leaks(displayedPrompt, answer) || leaks(displayedPrompt, answer, normalize))
-      throw new Error(`${label} reveals an answer in its prompt or hint`);
-  }
-  if (new Set(answers).size !== answers.length) throw new Error(`${label} has duplicate answers`);
-  if (policy && !policy.scripts.includes('Latin') && !item.reading)
-    throw new Error(`${label} requires reading`);
-  if (policy) {
-    const bilingual = [item.explanation, item.hint, item.reading, item.sentenceTranslation];
-    if (item.cardType === 'recognition') bilingual.push(...answers);
-    if (item.cardType === 'production') bilingual.push(item.prompt);
-    for (const value of bilingual)
-      if (value && !validTarget(value, policy, true))
-        throw new Error(`${label} unexpected script in ${value}`);
-    const targetFields = [item.lemma, item.target, item.sentence];
-    if (item.cardType !== 'production') targetFields.push(item.prompt);
-    if (item.cardType !== 'recognition') {
-      targetFields.push(item.answer);
-      for (const answer of item.acceptedAnswers ?? []) {
-        if (policy.romanizedAnswers && /^[\p{Script=Latin}\p{P} 0-9]+$/u.test(answer)) continue;
-        targetFields.push(answer);
+  const seen = new Set<string>();
+  const inspect = (field: string, value: string | undefined, bilingual = false) => {
+    if (!value) return;
+    if (policy && !validTarget(value, policy, bilingual)) {
+      const scripts = new Set(policy.scripts);
+      if (bilingual) scripts.add('Latin');
+      // Identify a misplaced character without quoting the learner's sentence or answer.
+      const letter = Array.from(value.normalize('NFC')).find(
+        (char) => /\p{L}/u.test(char) && !validTarget(char, policy, bilingual),
+      );
+      const example = letter ? ` “${letter}”` : '';
+      report(
+        field,
+        `This field contains an unexpected script${example}. Use ${[...scripts].join(' or ')} characters allowed for ${policy.id}.`,
+      );
+    }
+    if (deck.variant?.toLowerCase() === 'pt-br') {
+      const match = key(value).match(portugueseForms);
+      if (match) {
+        const form = match[0].length <= 24 ? ` “${match[0]}”` : '';
+        report(field, `Replace the European Portuguese form${form} with Brazilian Portuguese.`);
       }
     }
-    for (const value of targetFields)
-      if (value && !validTarget(value, policy))
-        throw new Error(`${label} unexpected script in ${value}`);
+  };
+  for (const [index, answer] of [item.answer, ...(item.acceptedAnswers ?? [])].entries()) {
+    const field = index ? `acceptedAnswers.${index - 1}` : 'answer';
+    if (!/[\p{L}\p{N}]/u.test(normalize(answer)))
+      report(field, 'Use a gradable answer with a letter or number.');
+    const reveals = (text: string) => leaks(text, answer) || leaks(text, answer, normalize);
+    const inPrompt = reveals(item.prompt);
+    const inHint = item.hint && reveals(item.hint);
+    if (inPrompt) report('prompt', `The prompt reveals ${field}. Remove it from the prompt.`);
+    if (inHint) report('hint', `The hint reveals ${field}. Remove it from the hint.`);
+    if (item.hint && !inPrompt && !inHint && reveals(`${item.prompt} ${item.hint}`))
+      report('hint', `The prompt and hint together reveal ${field}. Rewrite the hint.`);
+    if (seen.has(answer)) report(field, 'Remove this duplicate answer.');
+    seen.add(answer);
+    const romanized =
+      index && policy?.romanizedAnswers && /^[\p{Script=Latin}\p{P} 0-9]+$/u.test(answer);
+    inspect(field, answer, item.cardType === 'recognition' || Boolean(romanized));
   }
-  if (deck.variant?.toLowerCase() === 'pt-br') {
-    const fields = [
-      item.prompt,
-      item.answer,
-      item.target,
-      item.lemma,
-      item.sentence,
-      item.hint,
-      item.explanation,
-      item.sentenceTranslation,
-      item.reading,
-      ...(item.acceptedAnswers ?? []),
-    ];
-    for (const field of fields) {
-      if (!field) continue;
-      const match = key(field).match(portugueseForms);
-      if (match) throw new Error(`${label} uses a European Portuguese form "${match[0]}"`);
-    }
-  }
+  if (policy && !policy.scripts.includes('Latin') && !item.reading)
+    report('reading', 'This language requires reading. Include a pronunciation guide.');
+  inspect('prompt', item.prompt, item.cardType === 'production');
+  for (const field of ['lemma', 'target', 'sentence'] as const) inspect(field, item[field]);
+  for (const field of ['explanation', 'hint', 'reading', 'sentenceTranslation'] as const)
+    inspect(field, item[field], true);
 }
 
 // Discovery folds accents independently of the language-specific grading rules.
@@ -217,7 +216,9 @@ export function loadDecks(directory?: string): CatalogDeck[] {
       const batch = read(file, z.array(card).min(1));
       const lemmas = new Set<string>();
       for (const item of batch) {
-        validateCard(item, info, `${file} card ${item.id}`);
+        validateCard(item, info, (field, rule) => {
+          throw new Error(`${file} card ${item.id} ${field} ${rule}`);
+        });
         if (item.lemma) unique(lemmas, JSON.stringify([key(item.lemma), item.cardType]), file);
         if (item.level !== expected) throw new Error(`${file} has wrong level for ${item.id}`);
         unique(ids, item.id, file);

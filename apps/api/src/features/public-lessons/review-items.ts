@@ -25,9 +25,10 @@ import { drizzleLearnerStore } from '../../db/learner-store.js';
 import { reviewItemReceipts, reviewItems, userDecks } from '../../db/review-item-schema.js';
 import { diagnosticRuns, reviewCards, reviewLogs } from '../../db/schema.js';
 import { authoringOnly, deckStart } from '../study-start.js';
-import { enqueue, filters, learnerDecks, missingDeck, type starterCard } from './decks.js';
+import { enqueue, filters, learnerDecks, type starterCard } from './decks.js';
 import { clues, gradesCorrectly } from './recall-answer.js';
 import { title, turn } from './recall-turn.js';
+import { reviewError, reviewRetry, taggedCardIssues } from './review-item-errors.js';
 
 const field = (max: number) => z.string().trim().min(1).max(max);
 const item = z
@@ -139,27 +140,12 @@ export function learnerReviewItems(
 
   return {
     decks,
-    async save({
-      items,
-      creationId,
-      deckId,
-      deckTitle,
-      authoringOnly,
-    }: z.infer<typeof saveReviewItems>): Promise<EngineResult> {
+    async save(input: z.infer<typeof saveReviewItems>): Promise<EngineResult> {
+      const { items, creationId, deckId, deckTitle, authoringOnly } = input;
+      const issues = !deckId && !deckTitle ? taggedCardIssues(items) : [];
+      const retry = reviewRetry(input, issues.length === 0);
       if (deckId && deckTitle)
-        return { status: 400, body: { error: 'Choose deckId or deckTitle.' } };
-      if (
-        !deckId &&
-        !deckTitle &&
-        items.some(
-          (i) =>
-            i.level ||
-            i.situation ||
-            i.cardType ||
-            Object.keys(cardDetails).some((name) => name in i),
-        )
-      )
-        return { status: 400, body: { error: 'Choose a deck for tagged cards.' } };
+        issues.push('Check deckId and deckTitle. Provide only one of these fields.');
       const ids = items.flatMap((i) => (i.diagnosticId ? [i.diagnosticId] : []));
       if (ids.length) {
         const maps = await db
@@ -172,29 +158,35 @@ export function learnerReviewItems(
               inArray(diagnosticRuns.id, ids),
             ),
           );
-        for (const { diagnosticId, skillId } of items) {
+        for (const [index, { diagnosticId, skillId }] of items.entries()) {
           if (!diagnosticId) continue;
           const map = maps.find((m) => m.id === diagnosticId);
           const state = map?.state as { skills?: { id: string }[] } | undefined;
-          if (!map || (skillId && !state?.skills?.some((s) => s.id === skillId)))
-            return {
-              status: 400,
-              body: { error: 'Use a diagnostic and skill from your saved skill map.' },
-            };
+          if (!map)
+            issues.push(`Check items.${index}.diagnosticId. Use an ID from your saved skill map.`);
+          else if (skillId && !state?.skills?.some((s) => s.id === skillId))
+            issues.push(`Check items.${index}.skillId. Choose a skill from the linked diagnostic.`);
         }
       }
+      // When a deck is selected, collect its language issues alongside skill errors.
+      if (issues.length && ((!deckId && !deckTitle) || (deckId && deckTitle)))
+        return reviewError(issues, retry);
       const dueAt = firstReviewDue(clock(), timeZone, Boolean(deckId || deckTitle));
       return db.transaction(async (tx): Promise<EngineResult> => {
         if (deckId || deckTitle) await decks.lockLearner(tx);
         let deck = deckId ? await decks.lookup(tx, deckId) : undefined;
-        if (deckId && !deck) return missingDeck;
+        if (deckId && !deck)
+          return reviewError(
+            ['Check deckId. Choose a started deck from list_decks {}.', ...issues],
+            retry,
+            404,
+          );
         const name = deck?.catalogId ?? deck?.title ?? deckTitle;
         if (name) {
           const info = deck?.catalogId ? metadata().find((d) => d.id === name) : undefined;
-          const issues = learnerCardIssues(items, name, info);
-          if (issues.length)
-            return { status: 400, body: { error: 'Fix these cards and try again.', issues } };
+          for (const issue of learnerCardIssues(items, name, info)) issues.push(issue);
         }
+        if (issues.length) return reviewError(issues, retry);
         let savedAt = dueAt;
         let replay = false;
         if (creationId) {
@@ -217,10 +209,11 @@ export function learnerReviewItems(
                 ),
               );
             if (receipt?.digest !== digest)
-              return {
-                status: 409,
-                body: { error: 'Use a new creationId for a different batch.' },
-              };
+              return reviewError(
+                ['Check creationId. Use a new creationId for a different batch.'],
+                reviewRetry(input, true, false),
+                409,
+              );
             savedAt = receipt.dueAt;
             replay = true;
           }
