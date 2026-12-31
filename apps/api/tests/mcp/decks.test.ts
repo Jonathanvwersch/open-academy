@@ -84,6 +84,12 @@ test('one filtered subscription unlocks ten cards then advances on the final rev
       situation: 'travel',
     });
     expect(retry).toEqual(first);
+    const mismatch = await call(client, 'start_deck', { deckId, situation: 'shopping' });
+    expect(mismatch.isError).toBe(true);
+    const body = JSON.parse((mismatch.content[0] as { text: string }).text);
+    expect(body).toMatchObject({ deckId, startLevel: 'A2', situation: 'travel' });
+    expect(body.error).toMatch(/No cards match.*A2.*travel.*get_next_activity .*example/);
+    expect(body.error).not.toMatch(/start_deck|[:—]/);
     expect(await list()).toMatchObject([
       { started: true, unlocked: 10, total: 13, due: 10, mastered: 0 },
     ]);

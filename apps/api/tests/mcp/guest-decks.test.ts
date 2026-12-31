@@ -145,6 +145,10 @@ test('public guests study only their own decks and first Google sign-in preserve
   const b = await browser();
   try {
     expect((await data(a.client, 'list_decks')).decks[0].started).toBe(false);
+    const empty = await call(a.client, 'start_deck', { deckId, situation: 'shopping' });
+    expect(empty.isError).toBe(true);
+    expect(JSON.stringify(empty.content)).toContain('Call start_deck {deckId}');
+    expect((await data(a.client, 'list_decks')).decks[0].started).toBe(false);
     expect(a.cookie()).toBe('');
     expect(await data(a.client, 'start_deck', { deckId, startLevel: 'A1' })).toMatchObject({
       unlocked: 10,

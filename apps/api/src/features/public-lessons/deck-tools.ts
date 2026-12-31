@@ -57,7 +57,7 @@ export function registerPublicDecks(
   search: TopicSearch,
   resolve?: GuestReviews,
 ) {
-  registerGuestDeckTools(server, resolve);
+  registerGuestDeckTools(server, catalog, resolve);
   server.registerTool(
     'list_decks',
     {
