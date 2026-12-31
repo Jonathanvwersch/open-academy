@@ -54,7 +54,7 @@ export { DraftError } from './draft-conflicts.js';
 function checkPackSize(files: Record<string, string>) {
   if (Object.keys(files).length > 300 || JSON.stringify(files).length > 1_000_000)
     throw new DraftError(
-      'Check files. Course exceeds the hosted draft limit of 300 files or 1,000,000 characters.',
+      'Course exceeds the hosted draft limit of 300 files or 1,000,000 characters.',
     );
 }
 
