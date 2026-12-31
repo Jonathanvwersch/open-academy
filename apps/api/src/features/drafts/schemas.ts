@@ -66,7 +66,10 @@ export const privateLesson = z.strictObject({
     .min(1)
     .max(20)
     .describe('1 to 20 questions.'),
-  diagnosticId: z.string().trim().uuid().optional().describe('UUID from save_skill_diagnostic.'),
+  diagnosticId: limitedText(200)
+    .refine((id) => z.uuid().safeParse(id).success, 'Use a valid UUID from save_skill_diagnostic.')
+    .optional()
+    .describe('ID from save_skill_diagnostic. Max 200 characters.'),
   skillMap: skillMapSnapshot
     .optional()
     .describe(

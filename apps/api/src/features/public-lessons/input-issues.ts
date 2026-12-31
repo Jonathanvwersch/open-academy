@@ -74,6 +74,7 @@ export function inputCorrections(
       switch (issue.message) {
         case 'Include diagnosticId when linking a skill.':
           return `${check} For a card with a skillId, include diagnosticId from save_skill_diagnostic.`;
+        case 'Use a valid UUID from save_skill_diagnostic.':
         case 'Supply exactly one of deckId or deckTitle.':
         case 'Use exactly one ___ blank for a cloze card.':
         case 'Use a complete sentence of 4 to 12 words on one line.':
