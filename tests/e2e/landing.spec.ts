@@ -106,14 +106,15 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
     'href',
     '/#how-learning-works',
   );
-  await expect(mainNav.getByRole('link', { name: 'Connect your AI' })).toHaveAttribute(
-    'href',
-    '/#connect',
-  );
-  await expect(hero.getByRole('link', { name: 'Browse courses' })).toHaveAttribute(
-    'href',
-    '/courses',
-  );
+  await expect(mainNav.getByRole('link')).toHaveCount(2);
+  const headerConnect = page.getByRole('banner').getByRole('link', { name: 'Connect your AI' });
+  await expect(headerConnect).toHaveAttribute('href', '/#connect');
+  await expect(headerConnect).toBeInViewport();
+  await expect(hero.getByRole('link')).toHaveCount(1);
+  const catalog = page
+    .locator('#how-learning-works')
+    .getByRole('link', { name: 'Browse our catalog' });
+  await expect(catalog).toHaveAttribute('href', '/courses');
   await expect(hero.getByRole('link', { name: 'Add to Cursor' })).toHaveCount(0);
   await expect(hero.getByRole('link', { name: 'Build your own course' })).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Example lessons' })).toBeVisible();
@@ -139,7 +140,7 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
     path: `${screenshotDir}/open-academy-desktop.png`,
     fullPage: true,
   });
-  await page.getByRole('link', { name: 'Browse courses' }).click();
+  await catalog.click();
   await expect(page).toHaveURL('/courses');
   await page.getByRole('link', { name: 'AI Academy', exact: true }).click();
   await expect(page).toHaveTitle('AI Academy · Open Academy');
@@ -432,7 +433,7 @@ test('public pages fit mobile viewports and expose their links through the menu'
       await expect(mainNav.getByRole('link', { name: 'Courses', exact: true })).toHaveCount(0);
       await expect(mainNav.getByRole('link', { name: 'How it works' })).toBeVisible();
       await expect(mainNav.getByRole('link', { name: 'Courses and flashcards' })).toBeVisible();
-      await expect(mainNav.getByRole('link', { name: 'Connect your AI' })).toBeVisible();
+      await expect(mainNav.getByRole('link').first()).toHaveText('Connect your AI');
       await expect(mainNav.getByRole('link', { name: 'About' })).toHaveCount(0);
       await expect(
         mainNav.getByRole('link', { name: 'Star on GitHub, 1,234 stars' }),

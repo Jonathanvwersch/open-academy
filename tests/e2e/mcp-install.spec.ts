@@ -26,7 +26,18 @@ test('the landing hero does not offer a separate Add to Cursor button', async ({
   const hero = page.getByRole('region', { name: 'Remember what your AI teaches you' });
   await expect(hero.getByRole('link', { name: 'Add to Cursor' })).toHaveCount(0);
   await expect(hero.getByRole('link', { name: 'Connect your AI' })).toBeVisible();
-  await expect(hero.getByRole('link', { name: 'Browse courses' })).toBeVisible();
+  await expect(hero.getByRole('link', { name: 'Browse courses' })).toHaveCount(0);
+});
+
+test('the mobile menu opens connection setup and closes', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const menu = page.getByRole('dialog', { name: 'Open Academy menu' });
+  await menu.getByRole('link', { name: 'Connect your AI' }).click();
+  await expect(menu).toBeHidden();
+  await expect(page).toHaveURL('/#connect');
+  await expect(page.getByRole('heading', { name: 'To start, connect your AI' })).toBeInViewport();
 });
 
 for (const path of ['/', '/docs#build'] as const) {

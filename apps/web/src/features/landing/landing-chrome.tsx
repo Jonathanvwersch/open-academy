@@ -134,10 +134,23 @@ function GitHubStarLink({ onClick }: { onClick?: () => void }) {
   );
 }
 
+export function ConnectButton({ hero = false, onClick }: { hero?: boolean; onClick?: () => void }) {
+  const size = hero ? 'h-11 px-3 text-[15px] sm:px-5 sm:text-base' : 'h-10 px-4 text-sm';
+  return (
+    <Button
+      asChild
+      className={`rounded-full bg-(--landing-bone) font-semibold text-(--landing-ink) hover:bg-(--landing-ivory) focus-visible:ring-(--landing-bone) ${size}`}
+    >
+      <Link to={PUBLIC_PATHS.home} hash="connect" onClick={onClick}>
+        Connect your AI
+      </Link>
+    </Button>
+  );
+}
+
 const sectionLinks = [
   { label: 'How it works', hash: 'how-it-works' },
   { label: 'Courses and flashcards', hash: 'how-learning-works' },
-  { label: 'Connect your AI', hash: 'connect' },
 ] as const;
 
 function LandingPageLinks({ onSelect }: { onSelect?: () => void }) {
@@ -168,7 +181,7 @@ export function LandingHeader() {
 
   return (
     <header className="sticky top-0 z-40 bg-(--landing-deep) text-(--landing-bone)">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-x-3 px-6 py-3 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-20 lg:py-7">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-x-3 px-6 py-3 sm:px-8 lg:py-7 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:px-20">
         <Link
           to="/"
           aria-label="Open Academy home"
@@ -177,14 +190,15 @@ export function LandingHeader() {
           <Logo className="h-[23px] w-[26px] shrink-0 sm:h-[27px] sm:w-[30px]" />
           <span>Open Academy</span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-6 lg:flex lg:gap-9">
+        <nav aria-label="Main" className="hidden items-center gap-6 lg:flex xl:gap-9">
           <LandingPageLinks />
         </nav>
-        <div className="hidden items-center gap-4 justify-self-end lg:flex">
+        <div className="hidden items-center gap-4 justify-self-end whitespace-nowrap lg:flex">
           <a className={headerFocusClasses} href={signInHref}>
             Sign in
           </a>
           <GitHubStarLink />
+          <ConnectButton />
         </div>
         <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
           <Dialog.Trigger asChild>
@@ -222,6 +236,7 @@ export function LandingHeader() {
                 </Dialog.Close>
               </div>
               <nav aria-label="Main" className="flex flex-col items-start gap-2 pt-5">
+                <ConnectButton onClick={closeMenu} />
                 <LandingPageLinks onSelect={closeMenu} />
                 <a
                   className={`${headerFocusClasses} flex min-h-14 items-center font-heading text-3xl`}

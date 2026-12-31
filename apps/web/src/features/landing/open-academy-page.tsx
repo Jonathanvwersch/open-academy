@@ -1,15 +1,17 @@
 import { Link } from '@tanstack/react-router';
-import { Button } from '@/components/ui/button.js';
 import { CourseWalkthrough } from './course-walkthrough.js';
 import { ConnectionSetup } from './docs-pages.js';
 import { HeroLesson } from './hero-lesson.js';
-import { LandingFooter, LandingHeader, SkipLink, useDocumentTitle } from './landing-chrome.js';
+import {
+  ConnectButton,
+  LandingFooter,
+  LandingHeader,
+  SkipLink,
+  useDocumentTitle,
+} from './landing-chrome.js';
 import { landingSubline, landingTagline } from './landing-copy.js';
 import { PUBLIC_PATHS } from './public-paths.js';
 import './landing.css';
-
-const outlineButton =
-  'h-11 rounded-full border-(--landing-subline)/50 bg-transparent px-3 text-[15px] font-semibold text-(--landing-bone) hover:bg-(--landing-bone)/10 hover:text-(--landing-bone) focus-visible:ring-(--landing-bone) sm:px-5 sm:text-base';
 
 export function OpenAcademyPage() {
   useDocumentTitle('Open Academy', '/');
@@ -33,18 +35,8 @@ export function OpenAcademyPage() {
             <p className="mt-5 max-w-[54ch] text-lg leading-snug text-(--landing-subline) text-pretty sm:text-xl lg:mt-7 lg:text-[22px]">
               {landingSubline}
             </p>
-            <div className="mt-7 flex flex-wrap gap-2 sm:gap-3 lg:mt-9">
-              <Button
-                asChild
-                className="h-11 rounded-full bg-(--landing-bone) px-3 text-[15px] font-semibold text-(--landing-ink) hover:bg-(--landing-ivory) focus-visible:ring-(--landing-bone) sm:px-5 sm:text-base"
-              >
-                <Link to={PUBLIC_PATHS.home} hash="connect">
-                  Connect your AI
-                </Link>
-              </Button>
-              <Button asChild variant="outline" className={outlineButton}>
-                <Link to={PUBLIC_PATHS.catalog}>Browse courses</Link>
-              </Button>
+            <div className="mt-7 lg:mt-9">
+              <ConnectButton hero />
             </div>
             <p className="mt-4 text-balance text-sm text-(--landing-subline)">
               Free and open source. Start as a guest without signing up.
@@ -64,20 +56,31 @@ export function OpenAcademyPage() {
                 Courses and flashcards
               </h2>
               <div className="mt-8 grid gap-7 md:grid-cols-3 lg:gap-12">
-                {[
+                {(
                   [
-                    'Ready-made courses',
-                    'Browse our catalog, which includes six courses on AI. You can take these courses with your AI or in your browser.',
-                  ],
-                  [
-                    'Language flashcards',
-                    'There are 25 language decks with 1,100 cards each, covering A1 to B1. Practice them with your AI in chat, or sign in to export a deck to Anki.',
-                  ],
-                  [
-                    'Your own courses and decks',
-                    "Give your AI a topic, your notes or a textbook, and it'll make a course or a flashcard deck from it. You can share what you make with a link.",
-                  ],
-                ].map(([title, description]) => (
+                    [
+                      'Ready-made courses',
+                      <>
+                        <Link
+                          className="font-semibold underline underline-offset-4"
+                          to={PUBLIC_PATHS.catalog}
+                        >
+                          Browse our catalog
+                        </Link>
+                        , which includes six courses on AI. You can take these courses with your AI
+                        or in your browser.
+                      </>,
+                    ],
+                    [
+                      'Language flashcards',
+                      'There are 25 language decks with 1,100 cards each, covering A1 to B1. Practice them with your AI in chat, or sign in to export a deck to Anki.',
+                    ],
+                    [
+                      'Your own courses and decks',
+                      "Give your AI a topic, your notes or a textbook, and it'll make a course or a flashcard deck from it. You can share what you make with a link.",
+                    ],
+                  ] as const
+                ).map(([title, description]) => (
                   <div key={title}>
                     <h3 className="font-heading text-2xl">{title}</h3>
                     <p className="mt-2 text-lg leading-relaxed text-(--landing-muted) max-md:text-balance">
