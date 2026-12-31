@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { Menu, Star, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Dialog } from 'radix-ui';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button.js';
@@ -10,9 +10,7 @@ import { authQueryOptions } from '../auth/queries.js';
 import { PUBLIC_PATHS } from './public-paths.js';
 import { siteDescription, siteOrigin } from './site-meta.js';
 
-const repository = 'Jonathanvwersch/open-academy';
-export const repositoryUrl = `https://github.com/${repository}`;
-const starCountFormat = new Intl.NumberFormat('en');
+const repositoryUrl = 'https://github.com/Jonathanvwersch/open-academy';
 
 function setMeta(attribute: 'name' | 'property', key: string, content: string) {
   const selector = `meta[${attribute}="${key}"]`;
@@ -97,43 +95,6 @@ const headerIconClasses = `${headerFocusClasses} size-11 text-(--landing-bone) h
 const headerBrandClasses =
   'inline-flex shrink-0 items-center gap-2 font-heading text-[21px] font-medium tracking-tight sm:gap-3 sm:text-2xl';
 
-function GitHubStarLink({ onClick }: { onClick?: () => void }) {
-  const { data: count } = useQuery({
-    queryKey: ['github-stars', repository],
-    queryFn: async () => {
-      const response = await fetch(`https://api.github.com/repos/${repository}`, {
-        credentials: 'omit',
-      });
-      if (!response.ok) return null;
-      const { stargazers_count: stars } = (await response.json()) as { stargazers_count?: unknown };
-      return typeof stars === 'number' && Number.isSafeInteger(stars) && stars >= 0 ? stars : null;
-    },
-    staleTime: 10 * 60 * 1000,
-    retry: false,
-  });
-  const stars = count == null ? null : starCountFormat.format(count);
-
-  return (
-    <Button
-      asChild
-      variant="outline"
-      className="h-10 shrink-0 gap-2 rounded-full border-(--landing-subline)/40 bg-transparent px-3 text-sm text-(--landing-bone) hover:bg-(--landing-bone)/10 hover:text-(--landing-bone) focus-visible:border-(--landing-bone) focus-visible:ring-(--landing-bone)"
-    >
-      <a
-        href={repositoryUrl}
-        aria-label={stars === null ? 'Star on GitHub' : `Star on GitHub, ${stars} stars`}
-        rel="noreferrer"
-        target="_blank"
-        onClick={onClick}
-      >
-        <Star aria-hidden="true" />
-        <span>GitHub</span>
-        {stars !== null ? <span className="tabular-nums">{stars}</span> : null}
-      </a>
-    </Button>
-  );
-}
-
 export function ConnectButton({ hero = false, onClick }: { hero?: boolean; onClick?: () => void }) {
   const size = hero ? 'h-11 px-3 text-[15px] sm:px-5 sm:text-base' : 'h-10 px-4 text-sm';
   return (
@@ -197,7 +158,6 @@ export function LandingHeader() {
           <a className={headerFocusClasses} href={signInHref}>
             Sign in
           </a>
-          <GitHubStarLink />
           <ConnectButton />
         </div>
         <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
@@ -245,7 +205,6 @@ export function LandingHeader() {
                 >
                   Sign in
                 </a>
-                <GitHubStarLink onClick={closeMenu} />
               </nav>
             </Dialog.Content>
           </Dialog.Portal>

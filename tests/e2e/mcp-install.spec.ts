@@ -34,6 +34,8 @@ test('the mobile menu opens connection setup and closes', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Open menu' }).click();
   const menu = page.getByRole('dialog', { name: 'Open Academy menu' });
+  await expect(menu.getByRole('link', { name: 'Sign in' })).toBeVisible();
+  await expect(menu.getByRole('link', { name: /github/i })).toHaveCount(0);
   await menu.getByRole('link', { name: 'Connect your AI' }).click();
   await expect(menu).toBeHidden();
   await expect(page).toHaveURL('/#connect');
