@@ -331,3 +331,32 @@ it('carries unfinished activities in order and leaves finished work on the expir
   ]);
   expect(await store.listActivities(userId, { sessionIds: [session.id] })).toEqual([finished]);
 });
+
+it('ends a session using the sitting committed while waiting for the learner lock', async () => {
+  const { learner, store, userId, session, setNow } = await fixture();
+  setNow('2026-03-08T15:00:00Z');
+  const transaction = store.transaction.bind(store);
+  store.transaction = (run) =>
+    transaction(async (tx) => {
+      const lock = tx.lockLearner.bind(tx);
+      tx.lockLearner = async (owner, strength) => {
+        expect([owner, strength]).toEqual([userId, 'no_key_update']);
+        await lock(owner, strength);
+        // An implicit resume commits just before end_session gets the lock.
+        await tx.patchSessions(
+          owner,
+          { ids: [session.id] },
+          {
+            activeSeconds: 15,
+            plan: { resumedAt: Date.parse('2026-03-08T14:59:30Z') },
+          },
+        );
+      };
+      return run(tx);
+    });
+  const ended = await learner().endSession({ sessionId: session.id });
+  expect(ended.body).toMatchObject({ status: 'completed', activeSeconds: 45 });
+  expect(await store.listSessions(userId, { ids: [session.id] })).toMatchObject([
+    { status: 'completed', activeSeconds: 45 },
+  ]);
+});

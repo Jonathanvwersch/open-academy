@@ -387,7 +387,7 @@ Published course enrollment and catalog starts through MCP select the course for
 
 A transaction gives the engine a store for that transaction. All its reads and writes use that store. If a transaction throws, its changes roll back. A nested transaction can roll back while the outer transaction continues.
 
-The API store uses PostgreSQL. It locks the learner row when a flow asks for a learner lock. It locks the session row for progress and explicit replans. It locks the lesson run when a command changes a run or repairs a saved question. A problem answer also locks the problem row. The `memoryStore()` function keeps state in memory and runs transactions one at a time. A memory transaction store closes when its callback ends. A learner can earn XP only once for a given source key.
+The API store uses PostgreSQL. It locks the learner row when a flow asks for a learner lock. It locks the session row for progress and explicit replans. To resume or end a session, the engine locks the learner first and then the session. It reads the current sitting under both locks so that ending a session uses the latest saved study time. It locks the lesson run when a command changes a run or repairs a saved question. A problem answer also locks the problem row. The `memoryStore()` function keeps state in memory and runs transactions one at a time. A memory transaction store closes when its callback ends. A learner can earn XP only once for a given source key.
 
 Starting placement locks the learner row. Answering a placement question locks the diagnostic run. Withdrawing placement credit rebuilds mastery and suspends review cards in one transaction.
 
