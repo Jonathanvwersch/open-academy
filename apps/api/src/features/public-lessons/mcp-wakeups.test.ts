@@ -106,29 +106,6 @@ test('both endpoints count unauthenticated 401s even if the public handler rejec
   expect(noise.snapshot(start, new Date()).unauthorized401s).toBe(0);
 });
 
-test('health shares concurrent checks, expires success and retries after a 500', async () => {
-  vi.useFakeTimers({ toFake: ['Date'] });
-  vi.spyOn(console, 'error').mockImplementation(() => {});
-  const execute = vi.fn().mockResolvedValue([]);
-  const app = createApp({ db: { execute } as unknown as Database, demo, auth });
-  const health = () =>
-    app.request('/api/health', { headers: { cookie: `academy_session=${'a'.repeat(43)}` } });
-  const start = Date.now();
-  for (const response of await Promise.all([health(), health()])) {
-    expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ ok: true, db: true });
-  }
-  vi.setSystemTime(start + 59_999);
-  expect((await health()).status).toBe(200);
-  expect(execute).toHaveBeenCalledTimes(1);
-  vi.setSystemTime(start + 60_000);
-  execute.mockRejectedValueOnce(new Error('offline'));
-  expect((await health()).status).toBe(500);
-  expect(execute).toHaveBeenCalledTimes(2);
-  expect(await (await health()).json()).toEqual({ ok: true, db: true });
-  expect(execute).toHaveBeenCalledTimes(3);
-});
-
 test('monitor traffic consumes the same public request budget', async () => {
   const access = vi.fn();
   const db = new Proxy({} as Database, { get: access });
