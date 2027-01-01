@@ -8,7 +8,7 @@ import type { SessionPreferences } from '../planner/session-budget.js';
 import { createSession, endSession } from '../planner/session-commands.js';
 import { localDateKey } from '../progress/xp.js';
 import { isScheduledReview } from '../tutor/review-preferences.js';
-import { overnightStudy } from './overnight-study.js';
+import { overnightStudy, previousSittingSeconds } from './overnight-study.js';
 import { publishedStudyState } from './published-study.js';
 import { activeSession, sessionById } from './sessions.js';
 import { standaloneSession } from './standalone-session.js';
@@ -90,7 +90,9 @@ async function continueCandidate(
   }
   const last = Math.max(0, ...activities.map((row) => row.completedAt?.getTime() ?? 0));
   // Do not count the learner's time away as study time.
-  await endSession(store, userId, previous, last ? new Date(last) : (previous.startedAt ?? now));
+  const endedAt = last ? new Date(last) : (previous.startedAt ?? now);
+  const activeSeconds = await previousSittingSeconds(request, previous, activities, endedAt);
+  await endSession(store, userId, previous, endedAt, activeSeconds);
   // Stateless MCP calls have no sitting ID. Only a recent, timestamped finish
   // on this local day can be the final turn of the current sitting.
   const fresh =

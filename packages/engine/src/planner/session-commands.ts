@@ -390,6 +390,7 @@ export async function endSession(
   learnerId: Id,
   previous: Session,
   endedAt: Date,
+  activeSeconds?: number,
 ) {
   const start = sittingStart(previous);
   const elapsedSeconds = start
@@ -399,7 +400,7 @@ export async function endSession(
   await store.patchSessions(learnerId, query, {
     endedAt,
     status: 'completed',
-    activeSeconds: previous.activeSeconds + elapsedSeconds,
+    activeSeconds: activeSeconds ?? previous.activeSeconds + elapsedSeconds,
   });
   const [session] = await store.listSessions(learnerId, query);
   return session && { ...session, userId: learnerId };

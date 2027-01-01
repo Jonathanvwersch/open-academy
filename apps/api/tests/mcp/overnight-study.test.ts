@@ -19,7 +19,7 @@ afterAll(async () => {
 });
 
 const ids = ['sl-check-target', 'vectors-fixture-1-basics', 'sl-classify-vs-regress'];
-async function review(days: number, invalid = false) {
+async function review(days: number, invalid = false, savedTarget?: 'second' | 'third') {
   let now = new Date('2026-06-01T22:59:00Z');
   const app = createApp({
     db,
@@ -52,7 +52,10 @@ async function review(days: number, invalid = false) {
     })
     .returning();
   const first = await data(client, 'get_next_activity', { sessionId });
+  const tomorrow = new Date('2026-06-01T23:01:00Z');
+  if (savedTarget) now = new Date(+now + 15_000);
   const second = await data(client, 'submit_answer', { target: first.target, answer: 'a' });
+  if (savedTarget === 'second') now = tomorrow;
   const third = await data(client, 'submit_answer', { target: second.target, answer: 'a' });
   expect(third.questionNumber).toBe(3);
   if (invalid)
@@ -60,7 +63,7 @@ async function review(days: number, invalid = false) {
       .update(sessionActivities)
       .set({ exerciseIds: [...ids, 'retired'] })
       .where(eq(sessionActivities.id, activityId));
-  now = new Date('2026-06-01T23:01:00Z');
+  now = tomorrow;
   return { client, sessionId, activityId, third };
 }
 
@@ -158,3 +161,24 @@ test('a newly selected course takes precedence over the previous review', async 
     await client.close();
   }
 });
+
+test.each(['second', 'third'] as const)(
+  'a saved %s answer before implicit resume excludes the overnight gap',
+  async (savedTarget) => {
+    const { client, sessionId, third } = await review(1, false, savedTarget);
+    try {
+      if (savedTarget === 'third')
+        await data(client, 'submit_answer', { target: third.target, answer: ['a', 'c'] });
+      const turn = await data(client, 'get_next_activity');
+      if (savedTarget === 'second') expect(turn.target).toEqual(third.target);
+      else expect(turn.stage).toBe('session_complete');
+      expect(
+        await db.select().from(studySessions).where(eq(studySessions.id, sessionId)),
+      ).toMatchObject([
+        { activeSeconds: 15, status: savedTarget === 'second' ? 'active' : 'completed' },
+      ]);
+    } finally {
+      await client.close();
+    }
+  },
+);

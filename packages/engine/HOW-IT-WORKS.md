@@ -152,7 +152,7 @@ Weights come from the questions. **[MA]** For each question, count the prerequis
 
 ## 8. The daily planner (`planner/scheduler.ts`)
 
-The planner makes one session for each day. The session has a time budget. The default is 60 minutes on weekdays, 300 on Saturday and 60 on Sunday. The learner can change these.
+The planner sets a time budget for each new session. The default is 60 minutes on weekdays, 300 on Saturday and 60 on Sunday. The learner can change these.
 
 When enrollment selects a course, the next regular session gives that course priority. The planner starts with the first eligible lesson or practice activity in course order that fits the time budget. In this case, it defers the timed mixed quiz. If no activity qualifies, the usual rules apply. **[Ours]**
 
@@ -160,9 +160,13 @@ Creating a regular session uses the enrollment preference once, even if no activ
 
 Home and the daily plan show a course with an active placement test first. Otherwise, they show the selected course if it is in the active study set. If it is outside that set, they show the first active course in curriculum order. If the set is empty, they use the saved selection when available. **[Ours]**
 
-When MCP creates a scheduled session for an active published course in the study plan, it gives that course priority again. It plans study for that course and its required foundations. It ignores the subject preference for this plan. The learner keeps other enrollments and the saved subject preference. When MCP creates a new published course plan, it closes scheduled MCP sessions from earlier local days. Their IDs return the ended session and its recovery instructions. **[Ours]**
+When MCP creates a scheduled session for an active published course in the study plan, it gives that course priority again. It plans study for that course and its required foundations. It ignores the subject preference for this plan. The learner keeps other enrollments and the saved subject preference. A new local day alone does not close the scheduled session. When MCP creates a new regular plan for a published course, it closes earlier scheduled MCP sessions. A standalone lesson can stay open alongside the scheduled plan. **[Ours]**
 
-When the learner calls `get_next_activity` without arguments, MCP checks the latest active MCP session. It keeps the session open if it has planned work, work in progress, a saved final answer or quiz to continue, or a deferred review. Otherwise it closes the session at the last recorded completion time. If there is no completion time, it uses the session start time. **[Ours]**
+When the learner calls `get_next_activity` without arguments, MCP checks the latest active MCP session. Unfinished work includes planned activities, work in progress, a saved final answer or quiz to continue, and deferred reviews. After midnight, MCP can resume valid work through the seventh local calendar day after the original start date. This lets a learner return on the same weekday next week. A review resumes at its first unanswered question. An explicit session, course or deck selection takes priority. **[Ours]**
+
+From the eighth day, or if the saved content is no longer valid, MCP closes the old session. It moves the remaining usable activities into a new session in their original order. Each activity keeps its ID, attempts and progress. Finished activities stay in the old session. If no usable work remains, MCP looks for the next work. The response can include `resumeMessage` to tell the learner whether MCP resumed the session or carried work forward. **[Ours]**
+
+Each overnight return starts a new sitting. The original session start still determines the seven-day limit and the session XP period. Count the previous sitting through its last saved answer or activity completion before the next local midnight. An answer to a saved question after midnight cannot extend the earlier sitting, even if it finishes the session. If no work remains, MCP closes the session at the last recorded completion time. If there is no completion time, it uses the session start time. **[Ours]**
 
 MCP shows the completion once if the last recorded finish was less than five minutes ago on the learner’s current local day. Otherwise it offers the next work immediately. A due review has priority if reviews are enabled, the learner has no pause and the review fits the session budget. If it does not fit, the regular planner selects work. A learner can still request a longer review with `reviewNow`. MCP does not save an empty plan. **[Ours]**
 
@@ -365,7 +369,7 @@ The engine does not use a database, HTTP or an AI model. The host app does these
 
 The engine reads and writes mastery and review state through `LearnerStore`. `CoreStore` adds attempts, hint evidence, XP events, settings and course enrollments.
 
-`SessionStore` adds sessions, activities and the facts the planner needs. It reads recent attempts, completions and review logs. It also reads the last answer time for each question and the last answer for each recall question. The engine builds the planner state and selects the active session for the learner's local day.
+`SessionStore` adds sessions, activities and the facts the planner needs. It reads recent attempts, completions and review logs. It also reads the last answer time for each question and the last answer for each recall question. The engine builds the planner state. Home uses the active session for the learner’s local day. MCP can also resume unfinished work from a previous day.
 
 `LessonStore` adds lesson runs, problems, quiz attempts, quiz items and flags for required reviews. The engine runs lessons and repairs saved questions that no longer exist. The host gives the engine the grade, the clock, random numbers and new IDs.
 

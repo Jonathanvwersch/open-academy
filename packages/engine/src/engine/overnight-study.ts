@@ -1,5 +1,6 @@
 import type { SessionPayload } from '../api/sessions.js';
 import { sessionActivityIsInContent } from '../graph/content-filters.js';
+import { startOfNextCalendarDay } from '../memory/fsrs.js';
 import { sittingStart } from '../planner/session-commands.js';
 import { localDateKey } from '../progress/xp.js';
 import type { Activity, Session } from '../store/session-store.js';
@@ -32,26 +33,13 @@ export async function overnightStudy(
       remaining.some((activity) => activity.id === row.id),
   );
   if (days <= 7 && valid && remaining.length) {
-    const start = sittingStart(previous) ?? now;
-    if (localDateKey(start, timeZone) === localDateKey(now, timeZone))
-      return respond({ id: previous.id });
-    // Keep the original start for XP and expiry. Count the previous sitting only
-    // through its last saved answer or completion, excluding the overnight gap.
-    const [answer] = await store.listAttempts(userId, {
-      activityIds: activities.map((row) => row.id),
-      order: 'recent',
-      limit: 1,
-    });
-    const last = Math.max(
-      +start,
-      answer?.createdAt.getTime() ?? 0,
-      ...activities.map((row) => row.completedAt?.getTime() ?? 0),
-    );
+    const activeSeconds = await previousSittingSeconds(request, previous, activities, now);
+    if (activeSeconds === undefined) return respond({ id: previous.id });
     await store.patchSessions(
       userId,
       { ids: [previous.id], status: 'active' },
       {
-        activeSeconds: previous.activeSeconds + Math.floor((Math.min(+now, last) - +start) / 1000),
+        activeSeconds,
         plan: { ...(previous.plan as object), resumedAt: +now },
       },
     );
@@ -78,4 +66,32 @@ export async function overnightStudy(
   });
   await store.moveActivities(userId, previous.id, next.id, ids);
   return respond({ id: next.id, continuation: 'carried' }, 201);
+}
+
+// A saved target can be answered before implicit resume, even completing the
+// session. Only evidence from the previous sitting can establish its end.
+export async function previousSittingSeconds(
+  { store, userId, timeZone }: EngineRequest,
+  previous: Session,
+  activities: Activity[],
+  until: Date,
+) {
+  const start = sittingStart(previous);
+  if (!start || localDateKey(start, timeZone) >= localDateKey(until, timeZone)) return;
+  const midnight = startOfNextCalendarDay(start, timeZone);
+  const [answer] = await store.listAttempts(userId, {
+    activityIds: activities.map((row) => row.id),
+    since: start,
+    through: new Date(+midnight - 1),
+    order: 'recent',
+    limit: 1,
+  });
+  const last = Math.max(
+    +start,
+    answer?.createdAt.getTime() ?? 0,
+    ...activities.map(({ completedAt }) =>
+      completedAt && completedAt < midnight ? +completedAt : 0,
+    ),
+  );
+  return previous.activeSeconds + Math.floor((last - +start) / 1000);
 }
