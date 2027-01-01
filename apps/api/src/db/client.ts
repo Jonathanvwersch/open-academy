@@ -17,3 +17,23 @@ export function createDb(url: string) {
 }
 
 export type Database = ReturnType<typeof createDb>;
+
+export async function probeDatabase(db: Database): Promise<boolean> {
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<boolean>((resolve) => {
+    timer = setTimeout(() => {
+      resolve(false);
+      controller.abort();
+    }, 4_000);
+  });
+  try {
+    // Cancel queued work, but don't wait for cancellation or a late driver rejection.
+    const query = db.$client`select 1`.signal(controller.signal);
+    return await Promise.race([query.then(() => true), deadline]);
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}

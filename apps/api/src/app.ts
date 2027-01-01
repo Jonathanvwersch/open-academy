@@ -1,10 +1,8 @@
 import type { ContentIndex } from '@open-academy/engine';
-import { sql } from 'drizzle-orm';
 import type { Context } from 'hono';
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { getCookie, setCookie } from 'hono/cookie';
-import { z } from 'zod';
 import { env, normalizeOpenaiAppsChallenge } from './config.js';
 import { type CatalogDeck, defaultDecks } from './content/decks.js';
 import type { Database } from './db/client.js';
@@ -62,14 +60,10 @@ import { guestSummary, reviewService, summarize } from './features/review-summar
 import type { TutorProvider } from './features/tutor/provider.js';
 import type { ApiEnv } from './http/context.js';
 import { createApiEngine } from './http/engine.js';
+import { registerHealth } from './http/health.js';
 import { isValidTimeZone } from './http/request-context.js';
 import { createApiRoutes } from './http/routes.js';
 import { securityHeaders } from './http/security-headers.js';
-
-const HealthResponseSchema = z.object({
-  ok: z.literal(true),
-  db: z.literal(true),
-});
 
 /**
  * openaiAppsChallenge semantics:
@@ -448,21 +442,7 @@ export function createApp(deps: {
     context.header('Server-Timing', `api;dur=${(performance.now() - started).toFixed(1)}`);
   });
 
-  let healthyUntil = 0;
-  let checking: Promise<void> | undefined;
-  async function checkDatabase() {
-    await deps.db.execute(sql`select 1`);
-    healthyUntil = Date.now() + 60_000;
-  }
-  app.get('/api/health', async (context) => {
-    if (Date.now() >= healthyUntil) {
-      checking ??= checkDatabase().finally(() => {
-        checking = undefined;
-      });
-      await checking;
-    }
-    return context.json(HealthResponseSchema.parse({ ok: true, db: true }));
-  });
+  registerHealth(app, deps.db);
 
   app.route('/api/auth', auth.routes);
   if (demo) registerConnectorConsent(app, { ...connector, googleSignIn: Boolean(deps.auth) });
