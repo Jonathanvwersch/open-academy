@@ -49,6 +49,7 @@ export type DrizzleSessionStore = Pick<
   | 'patchSessions'
   | 'listActivities'
   | 'insertActivities'
+  | 'moveActivities'
   | 'patchActivities'
   | 'deleteActivities'
   | 'readSchedulerFacts'
@@ -141,6 +142,18 @@ export function drizzleSessionStore(
         .insert(sessionActivities)
         .values(rows.map((row) => ({ ...row, sessionId: sql`(${owned})` })))
         .returning();
+    },
+    async moveActivities(learnerId, from, to, ids) {
+      const destination = db
+        .select({ id: studySessions.id })
+        .from(studySessions)
+        .where(sessionWhere(learnerId, { ids: [to] }));
+      const moved = await db
+        .update(sessionActivities)
+        .set({ sessionId: sql`(${destination})` })
+        .where(activityWhere(learnerId, { sessionIds: [from], ids }))
+        .returning({ id: sessionActivities.id });
+      if (moved.length !== ids.length) throw new Error('Unable to move session activities');
     },
     async patchActivities(learnerId, query, patch, expected) {
       if (Object.values(patch).every((value) => value === undefined)) return [];

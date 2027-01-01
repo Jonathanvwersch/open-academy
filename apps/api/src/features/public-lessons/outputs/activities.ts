@@ -218,7 +218,7 @@ const storedActivity = z.looseObject({
 });
 export const activityOutputs = {
   get_next_activity: z.union([
-    ...turn.options,
+    ...turn.options.map((schema) => schema.extend({ resumeMessage: z.string().optional() })),
     z.object({ stage: z.literal('study_next'), next, arguments: args, nextStep, ...savedWork }),
   ]),
   get_review_status: z.object({

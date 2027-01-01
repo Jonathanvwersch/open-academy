@@ -447,7 +447,7 @@ test('passing a published quiz preserves a review promoted before the replan', a
   }
 });
 
-test('a new local day closes yesterday’s scheduled MCP plan but keeps independent work', async () => {
+test('a new local day resumes scheduled MCP study and keeps independent work', async () => {
   let now = new Date('2026-01-05T22:59:00Z');
   const app = createApp({
     db,
@@ -474,14 +474,14 @@ test('a new local day closes yesterday’s scheduled MCP plan but keeps independ
     });
     now = new Date('2026-01-05T23:00:00Z');
     const today = await data(client, 'get_next_activity');
-    expect(today.sessionId).not.toBe(yesterday.sessionId);
+    expect(today.sessionId).toBe(yesterday.sessionId);
+    expect(today.resumeMessage).toBe('Picking up your unfinished session from yesterday.');
     expect(today.conceptId).toBe(yesterday.conceptId);
     expect(
       await data(client, 'get_next_activity', { sessionId: yesterday.sessionId }),
     ).toMatchObject({
       sessionId: yesterday.sessionId,
-      stage: 'session_ended',
-      status: 'abandoned',
+      activityId: yesterday.activityId,
     });
     const active = await db
       .select()

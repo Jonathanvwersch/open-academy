@@ -115,6 +115,19 @@ export function memorySessionStore({
       markWrite(learnerId);
       return structuredClone(stored);
     },
+    async moveActivities(learnerId, from, to, ids) {
+      assertOpen();
+      const rows = matchingActivities(learnerId, { sessionIds: [from], ids });
+      const occupied = matchingActivities(learnerId, { sessionIds: [to] });
+      if (
+        !data.learners.get(learnerId)?.sessions.has(to) ||
+        rows.length !== ids.length ||
+        rows.some((row) => occupied.some((other) => other.idx === row.idx))
+      )
+        throw new Error('Unable to move session activities');
+      for (const row of rows) row.sessionId = to;
+      markWrite(learnerId);
+    },
     async patchActivities(learnerId, query, patch, expected) {
       assertOpen();
       const edit = Object.fromEntries(

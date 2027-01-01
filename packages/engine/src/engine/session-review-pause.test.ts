@@ -314,3 +314,20 @@ it('checks activities after acquiring the session lock shared with replanning', 
     { status: 'active' },
   ]);
 });
+
+it('carries unfinished activities in order and leaves finished work on the expired session', async () => {
+  const { learner, store, userId, session, review, lesson, setNow } = await fixture();
+  const [finished] = await store.insertActivities(userId, session.id, [
+    activityRow(2, { status: 'completed', kind: 'practice', exerciseIds: [] }),
+  ]);
+  setNow('2026-03-16T12:00:00Z');
+  const result = await learner().createSession({ resume: 'continue', body: {} });
+  const { id } = result.body as { id: string };
+  expect(id).not.toBe(session.id);
+  expect(result.body).toMatchObject({ continuation: 'carried' });
+  expect(await store.listActivities(userId, { sessionIds: [id] })).toEqual([
+    { ...review, sessionId: id },
+    { ...lesson, sessionId: id },
+  ]);
+  expect(await store.listActivities(userId, { sessionIds: [session.id] })).toEqual([finished]);
+});

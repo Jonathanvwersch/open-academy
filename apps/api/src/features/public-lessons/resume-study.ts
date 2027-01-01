@@ -42,14 +42,32 @@ export async function nextActivity(
   return resumeStudy(access, started, present);
 
   async function present(started: EngineResult) {
-    const { id: sessionId, reviewActivityId } = started.body as {
+    const {
+      id: sessionId,
+      reviewActivityId,
+      continuation,
+    } = started.body as {
       id: string;
       reviewActivityId?: string;
+      continuation?: 'yesterday' | 'earlier' | 'carried';
     };
     const turn = await sessionTurn(learner, sessionId, { reviewActivityId, lessonMode });
-    const body = turn.body as { activityId?: string };
-    if (turn.status >= 400 || !access.activityOption || !body?.activityId || reviewNow) return turn;
-    return { ...turn, body: { ...body, ...(await access.activityOption(body.activityId)) } };
+    if (turn.status >= 400 || reviewNow) return turn;
+    const body = turn.body as { activityId?: string; kind?: string };
+    if (!body?.activityId) return turn;
+    const subject = body.kind === 'review' ? 'review' : 'session';
+    const resumeMessage =
+      continuation === 'carried'
+        ? 'Your new session starts with the unfinished work from your last session.'
+        : continuation === 'yesterday'
+          ? `Picking up your unfinished ${subject} from yesterday.`
+          : continuation
+            ? `Picking up your unfinished ${subject}.`
+            : undefined;
+    return {
+      ...turn,
+      body: { ...body, resumeMessage, ...(await access.activityOption?.(body.activityId)) },
+    };
   }
 }
 

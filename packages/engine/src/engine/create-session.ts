@@ -8,6 +8,7 @@ import type { SessionPreferences } from '../planner/session-budget.js';
 import { createSession, endSession } from '../planner/session-commands.js';
 import { localDateKey } from '../progress/xp.js';
 import { isScheduledReview } from '../tutor/review-preferences.js';
+import { overnightStudy } from './overnight-study.js';
 import { publishedStudyState } from './published-study.js';
 import { activeSession, sessionById } from './sessions.js';
 import { standaloneSession } from './standalone-session.js';
@@ -24,8 +25,8 @@ export function createSessionOperation(
     const locked = { ...request, store: tx, repo };
     if (!resume) return createSessionRequest(locked, input);
     if (resume === 'continue') {
-      const finished = await finishPreviousStudy(locked);
-      if (finished) return finished;
+      const result = await continuePreviousStudy(locked);
+      if (result) return result;
     }
     const selectedId = typeof resume === 'object' ? resume.sessionId : undefined;
     const courseId = (await repo.user())?.activeCourseId;
@@ -44,23 +45,49 @@ export function createSessionOperation(
 
 // Claim completion once under the same learner lock as implicit resume. A completed
 // lesson may still have a saved final or quiz, so check the actual turn before closing.
-async function finishPreviousStudy(request: EngineRequest) {
-  const { store, userId, timeZone } = request;
-  const [candidate] = await store.listSessions(userId, {
+async function continuePreviousStudy(request: EngineRequest) {
+  const [candidate] = await request.store.listSessions(request.userId, {
     status: 'active',
     mcpOnly: true,
     limit: 1,
   });
+  return continueCandidate(request, candidate?.id);
+}
+
+async function continueCandidate(
+  request: EngineRequest,
+  id?: string,
+): Promise<EngineResult | undefined> {
+  const { store, userId, timeZone } = request;
   // Replanning locks the session, so read its activities only after acquiring that lock.
-  const previous = candidate && (await store.lockSession(userId, candidate.id));
+  const previous = id ? await store.lockSession(userId, id) : undefined;
   if (previous?.status !== 'active') return respond({ needsPlan: true });
   const activities = await store.listActivities(userId, { sessionIds: [previous.id] });
-  if (activities.some((row) => row.status === 'planned' || row.status === 'in_progress')) return;
-  const state = await sessionById(request, previous.id, true);
+  const open = activities.some((row) => row.status === 'planned' || row.status === 'in_progress');
+  const now = request.now();
+  const overnight =
+    previous.startedAt && localDateKey(previous.startedAt, timeZone) < localDateKey(now, timeZone);
+  if (open && !overnight) return;
+  if (open) {
+    const user = await request.repo.user();
+    if (user?.prefs.nextStudyCourseId) return;
+    // A standalone lesson can coexist with the selected published course.
+    if (
+      (previous.plan as { standaloneTopic?: string })?.standaloneTopic &&
+      user?.activeCourseId &&
+      isPublishedCourse(user.activeCourseId)
+    ) {
+      const scheduled = await scheduledStudySession(store, userId);
+      if (scheduled) return continueCandidate(request, scheduled.id);
+    }
+  }
+  const state = await sessionById(request, previous.id, !open);
   if (state.status >= 400) return state;
   const session = state.body as SessionPayload;
-  if (session.current.activityId || session.current.deferredReviewId) return;
-  const now = request.now();
+  if (open || session.current.activityId || session.current.deferredReviewId) {
+    if (overnight) return overnightStudy(request, previous, activities, session, now);
+    return;
+  }
   const last = Math.max(0, ...activities.map((row) => row.completedAt?.getTime() ?? 0));
   // Do not count the learner's time away as study time.
   await endSession(store, userId, previous, last ? new Date(last) : (previous.startedAt ?? now));

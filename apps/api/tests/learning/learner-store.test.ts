@@ -1,6 +1,9 @@
 import { newReviewCard } from '@open-academy/engine/internal/memory/fsrs';
 import { activeSessionForDate } from '@open-academy/engine/internal/planner/session-state';
-import { sessionRow } from '@open-academy/engine/internal/store/learner-store.contract';
+import {
+  activityRow,
+  sessionRow,
+} from '@open-academy/engine/internal/store/learner-store.contract';
 import { describeLearnerStoreContract } from '@open-academy/engine/testing';
 import { eq, inArray } from 'drizzle-orm';
 import { afterAll, afterEach, expect, test } from 'vitest';
@@ -218,4 +221,21 @@ test.each([
   await store.insertSession(id, sessionRow(first));
   const latest = await store.insertSession(id, sessionRow(new Date(next.getTime() - 1)));
   expect(await activeSessionForDate(store, id, first, 'America/Los_Angeles')).toEqual(latest);
+});
+
+test('carrying activities requires ownership of both sessions', async () => {
+  const [owner, other] = await db
+    .insert(users)
+    .values([{ displayName: 'Review owner' }, { displayName: 'Other learner' }])
+    .returning();
+  learners.push(owner.id, other.id);
+  const store = drizzleLearnerStore(db);
+  const from = await store.insertSession(owner.id, sessionRow(new Date()));
+  const to = await store.insertSession(other.id, sessionRow(new Date()));
+  const [activity] = await store.insertActivities(owner.id, from.id, [activityRow(0)]);
+  for (const id of [owner.id, other.id]) {
+    await expect(store.moveActivities(id, from.id, to.id, [activity.id])).rejects.toThrow();
+  }
+  expect(await store.listActivities(owner.id, { sessionIds: [from.id] })).toEqual([activity]);
+  expect(await store.listActivities(other.id, { sessionIds: [to.id] })).toEqual([]);
 });
