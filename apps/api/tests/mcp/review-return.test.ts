@@ -428,7 +428,7 @@ test('a finished standalone session gives way to unseen deck practice without an
   }
 });
 
-test('an unfinished standalone lesson from yesterday falls back without creating an empty plan', async () => {
+test('an unfinished standalone lesson resumes after midnight without creating an empty plan', async () => {
   const { app, login, tomorrow } = setup(true);
   const owner = await connect(app, 'allow', await login());
   const client = await owner.open();
@@ -440,8 +440,9 @@ test('an unfinished standalone lesson from yesterday falls back without creating
   try {
     await data(back, 'list_courses');
     expect(await data(back, 'get_next_activity')).toMatchObject({
-      stage: 'study_next',
-      next: 'get_started',
+      sessionId,
+      stage: 'lesson_walkthrough',
+      resumeMessage: 'Picking up your unfinished session from yesterday.',
     });
     expect(await data(back, 'get_next_activity', { sessionId })).toMatchObject({
       sessionId,

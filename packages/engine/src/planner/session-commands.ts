@@ -380,20 +380,27 @@ export async function replacePlannedActivities(
   };
 }
 
+export function sittingStart(session: Session) {
+  const resumedAt = (session.plan as { resumedAt?: number } | null)?.resumedAt;
+  return typeof resumedAt === 'number' ? new Date(resumedAt) : session.startedAt;
+}
+
 export async function endSession(
   store: SessionStore,
   learnerId: Id,
   previous: Session,
   endedAt: Date,
+  activeSeconds?: number,
 ) {
-  const elapsedSeconds = previous.startedAt
-    ? Math.max(0, Math.floor((endedAt.getTime() - previous.startedAt.getTime()) / 1000))
+  const start = sittingStart(previous);
+  const elapsedSeconds = start
+    ? Math.max(0, Math.floor((endedAt.getTime() - start.getTime()) / 1000))
     : 0;
   const query = { ids: [previous.id] };
   await store.patchSessions(learnerId, query, {
     endedAt,
     status: 'completed',
-    activeSeconds: previous.activeSeconds + elapsedSeconds,
+    activeSeconds: activeSeconds ?? previous.activeSeconds + elapsedSeconds,
   });
   const [session] = await store.listSessions(learnerId, query);
   return session && { ...session, userId: learnerId };

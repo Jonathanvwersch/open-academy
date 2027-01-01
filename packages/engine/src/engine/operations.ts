@@ -300,13 +300,20 @@ export async function runEngineOperation(
       );
     case 'replanSession':
       return replanSessionOperation(request, operation.sessionId, operation.body);
-    case 'endSession': {
-      const previous = await repo.session(operation.sessionId);
-      if (!previous) return respond({ error: 'Session not found' }, 404);
-      if (previous.status === 'completed') return respond(previous);
-      const session = await endSession(store, userId, previous, request.now());
-      return session ? respond(session) : respond({ error: 'Session not found' }, 404);
-    }
+    case 'endSession':
+      return store.transaction(async (tx) => {
+        // Match implicit resume's lock order before reading the current sitting.
+        await tx.lockLearner(userId, 'no_key_update');
+        const locked = await tx.lockSession(userId, operation.sessionId);
+        if (!locked) return respond({ error: 'Session not found' }, 404);
+        const previous = await request
+          .freshRepo(tx, true)
+          .session(locked.id, { ...locked, userId });
+        if (!previous) return respond({ error: 'Session not found' }, 404);
+        if (previous.status === 'completed') return respond(previous);
+        const session = await endSession(tx, userId, previous, request.now());
+        return session ? respond(session) : respond({ error: 'Session not found' }, 404);
+      });
     case 'startLessonRun':
     case 'practiceLessonPoint':
     case 'answerLessonProblem':

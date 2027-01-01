@@ -101,6 +101,7 @@ export interface SessionStore extends CoreStore {
     sessionId: Id,
     rows: readonly NewRow<Omit<Activity, 'sessionId'>>[],
   ): Promise<Activity[]>;
+  moveActivities(learnerId: Id, from: Id, to: Id, ids: readonly Id[]): Promise<void>;
   patchActivities(
     learnerId: Id,
     query: ActivityQuery,

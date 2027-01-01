@@ -240,7 +240,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess, searc
   tool(
     'get_next_activity',
     'Continue studying',
-    `Use when starting planned study or resuming a session. Returns the current stage, question or next action. Do not use when opening a standalone topic or private lesson. Use study_topic or open_draft. This can open a lesson, replace stale questions or close a passed activity. Use reviewNow for due reviews. During a pause, wait for an explicit request. Teach with get_current_lesson first. Set lessonMode to check only when the learner is ready or asks to skip ahead. Follow the returned stage and next action. Use advance_activity for a finished stage and submit_answer for a response. ${explainGuidance}`,
+    `Use when starting planned study or resuming a session. Returns the current stage, question or next action. Share resumeMessage when present. Do not use when opening a standalone topic or private lesson. Use study_topic or open_draft. This can open a lesson, replace stale questions or close a passed activity. Use reviewNow for due reviews. During a pause, wait for an explicit request. Teach with get_current_lesson first. Set lessonMode to check only when the learner is ready or asks to skip ahead. Follow the returned stage and next action. Use advance_activity for a finished stage and submit_answer for a response. ${explainGuidance}`,
     z.strictObject({
       sessionId: rowId
         .optional()
