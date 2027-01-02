@@ -58,7 +58,7 @@ export type EngineOperation =
   | { kind: 'startLessonQuiz'; conceptId: string; body: unknown }
   | { kind: 'answerLessonQuiz'; conceptId: string; body: unknown }
   | { kind: 'submitLessonQuiz'; conceptId: string; body: unknown }
-  | { kind: 'exerciseAttempt'; body: unknown }
+  | { kind: 'exerciseAttempt'; body: unknown; allowOpenableReview?: true }
   | { kind: 'startPlacement'; body: unknown }
   | { kind: 'placementNext'; placementId: string }
   | { kind: 'placementAnswer'; placementId: string; body: unknown }

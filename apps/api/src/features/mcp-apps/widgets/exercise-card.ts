@@ -209,7 +209,10 @@ export function sendAnswer(
         receive(response.result);
         return;
       }
-      if (response.sent) card.replaceChildren();
+      if (response.sent) {
+        if (args.target.mode === 'review') awaitTutor(args.target);
+        else card.replaceChildren();
+      }
       status.textContent = [response.message, response.sent ? ui.sent : ui.unsent, response.text]
         .join(' ')
         .trim();
@@ -217,10 +220,23 @@ export function sendAnswer(
   );
 }
 
+export function awaitTutor(target: Record<string, unknown>) {
+  gradingTarget = target;
+  lock(true);
+  status.textContent = ui.gradingExplanation;
+}
+
+export function cancelPending() {
+  gradingTarget = undefined;
+  version++;
+  lock(false);
+  status.textContent = '';
+}
+
 export function listen(
   receive: (result: Result, pending: boolean, grading: boolean) => void,
   unavailable: string,
-  ignore?: (result: Result, busy: boolean) => boolean,
+  ignore?: (result: Result, busy: boolean, grading: boolean) => boolean,
 ) {
   const waiting = window.setTimeout(() => {
     status.textContent = unavailable;
@@ -239,11 +255,8 @@ export function listen(
       return;
     const grading = !!gradingTarget;
     const pending = busy && !grading;
-    if (ignore?.(result, pending)) return;
-    gradingTarget = undefined;
-    version++;
-    lock(false);
-    status.textContent = '';
+    if (ignore?.(result, pending, grading)) return;
+    cancelPending();
     receive(result, pending, grading);
   };
   app.ontoolresult = handleResult;

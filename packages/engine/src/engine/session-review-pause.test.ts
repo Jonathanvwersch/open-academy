@@ -260,10 +260,25 @@ it('targets a queued prerequisite in an older requested session while its origin
   ]);
   const session = await learner().session({ sessionId: older.id });
   expect(session.body).toMatchObject({ current: { activityId: original.id } });
+  const answer = (expectedAttempt: number) =>
+    learner().exerciseAttempt({
+      body: {
+        sessionId: older.id,
+        activityId: prerequisite.id,
+        exerciseId: prerequisite.exerciseIds[0],
+        mode: 'review',
+        dontRemember: true,
+        expectedAttempt,
+      },
+    });
+  expect((await answer(1)).status).toBe(409);
   const result = await learner().createSession({
     body: { requestedReviews: true, reviewTopicId: 'derivatives' },
   });
   expect(result.body).toMatchObject({ id: older.id, reviewActivityId: prerequisite.id });
+  expect((await answer(2)).status).toBe(409);
+  expect(await answer(1)).toMatchObject({ status: 200, body: { attemptNo: 1 } });
+  expect((await answer(1)).status).toBe(409);
 });
 
 it('keeps automatic reviews within the daily budget and allows an explicit longer review', async () => {
@@ -359,4 +374,73 @@ it('ends a session using the sitting committed while waiting for the learner loc
   expect(await store.listSessions(userId, { ids: [session.id] })).toMatchObject([
     { status: 'completed', activeSeconds: 45 },
   ]);
+});
+
+it('only the explicitly selected queued topic can be answered alongside the active review', async () => {
+  const { learner, store, userId, session } = await fixture();
+  const [queued] = await store.insertActivities(userId, session.id, [
+    activityRow(2, {
+      kind: 'review',
+      conceptId: 'derivatives',
+      exerciseIds: ['derivatives-fixture-pool-conceptual-1'],
+      status: 'planned',
+    }),
+  ]);
+  const select = (reviewTopicId: string) =>
+    learner().createSession({ body: { requestedReviews: true, reviewTopicId } });
+  const answer = () =>
+    learner().exerciseAttempt({
+      body: {
+        sessionId: session.id,
+        activityId: queued.id,
+        exerciseId: queued.exerciseIds[0],
+        mode: 'review',
+        expectedAttempt: 1,
+        dontRemember: true,
+      },
+    });
+  expect(await select('derivatives')).toMatchObject({
+    status: 200,
+    body: { reviewActivityId: queued.id },
+  });
+  expect((await select('vectors')).status).toBe(200);
+  expect((await answer()).status).toBe(409);
+  await select('derivatives');
+  expect((await answer()).status).toBe(200);
+});
+
+it('accepts the presented review after the previously selected review is deferred', async () => {
+  const { learner, store, userId, session, review, lesson } = await fixture();
+  await store.patchActivities(userId, { ids: [lesson.id] }, { status: 'skipped' });
+  const [queued] = await store.insertActivities(userId, session.id, [
+    activityRow(2, {
+      kind: 'review',
+      conceptId: 'derivatives',
+      exerciseIds: ['derivatives-fixture-pool-conceptual-1', 'derivatives-fixture-pool-transfer-1'],
+      status: 'planned',
+    }),
+  ]);
+  const select = (reviewTopicId: string) =>
+    learner().createSession({ body: { requestedReviews: true, reviewTopicId } });
+  const answer = (exerciseId: string) =>
+    learner().exerciseAttempt({
+      body: {
+        sessionId: session.id,
+        activityId: queued.id,
+        exerciseId,
+        mode: 'review',
+        expectedAttempt: 1,
+        dontRemember: true,
+      },
+    });
+  expect((await select('derivatives')).body).toMatchObject({ reviewActivityId: queued.id });
+  expect((await answer(queued.exerciseIds[0])).status).toBe(200);
+  expect((await select('vectors')).body).toMatchObject({ reviewActivityId: review.id });
+  await learner().updateTutoringMemory({ body: { action: 'pause_reviews', until: 'tonight' } });
+  const state = await learner().session({ sessionId: session.id });
+  expect(state.body).toMatchObject({
+    current: { activityId: queued.id, deferredReviewId: review.id },
+  });
+  expect((await answer(queued.exerciseIds[0])).status).toBe(409);
+  expect((await answer(queued.exerciseIds[1])).status).toBe(200);
 });

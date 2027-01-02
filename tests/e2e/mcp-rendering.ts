@@ -276,7 +276,7 @@ export function renderingTests() {
         await expect(card).toHaveCSS('color', text);
         await expect(frame.locator('header')).toHaveCSS('color', muted);
         if (widget === 'review') {
-          await expect(frame.locator('header span').first()).toHaveText('Review: Addition');
+          await expect(frame.locator('header span').first()).toHaveText('Review · Addition');
         }
         const submit = button(widget === 'progress' ? 'Continue studying' : 'Submit');
         await expect(submit).toHaveCSS('background-color', primary);

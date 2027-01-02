@@ -214,21 +214,21 @@ async function submitExercise(
 ): Promise<EngineResult> {
   const result = await learner.exerciseAttempt({ body: { ...question, ...input } });
   const { sessionId, activityId } = question;
-  if (!sessionId) return result;
+  if (!sessionId && question.mode !== 'review') return result;
   const feedback = result.body as AttemptResponse;
   const resume = { sessionId, next: 'get_next_activity', arguments: { sessionId }, upNext: null };
-  if (result.status === 409)
+  if (result.status === 409 || (question.mode === 'review' && result.status === 404))
     return {
       ...result,
       body: {
         ...feedback,
-        ...resume,
+        ...(sessionId ? resume : { next: 'get_next_activity' }),
         staleTarget: true,
         guidance:
           'Discard the cached question and resume this session. Never apply the submitted answer to a different question.',
       },
     };
-  if (result.status >= 400 || !feedback.attemptId) return result;
+  if (!sessionId || result.status >= 400 || !feedback.attemptId) return result;
   // The attempt has committed. A failure to read the continuation must still return its receipt.
   const next = await sessionTurn(learner, sessionId, { afterAnswerActivityId: activityId }).catch(
     () => undefined,
@@ -240,6 +240,7 @@ async function submitExercise(
       // A continuation supplies its own title, while reviewTitle stays with the receipt.
       ...(feedback.reviewTitle ? { title: feedback.reviewTitle } : {}),
       saved: true,
+      ...(question.mode === 'review' ? { answeredTarget: question } : {}),
       ...('dontRemember' in input ? { dontRemember: true } : {}),
       upNext: null,
       ...(next && next.status < 400 ? (next.body as Record<string, unknown>) : resume),

@@ -190,3 +190,47 @@ test('multistep parts record Good and Again from their first answers', async () 
     })),
   );
 });
+
+for (const withSession of [true, false]) {
+  test(`review guard checks the activity and exercise before grading with session ID ${withSession}`, async () => {
+    const index = await content;
+    const exercise = index.exercisesById.get('sl-check-target');
+    if (!exercise) throw new Error('Missing review fixture');
+    const store = memoryStore();
+    const session = await store.insertSession(userId, sessionRow(now));
+    const [current, later] = await store.insertActivities(userId, session.id, [
+      activityRow(0, {
+        kind: 'review',
+        status: 'in_progress',
+        exerciseIds: ['prior', exercise.id],
+        progress: { completedExerciseIds: ['prior'] },
+      }),
+      activityRow(1, { kind: 'review', status: 'planned', exerciseIds: [exercise.id] }),
+    ]);
+    const prepare = (activityId: string, id: string) =>
+      prepareExerciseAttempt(
+        store,
+        userId,
+        index,
+        { ...exercise, id },
+        {
+          activityId,
+          sessionId: withSession ? session.id : undefined,
+          mode: 'review',
+          answer: 'answer',
+        },
+        async () => ({ ...session, activities: [current, later] }),
+      );
+    for (const attempt of [
+      await prepare(current.id, 'prior'),
+      await prepare(later.id, exercise.id),
+    ]) {
+      expect(attempt).toMatchObject({
+        kind: 'conflict',
+        body: { error: expect.stringContaining('Refresh the activity') },
+      });
+    }
+    expect(await prepare(current.id, exercise.id)).toMatchObject({ kind: 'ready', attemptNo: 1 });
+    expect(await store.listAttempts(userId, {})).toEqual([]);
+  });
+}

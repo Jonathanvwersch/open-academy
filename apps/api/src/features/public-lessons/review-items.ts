@@ -448,6 +448,7 @@ export function learnerReviewItems(
           explanation: item.explanation ?? undefined,
           graded_by: 'exact',
           attemptId,
+          answeredTarget: target,
           attemptNo: next.reps,
           hintsUsed: 0,
           retryAllowed: false,

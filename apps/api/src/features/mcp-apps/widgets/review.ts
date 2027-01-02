@@ -3,6 +3,8 @@ import { hostError, toolError } from './answer-error.js';
 import {
   action,
   answerForm,
+  awaitTutor,
+  cancelPending,
   card,
   listen,
   options,
@@ -17,10 +19,21 @@ import {
   classify,
   gradedReview,
   type Review,
+  review,
   reviewDisplay,
   reviewFeedback,
 } from './review-data.js';
-import { checkReview, clearPreview, preview, remember, saved } from './review-progress.js';
+import {
+  advanced,
+  announce,
+  checkReview,
+  newerCopy,
+  type Question,
+  remember,
+  sameQuestion,
+  saved,
+  storageKey,
+} from './review-progress.js';
 import { app } from './shell.js';
 
 const reviewComplete = '✓ Review complete';
@@ -59,6 +72,7 @@ function chat(label: string, message: string, fallback?: 'saved' | 'complete') {
 
 type Grade = NonNullable<ReturnType<typeof gradedReview>>;
 let current: Review | undefined;
+let pinned: Question | undefined;
 let lapse = false;
 const answered = new Set<string>();
 
@@ -70,7 +84,7 @@ function gradeKey(grade: Grade) {
 }
 
 function reviewHeader(topic?: string | null) {
-  return topic?.trim() ? `Review: ${topic.trim()}` : 'Review';
+  return topic?.trim() ? `Review · ${topic.trim()}` : 'Review';
 }
 
 function title(turn: Review, inChat = false) {
@@ -133,6 +147,7 @@ function reveal(result: Result) {
     return;
   }
   if (data?.status === 'self_check_required') {
+    if (current?.stage === 'question') return awaitTutor(current.target);
     current = undefined;
     card.replaceChildren();
     status.textContent = ui.gradingExplanation;
@@ -150,7 +165,7 @@ function reveal(result: Result) {
 
 function renderGrade(grade: Grade, turn?: Review, forgot = false) {
   status.textContent = '';
-  if (turn) remember(turn, grade.nextReview);
+  if (turn?.stage === 'question') remember(turn.target);
   answered.add(gradeKey(grade));
   current = undefined;
   const { outcome, explanation } = reviewDisplay(grade, forgot);
@@ -175,6 +190,21 @@ function finish(grade: Grade, turn?: Review) {
   return chat('Finish', ui.resume, grade.saved ? 'saved' : undefined);
 }
 
+function continuation(grade: Grade, turn?: Review) {
+  const next = grade.nextReview;
+  if (!next) return finish(grade, turn);
+  if (turn?.stage !== 'question')
+    return action(grade.retryAllowed ? 'Try again' : 'Next question', () => front(next));
+  if (
+    grade.retryAllowed &&
+    next.stage === 'question' &&
+    sameQuestion(turn, next) &&
+    advanced(turn, next)
+  )
+    return action('Try again', () => restore(next));
+  return chat('Next question', 'Show my current review question.');
+}
+
 function receipt(grade: Grade, turn?: Review, forgot = false) {
   renderGrade(grade, turn, forgot);
   const next = grade.nextReview;
@@ -185,11 +215,7 @@ function receipt(grade: Grade, turn?: Review, forgot = false) {
     return front(next, previous);
   }
   const footer = element('footer');
-  footer.append(
-    next
-      ? action(grade.retryAllowed ? 'Try again' : 'Next question', () => front(next))
-      : finish(grade, turn),
-  );
+  footer.append(continuation(grade, turn));
   if (turn) {
     const discuss = chat(
       'Discuss in chat',
@@ -201,39 +227,40 @@ function receipt(grade: Grade, turn?: Review, forgot = false) {
   card.append(footer);
 }
 
-function restore(turn: Review, grade?: Grade, continuing = false) {
-  if (turn.stage !== 'question') return grade ? receipt(grade) : front(turn);
-  const progress = saved(turn, continuing);
-  const cached = preview(turn, progress);
-  if (cached) front(cached);
-  else card.replaceChildren();
-  // request locks the preview until the host confirms the active question.
+function closed(turn: Question, message: string) {
+  // A sibling receipt can arrive before this frame's answer RPC returns.
+  cancelPending();
   current = undefined;
+  card.replaceChildren(element('header', reviewHeader(turn.title)), element('span', message));
+  if (message !== reviewComplete) card.append(currentQuestion(turn));
+}
+
+window.addEventListener('storage', (event) => {
+  if (current?.stage !== 'question') return;
+  const key = storageKey(current.target);
+  if (event.key === key && saved(current.target)) closed(current, answerSaved);
+  else if (newerCopy(event, key)) closed(current, 'Continued below');
+});
+
+function restore(turn: Review, grade?: Grade) {
+  if (turn.stage !== 'question') return grade ? receipt(grade) : front(turn);
+  pinned = turn;
+  current = turn;
+  announce(turn.target);
+  card.replaceChildren();
   void request(
-    cached ? '' : ui.loadingReview,
-    () => checkReview(turn, progress),
-    (live) => {
-      if ('turn' in live) {
-        if (cached && JSON.stringify(cached) === JSON.stringify(live.turn)) {
-          current = cached;
-          return;
-        }
-        if (grade && JSON.stringify(turn.target) === JSON.stringify(live.turn.target)) {
-          return receipt({ ...grade, nextReview: live.turn });
-        }
-        return front(live.turn);
-      }
-      if (grade && !live.complete) {
+    ui.loadingReview,
+    () => checkReview(turn),
+    (state) => {
+      if (state === 'complete') return closed(turn, reviewComplete);
+      if (saved(turn.target)) {
+        if (!grade) return closed(turn, answerSaved);
         renderGrade(grade);
-        card.append(currentQuestion(turn));
+        card.append(element('span', answerSaved), currentQuestion(turn));
         return;
       }
-      status.textContent = '';
-      card.replaceChildren(element('header', reviewHeader(live.title)));
-      if (live.complete) {
-        clearPreview(turn, progress);
-        card.append(element('span', reviewComplete));
-      } else card.append(element('span', answerSaved), currentQuestion(turn));
+      if (state === 'continued') return closed(turn, 'Continued below');
+      return grade ? receipt(grade) : front(turn);
     },
     ui.unavailableReview,
   );
@@ -255,17 +282,14 @@ listen(
         return;
       }
       const grade = gradedReview(data);
+      if (pinned) {
+        if (grade && current && (pending || grading || grade.answeredTarget)) return reveal(result);
+        return closed(pinned, 'Continued below');
+      }
       if (grade) {
+        if (grade.answeredTarget) remember(grade.answeredTarget);
         if (current && pending) return reveal(result);
-        const turn = current;
-        const explanation =
-          grading &&
-          turn?.stage === 'question' &&
-          (!grade.nextReview ||
-            (grade.nextReview.stage === 'question' &&
-              grade.nextReview.sessionId === turn.sessionId));
-        if (explanation) remember(turn, grade.nextReview);
-        return grade.nextReview ? restore(grade.nextReview, grade, explanation) : receipt(grade);
+        return grade.nextReview ? restore(grade.nextReview, grade) : receipt(grade);
       }
       const activity = classify(data);
       if (activity.type === 'review') return restore(activity.turn);
@@ -286,11 +310,35 @@ listen(
     }
   },
   ui.unavailableReview,
-  (result, busy) => {
+  (result, busy, grading) => {
     const data = payload(result);
     if (data?.reviewStatus !== undefined) return true;
-    if (result.isError) return false;
     const grade = gradedReview(data);
+    if (pinned) {
+      // A chat handoff can be busy after the answer has already been saved.
+      if (!current) return true;
+      if (data?.staleTarget === true || data?.status === 'self_check_required') return false;
+      if (result.isError) return !grading;
+      const incoming = review.safeParse(data).data;
+      if (incoming && storageKey(incoming.target) === storageKey(pinned.target)) {
+        // Recheck a mounted replay without replacing the form or losing a draft.
+        const turn = pinned;
+        if (current === turn && !busy && !grading) {
+          void checkReview(turn).then((state) => {
+            if (current === turn && state !== 'unknown')
+              closed(turn, state === 'complete' ? reviewComplete : 'Continued below');
+          });
+        }
+        return true;
+      }
+      if (grade?.answeredTarget)
+        return storageKey(grade.answeredTarget) !== storageKey(pinned.target);
+      if (incoming && incoming.sessionId !== pinned.sessionId) return true;
+      if (grade && answered.has(gradeKey(grade))) return true;
+      if (grade && current && (busy || grading)) return false;
+      return !incoming || !advanced(pinned, incoming);
+    }
+    if (result.isError) return false;
     if (grade) {
       if (answered.has(gradeKey(grade))) return true;
       // Lesson notifications have no submitted problem ID. Only the direct RPC

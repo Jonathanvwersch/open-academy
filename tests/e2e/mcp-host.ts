@@ -26,16 +26,18 @@ export async function mount(
   data: unknown,
   host: Host = {},
 ) {
-  if (host.storage) {
+  if (host.storage && page.url() !== 'https://widget.test/') {
     await page.route('https://widget.test/', (route) =>
       route.fulfill({ contentType: 'text/html', body: '<body></body>' }),
     );
     await page.goto('https://widget.test/');
   }
   const html = readFileSync(`apps/api/src/features/mcp-apps/generated/${widget}.html`, 'utf8');
+  const index = await page.locator('iframe').count();
   const bridge = await page.evaluateHandle(
-    ({ html, host, initial }) => {
+    ({ html, host, initial, index }) => {
       const frame = document.createElement('iframe');
+      frame.id = `widget-${index}`;
       frame.sandbox.add('allow-scripts');
       if (host.storage) frame.sandbox.add('allow-same-origin');
       frame.width = '600';
@@ -64,7 +66,7 @@ export async function mount(
       function send(body: object) {
         frame.contentWindow?.postMessage({ jsonrpc: '2.0', ...body }, '*');
       }
-      function notify(params: typeof initial) {
+      function notify(params: typeof initial & { isError?: boolean }) {
         latest = params.structuredContent.data;
         send({ method: 'ui/notifications/tool-result', params });
       }
@@ -123,14 +125,24 @@ export async function mount(
       }
       return { calls, checks, notify, release, setTheme, remount };
     },
-    { html, host, initial: result(data) },
+    { html, host, initial: result(data), index },
   );
-  const frame = page.frameLocator('iframe');
+  const frame = page.frameLocator(`#widget-${index}`);
   return {
     frame,
     button: (name: string) => frame.getByRole('button', { name, exact: true }),
     status: frame.getByRole('status'),
     notify: (data: unknown) => bridge.evaluate((host, params) => host.notify(params), result(data)),
+    notifyError: (error: string) =>
+      bridge.evaluate(
+        (host, message) =>
+          host.notify({
+            isError: true,
+            content: [],
+            structuredContent: { data: { error: message } },
+          }),
+        error,
+      ),
     setTheme: (theme: 'light' | 'dark') =>
       bridge.evaluate((host, value) => host.setTheme(value), theme),
     remount: (tools?: Host['tools']) =>
