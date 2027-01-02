@@ -15,15 +15,6 @@ function horizontalOverflow(page: Page) {
   });
 }
 
-test.beforeEach(async ({ page }) => {
-  await page.route('https://api.github.com/repos/Jonathanvwersch/open-academy', async (route) => {
-    await route.fulfill({
-      headers: { 'access-control-allow-origin': '*' },
-      json: { stargazers_count: 1234 },
-    });
-  });
-});
-
 test('AI setup shows both options and uses one shared connection picker', async ({
   page,
   context,
@@ -131,9 +122,7 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
     'Your own courses and decks',
   ]);
   await expect(page.getByRole('heading', { name: 'To start, connect your AI' })).toBeVisible();
-  await expect(
-    page.getByRole('banner').getByRole('link', { name: 'Star on GitHub, 1,234 stars' }),
-  ).toHaveAttribute('href', 'https://github.com/Jonathanvwersch/open-academy');
+  await expect(page.getByRole('banner').getByRole('link', { name: /github/i })).toHaveCount(0);
   await expect(mainNav.getByRole('link', { name: 'About' })).toHaveCount(0);
   await expect(mainNav.getByRole('link', { name: 'Courses', exact: true })).toHaveCount(0);
   await screenshot(page, {
@@ -172,16 +161,10 @@ test('signed-out visitors can find AI Academy from the Open Academy homepage', a
 test('signed-out visitors can navigate to the public courses and how it works pages', async ({
   page,
 }) => {
-  await page.route('https://api.github.com/repos/Jonathanvwersch/open-academy', async (route) => {
-    await route.fulfill({ status: 403, headers: { 'access-control-allow-origin': '*' } });
-  });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/');
 
   const mainNav = page.getByRole('navigation', { name: 'Main' });
-  await expect(
-    page.getByRole('banner').getByRole('link', { name: 'Star on GitHub', exact: true }),
-  ).toBeVisible();
   await expect(mainNav.getByRole('link', { name: 'Courses', exact: true })).toHaveCount(0);
   await expect(mainNav.getByRole('link', { name: 'About' })).toHaveCount(0);
   await page.goto('/catalog');
@@ -435,9 +418,7 @@ test('public pages fit mobile viewports and expose their links through the menu'
       await expect(mainNav.getByRole('link', { name: 'Courses and flashcards' })).toBeVisible();
       await expect(mainNav.getByRole('link').first()).toHaveText('Connect your AI');
       await expect(mainNav.getByRole('link', { name: 'About' })).toHaveCount(0);
-      await expect(
-        mainNav.getByRole('link', { name: 'Star on GitHub, 1,234 stars' }),
-      ).toBeVisible();
+      await expect(menu.getByRole('link', { name: /github/i })).toHaveCount(0);
       await expect(mainNav.getByRole('link', { name: 'Sign in' })).toHaveAttribute(
         'href',
         '/login',
