@@ -288,6 +288,8 @@ test('a passed published quiz continues the selected course over an unfinished M
     content: await content,
     demo: { ttlHours: 24 },
     tutorProvider: null,
+    // Saturday’s longer plan can promote an optional paper before the next lesson.
+    authClock: () => new Date('2027-01-04T12:00:00Z'),
   });
   const learner = await connect(app);
   const client = await learner.open();
