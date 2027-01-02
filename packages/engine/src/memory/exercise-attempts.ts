@@ -63,8 +63,8 @@ export async function prepareExerciseAttempt(
     );
     // A scheduled review may be opened alongside a lesson. A later review
     // preview cannot supersede the current review before its answer commits.
-    const quizFollowUp = (session?.plan as { quizFollowUp?: string } | undefined)?.quizFollowUp;
-    const reviews = quizFollowUp
+    const plan = session?.plan as { quizFollowUp?: string; selectedReviewId?: string } | undefined;
+    const reviews = plan?.quizFollowUp
       ? session?.activities
       : session?.activities.filter((row) => row.kind === 'review' || row.kind === 'multistep');
     const currentReview =
@@ -76,7 +76,9 @@ export async function prepareExerciseAttempt(
       session.status !== 'active' ||
       (activity?.status !== 'planned' && activity?.status !== 'in_progress') ||
       currentId !== exercise.id ||
-      (input.mode === 'review' && currentReview?.id !== input.activityId)
+      (input.mode === 'review' &&
+        currentReview?.id !== input.activityId &&
+        (plan?.quizFollowUp || plan?.selectedReviewId !== input.activityId))
     ) {
       return {
         kind: 'conflict' as const,

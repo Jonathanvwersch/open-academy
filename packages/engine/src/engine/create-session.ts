@@ -232,6 +232,12 @@ async function createSessionRequest(
       initialProgress: (activity, lesson) => initialLearnProgress(store, userId, activity, lesson),
     },
   );
+  if (
+    outcome.kind === 'created' &&
+    'reviewActivityId' in outcome.session &&
+    outcome.session.reviewActivityId
+  )
+    await selectReview(request, outcome.session.id, outcome.session.reviewActivityId);
   if (outcome.kind === 'empty') return respond({ empty: true });
   if (useSelection && outcome.kind === 'created')
     await store.patchSettings(userId, { prefs: remainingPrefs });
@@ -260,5 +266,23 @@ async function existingReview(request: EngineRequest, selectedId?: string, topic
     openReviews.find((row) => row.lastAttempt) ??
     openReviews.find((row) => row.id === session.current.activityId) ??
     openReviews[0];
-  if (review) return respond({ id: sessionId, reviewActivityId: review.id });
+  if (review) {
+    await selectReview(request, sessionId, review.id);
+    return respond({ id: sessionId, reviewActivityId: review.id });
+  }
+}
+
+// Both resume paths can explicitly open a queued topic alongside the active
+// review. Record the server's choice under the learner lock, never a client flag.
+async function selectReview(request: EngineRequest, sessionId: string, activityId: string) {
+  const { store, userId } = request;
+  const session = await store.lockSession(userId, sessionId);
+  if (session?.status !== 'active') return;
+  const plan = session.plan as { selectedReviewId?: string };
+  if (plan?.selectedReviewId === activityId) return;
+  await store.patchSessions(
+    userId,
+    { ids: [sessionId] },
+    { plan: { ...plan, selectedReviewId: activityId } },
+  );
 }

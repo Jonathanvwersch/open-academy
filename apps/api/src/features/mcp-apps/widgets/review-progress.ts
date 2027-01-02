@@ -21,12 +21,34 @@ const stores = ['sessionStorage', 'localStorage'] as const;
 // Only sibling frames in this tab receive the event. Never leave an open
 // marker behind that could retire an unanswered card on a later remount.
 export const opened = 'academy.open-review';
+const counter = 'academy.review-open-order';
+let order = 0;
+
 export function announce(target: Target) {
   try {
-    sessionStorage.setItem(opened, storageKey(target));
+    // Same-tab frames share this sequence even when event delivery is delayed.
+    const previous = Number(sessionStorage.getItem(counter));
+    order = Number.isSafeInteger(previous) && previous > 0 ? previous + 1 : 1;
+    sessionStorage.setItem(counter, String(order));
+    sessionStorage.setItem(opened, JSON.stringify({ key: storageKey(target), order }));
     sessionStorage.removeItem(opened);
   } catch {
     // Opaque frames can still check the original target with the host.
+  }
+}
+
+export function newerCopy(event: StorageEvent, key: string) {
+  if (event.key !== opened || !event.newValue || !order) return false;
+  try {
+    const other = JSON.parse(event.newValue);
+    return (
+      event.storageArea === sessionStorage &&
+      other?.key === key &&
+      Number.isSafeInteger(other.order) &&
+      other.order > order
+    );
+  } catch {
+    return false;
   }
 }
 

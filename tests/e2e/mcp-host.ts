@@ -66,7 +66,7 @@ export async function mount(
       function send(body: object) {
         frame.contentWindow?.postMessage({ jsonrpc: '2.0', ...body }, '*');
       }
-      function notify(params: typeof initial) {
+      function notify(params: typeof initial & { isError?: boolean }) {
         latest = params.structuredContent.data;
         send({ method: 'ui/notifications/tool-result', params });
       }
@@ -133,6 +133,16 @@ export async function mount(
     button: (name: string) => frame.getByRole('button', { name, exact: true }),
     status: frame.getByRole('status'),
     notify: (data: unknown) => bridge.evaluate((host, params) => host.notify(params), result(data)),
+    notifyError: (error: string) =>
+      bridge.evaluate(
+        (host, message) =>
+          host.notify({
+            isError: true,
+            content: [],
+            structuredContent: { data: { error: message } },
+          }),
+        error,
+      ),
     setTheme: (theme: 'light' | 'dark') =>
       bridge.evaluate((host, value) => host.setTheme(value), theme),
     remount: (tools?: Host['tools']) =>

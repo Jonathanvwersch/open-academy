@@ -3,6 +3,7 @@ import { hostError, toolError } from './answer-error.js';
 import {
   action,
   answerForm,
+  awaitTutor,
   cancelPending,
   card,
   listen,
@@ -26,7 +27,7 @@ import {
   advanced,
   announce,
   checkReview,
-  opened,
+  newerCopy,
   type Question,
   remember,
   sameQuestion,
@@ -146,6 +147,7 @@ function reveal(result: Result) {
     return;
   }
   if (data?.status === 'self_check_required') {
+    if (current?.stage === 'question') return awaitTutor(current.target);
     current = undefined;
     card.replaceChildren();
     status.textContent = ui.gradingExplanation;
@@ -237,7 +239,7 @@ window.addEventListener('storage', (event) => {
   if (current?.stage !== 'question') return;
   const key = storageKey(current.target);
   if (event.key === key && saved(current.target)) closed(current, answerSaved);
-  else if (event.key === opened && event.newValue === key) closed(current, 'Continued below');
+  else if (newerCopy(event, key)) closed(current, 'Continued below');
 });
 
 function restore(turn: Review, grade?: Grade) {
@@ -313,8 +315,10 @@ listen(
     if (data?.reviewStatus !== undefined) return true;
     const grade = gradedReview(data);
     if (pinned) {
+      // A chat handoff can be busy after the answer has already been saved.
+      if (!current) return true;
       if (data?.staleTarget === true || data?.status === 'self_check_required') return false;
-      if (result.isError || (!current && !busy)) return true;
+      if (result.isError) return !grading;
       const incoming = review.safeParse(data).data;
       if (incoming && storageKey(incoming.target) === storageKey(pinned.target)) {
         // Recheck a mounted replay without replacing the form or losing a draft.

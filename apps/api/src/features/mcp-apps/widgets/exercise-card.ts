@@ -220,6 +220,12 @@ export function sendAnswer(
   );
 }
 
+export function awaitTutor(target: Record<string, unknown>) {
+  gradingTarget = target;
+  lock(true);
+  status.textContent = ui.gradingExplanation;
+}
+
 export function cancelPending() {
   gradingTarget = undefined;
   version++;

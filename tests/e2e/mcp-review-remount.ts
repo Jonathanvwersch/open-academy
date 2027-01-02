@@ -68,7 +68,9 @@ export function reviewRemountTests() {
       await expect(button('Next question')).toBeVisible();
       const stored = await frame.locator('body').evaluate(() => {
         try {
-          return Object.entries(sessionStorage);
+          return Object.entries(sessionStorage).filter(
+            ([key]) => key !== 'academy.review-open-order',
+          );
         } catch {
           return null;
         }

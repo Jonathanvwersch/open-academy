@@ -17,6 +17,88 @@ const fifth = turn(5, 'pd-recall-eigen-distinguish');
 const receipt = { ...grade, ...fifth, saved: true, answeredTarget: fourth.target };
 
 export function pinningTests() {
+  test('concurrent restores ignore the delayed announcement from the older copy', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      window.addEventListener('storage', (event) => {
+        if (event.key === 'academy.open-review' && event.newValue && !document.body.dataset.first)
+          document.body.dataset.first = event.newValue;
+      });
+    });
+    const host = {
+      storage: true,
+      checks: [{ hold: true, result: result({ reviewStatus: fourth }) }],
+    };
+    const old = await mount(page, 'review', fourth, host);
+    await expect.poll(old.checks).toHaveLength(1);
+    const first = await page.locator('body').getAttribute('data-first');
+    expect(first).toBeTruthy();
+    const latest = await mount(page, 'review', fourth, host);
+    await expect.poll(latest.checks).toHaveLength(1);
+    await latest.frame.locator('body').evaluate((_, newValue) => {
+      window.dispatchEvent(
+        new StorageEvent('storage', {
+          key: 'academy.open-review',
+          newValue,
+          storageArea: sessionStorage,
+        }),
+      );
+    }, first);
+    await latest.release();
+    await old.release();
+    await expect(old.frame.getByText('Continued below')).toBeVisible();
+    await expect(latest.button('Submit')).toBeEnabled();
+  });
+
+  for (const fails of [true, false]) {
+    test(
+      fails
+        ? 'tutor grading failure unlocks the original draft'
+        : 'tutor self check keeps the pinned grade and feedback',
+      async ({ page }) => {
+        const turn = {
+          ...fourth,
+          question: { id: fourth.question.id, type: 'explain', prompt: 'Explain the gradient.' },
+        };
+        const { frame, button, status, notify, notifyError } = await mount(page, 'review', turn);
+        const draft = frame.getByRole('textbox');
+        await draft.fill('My explanation');
+        await button('Submit').click();
+        await expect(status).toHaveText('Sent to tutor for grading');
+        if (fails) {
+          await notifyError('Grading failed. Try again.');
+          await expect(status).toHaveText('Grading failed. Try again.');
+          await expect(draft).toBeEditable();
+          await expect(draft).toHaveValue('My explanation');
+          await expect(button('Submit')).toBeEnabled();
+          return;
+        }
+        await notify({ status: 'self_check_required' });
+        await expect(status).toHaveText('Grading your explanation in chat…');
+        await notify(receipt);
+        await expect(frame.getByText(grade.solution)).toBeVisible();
+        await expect(frame.getByText(fifth.question.prompt)).toHaveCount(0);
+        await expect(button('Submit')).toHaveCount(0);
+      },
+    );
+  }
+
+  test('pending Next question handoff retains the saved feedback', async ({ page }) => {
+    const { frame, button, calls, notify, release } = await mount(page, 'review', fourth, {
+      replies: [{ result: result(receipt) }],
+      messages: [{ hold: true, result: {} }],
+    });
+    await frame.getByRole('button', { name: /Five/ }).click();
+    await button('Submit').click();
+    await button('Next question').click();
+    await expect.poll(calls).toHaveLength(2);
+    await notify(fifth);
+    await release();
+    await expect(frame.getByText(grade.solution)).toBeVisible();
+    await expect(button('Submit')).toHaveCount(0);
+  });
+
   for (const trigger of ['remount', 'replay', 'notification', 'shared receipt'] as const) {
     test(`only Q5 accepts answers after Q4 with ${trigger}`, async ({ page }) => {
       const storage = trigger === 'shared receipt';
