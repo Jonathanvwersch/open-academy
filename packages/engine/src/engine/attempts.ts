@@ -12,11 +12,13 @@ import {
 import type { GradeResult } from '../lessons/grading/types.js';
 import { prepareExerciseAttempt, recordExerciseAttempt } from '../memory/exercise-attempts.js';
 import { answerPlacement, preparePlacementAnswer } from '../placement/diagnostic-commands.js';
+import { isScheduledReview, loadDeferredSessionReviews } from '../tutor/review-preferences.js';
 import { type EngineGradeResult, type EngineRequest, type EngineResult, respond } from './types.js';
 
 export async function exerciseAttempt(
   request: EngineRequest,
   input: unknown,
+  allowOpenableReview = false,
 ): Promise<EngineResult> {
   const body = z
     .object({
@@ -52,7 +54,23 @@ export async function exerciseAttempt(
       context.content,
       exercise,
       submission,
-      (id) => context.repo.session(id),
+      async (id) => {
+        const session = await context.repo.session(id);
+        if (!session || submission.mode !== 'review' || allowOpenableReview) return session;
+        const reviews = session.activities.filter(isScheduledReview);
+        const attempts = await context.repo.attemptedExerciseIdsByActivity(
+          reviews.map((row) => row.id),
+        );
+        const { deferred } = await loadDeferredSessionReviews(session, reviews, attempts, {
+          store: context.store,
+          settings: () => context.repo.settings(),
+          userId: context.userId,
+          now: context.now(),
+          timeZone: context.timeZone,
+        });
+        return { ...session, deferredReviews: deferred };
+      },
+      allowOpenableReview,
     );
     if (attempt.kind !== 'ready') {
       return respond(

@@ -17,6 +17,32 @@ const fifth = turn(5, 'pd-recall-eigen-distinguish');
 const receipt = { ...grade, ...fifth, saved: true, answeredTarget: fourth.target };
 
 export function pinningTests() {
+  test('chat fallback unlocks the draft on tutor failure and ignores idle errors', async ({
+    page,
+  }) => {
+    const turn = {
+      ...fourth,
+      question: { id: fourth.question.id, type: 'text', prompt: 'Name the gradient.' },
+    };
+    const { frame, button, status, notifyError, calls } = await mount(page, 'review', turn, {
+      tools: false,
+    });
+    const draft = frame.getByRole('textbox');
+    await draft.fill('My answer');
+    await button('Submit').click();
+    await expect(status).toContainText('sent to chat');
+    await expect(draft).toBeDisabled();
+    await notifyError('The tutor could not save your answer.');
+    await expect(status).toHaveText('The tutor could not save your answer.');
+    await expect(draft).toBeEditable();
+    await expect(draft).toHaveValue('My answer');
+    await notifyError('Unrelated host error');
+    await draft.fill('Revised answer');
+    await expect(status).toHaveText('The tutor could not save your answer.');
+    await button('Submit').click();
+    await expect.poll(calls).toHaveLength(2);
+  });
+
   test('concurrent restores ignore the delayed announcement from the older copy', async ({
     page,
   }) => {

@@ -12,6 +12,7 @@ import type { Attempt } from '../store/core-store.js';
 import type { FlowStore } from '../store/flow-store.js';
 import type { PlacementReviewStore } from '../store/placement-review-store.js';
 import type { Activity, Session as StoredSession } from '../store/session-store.js';
+import { isScheduledReview } from '../tutor/review-preferences.js';
 import { hintsSincePreviousAttempt } from './hint-evidence.js';
 import { calculateCredit } from './mastery.js';
 import { applyMastery } from './mastery-service.js';
@@ -32,7 +33,10 @@ export type ExerciseSubmission = {
   durationMs?: number;
 };
 
-type Session = Pick<StoredSession, 'id' | 'status' | 'plan'> & { activities: Activity[] };
+type Session = Pick<StoredSession, 'id' | 'status' | 'plan'> & {
+  activities: Activity[];
+  deferredReviews?: ReadonlySet<string>;
+};
 type LoadSession = (id: string) => Promise<Session | undefined>;
 
 export async function prepareExerciseAttempt(
@@ -42,6 +46,7 @@ export async function prepareExerciseAttempt(
   exercise: IndexedExercise,
   input: ExerciseSubmission,
   loadSession: LoadSession,
+  allowOpenableReview = false,
 ) {
   const [activityRow] = input.activityId
     ? await store.listActivities(userId, { ids: [input.activityId] })
@@ -66,7 +71,9 @@ export async function prepareExerciseAttempt(
     const plan = session?.plan as { quizFollowUp?: string; selectedReviewId?: string } | undefined;
     const reviews = plan?.quizFollowUp
       ? session?.activities
-      : session?.activities.filter((row) => row.kind === 'review' || row.kind === 'multistep');
+      : session?.activities.filter(
+          (row) => isScheduledReview(row) && !session.deferredReviews?.has(row.id),
+        );
     const currentReview =
       reviews?.find((row) => row.status === 'in_progress') ??
       reviews?.find((row) => row.status === 'planned');
@@ -78,7 +85,9 @@ export async function prepareExerciseAttempt(
       currentId !== exercise.id ||
       (input.mode === 'review' &&
         currentReview?.id !== input.activityId &&
-        (plan?.quizFollowUp || plan?.selectedReviewId !== input.activityId))
+        // Browser links can open queued rows. MCP must use the current or explicitly
+        // selected review. Neither path may submit a quiz follow-up preview.
+        (plan?.quizFollowUp || (!allowOpenableReview && plan?.selectedReviewId !== activity.id)))
     ) {
       return {
         kind: 'conflict' as const,

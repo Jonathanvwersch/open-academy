@@ -408,3 +408,39 @@ it('only the explicitly selected queued topic can be answered alongside the acti
   await select('derivatives');
   expect((await answer()).status).toBe(200);
 });
+
+it('accepts the presented review after the previously selected review is deferred', async () => {
+  const { learner, store, userId, session, review, lesson } = await fixture();
+  await store.patchActivities(userId, { ids: [lesson.id] }, { status: 'skipped' });
+  const [queued] = await store.insertActivities(userId, session.id, [
+    activityRow(2, {
+      kind: 'review',
+      conceptId: 'derivatives',
+      exerciseIds: ['derivatives-fixture-pool-conceptual-1', 'derivatives-fixture-pool-transfer-1'],
+      status: 'planned',
+    }),
+  ]);
+  const select = (reviewTopicId: string) =>
+    learner().createSession({ body: { requestedReviews: true, reviewTopicId } });
+  const answer = (exerciseId: string) =>
+    learner().exerciseAttempt({
+      body: {
+        sessionId: session.id,
+        activityId: queued.id,
+        exerciseId,
+        mode: 'review',
+        expectedAttempt: 1,
+        dontRemember: true,
+      },
+    });
+  expect((await select('derivatives')).body).toMatchObject({ reviewActivityId: queued.id });
+  expect((await answer(queued.exerciseIds[0])).status).toBe(200);
+  expect((await select('vectors')).body).toMatchObject({ reviewActivityId: review.id });
+  await learner().updateTutoringMemory({ body: { action: 'pause_reviews', until: 'tonight' } });
+  const state = await learner().session({ sessionId: session.id });
+  expect(state.body).toMatchObject({
+    current: { activityId: queued.id, deferredReviewId: review.id },
+  });
+  expect((await answer(queued.exerciseIds[0])).status).toBe(409);
+  expect((await answer(queued.exerciseIds[1])).status).toBe(200);
+});

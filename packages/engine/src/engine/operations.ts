@@ -322,7 +322,7 @@ export async function runEngineOperation(
     case 'submitLessonQuiz':
       return lessonOperation(request, operation.kind, operation.conceptId, operation.body);
     case 'exerciseAttempt':
-      return exerciseAttempt(request, operation.body);
+      return exerciseAttempt(request, operation.body, operation.allowOpenableReview);
     case 'startPlacement': {
       const body =
         operation.body && typeof operation.body === 'object'

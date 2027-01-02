@@ -210,7 +210,7 @@ export function sendAnswer(
         return;
       }
       if (response.sent) {
-        if (args.target.mode === 'review') lock(true);
+        if (args.target.mode === 'review') awaitTutor(args.target);
         else card.replaceChildren();
       }
       status.textContent = [response.message, response.sent ? ui.sent : ui.unsent, response.text]

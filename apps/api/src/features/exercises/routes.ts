@@ -41,6 +41,7 @@ export function registerExercisesRoutes(api: Hono<ApiEnv>, deps: ApiServices) {
       await deps
         .learner(context, { judgeExplanation: judgeExplanation(deps.tutor(context)) })
         .exerciseAttempt({
+          allowOpenableReview: true,
           body,
         }),
     );
