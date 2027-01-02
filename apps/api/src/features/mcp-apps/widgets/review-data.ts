@@ -10,6 +10,14 @@ const activity = z.object({
   questionNumber: z.int().positive().optional().catch(undefined),
   totalQuestions: z.int().positive().optional().catch(undefined),
 });
+const reviewTarget = z.strictObject({
+  kind: z.literal('exercise'),
+  mode: z.literal('review'),
+  sessionId: id,
+  activityId: id,
+  exerciseId: id,
+  expectedAttempt: z.int().positive(),
+});
 export const review = activity
   .extend({
     stage: z.literal('question'),
@@ -18,14 +26,7 @@ export const review = activity
     sessionId: id,
     activityId: id,
     question: exercise.extend({ id }),
-    target: z.strictObject({
-      kind: z.literal('exercise'),
-      mode: z.literal('review'),
-      sessionId: id,
-      activityId: id,
-      exerciseId: id,
-      expectedAttempt: z.int().positive(),
-    }),
+    target: reviewTarget,
   })
   .refine(
     ({ sessionId, activityId, target, question }) =>
@@ -69,6 +70,7 @@ export function classify(data: unknown) {
 
 const text = z.string().nullish().catch(undefined);
 const receipt = z.object({
+  answeredTarget: reviewTarget.optional().catch(undefined),
   outcome: z.enum(['correct', 'incorrect']).optional(),
   correct: z.number().optional().catch(undefined),
   assisted: z.boolean().optional().catch(undefined),

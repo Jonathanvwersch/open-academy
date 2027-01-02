@@ -58,3 +58,27 @@ test('the last check of a starter step resumes its standalone session', async ()
     arguments: { sessionId: 'standalone' },
   });
 });
+
+test('a missing review target directs the learner to resume without grading a replacement', async () => {
+  const exerciseAttempt = vi
+    .fn()
+    .mockResolvedValue({ status: 404, body: { error: 'Activity not found' } });
+  const learner = { exerciseAttempt } as unknown as EngineLearner;
+  const target = {
+    kind: 'exercise',
+    mode: 'review',
+    activityId: 'removed',
+    sessionId: 'session',
+    exerciseId: 'prior',
+    expectedAttempt: 1,
+  } as const;
+  expect(await submit(learner, target, 'a')).toMatchObject({
+    status: 404,
+    body: {
+      staleTarget: true,
+      next: 'get_next_activity',
+      guidance: expect.stringContaining('Never apply'),
+    },
+  });
+  expect(exerciseAttempt).toHaveBeenCalledExactlyOnceWith({ body: { ...target, answer: 'a' } });
+});

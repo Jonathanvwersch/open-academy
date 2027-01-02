@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { explanationTests } from './mcp-explanations';
 import { chat, mount, result, submission } from './mcp-host';
+import { pinningTests } from './mcp-pinning';
 import { progressTests } from './mcp-progress';
 import { renderingTests } from './mcp-rendering';
 import { reviewRemountTests } from './mcp-review-remount';
@@ -21,6 +22,7 @@ test.afterEach(async ({ page }) => {
 
 test.describe('Widget rendering', () => renderingTests());
 test.describe('Review remounts', () => reviewRemountTests());
+test.describe('Pinned reviews', () => pinningTests());
 
 test.describe('Explanation cards', () => {
   explanationTests();
@@ -83,7 +85,7 @@ for (const format of ['structured', 'wrapped', 'direct']) {
     const { frame, button, calls, notify } = await mount(page, 'review', review, {
       replies: [{ result: reply }],
     });
-    await expect(frame.locator('header')).toContainText('Review: Addition');
+    await expect(frame.locator('header')).toContainText('Review · Addition');
     await expect(frame.locator('header')).toContainText('1 / 3');
     await expect(frame.getByRole('progressbar')).toHaveCSS('height', '2px');
     await expect(frame.getByText(solution)).toHaveCount(0);
@@ -96,8 +98,13 @@ for (const format of ['structured', 'wrapped', 'direct']) {
     await expect(button("I don't remember")).toHaveCount(0);
     await expect(frame.getByText(nextQuestion.prompt)).toHaveCount(0);
     await button('Next question').click();
-    await expect(frame.getByText(nextQuestion.prompt)).toBeVisible();
-    await expect.poll(calls).toEqual([submission(review.target, { dontRemember: true })]);
+    await expect(frame.getByText(nextQuestion.prompt)).toHaveCount(0);
+    await expect
+      .poll(calls)
+      .toEqual([
+        submission(review.target, { dontRemember: true }),
+        chat('Show my current review question.'),
+      ]);
   });
 }
 
@@ -167,7 +174,7 @@ test('Review retries show coaching and return to the active question', async ({ 
     'Try againDiscuss in chat',
   ]);
   await button('Try again').click();
-  await expect(frame.locator('header span')).toHaveText(['Review: Addition', '1 / 3']);
+  await expect(frame.locator('header span')).toHaveText(['Review · Addition', '1 / 3']);
   await expect(frame.getByRole('heading')).toHaveText(question.prompt);
   await expect(button('Submit')).toBeEnabled();
 });
@@ -243,7 +250,10 @@ for (const widget of ['review', 'quiz'] as const) {
         tools ? message : 'This host does not support direct answer submission.',
       );
       await expect(status).not.toContainText(/[:—]/);
-      await expect(button('Submit')).toHaveCount(0);
+      if (widget === 'review') {
+        await expect(frame.getByText(question.prompt)).toBeVisible();
+        await expect(button('Submit')).toBeDisabled();
+      } else await expect(button('Submit')).toHaveCount(0);
       await expect
         .poll(calls)
         .toEqual([
@@ -261,30 +271,32 @@ for (const width of [600, 320]) {
     page,
   }) => {
     const forgot = width === 320;
-    const { frame, button, notify, calls } = await mount(page, 'review', review, {
-      replies: [
-        { result: result({ outcome: forgot ? 'incorrect' : 'correct', correctAnswer: 'Four' }) },
-      ],
-    });
+    const target = { ...review.target, exerciseId: nextQuestion.id, expectedAttempt: 1 };
+    const { frame, button, calls } = await mount(
+      page,
+      'review',
+      {
+        ...review,
+        ...grade,
+        reviewTitle: 'Addition',
+        title: 'Arithmetic',
+        question: nextQuestion,
+        questionNumber: 2,
+        target,
+      },
+      {
+        replies: [
+          { result: result({ outcome: forgot ? 'incorrect' : 'correct', correctAnswer: 'Four' }) },
+        ],
+      },
+    );
     await page
       .locator('iframe')
       .evaluate((node, size) => node.setAttribute('width', String(size)), width);
-    await expect(frame.getByRole('heading')).toHaveText(question.prompt);
-    await expect(frame.locator('main')).toHaveCSS('border-top-width', '1px');
-    const target = { ...review.target, exerciseId: nextQuestion.id, expectedAttempt: 1 };
-    await notify({
-      ...review,
-      ...grade,
-      reviewTitle: 'Addition',
-      title: 'Arithmetic',
-      question: nextQuestion,
-      questionNumber: 2,
-      target,
-    });
     const previous = frame.locator('.previous');
     const active = frame.locator('.question');
     await expect(previous.locator('header, small, hr, .expected')).toHaveCount(0);
-    await expect(active.locator('header span')).toHaveText(['Review: Arithmetic', '2 / 3']);
+    await expect(active.locator('header span')).toHaveText(['Review · Arithmetic', '2 / 3']);
     await expect(previous.locator('h3, p')).toHaveText(['✓ Correct', solution]);
     await expect(previous.getByText('Expected answer')).toHaveCount(0);
     await expect(frame.getByText('Answer saved')).toHaveCount(0);
@@ -329,7 +341,7 @@ test('Standalone receipt starts with the outcome without a schedule', async ({ p
   await expect(frame.getByRole('progressbar')).toHaveCount(0);
 });
 
-test('Review keeps the newer card when a pending submission replies late', async ({ page }) => {
+test('Review stays closed when a pending submission replies late', async ({ page }) => {
   const { frame, button, notify, calls, release, status } = await mount(page, 'review', review, {
     replies: [{ hold: true, result: result(grade) }],
   });
@@ -340,26 +352,19 @@ test('Review keeps the newer card when a pending submission replies late', async
 
   const target = { ...review.target, exerciseId: nextQuestion.id, expectedAttempt: 1 };
   await notify({ ...review, question: nextQuestion, target });
-  await expect(frame.getByRole('heading')).toHaveText(nextQuestion.prompt);
-  const choice = frame.getByRole('button', { name: /Four/ });
-  await choice.click();
+  await expect(frame.getByText('Continued below')).toBeVisible();
   await release();
-
-  await expect(frame.getByRole('heading')).toHaveText(nextQuestion.prompt);
-  await expect(choice).toHaveAttribute('aria-pressed', 'true');
-  await expect(button('Submit')).toBeEnabled();
+  await expect(frame.getByText('Continued below')).toBeVisible();
+  await expect(button('Submit')).toHaveCount(0);
   await expect(status).toBeEmpty();
 });
 
-test('Review hands a non-review tool-result notification back to chat', async ({ page }) => {
-  const { frame, button, notify, calls } = await mount(page, 'review', review);
+test('Review ignores unrelated tool-result notifications', async ({ page }) => {
+  const { frame, button, notify } = await mount(page, 'review', review);
   await expect(frame.getByRole('heading')).toHaveText(question.prompt);
   await notify({ ...quiz, saved: true });
-  await expect(frame.getByText('Lesson quiz')).toBeVisible();
-  await expect(frame.getByRole('button')).toHaveText('Continue in chat');
-  await button('Continue in chat').click();
-  await expect(frame.getByRole('button')).toHaveCount(0);
-  await expect.poll(calls).toEqual([chat('Continue with my current study activity in chat.')]);
+  await expect(frame.getByRole('heading')).toHaveText(question.prompt);
+  await expect(button('Submit')).toBeEnabled();
 });
 
 test('Quiz advances from start_quiz through both answers and grading', async ({ page }) => {

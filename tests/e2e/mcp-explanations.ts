@@ -29,9 +29,7 @@ export function explanationTests() {
     });
   }
 
-  test('a failed review check keeps the explanation receipt alongside the unanswered next question', async ({
-    page,
-  }) => {
+  test('an explanation receipt stays on the original card', async ({ page }) => {
     const turn = { ...review, question: explanation };
     const { frame, button, status, notify, calls } = await mount(page, 'review', turn, {
       checks: [
@@ -56,13 +54,13 @@ export function explanationTests() {
       target: lapseResult.target,
     });
     await expect(frame.locator('.previous header')).toHaveCount(0);
-    await expect(frame.locator('.question header')).toContainText('Review: Arithmetic');
+    await expect(frame.locator('.question')).toHaveCount(0);
     await expect(frame.getByText('✓ Correct')).toBeVisible();
     await expect(frame.locator('.expected')).toHaveCount(0);
     await expect(frame.getByText(feedback)).toHaveCount(0);
     await expect(frame.getByText(solution)).toBeVisible();
-    await expect(frame.getByText(nextQuestion.prompt)).toBeVisible();
-    await expect(button('Submit')).toBeEnabled();
+    await expect(frame.getByText(nextQuestion.prompt)).toHaveCount(0);
+    await expect(button('Submit')).toHaveCount(0);
     await expect(button('Current question')).toHaveCount(0);
     await expect(status).toBeEmpty();
     expect(await calls()).toHaveLength(1);
@@ -186,11 +184,15 @@ export function explanationTests() {
         question: nextQuestion,
         target: widget === 'review' ? lapseResult.target : { ...quiz.target, itemId: 'next' },
       });
+      if (widget === 'review') {
+        await expect(frame.getByText(solution)).toBeVisible();
+        await expect(button('Submit')).toHaveCount(0);
+        return;
+      }
       await expect(frame.getByText(nextQuestion.prompt)).toBeVisible();
       await expect(frame.getByRole('button', { name: /Four/ })).toBeEnabled();
       await expect(button('Submit')).toBeEnabled();
-      if (widget === 'review') await expect(frame.locator('.previous')).toContainText(solution);
-      else await expect(status).toHaveText('Answer saved');
+      await expect(status).toHaveText('Answer saved');
     });
   }
 }

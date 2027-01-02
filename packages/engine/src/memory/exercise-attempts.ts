@@ -53,32 +53,36 @@ export async function prepareExerciseAttempt(
   }
   if (session?.status === 'completed' || session?.status === 'abandoned')
     return { kind: 'conflict' as const, body: { error: 'This study session has ended' } };
-  if (input.sessionId !== undefined || isDontRemember(input.answer)) {
+  if (input.mode === 'review' && !input.activityId) {
+    return { kind: 'invalid' as const, body: { error: 'Review attempts need a review activity.' } };
+  }
+  if (input.mode === 'review' || input.sessionId !== undefined || isDontRemember(input.answer)) {
     const progress = activity?.progress as SessionActivity['progress'] | undefined;
     const currentId = activity?.exerciseIds.find(
       (id) => !progress?.completedExerciseIds?.includes(id),
     );
-    // A quiz follow-up may preview a planned review before the active review saves.
-    const waitingForActiveReview =
-      activity?.status === 'planned' &&
-      (session?.plan as { quizFollowUp?: string } | undefined)?.quizFollowUp &&
-      session?.activities.some((row) => row.status === 'in_progress');
+    // A scheduled review may be opened alongside a lesson. A later review
+    // preview cannot supersede the current review before its answer commits.
+    const quizFollowUp = (session?.plan as { quizFollowUp?: string } | undefined)?.quizFollowUp;
+    const reviews = quizFollowUp
+      ? session?.activities
+      : session?.activities.filter((row) => row.kind === 'review' || row.kind === 'multistep');
+    const currentReview =
+      reviews?.find((row) => row.status === 'in_progress') ??
+      reviews?.find((row) => row.status === 'planned');
     if (
       !session ||
       (input.sessionId !== undefined && session.id !== input.sessionId) ||
       session.status !== 'active' ||
       (activity?.status !== 'planned' && activity?.status !== 'in_progress') ||
       currentId !== exercise.id ||
-      waitingForActiveReview
+      (input.mode === 'review' && currentReview?.id !== input.activityId)
     ) {
       return {
         kind: 'conflict' as const,
         body: { error: 'This is not the current exercise. Refresh the activity before answering.' },
       };
     }
-  }
-  if (input.mode === 'review' && !input.activityId) {
-    return { kind: 'invalid' as const, body: { error: 'Review attempts need a review activity.' } };
   }
   const inlineLessonExercise =
     activity?.kind === 'learn' &&

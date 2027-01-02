@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { mount, result } from './mcp-host';
-import { grade, nextQuestion, review } from './mcp-widget-fixtures';
+import { nextQuestion, review } from './mcp-widget-fixtures';
 
 const key = `academy.review.${JSON.stringify(review.target)}`;
 const receipt = {
@@ -38,13 +38,13 @@ export function reviewStorageTests() {
   });
 
   for (const newest of ['sessionStorage', 'localStorage'] as const) {
-    test(`review preview uses the newest receipt in ${newest}`, async ({ page }) => {
+    test(`never shows a legacy preview from the newest receipt in ${newest}`, async ({ page }) => {
       const next = {
         ...review,
         question: nextQuestion,
         target: { ...review.target, exerciseId: nextQuestion.id },
       };
-      const { frame, button, remount, release } = await mount(page, 'review', review, {
+      const { frame, button, remount, release, checks } = await mount(page, 'review', review, {
         storage: true,
         checks: [unavailable, { hold: true, result: result({ reviewStatus: next }) }],
       });
@@ -62,31 +62,12 @@ export function reviewStorageTests() {
         { key, receipt, next, newest },
       );
       await remount();
-      await expect(frame.getByRole('heading')).toHaveText(nextQuestion.prompt);
-      await expect(button('Submit')).toBeDisabled();
+      await expect.poll(checks).toHaveLength(2);
+      await expect(frame.getByText(nextQuestion.prompt)).toHaveCount(0);
+      await expect(button('Submit')).toHaveCount(0);
       await release();
-      await expect(button('Submit')).toBeEnabled();
+      await expect(frame.getByText('✓ Answer saved')).toBeVisible();
+      await expect(button('Submit')).toHaveCount(0);
     });
   }
-
-  test('review memory evicts the oldest receipt after 32 newer answers', async ({ page }) => {
-    const { frame, button, notify } = await mount(page, 'review', review, {
-      storage: false,
-      checks: Array(35).fill(unavailable),
-      replies: Array(33).fill({ result: result(grade) }),
-    });
-    const attempt = (expectedAttempt: number) => ({
-      ...review,
-      target: { ...review.target, expectedAttempt },
-    });
-    for (let i = 0; i < 33; i++) {
-      if (i) await notify(attempt(i + 2));
-      await button("I don't remember").click();
-      await expect(button('Finish')).toBeVisible();
-    }
-    await notify(attempt(3));
-    await expect(frame.getByText('✓ Answer saved')).toBeVisible();
-    await notify(review);
-    await expect(button('Submit')).toBeEnabled();
-  });
 }

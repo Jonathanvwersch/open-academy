@@ -92,6 +92,7 @@ test('mixed review returns one public question ahead and refills it with each su
     expect(gradedReview(second)?.nextReview?.target).toEqual(second.target);
     expect(second).toMatchObject({
       saved: true,
+      answeredTarget: first.target,
       reviewTitle: 'Supervised learning',
       title: 'Vectors',
       status: 'graded',
@@ -333,7 +334,7 @@ test('a review target belongs to its session and concurrent browser and chat ans
   }
 });
 
-test('a pending retry keeps its own attempt number when a legacy client answers another card', async () => {
+test('a legacy submission for another card cannot bypass a pending retry', async () => {
   const { client, sessionId, attemptsForActivity } = await startReview([
     'sl-explain-setup',
     'sl-check-target',
@@ -345,15 +346,14 @@ test('a pending retry keeps its own attempt number when a legacy client answers 
       target: first.target,
       answer: { text: 'Distance is an input.', metCriteria: ['r1'] },
     });
-    expect(pendingRetry.target).toMatchObject({
-      exerciseId: 'sl-explain-setup',
-      expectedAttempt: 2,
-    });
+    expect(pendingRetry.target).toEqual({ ...first.target, expectedAttempt: 2 });
     const { sessionId: _, ...legacyTarget } = first.upNext.target;
-    await data(client, 'submit_answer', { target: legacyTarget, answer: 'a' });
+    const stale = await call(client, 'submit_answer', { target: legacyTarget, answer: 'a' });
+    expect(stale.isError).toBe(true);
+    expect(JSON.stringify(stale.content)).toContain('staleTarget');
     const resumed = await data(client, 'get_next_activity', { sessionId });
     expect(resumed.target).toEqual(pendingRetry.target);
-    expect(resumed.upNext.target.exerciseId).toBe('sl-classify-vs-regress');
+    expect(resumed.upNext.target).toEqual(first.upNext.target);
     const saved = await data(client, 'submit_answer', {
       target: resumed.target,
       answer: {
@@ -362,7 +362,7 @@ test('a pending retry keeps its own attempt number when a legacy client answers 
       },
     });
     expect(saved).toMatchObject({ saved: true, attemptNo: 2, target: resumed.upNext.target });
-    expect(await attemptsForActivity()).toHaveLength(3);
+    expect(await attemptsForActivity()).toHaveLength(2);
   } finally {
     await client.close();
   }

@@ -21,7 +21,7 @@ const check = {
 export function reviewRemountTests() {
   reviewStorageTests();
   for (const tools of [false, 'disabled'] as const) {
-    test(`a mobile remount without storage reconciles Q6 to Q7 with serverTools ${tools ? 'false' : 'absent'}`, async ({
+    test(`a mobile remount without storage keeps Q6 closed after Q7 with serverTools ${tools ? 'false' : 'absent'}`, async ({
       page,
     }) => {
       const q6 = { ...initial, questionNumber: 6 };
@@ -33,8 +33,7 @@ export function reviewRemountTests() {
       });
       await frame.getByRole('button', { name: /Five/ }).click();
       await button('Submit').click();
-      await button('Next question').click();
-      await expect(frame.locator('header')).toContainText('7 / 9');
+      await expect(button('Next question')).toBeVisible();
       await page.evaluate(() => {
         sessionStorage.clear();
         localStorage.clear();
@@ -43,9 +42,9 @@ export function reviewRemountTests() {
       await expect.poll(checks).toEqual([check, check]);
       await expect(frame.getByText(question.prompt)).toHaveCount(0);
       await release();
-      await expect(frame.locator('header')).toContainText('7 / 9');
-      await expect(frame.getByRole('heading')).toHaveText(nextQuestion.prompt);
-      await expect(button('Submit')).toBeEnabled();
+      await expect(frame.getByText('Continued below')).toBeVisible();
+      await expect(frame.getByText(nextQuestion.prompt)).toHaveCount(0);
+      await expect(button('Submit')).toHaveCount(0);
     });
   }
 
@@ -66,8 +65,7 @@ export function reviewRemountTests() {
       await expect(frame.locator('header')).toContainText('2 / 9');
       await frame.getByRole('button', { name: /Five/ }).click();
       await button('Submit').click();
-      await button('Next question').click();
-      await expect(frame.locator('header')).toContainText('3 / 9');
+      await expect(button('Next question')).toBeVisible();
       const stored = await frame.locator('body').evaluate(() => {
         try {
           return Object.entries(sessionStorage);
@@ -78,7 +76,7 @@ export function reviewRemountTests() {
       if (storage) {
         expect(stored).toHaveLength(1);
         expect(stored?.[0][0]).toContain(JSON.stringify(initial.target));
-        expect(JSON.parse(stored?.[0][1] ?? 'null').next).toEqual(next);
+        expect(JSON.parse(stored?.[0][1] ?? 'null').next).toBeUndefined();
         expect(stored?.[0][1]).not.toMatch(/correctAnswer|solution|feedback|attemptId/);
         expect(await page.evaluate(() => Object.entries(localStorage))).toEqual(stored);
         await page.evaluate(() => sessionStorage.clear());
@@ -86,39 +84,28 @@ export function reviewRemountTests() {
 
       await remount();
       await expect.poll(checks).toEqual([check, check]);
-      if (storage) {
-        await expect(frame.getByRole('heading')).toHaveText(nextQuestion.prompt);
-        await expect(button('Submit')).toBeDisabled();
-      } else await expect(button('Submit')).toHaveCount(0);
-      await expect(frame.getByText(question.prompt)).toHaveCount(0);
+      await expect(button('Submit')).toHaveCount(0);
       await release();
-      await expect(frame.getByRole('heading')).toHaveText(nextQuestion.prompt);
-      await expect(frame.locator('header')).toContainText('Review: Arithmetic');
-      await expect(frame.locator('header')).toContainText('3 / 9');
-      await expect(button('Submit')).toBeEnabled();
+      await expect(frame.getByText(storage ? '✓ Answer saved' : 'Continued below')).toBeVisible();
+      await expect(frame.getByText(nextQuestion.prompt)).toHaveCount(0);
+      await expect(button('Submit')).toHaveCount(0);
       await expect(status).toBeEmpty();
 
       await remount();
       await expect(frame.getByText('✓ Review complete')).toBeVisible();
-      await expect(frame.locator('header')).toHaveText('Review: Addition');
+      await expect(frame.locator('header')).toHaveText('Review · Addition');
       await expect(button('Submit')).toHaveCount(0);
       expect(await calls()).toEqual([submission(initial.target, { answer: 'opt-37' })]);
     });
   }
 
-  test('review storage expires and evicts old checkpoints while retaining the latest preview', async ({
+  test('review storage expires and evicts old checkpoints without saving the next prompt', async ({
     page,
   }) => {
-    const fourth = {
-      ...next,
-      questionNumber: 4,
-      question: { ...nextQuestion, id: 'fourth', prompt: 'What is two plus two?' },
-      target: { ...next.target, exerciseId: 'fourth' },
-    };
     const { frame, button, remount } = await mount(page, 'review', initial, {
       storage: true,
       checks: [checked(initial), checked('complete')],
-      replies: [{ result: result(saved) }, { result: result({ ...fourth, ...grade }) }],
+      replies: [{ result: result(saved) }],
     });
     await expect(button('Submit')).toBeEnabled();
     await page.evaluate(() => {
@@ -134,12 +121,8 @@ export function reviewRemountTests() {
         }
       }
     });
-    for (const number of [3, 4]) {
-      await frame.getByRole('button', { name: /Five/ }).click();
-      await button('Submit').click();
-      await button('Next question').click();
-      await expect(frame.locator('header')).toContainText(`${number} / 9`);
-    }
+    await button("I don't remember").click();
+    await expect(button('Next question')).toBeVisible();
     const stores = () =>
       page.evaluate(() => [Object.entries(sessionStorage), Object.entries(localStorage)]);
     for (const entries of await stores()) {
@@ -148,12 +131,12 @@ export function reviewRemountTests() {
       expect(reviews).toHaveLength(32);
       expect(reviews.map(([name]) => name)).not.toContain('academy.review.1');
       expect(reviews.map(([name]) => name)).not.toContain('academy.review.0');
-      expect(reviews.map(([, raw]) => JSON.parse(raw).next).filter(Boolean)).toEqual([fourth]);
+      expect(reviews.map(([, raw]) => JSON.parse(raw).next).filter(Boolean)).toEqual([]);
     }
     await remount();
     await expect(frame.getByText('✓ Review complete')).toBeVisible();
     for (const entries of await stores()) {
-      expect(JSON.stringify(entries)).not.toContain(fourth.question.prompt);
+      expect(JSON.stringify(entries)).not.toContain(nextQuestion.prompt);
     }
   });
 
@@ -169,8 +152,7 @@ export function reviewRemountTests() {
     await button('Submit').click();
     await expect(button('Next question')).toBeVisible();
     await notify(initial);
-    await expect(frame.getByText('✓ Answer saved')).toBeVisible();
-    await expect(button('Current question')).toBeVisible();
+    await expect(frame.getByText(grade.solution)).toBeVisible();
     await expect(button('Submit')).toHaveCount(0);
     expect(await calls()).toEqual([submission(initial.target, { answer: 'opt-37' })]);
   });
@@ -186,10 +168,10 @@ export function reviewRemountTests() {
         replies: [{ result: result(saved) }],
       });
       await button("I don't remember").click();
-      await button('Next question').click();
+      await expect(button('Next question')).toBeVisible();
       await remount();
       await expect(frame.getByText('✓ Answer saved')).toBeVisible();
-      await expect(frame.locator('header')).toHaveText('Review: Addition');
+      await expect(frame.locator('header')).toHaveText('Review · Addition');
       await expect(button('Submit')).toHaveCount(0);
       await expect(button('Current question')).toBeVisible();
       expect(await calls()).toHaveLength(1);
@@ -207,7 +189,7 @@ export function reviewRemountTests() {
       const offline = { error: { code: -32000, message: 'Offline' } };
       const { frame, button, status, notify, remount, calls } = await mount(page, 'review', turn, {
         storage: true,
-        checks: [checked(turn), ...(terminal ? [] : [checked(next)]), offline],
+        checks: [checked(turn), offline],
       });
       await frame.getByRole('textbox').fill('My private explanation');
       await button('Submit').click();
@@ -225,7 +207,7 @@ export function reviewRemountTests() {
       expect(stored).not.toMatch(/private explanation|Personal feedback|correctAnswer|solution/);
       await remount();
       await expect(frame.getByText('✓ Answer saved')).toBeVisible();
-      await expect(frame.locator('header')).toHaveText('Review: Addition');
+      await expect(frame.locator('header')).toHaveText('Review · Addition');
       await expect(frame.getByText('✓ Review complete')).toHaveCount(0);
       await expect(button('Submit')).toHaveCount(0);
       await button('Current question').click();
@@ -268,7 +250,7 @@ export function reviewRemountTests() {
       checks: [checked('complete')],
     });
     await expect(frame.getByText('✓ Review complete')).toBeVisible();
-    await expect(frame.locator('header')).toHaveText('Review: Arithmetic');
+    await expect(frame.locator('header')).toHaveText('Review · Arithmetic');
     await expect(button('Submit')).toHaveCount(0);
     expect(await calls()).toEqual([]);
   });
@@ -296,7 +278,7 @@ export function reviewRemountTests() {
           if (replay) await remount();
           await expect.poll(checks).toEqual(replay ? [check, check] : [check]);
           if (timeout) await page.clock.fastForward(31000);
-          await expect(frame.locator('.question header')).toContainText(`Review: ${data.title}`);
+          await expect(frame.locator('.question header')).toContainText(`Review · ${data.title}`);
           await expect(frame.getByRole('heading', { name: data.question.prompt })).toBeVisible();
           for (const option of data.question.options) {
             await expect(
@@ -329,13 +311,8 @@ export function reviewRemountTests() {
         await expect(button('Current question')).toBeVisible();
         await expect(button('Submit')).toHaveCount(0);
         await expect(frame.getByText(data.question.prompt)).toHaveCount(0);
-        if (tool === 'submit_answer') {
-          await expect(frame.locator('#card > *')).toHaveText([
-            '✓ Correct',
-            grade.solution,
-            'Current question',
-          ]);
-        }
+        await expect(frame.getByText('✓ Answer saved')).toBeVisible();
+        if (tool === 'submit_answer') await expect(frame.getByText(grade.solution)).toBeVisible();
         expect(await calls()).toEqual([submission(data.target, { dontRemember: true })]);
       });
     }
@@ -464,17 +441,10 @@ export function reviewRemountTests() {
       await expect(button('Discuss in chat')).toHaveCount(0);
       await expect(status).toBeEmpty();
       await button('Next question').click();
-      await expect(button('Submit')).toBeEnabled();
-      await expect(status).toBeEmpty();
-      await button('Submit').click();
-      await notify({ staleTarget: true });
-      await expect(frame.getByText('This question is no longer current.')).toBeVisible();
-      await expect(status).toBeEmpty();
-      await button('Current question').click();
-      await expect(button('Current question')).toHaveCount(0);
-      await expect(status).toBeEmpty();
+      await expect(button('Next question')).toHaveCount(0);
       await notify(next);
-      await expect(button('Submit')).toBeEnabled();
+      await expect(button('Submit')).toHaveCount(0);
+      await expect(frame.getByText(grade.solution)).toBeVisible();
       await expect(status).toBeEmpty();
     });
   }

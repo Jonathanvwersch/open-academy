@@ -165,6 +165,7 @@ const attempt = z.looseObject({
   correct: z.number(),
   credit: z.number(),
   attemptId: z.string(),
+  answeredTarget: target.optional(),
   attemptNo: z.number(),
   hintsUsed: z.number(),
   outcome: z.string(),
