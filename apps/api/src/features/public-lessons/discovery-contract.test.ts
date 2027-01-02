@@ -2,6 +2,7 @@ import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/cli
 import { AjvJsonSchemaValidator } from '@modelcontextprotocol/client/validators/ajv';
 import { McpServer } from '@modelcontextprotocol/server';
 import type { EngineLearner } from '@open-academy/engine';
+import { studyDays } from '@open-academy/engine/api';
 import { beforeEach, expect, test, vi } from 'vitest';
 import { pinFilteredDiscovery } from '../../../tests/mcp/filtered-discovery.fixture.js';
 import {
@@ -401,17 +402,13 @@ test('study discovery explains assessment and evidence requirements', async () =
   expect(instructions).toContain('For timed quizzes, placeholders or no card');
   expect(instructions).toContain('Only if a chat clarification scrolls the card away');
   const tools = new Map(list.tools.map((tool) => [tool.name, tool]));
-  for (const name of ['start_quiz']) {
-    expect(tools.get(name)?.description, name).toContain('confirmed');
-    expect(tools.get(name)?.description, name).toContain('explicitly says they are ready');
-  }
-  expect(tools.get('submit_answer')?.description).toContain('answer.dontKnow');
+  const quiz = tools.get('start_quiz')?.description;
+  expect(quiz).toContain('confirmed');
+  expect(quiz).toContain('explicitly says they are ready');
   const submit = tools.get('submit_answer');
-  for (const copy of [
-    instructions,
-    tools.get('get_next_activity')?.description,
-    submit?.description,
-  ]) {
+  expect(submit?.description).toContain('answer.dontKnow');
+  const next = tools.get('get_next_activity');
+  for (const copy of [instructions, next?.description, submit?.description]) {
     expect(copy).toContain('question.rubric');
     expect(copy).toContain('On the first submit_answer call');
     expect(copy).toContain('answer.metCriteria or [] if none match');
@@ -442,9 +439,11 @@ test('study discovery explains assessment and evidence requirements', async () =
     expect(description).toContain('Never ask the learner to scroll back');
     expect(description).toContain('call submit_answer for the current target');
   }
-  expect(tools.get('update_study_settings')?.description).toContain(
-    'running quiz deadlines stay unchanged',
-  );
+  const settings = tools.get('update_study_settings');
+  expect(settings?.description).toContain('running quiz deadlines stay unchanged');
+  expect(settings?.inputSchema.properties).toMatchObject({
+    dailyMinutes: { propertyNames: { enum: studyDays } },
+  });
   expect(tools.get('get_course_progress')?.description).toMatch(/course.entrySkills.*demonstrated/);
   expect(tools.get('get_study_progress')?.description).toMatch(
     /get_course_progress.*read_skill_map/,
