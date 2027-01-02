@@ -1,6 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import type { EngineResult } from '@open-academy/engine';
-import { studyDays } from '@open-academy/engine/api';
 import { z } from 'zod';
 import { reviewChecklist, reviewDraft } from '../authoring-review.js';
 import { idempotentUpdate, idempotentWrite, read, update, write } from '../mcp-tool-annotations.js';
@@ -19,6 +18,7 @@ import { reviewStatus } from './session-question-turn.js';
 import { presentSkillMapResult } from './skill-map-mcp.js';
 import type { StudyAccess } from './study-activity.js';
 import { answer, lessonProblem, submit, target, updateLessonAnswer } from './study-answers.js';
+import { studyMinutes } from './study-minutes.js';
 import {
   presentCourseProgress,
   presentCourseReadiness,
@@ -116,9 +116,7 @@ export function registerStudyTools(server: McpServer, access: StudyAccess, searc
           .boolean()
           .optional()
           .describe('Set false to pause all reviews until resumed.'),
-        dailyMinutes: z
-          .partialRecord(z.enum(studyDays), z.int().min(5).max(600))
-          .refine((days) => Object.keys(days).length > 0)
+        dailyMinutes: studyMinutes
           .optional()
           .describe('Weekday minutes to change. Omitted days keep their settings.'),
         quizTimeMultiplier: z

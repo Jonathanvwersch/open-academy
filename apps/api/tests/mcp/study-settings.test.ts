@@ -1,9 +1,11 @@
 import { answerFor } from '@open-academy/engine/internal/simulator/support';
+import { eq } from 'drizzle-orm';
 import { afterAll, expect, test } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';
 import { createDb } from '../../src/db/client.js';
+import { users } from '../../src/db/schema.js';
 import { call, connect, data, removeTestConnections } from './study-client.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
@@ -183,6 +185,73 @@ test('placement answers and unknowns return the adaptive next question', async (
     if (afterUnknown.complete) expect(afterUnknown.exercise).toBeUndefined();
     else
       expect(afterUnknown).toEqual(await data(client, 'get_placement_question', { placementId }));
+  } finally {
+    await client.close();
+  }
+});
+
+test('study settings resolve day aliases before saving and reject conflicting days', async () => {
+  const learner = await connect(await server());
+  const client = await learner.open();
+  const name = 'update_study_settings';
+  try {
+    const saved = await data(client, name, {
+      dailyMinutes: { mon: 20, tue: 21, wed: 22, thu: 23, fri: 24, sat: 15, sun: 16 },
+      reviewsEnabled: true,
+    });
+    const week = {
+      monday: 20,
+      tuesday: 21,
+      wednesday: 22,
+      thursday: 23,
+      friday: 24,
+      saturday: 15,
+      sunday: 16,
+    };
+    expect(saved.dailyMinutes).toEqual(week);
+    const updated = await data(client, name, { dailyMinutes: { TuEs: 30, WEDS: 31, Thurs: 32 } });
+    expect(updated.dailyMinutes).toEqual({ ...week, tuesday: 30, wednesday: 31, thursday: 32 });
+    await data(client, name, { dailyMinutes: { THUR: 33, MoN: 34 } });
+    for (const dailyMinutes of [
+      { monday: 11, mon: 11 },
+      { THU: 12, thurs: 13 },
+      { tue: 14, TUE: 15 },
+    ]) {
+      expect(await call(client, name, { dailyMinutes })).toMatchObject({
+        isError: true,
+        content: [{ text: expect.stringContaining('Multiple keys refer to the same day') }],
+      });
+    }
+    for (const dailyMinutes of [
+      { holiday: 20 },
+      { mon: 20, ['__proto__']: 25 },
+      { mon: 4 },
+      { sat: 601 },
+      { sun: 9.5 },
+      { fri: '20' },
+    ]) {
+      expect(await call(client, name, { dailyMinutes })).toMatchObject({
+        isError: true,
+        content: [
+          {
+            text: expect.stringContaining(
+              'monday, tuesday, wednesday, thursday, friday, saturday, sunday or mon, tue, wed, thu, fri, sat, sun, tues, weds, thur, thurs',
+            ),
+          },
+        ],
+      });
+    }
+    const [row] = await db
+      .select({ prefs: users.prefs })
+      .from(users)
+      .where(eq(users.id, learner.userId));
+    expect(row.prefs).toHaveProperty('dailyMinutes', {
+      ...week,
+      monday: 34,
+      tuesday: 30,
+      wednesday: 31,
+      thursday: 33,
+    });
   } finally {
     await client.close();
   }

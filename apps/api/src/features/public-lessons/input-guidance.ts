@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { chooseGuestDeck } from './guest-deck-guidance.js';
 import { inputCorrections } from './input-issues.js';
 import { reviewRetry } from './review-item-errors.js';
+import { dayGuidance } from './study-minutes.js';
 
 export function inputGuidance(
   name: string,
@@ -26,7 +27,11 @@ export function inputGuidance(
     name === 'save_review_items'
       ? reviewRetry(args, study)
       : retryGuidance(name, study, contract.required ?? []);
-  return [details, retry].filter(Boolean).join(' ');
+  const days =
+    !result.success && result.error.issues.some((issue) => issue.path[0] === 'dailyMinutes')
+      ? dayGuidance
+      : '';
+  return [details, days, retry].filter(Boolean).join(' ');
 }
 
 function retryGuidance(name: string, study: boolean, required: string[]) {
